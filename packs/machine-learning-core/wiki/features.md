@@ -66,7 +66,7 @@ Cranklet has 50,000 bike models. A column for each makes 300 billion cells for 6
 
 ![Eight bikes, two listed without an age: drop their rows, fill in the mean of the other ages 3.5, or fill it in and add a flag column](visuals/features-missing.json)
 
-A listing may lack a value. A model wants a number in every cell, so there are three ways. Whichever you choose, the mean or the flag is worked out on the training rows only.
+A listing may lack a value. A model wants a number in every cell, so there are three ways. Which to choose depends on how many rows are missing and on what the gap means.
 
 - **Drop the rows**: simple, but the labels of those rows are lost too.
 - **Fill in a number**: the mean, 3.5 here. The rows stay, but the filled ages look real.
@@ -81,7 +81,7 @@ A listing may lack a value. A model wants a number in every cell, so there are t
 
 ![Six sellers' earlier sales, from 0 to 4,000, as they are and as log base 10 of 1 plus sales: the log keeps the small ones apart from each other](visuals/features-skew.json)
 
-Some amounts have a few very large values, as earlier sales do. Standardised as they are, the five small values end up within 0.03 of each other, all near −0.4, and one at +2.3. The logarithm turns each ×10 into the same step.
+Some amounts have a few very large values, as earlier sales do. Standardised as they are, the five small values end up within 0.03 of each other, all near −0.45, and one at +2.2. The logarithm turns each ×10 into the same step.
 
 - **As they are**: seller F is 800 times seller C, and the others cannot be told apart.
 - **As log₁₀(1 + sales)**: F is 4.6 times C, and the others spread out.

@@ -10,7 +10,7 @@ assert [round(v, 2) for v in logs] == [0, 0.48, 0.78, 1.11, 1.61, 3.60]
 mean = sum(SALES) / len(SALES)
 spread = math.sqrt(sum((x - mean) ** 2 for x in SALES) / len(SALES))
 z = [(x - mean) / spread for x in SALES]
-assert max(z[:5]) - min(z[:5]) < 0.03 and z[5] > 2  # standardised, the five are within 0.03 of each other
+assert max(z[:5]) - min(z[:5]) < 0.03 and all(-0.46 < v < -0.42 for v in z[:5]) and round(z[5], 1) == 2.2  # standardised, the five are within 0.03 of each other
 assert round(logs[5] / logs[2], 1) == 4.6 and SALES[5] / SALES[2] == 800
 
 names = ["seller A", "seller B", "seller C", "seller D", "seller E", "seller F"]

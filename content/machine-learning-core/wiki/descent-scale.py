@@ -31,6 +31,9 @@ def descend(xs, eta, steps):
 
 
 assert round(cost(0, 0)) == 193_555
+# The largest rate a run can take is 2 / (its largest curvature): 0.028 for the plain ages, 1 for the standardised.
+largest = 2 / (((2 * sum(x * x for x in AGES) / N + 2) + math.sqrt((2 * sum(x * x for x in AGES) / N - 2) ** 2 + 4 * (2 * MEAN) ** 2)) / 2)
+assert round(largest, 3) == 0.028
 RAW_ETA, STANDARD_ETA = 0.025, 0.4  # each close to the largest rate it can take: 0.028 and 1
 raw = descend(AGES, RAW_ETA, 100)
 standard = descend(STANDARD, STANDARD_ETA, 100)

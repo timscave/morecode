@@ -49,5 +49,5 @@ for n in range(1, 6):
         f"Step {n}: the slope was {slope(path[n - 1]):,.0f}, so w falls by {ETA} × {slope(path[n - 1]):,.0f} = {minus(steps[n - 1])}. The loss is **{loss(path[n]):,.0f}**."
     )
     if last:
-        say = f"Step 5: a slope of {slope(path[4]):,.1f} lowers w by {minus(steps[4])}. It is close to −45, where the slope is 0 and the loss **{loss(path[5]):,.0f}**."
+        say = f"Step 5: a slope of {slope(path[4]):,.1f} lowers w by {minus(steps[4])}. It is close to −45, where the slope is 0. The loss is **{loss(path[5]):,.0f}**."
     step(say, picture(n, mark="done" if last else "now"))

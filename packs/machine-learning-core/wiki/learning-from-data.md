@@ -85,7 +85,7 @@ A model costs data, training, running and watching. It is worth that only where 
 
 Before a model, try a guess that needs no learning: the average for a number, the most common answer for a class. A model is worth its cost only if it beats that guess on what matters.
 
-- **Price**: always €415 is off by €120 on average on the ten bikes. The line of [linear regression](wiki:linear-regression) is off by €36.
+- **Price**: always €415 is off by €120 on average on the ten bikes. The line of [linear regression](wiki:linear-regression) is off by €36 on the same bikes.
 - **Scam check**: always `not a scam` is right on 19,900 of 20,000 listings, 99.5%, and finds 0 of 100 scams.
 - **So** "right" says little when the yeses are rare. A later lesson measures such a check better.
 

@@ -36,6 +36,10 @@ assert all(a < b for a, b in zip(losses, losses[1:])) and round(losses[5]) == 14
 assert all((w + 45) * (v + 45) < 0 for w, v in zip(large, large[1:])) and all(abs(v + 45) > abs(w + 45) for w, v in zip(large, large[1:]))
 
 
+# Any rate above 2 / (the curvature of the loss) diverges: the loss is steepest at 2 × the mean of age².
+assert round(2 / (2 * sum(x * x for x in AGES) / N), 3) == 0.029
+
+
 def picture(path, n):
     here = path[n]
     trail = [line([(w, loss(w) / 1000) for w in path[: n + 1]])] if n else []

@@ -85,7 +85,7 @@ A step of 1 in w moves every prediction by up to 11 euros, one of 1 in b by 1 eu
 > **More detail.**
 >
 > - Each η is close to the largest its run can take, 0.028 and 1, so neither is a handicap. Standardised, w means euros for each spread of age, and the rings are drawn back in plain-age units.
-> - The mean and the spread come from the training rows. A bike that arrives later is changed with the same two numbers.
+> - A plain age near 0 would not have this problem: the trouble is ages of 1 to 11 beside a bias that is always 1.
 
 ## Epoch, batch and step
 
