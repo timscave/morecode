@@ -6,3 +6,8 @@ description = "The machine learning lessons, in the order to learn them."
 [[topics]]
 name = "Foundations"
 group = "Foundations"
+
+[[topics]]
+name = "Classical models"
+group = "Classical models"
+after = ["Foundations"]
