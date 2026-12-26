@@ -1,0 +1,8 @@
+{
+  "steps": [
+    {"say": "Cranklet keeps 6 million sold bikes: 1,000 days of 6,000 sales. They are cut by day into three sets.", "picture": {"kind": "bars", "bars": [{"name": "training", "value": 4800000, "text": "4,800,000"}, {"name": "validation", "value": 600000, "text": "600,000"}, {"name": "test", "value": 600000, "text": "600,000"}]}},
+    {"say": "The **training set**, days 1 to 800: the weights are fitted to it, and it is looked at at every step.", "picture": {"kind": "bars", "bars": [{"name": "training", "value": 4800000, "text": "4,800,000", "mark": "now"}, {"name": "validation", "value": 600000, "text": "600,000"}, {"name": "test", "value": 600000, "text": "600,000"}]}},
+    {"say": "The **validation set**, days 801 to 900: it chooses between models and settings, and is looked at once for each choice.", "picture": {"kind": "bars", "bars": [{"name": "training", "value": 4800000, "text": "4,800,000"}, {"name": "validation", "value": 600000, "text": "600,000", "mark": "now"}, {"name": "test", "value": 600000, "text": "600,000"}]}},
+    {"say": "The **test set**, days 901 to 1,000: it says how good the chosen model is, once, at the end.", "picture": {"kind": "bars", "bars": [{"name": "training", "value": 4800000, "text": "4,800,000"}, {"name": "validation", "value": 600000, "text": "600,000"}, {"name": "test", "value": 600000, "text": "600,000", "mark": "now"}]}}
+  ]
+}

@@ -1,0 +1,57 @@
+title = "Data splits and leakage"
+topic = "Foundations"
+
+[[questions]]
+question = "An analyst tries 40 versions of the scam check on one test set of 200 listings. All 40 are about equally good. The best gets 74% right, and is reported. What do you expect from it on new listings?"
+choices = [
+  { text = "74%, as no weight was fitted to the test set" },
+  { text = "More than 74%, as it is the strongest of the 40" },
+  { text = "Less than 74%: picking the best of 40 on one set keeps part of its luck", right = true },
+  { text = "74%, if the 200 listings were chosen at random" },
+]
+why = "With 40 versions of about the same quality, the one that scores highest on a set is partly the luckiest on it. Fifty versions that guess at random, on a test of 100 listings, gave 66% for the best and 50% on new ones. Choose on the validation set and look at the test set once."
+part = "data-splits-and-leakage#the-test-set-used-again-and-again"
+
+[[questions]]
+question = "Five-fold cross-validation on Cranklet's 10 city bikes gives mean absolute errors of €20, €47, €56, €49 and €50. The line fitted to all 10 bikes has an MAE of €36 on those same 10. Which is the better guess of the error on new bikes?"
+choices = [
+  { text = "€36, as that line uses all ten bikes" },
+  { text = "€20, the best of the five, as the line is the best of the five" },
+  { text = "€56, the worst of the five, to be careful" },
+  { text = "€45, the mean of five scores, each on two bikes the line was not fitted to", right = true },
+]
+why = "Each of the five scores is on bikes left out of the fit, and their mean is the cross-validation score, €45. The €36 is on the bikes the line was fitted to, so it is too kind."
+part = "data-splits-and-leakage#cross-validation"
+
+[[questions]]
+question = "Cranklet's price model gets a mean absolute error of €14 when 10 of 40 days of one bike's sales are held out at random, and €29 when the last 10 days are. It will price the bikes listed tomorrow. Which number is closer to what it will do?"
+choices = [
+  { text = "€14: held-out days chosen at random are a fair sample of the 40" },
+  { text = "€29: the last days have no training days after them, as at launch", right = true },
+  { text = "Between them, €21, as each split is a part of the truth" },
+  { text = "Neither: a price model can't be tested on the sales it will predict" },
+]
+why = "A random split puts days on both sides of a held-out day in training, so the model has seen the market around it. By date, nothing after the held-out days is known, which is what a model has when it prices tomorrow's bikes."
+part = "data-splits-and-leakage#a-random-split-lets-the-future-in"
+
+[[questions]]
+question = "The scam check copies the label of the nearest training listing. Over 300 samples of 12 sellers with 4 listings each, held-out listings picked at random were right 90% of the time, and held-out whole sellers 45%. It will judge listings of sellers it has never seen. Which score do you trust?"
+choices = [
+  { text = "90%: the random split holds out more different listings" },
+  { text = "67%, the mean of the two splits" },
+  { text = "Neither, as 300 samples are too few to compare two splits" },
+  { text = "45%: held-out sellers are new, as they will be in use", right = true },
+]
+why = "With a seller's other listings in training, copying the nearest one is enough, and the model has learned sellers, not scams. A split by seller matches use: no training listing is from the same seller, and the score is no better than a coin."
+part = "data-splits-and-leakage#the-same-seller-on-both-sides"
+
+[[questions]]
+question = "On 50 bikes kept aside, a price model has an MAE of €33 with the age alone and €10 with the age and the days the bike took to sell. A seller has just listed a bike and asks for a price. What error should you expect from the model?"
+choices = [
+  { text = "About €10: the score was measured on bikes kept aside" },
+  { text = "At best about €33: the days to sell are not known yet", right = true },
+  { text = "Between €10 and €33, as some of the days can be guessed" },
+  { text = "More than €33, as new bikes are harder than bikes kept aside" },
+]
+why = "The days to sell exist only once the bike has sold, and they follow the price. Kept-aside rows have them, so the score is too good to have. At listing the model has the age, and its €33 is what to expect."
+part = "data-splits-and-leakage#a-feature-known-only-after-the-answer"

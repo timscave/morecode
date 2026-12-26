@@ -1,0 +1,8 @@
+{
+  "steps": [
+    {"say": "The same scam check, and the same scores, with ten times as many harmless listings: 1,990,000 instead of 199,000.", "picture": {"kind": "records", "cols": ["at 0.5", "10 days", "10 times"], "rows": [["accuracy", "99.1%", "99.2%"], ["FP rate", "0.8%", "0.8%"], ["AUC", "0.989", "0.989"], ["recall", "80.8%", "80.8%"], ["precision", "33.9%", "4.9%"], ["AP", "0.720", "0.499"]]}},
+    {"say": "Accuracy, the false positive rate and AUC hardly move: they count the harmless listings left alone, and look as good.", "picture": {"kind": "records", "cols": ["at 0.5", "10 days", "10 times"], "rows": [["accuracy", "99.1%", "99.2%"], ["FP rate", "0.8%", "0.8%"], ["AUC", "0.989", "0.989"], ["recall", "80.8%", "80.8%"], ["precision", "33.9%", "4.9%"], ["AP", "0.720", "0.499"]], "marks": {"0": "now", "1": "now", "2": "now"}}},
+    {"say": "Recall is the same: 80.8% of 1,000 scams. It never looks at a harmless listing.", "picture": {"kind": "records", "cols": ["at 0.5", "10 days", "10 times"], "rows": [["accuracy", "99.1%", "99.2%"], ["FP rate", "0.8%", "0.8%"], ["AUC", "0.989", "0.989"], ["recall", "80.8%", "80.8%"], ["precision", "33.9%", "4.9%"], ["AP", "0.720", "0.499"]], "marks": {"3": "now"}}},
+    {"say": "Precision falls from 33.9% to 4.9%, and AP from 0.720 to 0.499: now far more harmless listings are sent than scams.", "picture": {"kind": "records", "cols": ["at 0.5", "10 days", "10 times"], "rows": [["accuracy", "99.1%", "99.2%"], ["FP rate", "0.8%", "0.8%"], ["AUC", "0.989", "0.989"], ["recall", "80.8%", "80.8%"], ["precision", "33.9%", "4.9%"], ["AP", "0.720", "0.499"]], "marks": {"4": "now", "5": "now"}}}
+  ]
+}

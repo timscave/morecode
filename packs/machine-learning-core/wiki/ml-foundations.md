@@ -38,3 +38,6 @@ Machine learning finds a rule in examples, where you would otherwise write the r
 ## The lessons of Foundations
 
 - [Linear regression](wiki:linear-regression): a price from a straight line, the loss that picks the line, and how to say how good it is.
+- [Data splits and leakage](wiki:data-splits-and-leakage): training, validation and test sets, cross-validation, and what leaks when a split or a feature is wrong.
+- [Overfitting, bias and variance](wiki:overfitting): a model that learned its examples, and what to try for too little freedom and for too much.
+- [Precision, recall and thresholds](wiki:classification-metrics): the confusion matrix, the measures that rare positives need, and choosing a threshold.

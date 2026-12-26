@@ -1,0 +1,6 @@
+{
+  "steps": [
+    {"say": "Ten days: 200,000 listings, 1,000 scams. A check that approves every listing is right on 199,000: 99.5%. It finds no scam.", "picture": {"kind": "bars", "bars": [{"name": "right", "value": 199000, "text": "199,000", "mark": "done"}, {"name": "wrong", "value": 1000, "text": "1,000", "mark": "bad"}]}},
+    {"say": "The real check, sending a score of 0.5 or more to a person, is right on 198,233: 99.1%. It finds 808 of the 1,000 scams.", "picture": {"kind": "bars", "bars": [{"name": "right", "value": 198233, "text": "198,233", "mark": "done"}, {"name": "wrong", "value": 1767, "text": "1,767", "mark": "bad"}]}}
+  ]
+}

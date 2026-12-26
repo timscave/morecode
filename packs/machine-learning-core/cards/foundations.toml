@@ -30,3 +30,93 @@ id = "ml-linreg-measures"
 part = "linear-regression"
 question = "What do MAE, RMSE and R² each say about a model's predictions?"
 answer = "MAE is the mean size of a miss, in the label's units. RMSE is the square root of the mean squared error, in the same units, and grows above the MAE when a few misses are big. R² is the share of the spread in the labels that the model explains: 0 for always predicting the average, 1 for no error."
+
+[[cards]]
+id = "ml-splits-sets"
+part = "data-splits-and-leakage"
+question = "What are the training, validation and test sets for, and how often is each looked at?"
+answer = "The training set is for fitting the weights, and is looked at at every step. The validation set is for choices, such as which model or which settings, and is looked at once for each choice. The test set says how good the chosen model is, and is looked at once, at the end. Every choice made by looking at a set uses a little of it up."
+
+[[cards]]
+id = "ml-splits-test-reuse"
+part = "data-splits-and-leakage"
+question = "Why does the best of many versions tried on one test set score too well, and what do you do instead?"
+answer = "Among many versions, the one that scores best on a set is partly the luckiest on it, and the fewer examples the set has, the more luck there is. Fifty versions that each guess at random, tried on a test of 100 listings, give 66% for the best; on new listings it gets 50%. Choose on the validation set, and look at the test set once."
+
+[[cards]]
+id = "ml-splits-cross-validation"
+part = "data-splits-and-leakage"
+question = "What is k-fold cross-validation, and what is its score?"
+answer = "The examples are cut into k folds. In each of k rounds, one fold is held out, the model is fitted to the others and scored on the held-out fold. Every example is held out once. The mean of the k scores is the cross-validation score, used to compare models when there are too few examples for a validation set. It costs k fits, and the final model is fitted to all the examples."
+
+[[cards]]
+id = "ml-splits-by-time-or-group"
+part = "data-splits-and-leakage"
+question = "When must a split be by date or by group and not at random, and what leaks if it is not?"
+answer = "Split by what must be new when the model is used. If it will predict later days, hold out the days after the training days: a random split puts days around each held-out day in training, so the model has seen the market of that time. If it will meet new sellers, hold out whole sellers: a random split puts a seller's other rows in training, and the model scores by recognising the seller."
+
+[[cards]]
+id = "ml-splits-leakage"
+part = "data-splits-and-leakage"
+question = "What is leakage, and where do you look for it when a score is too good?"
+answer = "Leakage is information in the training or validation rows that will not exist when the model is used. Look for a feature known only after the answer, such as the days a bike took to sell; later days or the same seller on both sides of a split; a mean, an encoding or a scale worked out on all rows instead of the training rows; and a test set used to choose. Learn everything from the training rows, then apply it to the others."
+
+[[cards]]
+id = "ml-overfit-what"
+part = "overfitting"
+question = "What is overfitting, and how do you see it?"
+answer = "The model has learned its training examples, noise included, and does worse on new ones: the training error is low and the validation error much higher. A curve of degree 9 fitted to 12 bikes was off by €3 on them and by €918 on 12 new ones. Underfitting is the other way round: both errors are high and close, as with a straight line through bikes whose prices bend."
+
+[[cards]]
+id = "ml-overfit-curves"
+part = "overfitting"
+question = "How do the training and the validation error change as a model grows, and which size do you keep?"
+answer = "The training error only falls as the model gets more freedom. The validation error falls and then rises. Keep the size with the lowest validation error: for 12 bikes, a curve of degree 3, with €35 on new bikes, while degree 9 has €10 on its own bikes and €125 on new ones."
+
+[[cards]]
+id = "ml-overfit-bias-variance"
+part = "overfitting"
+question = "What are bias and variance, and what is the expected squared error made of?"
+answer = "Fit one method to many different training sets. Bias is how far the average of the fits is from the truth, and variance is how much the fits differ from one another. A model that is too stiff has high bias, and one that is too loose has high variance. The expected squared error on a new example is bias squared plus variance plus the noise squared, which no model can remove."
+
+[[cards]]
+id = "ml-overfit-learning-curves"
+part = "overfitting"
+question = "What is a learning curve, and how does it say whether more examples would help?"
+answer = "It plots the training and validation error against the number of training examples. A wide gap that closes as examples are added is variance, and more examples help: a curve of degree 9 went from €10 and €125 with 12 bikes to €28 and €31 with 100. Two high lines close together are bias, and more examples don't help: a straight line stayed near €50 from 12 bikes to 200."
+
+[[cards]]
+id = "ml-overfit-what-to-try"
+part = "overfitting"
+question = "What do you try when a model has high bias, and when it has high variance?"
+answer = "High bias, both errors high and close: look for a feature that is missing, then use a more flexible model. High variance, training error far below validation: more examples first if you can get them, then a simpler model or fewer features, a penalty on the weights, or stopping the training early. Read the two errors first, then change the cheapest thing that fits what they say."
+
+[[cards]]
+id = "ml-metrics-confusion-matrix"
+part = "classification-metrics"
+question = "What do TP, FN, FP and TN count, and why is accuracy a poor measure when positives are rare?"
+answer = "A true positive is a positive that the model said was positive, a false negative a positive it missed, a false positive a negative it flagged, and a true negative a negative it left alone. With 1 scam in 200 listings, accuracy is dominated by the true negatives: a check that approves everything is right 99.5% of the time and finds no scam."
+
+[[cards]]
+id = "ml-metrics-precision-recall"
+part = "classification-metrics"
+question = "What are precision and recall, and what question does each answer?"
+answer = "Precision is TP / (TP + FP): of the listings the check sent to a person, how many were scams. Recall is TP / (TP + FN): of the scams there were, how many the check found. Neither uses the true negatives. A check that sends 2,383 listings, 808 of them scams, out of 1,000 scams has a precision of 33.9% and a recall of 80.8%."
+
+[[cards]]
+id = "ml-metrics-threshold"
+part = "classification-metrics"
+question = "What does moving the threshold do, and how can you choose it?"
+answer = "A lower threshold sends more listings to a person, so more scams are found (recall up) and more harmless listings are sent too, which usually lowers precision. Choose it from what each mistake costs: a listing is worth sending when its chance of being a scam is above the cost of a look divided by the cost of a look plus the cost of a miss, such as 2 / (2 + 100), 2 in 100."
+
+[[cards]]
+id = "ml-metrics-auc-pr"
+part = "classification-metrics"
+question = "What is the AUC, and which measures do many harmless examples flatter?"
+answer = "The AUC is the area under the ROC curve: the chance that a random positive gets a higher score than a random negative, a tie counting half. Accuracy and the false positive rate, and so the ROC curve and the AUC, count the many true negatives: with 10 times the harmless listings and the same scores, the AUC stays 0.989 while precision falls from 33.9% to 4.9%. Precision, recall and the precision-recall curve don't use the true negatives."
+
+[[cards]]
+id = "ml-metrics-calibration"
+part = "classification-metrics"
+question = "What does it mean for a score to be calibrated, and how do you check it?"
+answer = "Of the listings scored 0.8, about 80 in 100 are scams. To check it, put the scores in bins and compare each bin's score with the share of its listings that were positive. A check can rank well and still not be calibrated: of the listings scored 0.4 to 0.5, 2.6 in 100 were scams. Calibrating replaces each score by that share, learned on data the model was not trained on."
