@@ -1,5 +1,5 @@
 {
-  "caption": "The cancel model's five features, with λ = 0.03: ridge keeps all five, lasso two, and elastic net, half of each penalty, three.",
+  "caption": "At λ = 0.03, ridge keeps all five features, lasso two, and elastic net, half of each penalty, three.",
   "columns": [
     {"title": "λ = 0.03, on 600 subscribers", "pictures": [{"kind": "records", "cols": ["penalty", "kept", "use it for"], "rows": [["ridge (L2)", "5 of 5", "many helpers"], ["lasso (L1)", "2 of 5", "a short list"], ["elastic net", "3 of 5", "look-alikes"]], "focus": 2}]}
   ]

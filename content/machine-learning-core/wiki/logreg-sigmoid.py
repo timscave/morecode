@@ -58,7 +58,7 @@ def picture(lines=(), ringed=None):
 straight = line(lambda x: lw * x + lb, name="1.40", mark="now")
 curve = line(lambda x: sigmoid(w * x + b), name="ŷ", mark="now")
 step(
-    "Ten Potlark subscribers: the circles cancelled within four weeks (y = 1), the squares stayed (y = 0).",
+    "Ten Potlark subscribers, picked so that 4 cancelled (circles, y = 1) and 6 stayed (squares, y = 0).",
     picture(),
 )
 step(
@@ -70,7 +70,7 @@ step(
     picture([curve]),
 )
 step(
-    "The ringed subscriber stayed after 6 weeks away, yet the model gives ŷ = **0.72**, a 72% chance to cancel.",
+    "The ringed one stayed after 6 weeks away. The model gives ŷ = **0.72**, a 72% chance to cancel.",
     picture([curve], ringed=(5, "0.72")),
 )
 step(

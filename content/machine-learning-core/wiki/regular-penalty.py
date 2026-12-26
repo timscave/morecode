@@ -12,7 +12,7 @@ assert (2**2, abs(2)) == (4, 2)  # a big one: L2 asks 4, L1 2
 assert round(((0.1 + 1e-6) ** 2 - 0.1**2) / 1e-6, 3) == 0.2
 
 still(
-    "The penalty of one weight. L2, w², is nearly flat near 0, so it stops pushing a small weight; L1, |w|, pushes at the same slope all the way to 0.",
+    "L2, w², is nearly flat near 0, so it hardly pushes a small weight. L1, |w|, has the same slope down to 0.",
     column(
         plot(
             *AXES,

@@ -4,12 +4,12 @@ topics = ["Classical models"]
 overview = "Models for tables of numbers and names: chances, trees, neighbors, groups and fewer columns"
 +++
 
-![A table with one row for each Potlark subscriber: the box, the people, weeks subscribed, weeks away, stars, and whether they cancelled](visuals/classical-table.json)
+![A table with one row for each Potlark subscriber: the box, weeks away, average stars, and whether they cancelled](visuals/classical-table.json)
 
 Classical models learn from tables: a row for each example, a column for each feature. They train in seconds or minutes, and many teams try them first on such data.
 
 - **A yes or no**, such as whether a subscriber cancels: logistic regression, trees, forests.
-- **The penalties** that keep any of them from fitting noise.
+- **Penalties** that keep a model from fitting noise.
 - **No answer given**: groups of similar subscribers, and fewer columns that say most of what many do.
 
 > **More detail.**

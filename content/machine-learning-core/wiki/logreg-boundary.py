@@ -52,7 +52,7 @@ def at(chance):
 
 
 still(
-    "24 subscribers. Below the 50% line the model says the subscriber cancels, above it that they stay; between the dashed 10% and 90% lines it is unsure. The 2 ringed are on the wrong side.",
+    "Right of the 50% line the model says cancels, left of it stays. Dashed: 10% and 90%. The 2 ringed are on the wrong side.",
     column(
         plot(
             *AXES,

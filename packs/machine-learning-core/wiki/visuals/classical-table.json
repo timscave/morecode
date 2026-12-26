@@ -1,5 +1,5 @@
 {
-  "caption": "One row for each subscriber: names such as the box, numbers such as the weeks since the last box, and the answer, not known yet for the last one.",
+  "caption": "One row for each subscriber: a name (the box), two numbers, and the answer, not known yet for the last.",
   "columns": [
     {"title": "4 of 200,000 subscribers", "pictures": [{"kind": "records", "cols": ["box", "weeks away", "stars", "cancel"], "rows": [["Veggie", "0", "4.6", "no"], ["Classic", "3", "3.1", "yes"], ["Quick", "1", "4.2", "no"], ["Classic", "6", "2.4", "?"]], "marks": {"3": "now"}, "focus": 3}]}
   ]

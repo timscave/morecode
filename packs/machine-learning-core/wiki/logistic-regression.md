@@ -19,7 +19,7 @@ Here z = wx + b is a straight line's score, with x the weeks since the last box,
 > - A yes or no makes this **classification**. A least-squares line through the 0s and 1s gives numbers below 0 and above 1, which are no chance.
 > - The function that bends the score is the **sigmoid**, written σ, so ŷ = σ(wx + b). It is 0.5 at z = 0, and near 0 or 1 far from it.
 > - There is no formula that gives w and b at once, as least squares has. Gradient descent finds them.
-> - In scikit-learn this is `LogisticRegression`, and its `predict_proba` gives ŷ.
+> - In scikit-learn this is `LogisticRegression`, whose `predict_proba` gives ŷ. It adds an L2 penalty by itself: `alpha=0` turns it off, as here.
 
 ## The decision boundary
 
@@ -35,13 +35,13 @@ A threshold turns the chance into an answer: at 0.5, "cancels" wherever the scor
 > **More detail.**
 >
 > - The threshold need not be 0.5. If a missed cancel costs Potlark more than an offer sent for nothing, it can act from 0.3.
-> - With three features the boundary is a flat plane, and with more, its like in more dimensions. It is straight in the features the model is given.
+> - With three features the boundary is a flat plane, and with more it is the same in more dimensions. It is straight in the features the model is given.
 
 ## Log loss
 
 ![The loss of one subscriber against the chance the model gave: little for sure and right, a lot for sure and wrong, and 0.47 on average for the ten](visuals/logreg-loss.json)
 
-Training looks for the weights with the lowest **log loss**: for each example, minus the log of the chance the model gave to what really happened. Sure and right costs almost nothing, and sure and wrong costs more and more.
+Training looks for the weights with the lowest **log loss**: for each example, minus the natural log of the chance the model gave to what really happened. Sure and right costs almost nothing, and sure and wrong costs more and more.
 
 $$
 \text{log loss} = -\frac{1}{n} \sum_{i=1}^{n} \left( y_i \log ŷ_i + (1 - y_i) \log(1 - ŷ_i) \right)
@@ -56,8 +56,8 @@ Here n is how many subscribers there are (10), yᵢ is 1 if subscriber i cancell
 
 > **More detail.**
 >
-> - log is the natural logarithm, of base e. The log loss is also called **cross-entropy**.
-> - It has one bottom, so gradient descent finds it. Its slope for a weight is the mean of (ŷ − y) times the feature.
+> - The log loss is also called **cross-entropy**. Its log is of base e.
+> - It has no second, worse bottom for gradient descent to stop in. When a line splits the two groups without a mistake, the weights grow without end, unless [a penalty](wiki:regularization) holds them. Its slope for a weight is the mean of (ŷ − y) times the feature.
 > - Accuracy counts right answers at a threshold, and the log loss scores the chances themselves: two models with the same accuracy can have very different log losses.
 
 ## What a weight means
@@ -66,10 +66,10 @@ Here n is how many subscribers there are (10), yᵢ is 1 if subscriber i cancell
 
 A weight is easiest to read on the **odds**: the chance of a yes divided by the chance of a no. One week more adds 0.71 to the score, which multiplies the odds by e to the power 0.71, 2.03, from whatever week it starts.
 
-- **Odds** are ŷ / (1 − ŷ). A chance of 0.56 is odds of 1.26.
+- **Odds** are ŷ / (1 − ŷ). A chance of 0.558 is odds of 1.26.
 - **× 2.03 a week**: 0.31, 0.62, 1.26, 2.56 and 5.18 from week 3 to week 7.
-- **Not the chance**: that grows by 0.12 to 0.18 from week to week, and never reaches 1.
-- **A negative weight** divides the odds: each star more, with w₂ = −2.54, multiplies them by 0.08.
+- **Not the chance**: that grows by 0.12 to 0.17 from week to week, and never reaches 1.
+- **A negative weight** divides the odds: in the model with two features, w₂ = −2.54, so one star more at the same weeks multiplies them by 0.08.
 
 > **More detail.**
 >

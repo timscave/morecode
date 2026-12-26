@@ -25,7 +25,7 @@ def logistic(xs, ys, rate=0.5, rounds=20_000):
 
 
 w, b = logistic(AWAY, CANCELLED)
-assert round(math.exp(w), 2) == 2.03  # e to the weight: the odds are multiplied by this each week
+assert (round(w, 3), round(b, 3)) == (0.706, -3.298) and round(math.exp(w), 2) == 2.03  # e to the weight: the odds are multiplied by this each week
 WEEKS = [3, 4, 5, 6, 7]
 rows = []
 for x in WEEKS:
@@ -33,17 +33,17 @@ for x in WEEKS:
     chance = sigmoid(z)
     odds = chance / (1 - chance)
     assert abs(odds - math.exp(z)) < 1e-9  # the odds are e to the score
-    rows.append([str(x), f"{z:.2f}".replace("-", "−"), f"{odds:.2f}", f"{chance:.2f}"])
+    rows.append([str(x), f"{z:.2f}".replace("-", "−"), f"{odds:.2f}", f"{chance:.3f}"])
 assert [r[2] for r in rows] == ["0.31", "0.62", "1.26", "2.56", "5.18"]
-assert [r[3] for r in rows] == ["0.24", "0.38", "0.56", "0.72", "0.84"]
+assert [r[3] for r in rows] == ["0.235", "0.384", "0.558", "0.719", "0.838"]
 steps = [round(float(c) - float(a), 2) for a, c in zip([r[3] for r in rows], [r[3] for r in rows[1:]])]
-assert (min(steps), max(steps)) == (0.12, 0.18)  # the chance does not grow by one amount
+assert (min(steps), max(steps)) == (0.12, 0.17)  # the chance does not grow by one amount
 
 still(
-    "Each week adds the weight, about 0.71, to the score: the odds are multiplied by e^0.71 = 2.03 each time, while the chance grows by 0.12 to 0.18.",
+    "Each week multiplies the odds by e^0.706 = 2.03, while the chance grows by 0.12 to 0.17.",
     column(
         records(["weeks", "score z", "odds", "chance ŷ"], rows, focus="odds", now=2),
-        title="ŷ = σ(0.71x − 3.3)",
+        title="ŷ = σ(0.706x − 3.298)",
         note="odds = ŷ / (1 − ŷ)",
     ),
 )

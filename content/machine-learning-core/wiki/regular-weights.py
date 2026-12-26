@@ -69,8 +69,8 @@ assert [round(a, 2) for a in l1[0.03]][:2] == [0.85, -0.45]
 
 def picture(strength):
     top = K  # the first feature on the top row
-    points = [point(w, top - j + 0.2, GROUPS[0], label=NAMES[j]) for j, w in enumerate(l2[strength])]
-    points += [point(w, top - j - 0.2, GROUPS[1], mark="now" if w == 0 and strength else None) for j, w in enumerate(l1[strength])]
+    points = [point(w, top - j + 0.28, GROUPS[0], label=NAMES[j]) for j, w in enumerate(l2[strength])]
+    points += [point(w, top - j - 0.28, GROUPS[1], mark="now" if w == 0 and strength else None) for j, w in enumerate(l1[strength])]
     return plot(("weight", -1.5, 1.5), ("feature", 0, K + 1), groups=GROUPS, points=points, lines=[line([(0, 0), (0, K + 1)], dashed=True)])
 
 

@@ -1,6 +1,6 @@
 {
-  "caption": "Each week adds the weight, about 0.71, to the score: the odds are multiplied by e^0.71 = 2.03 each time, while the chance grows by 0.12 to 0.18.",
+  "caption": "Each week multiplies the odds by e^0.706 = 2.03, while the chance grows by 0.12 to 0.17.",
   "columns": [
-    {"title": "ŷ = σ(0.71x − 3.3)", "pictures": [{"kind": "records", "cols": ["weeks", "score z", "odds", "chance ŷ"], "rows": [["3", "−1.18", "0.31", "0.24"], ["4", "−0.47", "0.62", "0.38"], ["5", "0.23", "1.26", "0.56"], ["6", "0.94", "2.56", "0.72"], ["7", "1.64", "5.18", "0.84"]], "marks": {"2": "now"}, "focus": 2}], "note": "odds = ŷ / (1 − ŷ)"}
+    {"title": "ŷ = σ(0.706x − 3.298)", "pictures": [{"kind": "records", "cols": ["weeks", "score z", "odds", "chance ŷ"], "rows": [["3", "−1.18", "0.31", "0.235"], ["4", "−0.47", "0.62", "0.384"], ["5", "0.23", "1.26", "0.558"], ["6", "0.94", "2.56", "0.719"], ["7", "1.64", "5.18", "0.838"]], "marks": {"2": "now"}, "focus": 2}], "note": "odds = ŷ / (1 − ŷ)"}
   ]
 }

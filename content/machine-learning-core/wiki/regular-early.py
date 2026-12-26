@@ -65,11 +65,11 @@ CURVES = [line(list(enumerate(train)), name="training"), line(list(enumerate(val
 
 
 def picture(at, mark="now"):
-    return plot(*AXES, points=[point(at, valid[at], label=f"{valid[at]:.3f}", mark=mark)], lines=CURVES)
+    return plot(*AXES, points=[point(at, valid[at], label=None if at == stop else f"{valid[at]:.3f}", mark=mark)], lines=CURVES)
 
 
 step(
-    f"Step 0: a flat curve at the average. Its error is {train[0]:.3f} on the training recipes and **{valid[0]:.3f}** on the validation ones.",
+    f"Step 0: a flat curve at the average. Its error is {train[0]:.3f} on training and **{valid[0]:.3f}** on validation.",
     picture(0),
 )
 step(f"Step 20: both errors fall. Validation: **{valid[20]:.3f}**.", picture(20))

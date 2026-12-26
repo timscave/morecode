@@ -11,7 +11,7 @@ answer = '''The chance of a yes, such as "this subscriber cancels". It computes 
 id = "ml-logreg-boundary"
 part = "logistic-regression"
 question = "What is the decision boundary of a logistic regression, and what shape does it have?"
-answer = "The points where the chance is exactly the threshold, usually 0.5, which is where the score w₁x₁ + w₂x₂ + … + b is 0. On one side the model answers yes, on the other no. It is straight (a line, a plane) in the features the model is given; to bend it, add a feature that bends, such as a square."
+answer = "The points where the chance is exactly the threshold. At the usual 0.5, that is where the score w₁x₁ + w₂x₂ + … + b is 0. On one side the model answers yes, on the other no. It is straight (a line, a plane) in the features the model is given; to bend it, add a feature that bends, such as a square."
 
 [[cards]]
 id = "ml-logreg-log-loss"

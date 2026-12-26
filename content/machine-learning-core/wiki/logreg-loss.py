@@ -35,7 +35,7 @@ w, b = logistic(AWAY, CANCELLED)
 chances = [sigmoid(w * x + b) for x in AWAY]
 losses = [loss(p, y) for p, y in zip(chances, CANCELLED)]
 mean = sum(losses) / len(losses)
-assert [round(chances[i], 2) for i in (9, 6, 5)] == [0.91, 0.24, 0.72]
+assert [round(chances[i], 3) for i in (9, 6, 5)] == [0.913, 0.235, 0.719]
 assert [round(losses[i], 2) for i in (9, 6, 5)] == [0.09, 1.45, 1.27]
 assert round(loss(0.99, 0), 2) == 4.61 and round(loss(0.5, 1), 2) == round(loss(0.5, 0), 2) == 0.69
 assert round(mean, 2) == 0.47
@@ -52,11 +52,11 @@ def one(chance, y, label):
 
 
 step(
-    "The loss of one subscriber is −log of the chance the model gave to what happened. It has two curves.",
+    "One subscriber's loss: −log of the chance the model gave to what happened. It has two curves.",
     plot(*AXES, groups=GROUPS, lines=CURVES),
 )
 step("Cancelled after 8 weeks away, and the model said 0.91: sure and right costs **0.09**.", one(chances[9], 1, None))
-step("Cancelled after 3 weeks, but the model said only 0.24: unsure and wrong costs **1.45**.", one(chances[6], 1, "1.45"))
+step("Cancelled after 3 weeks, but the model said only 0.235: wrong, and that costs **1.45**.", one(chances[6], 1, "1.45"))
 step("Stayed after 6 weeks, and the model said 0.72 to cancel: that costs **1.27**.", one(chances[5], 0, "1.27"))
 step("Had a model said 0.99 for a subscriber who stayed, sure and wrong would cost **4.61**.", one(0.99, 0, "4.61"))
 step(

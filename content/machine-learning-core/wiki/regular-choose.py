@@ -55,7 +55,7 @@ used = {share: sum(a != 0 for a in fit(STRENGTH, share)) for share in (0, 0.5, 1
 assert used == {0: 5, 0.5: 3, 1: 2}
 
 still(
-    "The cancel model's five features, with λ = 0.03: ridge keeps all five, lasso two, and elastic net, half of each penalty, three.",
+    "At λ = 0.03, ridge keeps all five features, lasso two, and elastic net, half of each penalty, three.",
     column(
         records(
             ["penalty", "kept", "use it for"],

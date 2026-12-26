@@ -102,7 +102,7 @@ def drawn(edge, bad):
 
 
 still(
-    f"30 subscribers; those who cancelled (circles) sit in a band of weeks. A straight line gets {len(bad_straight)} wrong, and with (weeks − 6)² as one more feature, {len(bad_bent)}.",
+    f"The circles cancelled, in a band of weeks. A straight line gets {len(bad_straight)} of 30 wrong; with (weeks − 6)² it is {len(bad_bent)}.",
     column(drawn(edge_straight, bad_straight), title="A straight line", note="weeks, stars"),
     column(drawn(edge_bent, bad_bent), title="With (weeks − 6)²", note="weeks, stars, (weeks − 6)²"),
 )

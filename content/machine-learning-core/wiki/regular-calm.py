@@ -83,7 +83,7 @@ def picture(strength):
 
 
 step(
-    "Twelve Potlark recipes. With no penalty, a curve of degree 9 misses them by 0.001 (MSE) but swings off the chart.",
+    "With no penalty, a curve of degree 9 misses twelve recipes by 0.001 (MSE), but swings off the chart.",
     picture(0),
 )
 step("λ = 0.0001: the squared weights add up to 28.6 instead of 1.1 million, and the swings shrink.", picture(0.0001))

@@ -17,7 +17,7 @@ order = 2
 >
 > - The curve is ŷ = b + w₁u + w₂u² + … + w₉u⁹, with u the cooking time scaled to −1 to 1: one feature, and nine weights.
 > - Its error on the twelve recipes is measured on the training data, so it can only rise with λ. Whether the curve guesses other recipes better is measured on others ([below](#choosing-the-strength)).
-> - scikit-learn calls the strength `alpha` in `Ridge` and `Lasso`, and its `LogisticRegression` takes `C`, which is the inverse: a larger `C` is a weaker penalty.
+> - scikit-learn calls the strength `alpha`, in `LogisticRegression` since version 1.10; before, that took `C`, which is 1/`alpha`. Each scales its loss in its own way, so an `alpha` is not this page's λ.
 
 ## The loss with its penalty
 
@@ -40,7 +40,7 @@ The same letters, with |wⱼ| the size of a weight, its sign left out. This is L
 - **L2, ridge**: a big weight costs much, a small one almost nothing.
 - **L1, lasso**: every step towards 0 saves as much, from any size down to 0.
 - **Not the bias**: b is left out, as it only moves every prediction up or down.
-- **One scale first**: features in small units get large weights, and so more of the penalty.
+- **One scale first**: a distance in km needs a weight 1,000 times that of one in m, and would pay more of the penalty.
 
 > **More detail.**
 >
@@ -53,13 +53,14 @@ The same letters, with |wⱼ| the size of a weight, its sign left out. This is L
 
 As λ grows, L2 makes the weights smaller and leaves none at 0. L1 sets the weakest to exactly 0, one after another, so the model uses fewer features.
 
-- **The cancel model**: five features of 600 subscribers, each scaled to the same spread.
+- **The cancel model**: 600 subscribers, with weeks away, stars, late boxes, weeks subscribed and recipes in a box, each scaled to the same spread.
 - **Recipes in a box** do nothing in these made-up data. L1 drops them first, at λ = 0.01.
 - **At λ = 0.03** L1 keeps weeks away and stars; L2 keeps all five, the smallest −0.01.
 - **Why exactly 0**: near 0, L1's push stays the same and L2's fades, as in the picture above.
 
 > **More detail.**
 >
+> - Late boxes and weeks subscribed do count a little in these data, and L1 drops them too at λ = 0.03: a weight of 0 doesn't prove that a feature is useless.
 > - Each feature was scaled to a mean of 0 and a standard deviation of 1, so each weight is for one standard deviation of its feature.
 > - Of two features that say nearly the same, L1 often keeps one and sets the other to 0, which one depending on small differences in the data.
 
@@ -76,7 +77,7 @@ As λ grows, L2 makes the weights smaller and leaves none at 0. L1 sets the weak
 
 > **More detail.**
 >
-> - Try values ten times apart first, then closer ones around the best. Four to each ten times, this curve's best is near λ = 0.06, with 0.074.
+> - Try values ten times apart first, then closer ones around the best. With four values in each factor of ten, this curve's best is near λ = 0.06, with 0.074.
 > - With few examples, each λ can be tried on several splits in turn, which is **cross-validation**.
 
 ## Early stopping

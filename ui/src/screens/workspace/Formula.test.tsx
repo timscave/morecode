@@ -105,7 +105,7 @@ test("text without two dollar signs in a row never has a formula in it", () => {
   );
   fc.assert(
     fc.property(fc.array(pieces, { maxLength: 30 }), (parts) => {
-      const text = parts.join("").replaceAll("$$", "$ $");
+      const text = parts.join("").replace(/\$(?=\$)/g, () => "$ ");
       const page = shown(text);
       expect(page.querySelector("math, .mc-math, .mc-math-error")).toBeNull();
       cleanup();
