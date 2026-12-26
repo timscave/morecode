@@ -15,14 +15,14 @@ right = (LISTINGS - SCAMS) / LISTINGS  # always "not a scam"
 assert right == 0.995 and SCAMS / LISTINGS == 1 / 200
 
 still(
-    "Two guesses that need no learning. The average price is off by €120 on the ten bikes; always saying `not a scam` is right 99.5% of the time and finds none.",
+    "The average is off by €120 on the ten bikes. Always saying not a scam is right 99.5% and finds none.",
     column(
         bars(("always €415", mae_average, "off by €120"), ("the line", mae_line, "off by €36", None, "now")),
         title="Price: a typical miss",
         note="on the ten bikes the line was fitted to",
     ),
     column(
-        bars(("`not a scam`", right * 100, "99.5% right"), ("scams found", 0, "0 of 100", None, "bad")),
+        bars(("not a scam", right * 100, "99.5% right"), ("scams found", 0, "0 of 100", None, "bad")),
         title="Scam check: 20,000 listings",
         note="a day, 1 in 200 a scam",
     ),

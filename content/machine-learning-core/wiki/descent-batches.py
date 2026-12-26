@@ -58,7 +58,7 @@ assert mean_wobble[60] < mean_wobble[32] < mean_wobble[1]
 
 def picture(path, name):
     return plot(
-        ("step", 0, STEPS + 10),
+        ("step", 0, STEPS + 20),
         ("w, weight (€ a year)", -60, 0),
         lines=[line([(n, -45) for n in range(0, STEPS + 1, 5)], dashed=True), line([(n, w) for n, w in enumerate(path)], name=name, mark="now")],
     )
@@ -66,14 +66,14 @@ def picture(path, name):
 
 full, one, batch = run(60, 1), run(1, 1), run(32, 1)
 step(
-    f"All 60 bikes in each step: the slope is the same every time, and w goes straight to −45, the dashed line. {STEPS} steps read {STEPS * 60:,} bikes.",
+    f"All 60 bikes a step: the same w gives the same slope, so w goes straight to −45. {STEPS} steps read {STEPS * 60:,}.",
     picture(full, "all 60"),
 )
 step(
-    f"One bike in each step, chosen at random: each slope is that bike's alone, so w wanders. {STEPS} steps read only {STEPS} bikes.",
+    f"One bike a step, picked at random: each slope is that bike's alone, so w wanders. {STEPS} steps read {STEPS}.",
     picture(one, "1 bike"),
 )
 step(
-    f"A batch of 32 bikes in each step: close to the full slope, so w is nearly steady. {STEPS} steps read {STEPS * 32:,} bikes.",
+    f"A batch of 32 a step: close to the full slope, so w is nearly steady. {STEPS} steps read {STEPS * 32:,} bikes.",
     picture(batch, "32 bikes"),
 )

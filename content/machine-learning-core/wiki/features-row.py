@@ -15,6 +15,6 @@ rows = [
     ["photos", "6", "6"],
 ]
 still(
-    "A model reads numbers only. Age and photos are numbers already. The kind becomes three columns, one for each kind, and the wear a number from 1 (poor) to 4 (like new).",
+    "A model reads numbers: age and photos already are, the kind becomes three columns, wear a number 1 to 4.",
     column(records(["feature", "listing says", "model gets"], rows, focus="model gets")),
 )

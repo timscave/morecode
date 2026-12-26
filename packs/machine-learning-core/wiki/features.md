@@ -14,7 +14,7 @@ A model reads numbers. A **feature** is one number, or a short list of them, mad
 
 > **More detail.**
 >
-> - Making features is **feature engineering**, and it often matters more to a model than the choice of model.
+> - Making features is **feature engineering**, and on tables, it often matters more than the choice of model.
 > - The rest of this lesson takes each case in turn. Features at serving time are a later lesson.
 
 ## Standardising features
@@ -36,7 +36,7 @@ To **standardise** a number is to take off the mean and divide by the spread, so
 
 ![Kind gets a column for each kind, wear gets an ordered number, and a model name with 50,000 values gets an embedding](visuals/features-kinds.json)
 
-A category is not a number. Writing city as 1, road as 2 and kids as 3 would tell a model that a road bike is between the two. The way to encode it depends on whether it has an order and how many values it has.
+A category is not a number. Writing city as 1, road as 2 and kids as 3 would tell a linear model that a road bike is between a city bike and a kids bike. The way to encode it depends on whether it has an order and how many values it has.
 
 - **No order, few values**: one column for each value, a 1 in the column of the row's value and 0 elsewhere.
 - **An order**: poor, fair, good, like new as 1, 2, 3, 4.
@@ -44,7 +44,7 @@ A category is not a number. Writing city as 1, road as 2 and kids as 3 would tel
 
 > **More detail.**
 >
-> - One column for each value is called one-hot encoding. An ordered number only helps if the steps are about equal: one grade is about as far as the next.
+> - One column for each value is called one-hot encoding. A linear model reads the steps of an ordered number as equal, so it fits only if one grade is about as far as the next.
 > - An embedding starts as random numbers, and training moves bikes that sell alike closer. A later lesson uses it for words.
 
 ## A category with 50,000 values
@@ -55,11 +55,11 @@ Cranklet has 50,000 bike models. A column for each makes 300 billion cells for 6
 
 - **Common models and `other`**: the 999 commonest, and one column for all the rest.
 - **Hashing**: each name goes to one of 1,000 buckets, so about 50 models share one.
-- **An embedding**: 8 numbers for each model, learned. A new model gets the shared row.
+- **An embedding**: 8 numbers for each model, learned, and one shared row kept for rare and new models.
 
 > **More detail.**
 >
-> - A new model in an encoder with a column each fails or gives zeros, depending on its setting. In scikit-learn that is `OneHotEncoder`'s `handle_unknown`.
+> - A new model in an encoder with a column each fails or gives zeros, depending on its setting. In scikit-learn, `OneHotEncoder(handle_unknown="infrequent_if_exist", max_categories=1000)` does the `other` column: 999 commonest and one for the rest, new models included.
 > - The numbers 1,000 and 8 are assumed. They are tried, like η, and kept if the score on validation rows improves.
 
 ## A missing value
@@ -69,7 +69,7 @@ Cranklet has 50,000 bike models. A column for each makes 300 billion cells for 6
 A listing may lack a value. A model wants a number in every cell, so there are three ways. Which to choose depends on how many rows are missing and on what the gap means.
 
 - **Drop the rows**: simple, but the labels of those rows are lost too.
-- **Fill in a number**: the mean, 3.5 here. The rows stay, but the filled ages look real.
+- **Fill in a number**: the mean of the training rows, 3.5 here. The rows stay, but the filled ages look real.
 - **Fill in and flag**: a column says which were filled, so the model can use that.
 
 > **More detail.**
@@ -83,8 +83,8 @@ A listing may lack a value. A model wants a number in every cell, so there are t
 
 Some amounts have a few very large values, as earlier sales do. Standardised as they are, the five small values end up within 0.03 of each other, all near −0.45, and one at +2.2. The logarithm turns each ×10 into the same step.
 
-- **As they are**: seller F is 800 times seller C, and the others cannot be told apart.
-- **As log₁₀(1 + sales)**: F is 4.6 times C, and the others spread out.
+- **As they are**: seller F has 800 times the sales of seller C, and the five others, standardised, are within 0.03 of each other.
+- **As log₁₀(1 + sales)**: the five others run from 0 to 1.61, and F is at 3.60.
 - **The 1** is added so that a seller with 0 sales has a log: 0.
 
 > **More detail.**
@@ -94,15 +94,15 @@ Some amounts have a few very large values, as earlier sales do. Standardised as 
 
 ## Which models need scaling
 
-![Linear models fitted by descent, nearest neighbors, SVMs, k-means and neural networks need features on one scale; trees, forests and boosting do not](visuals/features-models.json)
+![Linear models, nearest neighbors, SVMs and k-means need features on one scale, neural networks do better with it; trees, forests and boosting do not care](visuals/features-models.json)
 
 A model needs scaled features when its steps or its distances add up features. Then a feature with big numbers speaks louder than one with small numbers, whatever it means.
 
 - **Distances** (nearest neighbors, SVMs, k-means): the feature with the larger numbers decides.
-- **Descent** (linear models, neural networks): one η must suit every weight.
+- **Descent**: one η must suit every weight. Linear models need scaling, and neural networks train better with it.
 - **Trees**: a split compares one feature with a cut, so only the order matters.
 
 > **More detail.**
 >
-> - A linear regression fitted by its formula gives the same line in other units, so scaling changes nothing there. A penalty on the weights does depend on scale.
-> - Scaling the label is not usually needed.
+> - A linear regression fitted by its formula gives the same line in other units, so scaling changes nothing there. With an L1 or L2 penalty on the weights it does: the penalty reads their size, which depends on units.
+> - Scaling the label is not usually needed, but a model fitted by descent may need it when the label's numbers are very large or very small.

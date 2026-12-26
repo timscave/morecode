@@ -5,13 +5,13 @@
 id = "ml-learn-rules"
 part = "learning-from-data"
 question = "What does a model learn from examples that a rule written by hand does not, and what does it still need?"
-answer = "A model is fitted to examples, so when the world changes (scammers use new words) it is fitted again on new examples, and no one rewrites a rule. It still needs those examples: a new kind of case is flagged only once some of them have been checked and labelled."
+answer = "A model is fitted to examples, so when the world changes (scams now ask 60 to 70% of the usual price) it is fitted again on new examples, and no one rewrites a rule. It still needs those examples: a new kind of case is flagged only once some of them have been checked and labelled, and a kind it has no example of is missed."
 
 [[cards]]
 id = "ml-learn-kinds"
 part = "learning-from-data"
 question = "What is a learner given, and what does it give back, in supervised, unsupervised and reinforcement learning?"
-answer = "Supervised: examples with their answers (labels), and it learns to answer for new ones. Unsupervised: examples with no answers, and it finds structure such as groups. Reinforcement: no examples, only a reward after each try, and it learns what to try."
+answer = "Supervised: examples with their answers (labels), and it learns to answer for new ones. Unsupervised: examples with no answers, and it finds structure such as groups. Reinforcement: no answers, only a reward after each try, and it learns what to try."
 
 [[cards]]
 id = "ml-learn-table"
@@ -107,7 +107,7 @@ answer = "Take off the mean and divide by the spread (standard deviation), so it
 id = "ml-features-categories"
 part = "features"
 question = "How can a category be given to a model, and when is each way used?"
-answer = "One column for each value (a 1 in the row's value, 0 elsewhere) when there is no order and few values. An ordered number when the values have an order with about equal steps, such as poor to like new. An embedding, a short list of learned numbers for each value, when there are very many values."
+answer = "One column for each value (a 1 in the row's value, 0 elsewhere) when there is no order and few values. An ordered number when the values have an order with about equal steps, such as poor to like new. An embedding, a short list of learned numbers for each value plus one shared row for rare and new values, when there are very many values."
 
 [[cards]]
 id = "ml-features-missing"
@@ -119,4 +119,4 @@ answer = "Drop the rows: simple, but the labels of those rows are lost. Fill in 
 id = "ml-features-scaling-models"
 part = "features"
 question = "Which kinds of model need features on one scale, and which do not?"
-answer = "Models that add up features in distances (nearest neighbors, SVMs, k-means) or that fit by descent with one learning rate (linear models fitted that way, neural networks) need it. Trees, forests and boosting do not: a split compares one feature with a cut, so only the order of its values matters."
+answer = "Models that add up features in distances (nearest neighbors, SVMs, k-means) need it, as do linear models fitted by descent or with an L1 or L2 penalty. Neural networks train better with it. Trees, forests and boosting do not: a split compares one feature with a cut, so only the order of its values matters."

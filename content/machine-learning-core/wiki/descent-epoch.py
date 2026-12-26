@@ -15,6 +15,6 @@ assert rows == [["60", "60", "1", "60"], ["60", "32", "2", "28"], ["60", "1", "6
 assert 187 * 32 + 16 == 6_000
 
 still(
-    "An epoch is one pass over all the bikes. At 32 a step, 60 bikes take 2 steps, the second with 28. A day's 6,000 sales take 187 full steps and one of 16: 188.",
+    "One epoch at 32 a step: 60 bikes take 2 steps (the last has 28), 6,000 take 188 (the last has 16).",
     column(records(["bikes", "a step", "steps", "last step"], rows, focus="steps", now=[1, 3]), title="Steps in one epoch"),
 )

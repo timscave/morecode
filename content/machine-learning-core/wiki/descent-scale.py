@@ -61,20 +61,20 @@ def picture(n):
     )
 
 
-step("Both runs start at w = 0 and b = 0, where the loss is **193,555**. The grey rings are lines of equal loss: a long, narrow valley.", picture(0))
+step("Both start at w = 0, b = 0, loss **193,555**. Grey rings join equal loss: a long, narrow valley.", picture(0))
 step(
-    f"After 1 step the plain run is at w = {raw[1][0]:.1f}, far across the valley (the best w is −45). The standardised run is already at {drawn[1][0]:.1f}.".replace("-", "−"),
+    f"After 1 step the plain run is at w = {raw[1][0]:.1f}, across the valley; the standardised run is at {drawn[1][0]:.1f}.".replace("-", "−"),
     picture(1),
 )
 step(
-    f"Its w goes {raw[1][0]:.1f}, {raw[2][0]:.1f}, {raw[3][0]:.1f}: back and forth, with a loss of {cost(*raw[3]):,.0f}. The standardised run is at {cost(*drawn[3]):,.0f}.",
+    f"Its w goes {raw[1][0]:.1f}, {raw[2][0]:.1f}, {raw[3][0]:.1f}, back and forth: loss {cost(*raw[3]):,.0f}. The standardised run is at {cost(*drawn[3]):,.0f}.",
     picture(3),
 )
 step(
-    f"After 10 steps the standardised run is at the bottom, with a loss of **{cost(*drawn[10]):,.0f}**. The plain run is at **{cost(*raw[10]):,.0f}**.",
+    f"After 10 steps the standardised run is at the bottom, loss **{cost(*drawn[10]):,.0f}**. The plain run is at **{cost(*raw[10]):,.0f}**.",
     picture(10),
 )
 step(
-    f"After 100 steps the plain run has found the way along the valley, but is still at **{cost(*raw[100]):,.0f}**, not 1,890.",
+    f"After 100 steps the plain run is along the valley, but still at **{cost(*raw[100]):,.0f}**, not 1,890.",
     picture(100),
 )

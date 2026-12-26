@@ -2,14 +2,14 @@ title = "Learning from data"
 topic = "Foundations"
 
 [[questions]]
-question = "Cranklet's rule flags listings that say `wire transfer`. This month 100 listings are scams: 10 say `wire transfer`, 70 say `gift card` and 20 say neither. About how many does the rule flag?"
+question = "Cranklet's rule flags a listing that says `wire transfer`. This month 100 listings are scams: 10 say `wire transfer`, 70 say `gift card` and 20 say neither, and none says both. How many of these 100 scams does the rule flag?"
 choices = [
   { text = "About 80, as a rule for one scam word catches the similar ones" },
   { text = "All 100, as a rule is exact" },
-  { text = "At most 10, now and next month", right = true },
-  { text = "About 10 now, and more later as it sees the new words" },
+  { text = "Exactly 10, and it stays so until someone rewrites the rule", right = true },
+  { text = "10 now, and more later as it sees the new words" },
 ]
-why = "A rule does only what it was written to do: it flags the 10 that say `wire transfer` and none of the 70 with `gift card`. A model fitted again on checked listings would pick the new words up, a rule would not."
+why = "A rule does only what it was written to do: it flags the 10 scams that say `wire transfer` and none of the 70 with `gift card`. A model fitted again on checked listings would pick the new words up, a rule would not."
 part = "learning-from-data"
 
 [[questions]]
@@ -42,7 +42,7 @@ choices = [
   { text = "A price for cargo e-bikes, none of which have sold so far" },
   { text = "A count of tomorrow's views that nobody has a use for" },
 ]
-why = "A score chosen from past checked listings serves a decision that has to be made every day, and a rule cannot rank them. The €5 rule is exact, 0 sales leave nothing to learn from, and a count nobody uses changes no decision."
+why = "A score chosen from past checked listings serves a decision that has to be made every day, and a rule that says yes or no does not rank them. The €5 rule is exact, 0 sales leave nothing to learn from, and a count nobody uses changes no decision."
 part = "learning-from-data#when-a-model-is-the-wrong-tool"
 
 [[questions]]

@@ -17,21 +17,21 @@ question = "Cranklet's `kind` has the values city, road and kids, in no order. A
 choices = [
   { text = "Nothing: the model reads 1, 2 and 3 as names" },
   { text = "That a kids bike is worth three times a city bike" },
-  { text = "That a road bike lies between the other two kinds", right = true },
+  { text = "That a road bike lies between city and kids bikes", right = true },
   { text = "That kind cannot be used as a feature" },
 ]
 why = "A model reads the numbers as numbers: 2 is between 1 and 3, and one weight times the number moves the price in equal steps. With no order, a column for each kind is the way."
 part = "features#categories"
 
 [[questions]]
-question = "Cranklet encodes its 50,000 bike models as the 999 commonest and an `other` column. A bike of a model that no training row has is listed. What does the encoder give it?"
+question = "Cranklet's encoder gives the 999 commonest of its 50,000 bike models a column each, and sends every other model, including any unseen in training, to an `other` column. A bike of a model that no training row has is listed. What does the encoder give it?"
 choices = [
   { text = "A column of its own, made when it first appears" },
   { text = "An error, as with a column for each model" },
   { text = "Zeros in all 1,000 columns" },
   { text = "The `other` column, shared with the rare models", right = true },
 ]
-why = "Rare models and unseen ones are put together in `other`, so a new model has a place. A column of its own would have no weight learned for it, and the model would be a different size after each new bike."
+why = "Rare models and unseen ones are sent together to `other`, so a new model has a place. A column of its own would have no weight learned for it, and the model would be a different size after each new bike."
 part = "features#a-category-with-50000-values"
 
 [[questions]]

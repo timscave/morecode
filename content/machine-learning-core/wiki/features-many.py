@@ -15,22 +15,22 @@ def picture(now=None):
 
 
 step(
-    "Cranklet has 50,000 bike models. A column for each: 50,000 columns for every bike, and one of them is a 1.",
+    "Cranklet has 50,000 bike models. One column each: 50,000 columns, and a bike has a 1 in just one.",
     picture("a column each"),
 )
 step(
-    "A model never seen in training has no column. An encoder either fails or writes 50,000 zeros: nothing says which bike it is.",
+    "A model unseen in training has no column: an encoder fails or writes only zeros.",
     picture("a column each"),
 )
 step(
-    "Keep the 999 commonest models, and put every other one in an `other` column: 1,000 columns. A new model goes there.",
+    "Keep the 999 commonest and put the rest in `other`: 1,000 columns. A new model goes in `other`.",
     picture("common + other"),
 )
 step(
-    "Or hash each name to one of 1,000 buckets. A new model lands in a bucket, shared on average with 50 others.",
+    "Or hash each name to one of 1,000 buckets. A new model lands in one, shared with 50 others on average.",
     picture("hashed buckets"),
 )
 step(
-    "Or learn an embedding: 8 numbers for each model, fitted with the rest. A new model gets the shared `other` row.",
+    "An embedding: 8 numbers for each model, learned, and one shared row kept for rare and new models.",
     picture("embedding"),
 )

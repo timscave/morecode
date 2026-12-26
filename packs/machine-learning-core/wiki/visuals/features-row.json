@@ -1,5 +1,5 @@
 {
-  "caption": "A model reads numbers only. Age and photos are numbers already. The kind becomes three columns, one for each kind, and the wear a number from 1 (poor) to 4 (like new).",
+  "caption": "A model reads numbers: age and photos already are, the kind becomes three columns, wear a number 1 to 4.",
   "columns": [
     {"pictures": [{"kind": "records", "cols": ["feature", "listing says", "model gets"], "rows": [["age", "4 years", "4"], ["kind", "city", "1, 0, 0"], ["wear", "like new", "4"], ["photos", "6", "6"]], "focus": 2}]}
   ]

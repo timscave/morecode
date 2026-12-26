@@ -16,7 +16,7 @@ s.wire("go", "check", "live", points=[(374, 138), (480, 138), (480, 245), (558, 
 
 step("The question: people can check 500 of 20,000 new listings a day. **Which 500?**", s.draw(now=["person", "new"]))
 step(
-    "The prediction: the scam check gives each listing a **score**, how likely it is a scam, from what the listing shows.",
+    "The prediction: each listing gets a **score**, how likely it is a scam, from what it shows.",
     s.draw(now=["score", "check"], badges={"check": "a score"}, moves=[go("score", tag="listing")]),
 )
 step(

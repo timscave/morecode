@@ -10,6 +10,6 @@ NEW = (4, 5)  # a listing that has just come in: its price is what the model is 
 rows = [[str(age), str(photos), f"€{price}"] for age, photos, price in BIKES] + [[str(NEW[0]), str(NEW[1]), "?"]]
 assert len(rows) == 6 and len(BIKES) == 5
 still(
-    "One row for each bike. The first two columns are its features, the last is its label. The last row is the bike to predict.",
+    "Each row is a bike: two features, then the label. The last row is the bike to predict.",
     column(records(["age", "photos", "price"], rows, focus="price", now=5)),
 )

@@ -34,20 +34,20 @@ assert all(a > b for a, b in zip(steps, steps[1:]))  # every step is shorter tha
 
 
 def picture(n, mark="now"):
-    seen = [point(p, loss(p) / 1000) for p in path[:n]] + [point(path[n], loss(path[n]) / 1000, label=f"w = {minus(path[n])}", mark=mark)]
+    seen = [point(p, loss(p) / 1000) for p in path[:n]] + [point(path[n], loss(path[n]) / 1000, mark=mark)]
     seen += [point(path[n], loss(path[n]) / 1000)] * (5 - n)  # not reached yet: still under the ball, so that the points keep their order
     return plot(("w, weight (€ a year)", -60, 10), ("loss, in thousands", 0, 80), points=seen, lines=[line(lambda x: loss(x) / 1000)])
 
 
 step(
-    "Start at w = 0, with b kept at 640. The loss is **71,955**, and the curve is rising there: its slope is +3,114.",
+    "Start at w = 0, with b kept at 640. The loss is **71,955**, and its slope there is +3,114.",
     picture(0),
 )
 for n in range(1, 6):
     last = n == 5
     say = (
-        f"Step {n}: the slope was {slope(path[n - 1]):,.0f}, so w falls by {ETA} × {slope(path[n - 1]):,.0f} = {minus(steps[n - 1])}. The loss is **{loss(path[n]):,.0f}**."
+        f"Step {n}: {ETA} × {slope(path[n - 1]):,.0f} = {minus(steps[n - 1])}, so w is {minus(path[n])}. The loss is **{loss(path[n]):,.0f}**."
     )
     if last:
-        say = f"Step 5: a slope of {slope(path[4]):,.1f} lowers w by {minus(steps[4])}. It is close to −45, where the slope is 0. The loss is **{loss(path[5]):,.0f}**."
+        say = f"Step 5: w is {minus(path[5])}, close to −45 where the slope is 0. The loss is **{loss(path[5]):,.0f}**."
     step(say, picture(n, mark="done" if last else "now"))

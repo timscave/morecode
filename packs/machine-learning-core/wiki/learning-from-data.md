@@ -4,29 +4,29 @@ topics = ["Foundations"]
 order = 1
 +++
 
-![A rule written by hand flags the scams it was written for and misses a new kind; a model that counts words learns it from checked listings](visuals/learn-rule.json)
+![A rule flags listings priced under 40% of the usual; a month later scams ask 60 to 70% from new sellers, which the rule misses and a model fitted to checked listings flags](visuals/learn-rule.json)
 
-A model finds a rule in examples, where you would otherwise write the rule by hand. [Cranklet](wiki:ml-foundations#the-marketplace-in-these-lessons), our example marketplace, wants to flag scam listings. Scammers change their words, so a fixed rule ages.
+A model finds a rule in examples, where you would otherwise write it by hand. [Cranklet](wiki:ml-foundations#the-marketplace-in-these-lessons), our example marketplace, wants to flag scams. Each listing has its price as a share of the usual price, and the days since its seller joined. A hand rule flags under 40%.
 
-- **A rule** stays as it was written until someone rewrites it.
-- **A model** is fitted to examples, and fitted again when there are new ones.
+- **A rule** stays as written: when scams ask 60 to 70% of the usual price, it flags none.
+- **A model** is fitted to checked listings, and fitted again when there are new ones.
 - **A new kind of scam** is flagged once some listings of it have been checked by a person.
 
 > **More detail.**
 >
-> - The model here is as small as it gets: it counts words. A real scam check reads much more: the text, the photos, the seller's history.
-> - Its flags on the listings it learned from are a poor test. The last step uses listings it had not seen.
+> - The model here is as small as it gets: two numbers, each [scaled](wiki:features#standardising-features), fitted by [descent](wiki:gradient-descent). A real scam check reads much more: the text, the photos, the seller's history.
+> - Its flags on the listings it was fitted to are a poor test. The last step uses listings it had not seen, and it misses the one kind it has no example of: an old account that was hacked.
 > - A rule is still the better tool where it is exact ([below](#when-a-model-is-the-wrong-tool)).
 
 ## Three kinds of learning
 
-![Supervised learning is given examples with their answers, unsupervised learning examples with none, and reinforcement learning a reward after each try](visuals/learn-kinds.json)
+![Supervised learning is given examples with their answers, unsupervised learning examples with none, and reinforcement learning no answers, only a reward after each try](visuals/learn-kinds.json)
 
 What a learner is given decides its kind. Most of this subject is the first kind: Cranklet's price model learns from bikes that sold, each with the price it sold for.
 
 - **Supervised**: examples with the answer, the **label**. It learns to answer for new ones.
 - **Unsupervised**: examples with no answer. It finds structure, such as groups of alike listings.
-- **Reinforcement**: no examples, only a reward after each try. It learns what to try.
+- **Reinforcement**: no answers, only a reward after each try. It learns what to try.
 
 > **More detail.**
 >
@@ -85,7 +85,7 @@ A model costs data, training, running and watching. It is worth that only where 
 
 Before a model, try a guess that needs no learning: the average for a number, the most common answer for a class. A model is worth its cost only if it beats that guess on what matters.
 
-- **Price**: always €415 is off by €120 on average on the ten bikes. The line of [linear regression](wiki:linear-regression) is off by €36 on the same bikes.
+- **Price**: always €415 is off by €120 on average on the ten bikes. The line of [linear regression](wiki:linear-regression) is off by €36 on the same bikes, which it was fitted to.
 - **Scam check**: always `not a scam` is right on 19,900 of 20,000 listings, 99.5%, and finds 0 of 100 scams.
 - **So** "right" says little when the yeses are rare. A later lesson measures such a check better.
 

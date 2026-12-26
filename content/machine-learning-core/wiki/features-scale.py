@@ -39,10 +39,10 @@ def picture(shift, divide, new=False):
     )
 
 
-step("The ten training bikes by age: the mean is 5, and the ages run from 1 to 11. A bike that arrives later is the square, 8 years old.", picture(0, 1))
+step("The ten training bikes by age: mean 5, ages 1 to 11. A later bike, the square, is 8 years old.", picture(0, 1))
 step("Take off the mean, 5: the ages are now around 0. The mean is the dashed line.", picture(5, 1))
 step(f"Divide by the spread, {SPREAD:.2f}: the ten ages have mean 0 and spread 1.", picture(5, SPREAD))
 step(
-    f"The new bike gets the same two numbers, the training mean 5 and spread {SPREAD:.2f}: 8 becomes (8 − 5) / {SPREAD:.2f} = **0.97**.",
+    f"The new bike uses the training mean 5 and spread {SPREAD:.2f}: 8 becomes (8 − 5) / {SPREAD:.2f} = **0.97**.",
     picture(5, SPREAD, new=True),
 )

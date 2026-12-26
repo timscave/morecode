@@ -19,7 +19,7 @@ def table(used=False, flag=False, drop=False):
     return records(["age", "used", "flag", "price"], rows, focus="used" if used else None, bad=MISSING if drop else [])
 
 
-step("Eight sold bikes, two listed without an age: `?`. A model needs a number in every cell, and nothing is filled in yet.", table())
-step("Drop the rows: 6 bikes are left. The two prices, €570 and €430, are lost, and a later bike with no age gets no price.", table(drop=True))
-step(f"Fill in the mean of the 6 ages that are there, **{MEAN}**. Every row is kept, and the filled ages look like real ones.", table(used=True))
-step("Fill in, and add a column that says which were filled: `flag` is 1. The model can see which ages were guessed.", table(used=True, flag=True))
+step("Eight sold bikes, two listed without an age (`?`). A model needs a number in every cell.", table())
+step("Drop the rows: 6 bikes are left, and the prices €570 and €430 are lost.", table(drop=True))
+step(f"Fill in the mean of the 6 ages that are there, **{MEAN}**. Every row is kept, but filled ages look real.", table(used=True))
+step("Fill in, and add a column `flag`, 1 where filled. The model sees which ages were guessed.", table(used=True, flag=True))

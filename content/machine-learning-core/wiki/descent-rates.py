@@ -46,14 +46,14 @@ def picture(path, n):
     return plot(
         ("w, weight (€ a year)", -120, 30),
         ("loss, in thousands", 0, 160),
-        points=[point(here, loss(here) / 1000, label=f"w = {minus(here)}", mark="now")],
+        points=[point(here, loss(here) / 1000, mark="now")],
         lines=[line(lambda x: loss(x) / 1000), *trail],
     )
 
 
 step("Three learning rates η, from w = 0 where the loss is **71,955**. First η = 0.001, which is small.", picture(small, 0))
-step("η = 0.001: after 10 steps w is only −23.0, and the loss is still **18,587**. It is going the right way, slowly.", picture(small, 10))
+step("η = 0.001: after 10 steps w is only −23.0 and the loss is still **18,587**: right way, slowly.", picture(small, 10))
 step("η = 0.01: the first step goes from 0 to −31.1, and the loss falls to **8,537**.", picture(right, 1))
 step("After 4 steps w is −44.6 and the loss **1,896**, near the bottom, 1,890.", picture(right, 4))
-step("η = 0.03: the first step goes past the bottom to −93.4, and the loss is **83,010**, more than at the start.", picture(large, 1))
-step("After 5 steps w has jumped from side to side, each time further: −109.9 and a loss of **147,645**. It diverges.", picture(large, 5))
+step("η = 0.03: the first step overshoots to −93.4, and the loss is **83,010**, more than at the start.", picture(large, 1))
+step("After 5 steps, jumping across the bottom, w is −109.9 and the loss **147,645**. It diverges.", picture(large, 5))

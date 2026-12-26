@@ -27,12 +27,12 @@ tiny = 1e-6
 assert abs((loss(tiny) - loss(0)) / tiny - slope) < 0.5
 
 still(
-    "At w = 0 every bike is predicted too high. Weighted by age, the errors give a slope of +3,114: the loss rises with w. The step goes the other way, by 0.01 × 3,114 = 31.1.",
+    "Every bike is too high at w = 0: slope +3,114. The step goes the other way, 0.01 × 3,114 = 31.1.",
     column(
         plot(
             ("w, weight (€ a year)", -60, 10),
             ("loss, in thousands", 0, 80),
-            points=[point(0, loss(0) / 1000, label="w = 0", mark="now"), point(-step_size, loss(-step_size) / 1000, label="w = −31.1")],
+            points=[point(0, loss(0) / 1000, label="w = 0", mark="now"), point(-step_size, loss(-step_size) / 1000)],
             lines=[
                 line(lambda x: loss(x) / 1000),
                 line([(0, loss(0) / 1000), (-loss(0) / slope, 0)], dashed=True),

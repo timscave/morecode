@@ -1,78 +1,111 @@
-"""A rule written by hand flags the scams it was written for. A model that counts words learns the new kind."""
+"""A rule written by hand flags the scams it was written for. A model fitted to checked listings learns the new kind."""
+
+import math
 
 from visuals import records, step
 
-# Listings that a person checked: what they say, and whether they were scams. The words are the ones that
-# decide; a real listing has more.
-MONDAY = [("wire transfer", True), ("city, pick up", False), ("wire transfer", True), ("kids bike", False), ("road bike", False), ("city bike", False)]
-MONTH = [("wire transfer", True), ("gift card", True), ("city, 4 years", False), ("gift card only", True), ("pick up only", False), ("road, tyres", False)]
-NEXT_DAY = [("gift card only", True), ("wire transfer", True), ("crypto only", True), ("city, pick up", False), ("kids bike", False), ("road bike", False)]
+# Listings a person checked: price as a % of the usual price for such a bike, days since the seller joined,
+# and whether it was a scam (1) or not (0). A real listing has much more.
+MONDAY = [(25, 1, 1), (35, 3, 1), (20, 2, 1), (30, 4, 1), (95, 300, 0), (80, 60, 0), (105, 700, 0), (70, 120, 0)]
+MONTH = [(65, 1, 1), (60, 2, 1), (70, 1, 1), (62, 2, 1), (60, 500, 0), (85, 250, 0), (95, 2, 0), (75, 800, 0)]
+# Listings that came later, none of them among the rows above. The fourth scam is a hacked account, years old.
+NEW = [(30, 5, 1), (63, 1, 1), (68, 2, 1), (64, 1, 1), (66, 900, 1), (90, 400, 0), (55, 600, 0), (100, 3, 0)]
+CHECKED = MONDAY + MONTH
+assert not set(NEW) & set(CHECKED)
 
 
-def rule(text):
-    """Written by hand, on Monday: flag a listing that says `wire transfer`."""
-    return "wire transfer" in text
+def rule(price, days):
+    """Written by hand on Monday: flag a price under 40% of the usual."""
+    return price < 40
 
 
-def learn(examples):
-    """A model that counts words: a word is a signal when it is in at least 2 scams and in no good listing."""
-    in_scams, in_good = {}, {}
-    for text, scam in examples:
-        for word in set(text.replace(",", "").split()):
-            counts = in_scams if scam else in_good
-            counts[word] = counts.get(word, 0) + 1
-    return {word for word, n in in_scams.items() if n >= 2 and word not in in_good}
+# The model: logistic regression on the two numbers, each scaled by the checked listings' mean and spread,
+# fitted by gradient descent on the log loss (the same loop as the lesson on gradient descent).
+means = [sum(row[i] for row in CHECKED) / len(CHECKED) for i in (0, 1)]
+spreads = [math.sqrt(sum((row[i] - means[i]) ** 2 for row in CHECKED) / len(CHECKED)) for i in (0, 1)]
 
 
-def model(signals):
-    return lambda text: any(word in signals for word in text.replace(",", "").split())
+def scaled(price, days):
+    return [(value - means[i]) / spreads[i] for i, value in enumerate((price, days))]
 
 
-signals = learn(MONDAY + MONTH)
-assert signals == {"wire", "transfer", "gift", "card"}
-learned = model(signals)
+def chance(weights, bias, price, days):
+    z = bias + sum(w * x for w, x in zip(weights, scaled(price, days)))
+    return 1 / (1 + math.exp(-z))
 
 
-def shown(rows, rule_on=True, model_on=False):
+weights, bias, ETA = [0.0, 0.0], 0.0, 0.5
+for _ in range(3000):
+    gradient, gradient_bias = [0.0, 0.0], 0.0
+    for price, days, scam in CHECKED:
+        miss = chance(weights, bias, price, days) - scam
+        gradient = [g + miss * x / len(CHECKED) for g, x in zip(gradient, scaled(price, days))]
+        gradient_bias += miss / len(CHECKED)
+    weights = [w - ETA * g for w, g in zip(weights, gradient)]
+    bias -= ETA * gradient_bias
+# A cheaper price and a newer seller both raise the chance of a scam.
+assert weights[0] < 0 and weights[1] < 0
+
+
+def model(price, days):
+    return chance(weights, bias, price, days) > 0.5
+
+
+def row(listing, rule_on=True, model_on=False):
+    price, days, scam = listing
     flag = lambda says: "flag" if says else "pass"
-    return [[text, "scam" if scam else "ok", flag(rule(text)) if rule_on else "—", flag(learned(text)) if model_on else "—"] for text, scam in rows]
+    return [
+        f"{price}%",
+        str(days),
+        "scam" if scam else "ok",
+        flag(rule(price, days)) if rule_on else "—",
+        flag(model(price, days)) if model_on else "—",
+    ]
 
 
-def picture(rows, rule_on=True, model_on=False, now=()):
-    return records(["listing", "truth", "rule", "model"], shown(rows, rule_on, model_on), focus="model" if model_on else "rule", now=list(now))
+def picture(rows, model_on=False, now=()):
+    return records(
+        ["price %", "days", "truth", "rule", "model"],
+        [row(listing, True, model_on) for listing in rows],
+        focus="model" if model_on else "rule",
+        now=list(now),
+    )
 
 
 def caught(rows, check):
-    return sum(1 for text, scam in rows if scam and check(text)), sum(1 for _, scam in rows if scam)
+    return sum(1 for price, days, scam in rows if scam and check(price, days)), sum(scam for _, _, scam in rows)
 
 
 def false_alarms(rows, check):
-    return sum(1 for text, scam in rows if not scam and check(text))
+    return sum(1 for price, days, scam in rows if not scam and check(price, days))
 
 
-# Monday: the rule catches both scams and flags no good listing.
-assert caught(MONDAY, rule) == (2, 2) and false_alarms(MONDAY, rule) == 0
-# A month later, 1 of 3 scams is flagged.
-assert caught(MONTH, rule) == (1, 3) and false_alarms(MONTH, rule) == 0
-# The model, on rows it learned from: all 3, and no good listing.
-assert caught(MONTH, learned) == (3, 3) and false_alarms(MONTH, learned) == 0
-# Next day, rows it has not seen: the rule flags 1 of 3 scams, the model 2 of 3 (it has no word for `crypto`).
-assert caught(NEXT_DAY, rule) == (1, 3) and caught(NEXT_DAY, learned) == (2, 3)
-assert false_alarms(NEXT_DAY, rule) == false_alarms(NEXT_DAY, learned) == 0
+# Monday: the rule flags all 3 scams and no good listing.
+assert caught(MONDAY, rule) == (4, 4) and false_alarms(MONDAY, rule) == 0
+# A month later, scams ask 60 to 70% from sellers who joined a day or two ago: the rule flags none of 3.
+assert all(60 <= price <= 70 and days <= 2 for price, days, scam in MONTH if scam)
+assert caught(MONTH, rule) == (0, 4) and false_alarms(MONTH, rule) == 0
+# The model, on the rows it was fitted to: every scam and no good listing, from Monday and the month.
+assert caught(CHECKED, model) == (8, 8) and false_alarms(CHECKED, model) == 0
+# On listings it has not seen: the rule flags 1 of 5 scams, the model 4 of 5, and neither flags a good listing.
+assert caught(NEW, rule) == (1, 5) and caught(NEW, model) == (4, 5)
+assert false_alarms(NEW, rule) == false_alarms(NEW, model) == 0
+# The one it misses is the hacked account: it joined 900 days ago, and nothing checked looks like it.
+assert [listing for listing in NEW if listing[2] and not model(listing[0], listing[1])] == [(66, 900, 1)]
 
 step(
-    "A rule written by hand: flag a listing that says `wire transfer`. On 6 listings a person checked, it flags both scams.",
+    "Price as a % of the usual, and days since the seller joined. The rule flags under 40%.",
     picture(MONDAY),
 )
 step(
-    "A month later scammers write `gift card`. Of 3 scams, the rule flags 1. It must be rewritten each time.",
-    picture(MONTH, now=[1, 3]),
+    "A month later scams ask 60 to 70% from sellers who joined a day or two ago. The rule flags 0 of 4.",
+    picture(MONTH, now=[0, 1, 2, 3]),
 )
 step(
-    "The checked listings are examples. A model that counts words learns `gift`, `card`, `wire` and `transfer`: 3 of 3 flagged.",
+    "A model fitted to the 16 checked listings learns that a low price and a new seller point to a scam.",
     picture(MONTH, model_on=True),
 )
 step(
-    "On 6 listings it has never seen, it flags 2 of 3 scams, the rule 1. It knows nothing of `crypto` until people check some.",
-    picture(NEXT_DAY, model_on=True, now=[2]),
+    "On 8 new listings it flags 4 of 5 scams, the rule 1. A scam from a 900-day-old account slips by.",
+    picture(NEW, model_on=True, now=[4]),
 )

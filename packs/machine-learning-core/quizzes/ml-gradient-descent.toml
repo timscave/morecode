@@ -46,12 +46,12 @@ why = "One bike's slope differs from the full slope by chance, so w wanders. It 
 part = "gradient-descent#all-the-bikes-one-or-a-batch"
 
 [[questions]]
-question = "A linear model has two features: a bike's age in years, from 1 to 11, and its new price in euros, from 300 to 1,800. Fitted by descent on 6,000 bikes, w for the price barely moves when η is small enough not to diverge. What helps most?"
+question = "A linear model has two features: a bike's age in years, from 1 to 11, and its new price in euros, from 300 to 1,800. Fitted by descent on 6,000 bikes, w for the age barely moves when η is small enough not to diverge. What helps most?"
 choices = [
-  { text = "A larger η, so that w for the price moves further in each step" },
+  { text = "A larger η, so that w for the age moves further in each step" },
   { text = "Dropping the new price, because its numbers are the big ones" },
   { text = "Reading all 6,000 bikes in every step instead of a batch" },
   { text = "Standardising both, with the mean and spread of the training rows", right = true },
 ]
-why = "The feature with big numbers makes the loss steep along its weight, which caps η, so the other weights crawl. Standardising puts both on one scale. A larger η diverges, and reading more bikes does not change the shape of the valley."
+why = "The price has the big numbers, so the loss is steep along its weight, which caps η, and the weight for age crawls. Standardising puts both on one scale. A larger η diverges, and reading more bikes does not change the shape of the valley."
 part = "gradient-descent#features-on-different-scales"

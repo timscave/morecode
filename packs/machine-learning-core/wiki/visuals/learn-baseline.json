@@ -1,7 +1,7 @@
 {
-  "caption": "Two guesses that need no learning. The average price is off by €120 on the ten bikes; always saying `not a scam` is right 99.5% of the time and finds none.",
+  "caption": "The average is off by €120 on the ten bikes. Always saying not a scam is right 99.5% and finds none.",
   "columns": [
     {"title": "Price: a typical miss", "pictures": [{"kind": "bars", "bars": [{"name": "always €415", "value": 120.0, "text": "off by €120"}, {"name": "the line", "value": 36.0, "text": "off by €36", "mark": "now"}]}], "note": "on the ten bikes the line was fitted to"},
-    {"title": "Scam check: 20,000 listings", "pictures": [{"kind": "bars", "bars": [{"name": "`not a scam`", "value": 99.5, "text": "99.5% right"}, {"name": "scams found", "value": 0, "text": "0 of 100", "mark": "bad"}]}], "note": "a day, 1 in 200 a scam"}
+    {"title": "Scam check: 20,000 listings", "pictures": [{"kind": "bars", "bars": [{"name": "not a scam", "value": 99.5, "text": "99.5% right"}, {"name": "scams found", "value": 0, "text": "0 of 100", "mark": "bad"}]}], "note": "a day, 1 in 200 a scam"}
   ]
 }
