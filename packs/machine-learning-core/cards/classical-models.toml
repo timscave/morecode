@@ -1,0 +1,62 @@
+# The deck of Classical models: five cards for each lesson, in the order of the table in
+# docs/architecture/content.md, "The Machine learning pack". Ids start with `ml-`.
+
+[[cards]]
+id = "ml-logreg-sigmoid"
+part = "logistic-regression"
+question = "What does logistic regression predict, and how does it turn a straight line's score into it?"
+answer = '''The chance of a yes, such as "this subscriber cancels". It computes a score z = wx + b, as linear regression does, then the sigmoid $$ŷ = 1 / (1 + e^{-z})$$ bends it into a number between 0 and 1: 0.5 when z = 0, near 1 when z is large, near 0 when it is very negative.'''
+
+[[cards]]
+id = "ml-logreg-boundary"
+part = "logistic-regression"
+question = "What is the decision boundary of a logistic regression, and what shape does it have?"
+answer = "The points where the chance is exactly the threshold. At the usual 0.5, that is where the score w₁x₁ + w₂x₂ + … + b is 0. On one side the model answers yes, on the other no. It is straight (a line, a plane) in the features the model is given; to bend it, add a feature that bends, such as a square."
+
+[[cards]]
+id = "ml-logreg-log-loss"
+part = "logistic-regression"
+question = "What is the log loss, and why does a sure wrong answer cost so much?"
+answer = "The mean, over the examples, of −log of the chance the model gave to what really happened: −log ŷ for a yes, −log(1 − ŷ) for a no. A chance of 0.9 for the truth costs 0.11, 0.5 costs 0.69, and 0.01 costs 4.61; as the chance given to the truth goes to 0, the cost grows without limit. Training makes it small."
+
+[[cards]]
+id = "ml-logreg-odds"
+part = "logistic-regression"
+question = "In a logistic regression, what does a weight w say about its feature?"
+answer = "When the feature goes up by 1 and the others stay the same, the score goes up by w, and the odds of a yes, ŷ / (1 − ŷ), are multiplied by e to the power w: a weight of 0.71 multiplies them by about 2, a negative weight divides them. The chance itself grows by different amounts at different places."
+
+[[cards]]
+id = "ml-logreg-softmax"
+part = "logistic-regression"
+question = "How does softmax turn scores for several classes into chances?"
+answer = "It takes e to the power of each score, which makes all of them positive, and divides each by their sum, so the chances add up to 1. Scores 1.2, 2.0 and 0.4 become 0.27, 0.61 and 0.12. The order stays: the largest score gets the largest chance, and adding one number to every score changes nothing."
+
+[[cards]]
+id = "ml-regular-penalty"
+part = "regularization"
+question = "What does regularization add to a model's loss, and what does its strength λ do?"
+answer = "A penalty on the weights, times λ: the sum of their squares (L2) or of their sizes (L1). Training then makes the loss plus that penalty small, so large weights must earn their place. λ = 0 is no penalty; the larger λ, the smaller the weights, and too large a λ leaves a model that is nearly flat. The bias is not penalized."
+
+[[cards]]
+id = "ml-regular-l1-l2"
+part = "regularization"
+question = "Why does an L1 penalty set some weights to exactly 0, and an L2 penalty not?"
+answer = "L2 charges a weight its square, whose slope fades near 0, so the push on a small weight fades too and it stays a little above 0. L1 charges its size, whose slope is the same down to 0, so a weight that helps the loss less than that push goes all the way to 0. L1 so selects features; L2 makes all of them smaller."
+
+[[cards]]
+id = "ml-regular-strength"
+part = "regularization"
+question = "How is the strength of a penalty chosen, and why not on the training data?"
+answer = "Train with each λ tried, often ten times apart, and keep the one with the lowest error on a validation set, examples the model was not trained on. On the training data a weaker penalty always fits better, so it would pick λ = 0. The test set is used once at the end, not to choose."
+
+[[cards]]
+id = "ml-regular-early-stopping"
+part = "regularization"
+question = "What is early stopping?"
+answer = "Training in steps, such as gradient descent, while watching the error on a validation set: the training error keeps falling, but the validation error falls and then rises once the model starts to fit noise. Training stops when it has not improved for a while, and the weights of its lowest point are kept. It needs no penalty term."
+
+[[cards]]
+id = "ml-regular-choose"
+part = "regularization"
+question = "When would you choose ridge, lasso or elastic net?"
+answer = "Ridge (L2) when many features each help a little, or several say the same: it keeps them all, smaller. Lasso (L1) when you want a model that uses few features, to explain it or to compute it cheaply: it sets the rest to 0. Elastic net, a mix of both, when you want that and features that say the same kept or dropped together."

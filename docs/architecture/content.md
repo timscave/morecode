@@ -684,6 +684,26 @@ introduces it, and its numbers are assumptions. A lesson adds the rows of its ow
 | A day's sample, for `gradient-descent` | 60 sold city bikes (assumed): 30 ages from the ten's, each twice, as far above the line ŷ = 640 − 45x as below it, so the best line is again −45 and 640, with mean squared error 1,431. An epoch: 2 steps at 32 (32 and 28 bikes); a day's 6,000 sales at 32: 188 steps, the last with 16 |
 | For `features` | 50,000 bike models; a seller's earlier sales (6 sellers: 0, 2, 5, 12, 40, 4,000, assumed); eight of the bikes with two listed without an age (3.5 is the mean of the other six); the ten ages have mean 5 and spread 3.10, and an 8-year-old bike becomes 0.97 |
 
+**The example of Classical models is Potlark**, a made-up meal-kit subscription, with no link to
+Cranklet: a yes or no to predict (a subscriber who cancels), columns of numbers and of names (the
+box, the people, weeks, stars), groups of subscribers who cook alike, and 50 columns to reduce.
+`classical-models.md` introduces it, and its numbers are assumptions. The section's lessons go on
+using it, stay away from lending, fraud and moderated posts (ML in production and Case studies have
+those), and add their rows below:
+
+| What | How much |
+|---|---|
+| Subscribers | 200,000; 3 in 4 take a box in a week, the others skip it: 150,000 boxes a week |
+| Boxes | Classic, Veggie and Quick, for 1, 2 or 4 people; each recipe gets 1 to 5 stars |
+| Cancels | 1 subscriber in 10 cancels within four weeks: 20,000 |
+| A subscriber's row | 50 columns: 10 about the account and its boxes, and the stars given to 40 recipes of the menu |
+| The cancel model | gives every subscriber a chance to cancel each week; those above a threshold get an offer |
+| Ten subscribers, for `logistic-regression` | weeks since the last box 0, 1, 2, 3, 4, 6 (stayed) and 3, 5, 6, 8 (cancelled). Least squares: ŷ = 0.12x − 0.06, 1.40 at 12 weeks. Logistic: ŷ = σ(0.71x − 3.3), 50% at 4.7 weeks, 0.72 at 6, log loss 0.47 on the ten; e^0.706 = 2.03; the odds table uses σ(0.706x − 3.298) |
+| Two features | 24 subscribers (seed 5), weeks since the last box and average stars: w₁ = 1.57, w₂ = −2.54, b = 1.3, 2 on the wrong side. 30 subscribers by weeks subscribed and stars (seed 4): 11 wrong with a straight line, 2 with (weeks − 6)², as the first boxes' discount ends after week 6 |
+| Three boxes for softmax | scores 1.2, 2.0, 0.4 for Classic, Veggie, Quick: chances 0.27, 0.61, 0.12 |
+| Twelve recipes, for `regularization` | stars by cooking time (seed 66), twelve more for validation; a curve of degree 9: MSE 0.001 with no penalty, λ = 0.1 kept (validation 0.079), flat at 3.86 stars with λ = 10; gradient descent with η = 0.1 is lowest on validation at step 45 (0.078) |
+| The cancel model's five features | weeks away, stars, late boxes, weeks subscribed, recipes in a box (no effect), on 600 subscribers (seed 7, 86 cancelled). At λ = 0.03 ridge keeps 5, elastic net (half of each) 3, lasso 2 |
+
 **The example of ML in production is Borrowbench**, a made-up platform where people rent tools from
 their neighbours, with no link to Cranklet. It has late labels, labels people disagree on, outcomes
 seen only for what was approved, a rare bad class, live requests with a time limit and a world that
