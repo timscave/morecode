@@ -680,6 +680,26 @@ introduces it, and its numbers are assumptions. A lesson adds the rows of its ow
 | A bike far off | 10 years old, sold for €760: least squares gives ŷ = 573 − 23x, least absolute error ŷ = 612 − 41x |
 | Model year | 2026 minus the age. Weights of age and model year, and bias: (−45, 0, 640), (0, 45, −90,530) and (55, 100, −201,960) all give the line above |
 
+**The example of Classical models is Potlark**, a made-up meal-kit subscription, with no link to
+Cranklet: a yes or no to predict (a subscriber who cancels), columns of numbers and of names (the
+box, the people, weeks, stars), groups of subscribers who cook alike, and 50 columns to reduce.
+`classical-models.md` introduces it, and its numbers are assumptions. The section's lessons go on
+using it, stay away from lending, fraud and moderated posts (ML in production and Case studies have
+those), and add their rows below:
+
+| What | How much |
+|---|---|
+| Subscribers | 200,000; 3 in 4 take a box in a week, the others skip it: 150,000 boxes a week |
+| Boxes | Classic, Veggie and Quick, for 1, 2 or 4 people; each recipe gets 1 to 5 stars |
+| Cancels | 1 subscriber in 10 cancels within four weeks: 20,000 |
+| A subscriber's row | 50 columns: 10 about the account and its boxes, and the stars given to 40 recipes of the menu |
+| The cancel model | gives every subscriber a chance to cancel each week; those above a threshold get an offer |
+| Ten subscribers, for `logistic-regression` | weeks since the last box 0, 1, 2, 3, 4, 6 (stayed) and 3, 5, 6, 8 (cancelled). Least squares: ŷ = 0.12x − 0.06, 1.40 at 12 weeks. Logistic: ŷ = σ(0.71x − 3.3), 50% at 4.7 weeks, 0.72 at 6, log loss 0.47 on the ten; e^0.706 = 2.03; the odds table uses σ(0.706x − 3.298) |
+| Two features | 24 subscribers (seed 5), weeks since the last box and average stars: w₁ = 1.57, w₂ = −2.54, b = 1.3, 2 on the wrong side. 30 subscribers by weeks subscribed and stars (seed 4): 11 wrong with a straight line, 2 with (weeks − 6)², as the first boxes' discount ends after week 6 |
+| Three boxes for softmax | scores 1.2, 2.0, 0.4 for Classic, Veggie, Quick: chances 0.27, 0.61, 0.12 |
+| Twelve recipes, for `regularization` | stars by cooking time (seed 66), twelve more for validation; a curve of degree 9: MSE 0.001 with no penalty, λ = 0.1 kept (validation 0.079), flat at 3.86 stars with λ = 10; gradient descent with η = 0.1 is lowest on validation at step 45 (0.078) |
+| The cancel model's five features | weeks away, stars, late boxes, weeks subscribed, recipes in a box (no effect), on 600 subscribers (seed 7, 86 cancelled). At λ = 0.03 ridge keeps 5, elastic net (half of each) 3, lasso 2 |
+
 **The example of Deep learning is Pomwick**, a made-up packhouse that washes, sorts and packs
 apples, with no link to Cranklet: photos to grade (and a new variety with few labelled ones), a few
 measures of each apple, and cold rooms whose temperature is a sequence in time. `deep-learning.md`

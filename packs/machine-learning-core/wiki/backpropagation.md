@@ -15,7 +15,7 @@ order = 2
 > **More detail.**
 >
 > - The starting weights are made up. Training starts from random ones.
-> - The log loss is −log ŷ for a yes and −log(1 − ŷ) for a no, with the natural log, as in logistic regression, a lesson of Classical models.
+> - The log loss is −log ŷ for a yes and −log(1 − ŷ) for a no, with the natural log, as in [logistic regression](wiki:logistic-regression#log-loss).
 > - Training works on a **batch** of examples at once, and takes the mean of their gradients.
 
 ## Going back

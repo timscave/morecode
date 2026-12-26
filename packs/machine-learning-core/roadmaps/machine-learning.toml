@@ -8,6 +8,11 @@ name = "Foundations"
 group = "Foundations"
 
 [[topics]]
+name = "Classical models"
+group = "Classical models"
+after = ["Foundations"]
+
+[[topics]]
 name = "Deep learning"
 group = "Deep learning"
 after = ["Foundations"]

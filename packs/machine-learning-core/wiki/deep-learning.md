@@ -14,7 +14,7 @@ Deep learning trains networks of many layers. They learn their own features from
 
 > **More detail.**
 >
-> - On tables of numbers and names, boosted trees are often as good, and cheaper to train, as Classical models shows.
+> - On tables of numbers and names, boosted trees are often as good, and cheaper to train, as [Classical models](wiki:classical-models) shows.
 > - The lessons name PyTorch and scikit-learn as examples. You can follow each without them.
 
 ## The company in these lessons

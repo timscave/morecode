@@ -1,0 +1,57 @@
+title = "Regularization"
+topic = "Classical models"
+
+[[questions]]
+question = "A model has two weights, 3 and −1, a bias of 5, and a loss of 2.0 on its training data. With an L2 penalty and λ = 0.1, what does training make small for these weights?"
+choices = [
+  { text = "3.0", right = true },
+  { text = "2.4" },
+  { text = "5.5, with the bias penalized too" },
+  { text = "2.0, as the penalty is only for the report" },
+]
+why = "L2 adds λ times the sum of the squared weights: 2.0 + 0.1 × (9 + 1) = 3.0. The bias is not penalized. 2.4 is L1, with the sizes 3 + 1; 5.5 would square the bias as well."
+part = "regularization#the-loss-with-its-penalty"
+
+[[questions]]
+question = "A cancel model has 200 features, of which you expect about 10 to matter, and the support team wants the list of the features it uses. Which penalty helps most?"
+choices = [
+  { text = "L2, as it shrinks the useless weights the most" },
+  { text = "L2 with a larger λ, until the useless weights reach 0" },
+  { text = "L1", right = true },
+  { text = "None: drop the features with the smallest weights afterwards" },
+]
+why = "L1 sets weights to exactly 0, so the model uses a short list of features. L2 makes every weight smaller and leaves none at 0, however large λ is. Small weights without a penalty can belong to features that matter, on another scale or shared with a look-alike."
+part = "regularization#smaller-weights-or-none"
+
+[[questions]]
+question = "For λ = 0.0001, 0.001, 0.01, 0.1 and 1, a model's training errors are 0.009, 0.016, 0.027, 0.071 and 0.178, and its validation errors 0.522, 0.259, 0.105, 0.079 and 0.230. Which λ do you keep?"
+choices = [
+  { text = "0.0001, with the lowest training error" },
+  { text = "1, as the strongest penalty is the safest" },
+  { text = "Each of the five measured on the test set, and the best of them" },
+  { text = "0.1", right = true },
+]
+why = "λ is chosen on the validation set, where 0.1 is lowest. The training error always prefers a weaker penalty. Choosing on the test set would leave no fair measure of the model kept."
+part = "regularization#choosing-the-strength"
+
+[[questions]]
+question = "A curve is fitted by gradient descent for 300 steps. Its training error falls at every step. Its validation error is 0.311 at step 0, 0.078 at step 45, and 0.115 at step 300. Which weights do you keep?"
+choices = [
+  { text = "Those of step 45", right = true },
+  { text = "Those of step 300, with the lowest training error" },
+  { text = "Those of step 0, before any overfitting" },
+  { text = "Those of step 300, after training longer until validation falls again" },
+]
+why = "Early stopping keeps the weights where the validation error is lowest, step 45. After it, the curve fits the noise of the training data: training improves, validation gets worse."
+part = "regularization#early-stopping"
+
+[[questions]]
+question = "Two features of a cancel model say nearly the same: the stars of the last box and the average stars. You want a model that drops the features that do nothing, and keeps or drops those two together. Which penalty?"
+choices = [
+  { text = "Lasso, as it drops the features that do nothing" },
+  { text = "Elastic net", right = true },
+  { text = "Ridge, as it shares the weight among look-alikes" },
+  { text = "No penalty, so that both keep their full weight" },
+]
+why = "Elastic net mixes L1, which drops features, and L2, which keeps look-alikes together. Lasso alone tends to keep one of the two and set the other to 0, and ridge drops nothing."
+part = "regularization#ridge-lasso-or-elastic-net"

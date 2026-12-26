@@ -17,7 +17,7 @@ Here x₁ and x₂ are the inputs, w₁ and w₂ their weights, b the bias, and 
 > **More detail.**
 >
 > - Apple 118's numbers are how far it is from the buyer's target: 15 °Brix of sugar against 13, and 6 kg of firmness against 7.
-> - One neuron with σ as its activation is logistic regression, a lesson of Classical models: it draws one straight boundary.
+> - One neuron with σ as its activation is [logistic regression](wiki:logistic-regression): it draws one straight boundary.
 > - The weights and biases are the network's **parameters**. Training finds them, as [Backpropagation](wiki:backpropagation) shows.
 
 ## What a hidden layer adds
@@ -92,10 +92,10 @@ A layer that joins every input to every neuron, a **dense layer**, has a weight 
 The hidden layers can be the same whatever the question. The last layer and the loss fit the kind of answer: a number, a yes or no, or one class out of several.
 
 - **A number**, such as the weeks an apple keeps: one neuron with no activation, and the mean squared error of [linear regression](wiki:linear-regression).
-- **A yes or no**, such as whether it is bruised: one neuron through σ, and the log loss.
-- **One of three grades**: three neurons through softmax, and the log loss of the true grade.
+- **A yes or no**, such as whether it is bruised: one neuron through σ, and the [log loss](wiki:logistic-regression#log-loss).
+- **One of three grades**: three neurons through softmax, and the [log loss of the true grade](wiki:logistic-regression#more-than-two-classes).
 
 > **More detail.**
 >
-> - The log loss is −log of the chance given to what really happened. Softmax turns the three sums into chances that add up to 1. Logistic regression, in Classical models, teaches both.
+> - The log loss is −log of the chance given to what really happened. Softmax turns the three sums into chances that add up to 1.
 > - Several yeses at once, such as the defects of one apple, take one neuron through σ for each, each with its own log loss.
