@@ -12,7 +12,7 @@ training = sum(SIZES) * BATCH
 # Predicting needs only the layer it is working out and the one before it.
 predicting = max(a + b for a, b in zip(SIZES, SIZES[1:])) * BATCH
 assert (training, predicting) == (43_000, 32_000)
-# With 20 hidden layers of 16, training keeps them all; predicting still two at a time.
+# In the text: with 20 hidden layers of 16, training keeps them all; predicting still two at a time.
 deep = [8, *[16] * 20, 3]
 assert sum(deep) * BATCH == 331_000 and max(a + b for a, b in zip(deep, deep[1:])) * BATCH == 32_000
 
@@ -20,9 +20,8 @@ rows = [
     ["weights", f"{params}", f"{params}"],
     ["gradients", f"{params}", "0"],
     ["activations", f"{training:,}", f"{predicting:,}"],
-    ["if 20 deep", f"{sum(deep) * BATCH:,}", f"{32_000:,}"],
 ]
 still(
     "Training keeps each layer's values for all 1,000 apples; predicting keeps two layers at a time.",
-    column(records(["kept", "training", "predicting"], rows, focus="training", now=3), title="A batch of 1,000 apples"),
+    column(records(["kept", "training", "predicting"], rows, focus="training", now=2), title="A batch of 1,000 apples"),
 )

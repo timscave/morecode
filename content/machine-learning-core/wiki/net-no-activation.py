@@ -6,7 +6,8 @@ from visuals import line, plot, step
 # One input x, how far an apple's sugar is from the target (°Brix). Two hidden neurons, one output.
 W1, B1 = (2, -1), (-2, -1)  # h₁ = 2x − 2, h₂ = −x − 1
 V, C = (1, 1), 2  # ŷ = h₁ + h₂ + 2
-AXES = ("x (sugar − 13)", -3, 3), ("output", -5, 7)
+# The lines end at −3 and 3, inside the axis, which leaves room for their names.
+AXES = ("x (sugar − 13)", -4, 4), ("output", -5, 7)
 XS = [-3 + i / 4 for i in range(25)]
 
 
@@ -33,10 +34,9 @@ assert [output(x, relu) for x in (-3, -1, 0, 1, 3)] == [4, 2, 2, 2, 6]
 
 def lines(act=None, out=True, mark="now"):
     a = act or (lambda z: z)
-    found = [line(lambda x, j=j: hidden(x, a)[j], name=("h₁", "h₂")[j]) for j in (0, 1)]
+    found = [line([(x, hidden(x, a)[j]) for x in XS], name=("h₁", "h₂")[j]) for j in (0, 1)]
     if out:
-        # Drawn from the right to the left, so that its name is at the left end, clear of h₁'s.
-        found.append(line([(x, output(x, a)) for x in reversed(XS)], name="ŷ", mark=mark))
+        found.append(line([(x, output(x, a)) for x in XS], name="ŷ", mark=mark))
     return found
 
 

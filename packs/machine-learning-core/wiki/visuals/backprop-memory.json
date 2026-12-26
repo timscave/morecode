@@ -1,6 +1,6 @@
 {
   "caption": "Training keeps each layer's values for all 1,000 apples; predicting keeps two layers at a time.",
   "columns": [
-    {"title": "A batch of 1,000 apples", "pictures": [{"kind": "records", "cols": ["kept", "training", "predicting"], "rows": [["weights", "467", "467"], ["gradients", "467", "0"], ["activations", "43,000", "32,000"], ["if 20 deep", "331,000", "32,000"]], "marks": {"3": "now"}, "focus": 1}]}
+    {"title": "A batch of 1,000 apples", "pictures": [{"kind": "records", "cols": ["kept", "training", "predicting"], "rows": [["weights", "467", "467"], ["gradients", "467", "0"], ["activations", "43,000", "32,000"]], "marks": {"2": "now"}, "focus": 1}]}
   ]
 }

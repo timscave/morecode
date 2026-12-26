@@ -149,7 +149,7 @@ step(
     plot(*AXES, groups=GROUPS, points=drawn()),
 )
 step(
-    f"The best straight line, logistic regression, still has **{len(missed)} of 40** on the wrong side, ringed.",
+    f"The straight line of logistic regression still has **{len(missed)} of 40** on the wrong side, ringed.",
     plot(*AXES, groups=GROUPS, points=drawn(straight), lines=[line(through(logistic))], areas=[side(logistic, group=GROUPS[0])]),
 )
 for n in (1, 2, 3):
@@ -162,6 +162,6 @@ for n in (1, 2, 3):
         plot(*AXES, groups=GROUPS, points=drawn(), lines=hidden_lines[:n]),
     )
 step(
-    "The output weighs the three: kept well inside a shape that bends at their lines. **0 of 40** wrong.",
-    plot(*AXES, groups=GROUPS, points=drawn(net), lines=[*hidden_lines, line([*ring, ring[0]], name="50%", mark="now")], areas=[inside]),
+    "The output weighs the three into a shape that bends: **0 of 40** wrong, on these training apples.",
+    plot(*AXES, groups=GROUPS, points=drawn(net), lines=[*hidden_lines, line([*ring, ring[0]], mark="now")], areas=[inside]),
 )

@@ -11,7 +11,7 @@ answer = "It multiplies each input by its weight, adds the products and a bias, 
 id = "ml-net-hidden-layer"
 part = "neural-networks"
 question = "What does a hidden layer let a network do that one straight boundary can't, and what does the universal approximation theorem say?"
-answer = "Each hidden neuron is 0 on one side of its own straight line and grows on the other, and the output weighs them, so the boundary can bend and close around a group. The theorem says one hidden layer with enough neurons can come as close as you like to any continuous function on a bounded range. It says nothing about how many neurons that takes, nor whether training finds the weights."
+answer = "Each hidden neuron is 0 on one side of its own straight line and grows on the other, and the output weighs them, so the boundary can bend and close around a group. The theorem says one hidden layer with enough neurons can come as close as you like to any continuous function on a closed, bounded range. It says nothing about how many neurons that takes, nor whether training finds the weights."
 
 [[cards]]
 id = "ml-net-activation"
@@ -44,10 +44,10 @@ question = "What is the chain rule, and how does backpropagation use it?"
 answer = '''When steps follow each other, their slopes multiply:
 
 $$
-\frac{∂L}{∂w} = \frac{∂L}{∂z} \cdot \frac{∂z}{∂h} \cdot \frac{∂h}{∂w}
+\frac{∂L}{∂w} = \frac{∂L}{∂z} \cdot \frac{∂z}{∂h} \cdot \frac{∂h}{∂a} \cdot \frac{∂a}{∂w}
 $$
 
-Backpropagation applies it from the loss backwards, step by step. With slopes 0.5, 1, 1 and an input of 2 on the way back, the weight's gradient is 0.5 × 1 × 1 × 2 = 1.'''
+Here L is the loss, z the output's sum, h a hidden neuron's output, a its sum before ReLU, and w one of its weights. Backpropagation multiplies from the loss backwards. With slopes 0.5, 1 and 1 and an input of 2, the weight's gradient is 0.5 × 1 × 1 × 2 = 1.'''
 
 [[cards]]
 id = "ml-backprop-twice"

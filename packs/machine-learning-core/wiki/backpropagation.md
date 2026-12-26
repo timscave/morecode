@@ -33,7 +33,7 @@ The **backward pass** goes from the loss to the inputs. At each step it takes th
 >
 > - The source of the picture checks all nine gradients: nudging a weight by a millionth up and down moves the loss by its gradient times the nudge.
 > - Below 0, ReLU's slope is 0: nothing gets back through that neuron, and its weights get no gradient from that example.
-> - For a network of dense layers, a backward pass takes about twice the arithmetic of a forward pass.
+> - For a network of dense layers, a backward pass takes up to about twice the arithmetic of a forward pass.
 
 ## The chain rule
 
@@ -45,11 +45,11 @@ $$
 \frac{∂L}{∂w_{11}} = \frac{∂L}{∂z} \cdot \frac{∂z}{∂h_1} \cdot \frac{∂h_1}{∂a_1} \cdot \frac{∂a_1}{∂w_{11}}
 $$
 
-Here ∂L/∂w is the slope of the loss L for w: how much L moves for a small move of w. z is the output's sum, h₁ the neuron's output, a₁ its sum before ReLU, and w₁₁ its weight for x₁.
+Here ∂L/∂w is the slope of the loss L for w: how much L moves for a small move of w. z is the output's sum, h₁ the hidden neuron's output, a₁ its sum before ReLU (z in Neural networks), and w₁₁ its weight for x₁.
 
 - **In words**: how much the loss moves for w₁₁ is how much it moves for z, times how much z moves for h₁, and so on back.
 - **The numbers**: 0.5 × 1 × 1 × 2 = 1.
-- **The check**: nudge w₁₁ by 0.001 up and down, and the loss moves 1.0000 times as much.
+- **The check**: nudge w₁₁ by 0.001 up and down, and the loss moves by 1.0000 times the nudge.
 
 > **More detail.**
 >

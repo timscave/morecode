@@ -27,9 +27,9 @@ Here x₁ and x₂ are the inputs, w₁ and w₂ their weights, b the bias, and 
 A layer between the inputs and the output is a **hidden layer**. Each of its ReLU neurons grows past a straight line of its own, and the output weighs them, so the boundary can bend and close around a group.
 
 - **One straight line**: logistic regression leaves 13 of these 40 apples on the wrong side, on the training data.
-- **Three hidden neurons**: 0 of 40 wrong after training, from 5 of 10 random starts.
+- **Three hidden neurons**: 0 of the 40 training apples wrong, from 5 of 10 random starts.
 - **Each hidden neuron** is 0 on one side of its line, and grows on the other.
-- **Wide enough**: one hidden layer with enough neurons can come as close as you like to any continuous function on a bounded range.
+- **Wide enough**: one hidden layer with enough neurons can come as close as you like to any continuous function on a closed, bounded range.
 
 > **More detail.**
 >

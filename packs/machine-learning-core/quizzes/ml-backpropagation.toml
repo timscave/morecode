@@ -13,7 +13,7 @@ why = "Back through ReLU, the slope is multiplied by ReLU's own slope: 1 above 0
 part = "backpropagation#going-back"
 
 [[questions]]
-question = "On the way back to one weight, the slopes are 0.5 for the output's sum, 2 for the neuron's output and 1 through ReLU, and the weight multiplied an input of 3. What is its gradient?"
+question = "On the way back to one weight, the slopes of the steps are 0.5 for the loss from the output's sum, 2 for that sum from the neuron's output, and 1 for ReLU, and the weight multiplied an input of 3. What is its gradient?"
 choices = [
   { text = "6.5, the sum of the slopes and the input" },
   { text = "1, as the input is not a slope" },
@@ -53,5 +53,5 @@ choices = [
   { text = "The weights go back to where they started" },
   { text = "`backward()` stops with an error" },
 ]
-why = "PyTorch adds the gradients of each backward pass to those already there. Without clearing them, each step moves by the sum over all the batches so far."
+why = "PyTorch adds the gradients of each backward pass to those already there. Without clearing them, a step of plain gradient descent moves by the sum over all the batches so far."
 part = "backpropagation#one-training-step-in-code"

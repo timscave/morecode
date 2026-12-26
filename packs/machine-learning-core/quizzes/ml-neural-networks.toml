@@ -13,7 +13,7 @@ why = "0.5 × 2 + (−1) × 3 − 1 = −3, and ReLU turns a sum below 0 into 0.
 part = "neural-networks"
 
 [[questions]]
-question = "Apples that keep well sit in the middle of a sugar and firmness plot, and those that don't all around them. A straight boundary leaves 13 of 40 wrong. What does a hidden layer of three ReLU neurons add?"
+question = "Apples that keep well sit in the middle of a sugar and firmness plot, and those that don't all around them. Logistic regression's straight boundary leaves 13 of 40 wrong. What does a hidden layer of three ReLU neurons add?"
 choices = [
   { text = "Nothing: layers stacked on each other are still one straight line" },
   { text = "A boundary that can bend and close around the middle, from three straight lines", right = true },
