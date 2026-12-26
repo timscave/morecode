@@ -14,7 +14,7 @@ A model finds a rule in examples, not by hand. [Cranklet](wiki:ml-foundations#th
 
 > **More detail.**
 >
-> - The model here is as small as it gets: two numbers, each [scaled](wiki:features#standardising-features), fitted by [descent](wiki:gradient-descent). A real scam check reads much more: the text, the photos, the seller's history.
+> - The model here is as small as it gets, a [logistic regression](wiki:logistic-regression) on two numbers, each [scaled](wiki:features#standardising-features), fitted by [descent](wiki:gradient-descent). A real scam check reads much more: the text, the photos, the seller's history.
 > - Its flags on the listings it was fitted to are a poor test. The last step uses listings it had not seen, and it misses the one kind it has no example of: an old account that was hacked.
 > - A rule is still the better tool where it is exact ([below](#when-a-model-is-the-wrong-tool)).
 

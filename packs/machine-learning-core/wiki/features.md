@@ -104,5 +104,5 @@ A model needs scaled features when its steps or its distances add up features. T
 
 > **More detail.**
 >
-> - A linear regression fitted by its formula gives the same line in other units, so scaling changes nothing there. With an L1 or L2 penalty on the weights it does: the penalty reads their size, which depends on units.
+> - A linear regression fitted by its formula gives the same line in other units, so scaling changes nothing there. With an L1 or L2 penalty on the weights ([regularization](wiki:regularization)) it does: the penalty reads their size, which depends on units.
 > - Scaling the label is not usually needed, but a model fitted by descent may need it when the label's numbers are very large or very small.
