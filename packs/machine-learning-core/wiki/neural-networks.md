@@ -24,17 +24,17 @@ Here x₁ and x₂ are the inputs, w₁ and w₂ their weights, b the bias, and 
 
 ![40 apples by sugar and firmness: a straight line leaves 13 on the wrong side, and a trained network with three hidden neurons none](visuals/net-rings.json)
 
-A layer between the inputs and the output is a **hidden layer**. Each of its neurons grows past a straight line of its own, and the output weighs them, so the boundary can bend and close around a group.
+A layer between the inputs and the output is a **hidden layer**. Each of its ReLU neurons grows past a straight line of its own, and the output weighs them, so the boundary can bend and close around a group.
 
 - **One straight line**: logistic regression leaves 13 of these 40 apples on the wrong side, on the training data.
-- **Three hidden neurons**: 0 of 40 wrong, after 4,000 steps of gradient descent.
+- **Three hidden neurons**: 0 of 40 wrong after training, from 5 of 10 random starts.
 - **Each hidden neuron** is 0 on one side of its line, and grows on the other.
 - **Wide enough**: one hidden layer with enough neurons can come as close as you like to any continuous function on a bounded range.
 
 > **More detail.**
 >
 > - That last fact, the **universal approximation theorem**, says nothing about how many neurons it takes, nor whether training finds the weights. For some functions, more layers need far fewer neurons than one wide layer.
-> - Not every start finds this fit: of 10 random starting weights, 5 get all 40 apples right, and one leaves 13 wrong.
+> - Training here is 4,000 steps of gradient descent. From the 5 other starts it stops with 2 to 13 apples wrong.
 > - The 40 apples are made up: the 20 that kept well are near the target, the 20 others farther off on every side.
 
 ## Why an activation
@@ -56,7 +56,7 @@ Without an activation, a layer only multiplies and adds, and so does the next: t
 
 ![The sigmoid σ from 0 to 1, tanh from −1 to 1, ReLU at 0 below 0 and z above, and GELU, a smooth ReLU](visuals/net-activations.json)
 
-An activation bends a neuron's sum z. ReLU and GELU are common in hidden layers today. σ and tanh squash the sum between two values, which suits a chance or a gate.
+An activation bends a neuron's sum z. ReLU and GELU are common in hidden layers today. σ and tanh squash the sum between two values, which suits a chance, or a gate in a recurrent network.
 
 - **σ, the sigmoid**: from 0 to 1, and 0.5 at z = 0, as in logistic regression.
 - **tanh**: from −1 to 1, and 0 at z = 0.

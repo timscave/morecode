@@ -9,7 +9,7 @@ order = 2
 **Backpropagation** works out, for every weight of a network, how the loss changes when that weight moves: its **gradient**. Gradient descent then moves each weight a little the other way. It starts from the **forward pass**: one apple through the network, up to its loss.
 
 - **Apple 118**: x₁ = 2 and x₂ = −1. It went soft in store, so its label is y = 0.
-- **The network** of [Neural networks](wiki:neural-networks): two ReLU neurons, h₁ = 1 and h₂ = 2, then σ.
+- **The network**: two ReLU neurons, h₁ = 1 and h₂ = 2, then σ. h₁ is the neuron of [Neural networks](wiki:neural-networks).
 - **Its answer**: ŷ = 0.5, and a log loss of 0.693.
 
 > **More detail.**
@@ -33,7 +33,7 @@ The **backward pass** goes from the loss to the inputs. At each step it takes th
 >
 > - The source of the picture checks all nine gradients: nudging a weight by a millionth up and down moves the loss by its gradient times the nudge.
 > - Below 0, ReLU's slope is 0: nothing gets back through that neuron, and its weights get no gradient from that example.
-> - A backward pass takes about twice the work of a forward pass.
+> - For a network of dense layers, a backward pass takes about twice the arithmetic of a forward pass.
 
 ## The chain rule
 

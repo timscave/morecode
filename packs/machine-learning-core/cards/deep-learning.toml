@@ -41,7 +41,13 @@ answer = "The forward pass takes the examples through the network to the loss, a
 id = "ml-backprop-chain-rule"
 part = "backpropagation"
 question = "What is the chain rule, and how does backpropagation use it?"
-answer = '''When steps follow each other, their slopes multiply: $$\frac{∂L}{∂w} = \frac{∂L}{∂z} \cdot \frac{∂z}{∂h} \cdot \frac{∂h}{∂w}$$. Backpropagation applies it from the loss backwards, step by step. With slopes 0.5, 1, 1 and an input of 2 on the way back, the weight's gradient is 0.5 × 1 × 1 × 2 = 1.'''
+answer = '''When steps follow each other, their slopes multiply:
+
+$$
+\frac{∂L}{∂w} = \frac{∂L}{∂z} \cdot \frac{∂z}{∂h} \cdot \frac{∂h}{∂w}
+$$
+
+Backpropagation applies it from the loss backwards, step by step. With slopes 0.5, 1, 1 and an input of 2 on the way back, the weight's gradient is 0.5 × 1 × 1 × 2 = 1.'''
 
 [[cards]]
 id = "ml-backprop-twice"

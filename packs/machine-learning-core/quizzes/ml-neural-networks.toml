@@ -20,7 +20,7 @@ choices = [
   { text = "A promise that training puts all 40 on the right side" },
   { text = "The same straight line, found in fewer steps" },
 ]
-why = "Each hidden neuron grows past a line of its own, and the output weighs the three, so the boundary can close around a group. Layers only collapse to one line without an activation, and training doesn't always find the fit: 5 of 10 starts got all 40 right."
+why = "Each hidden neuron grows past a line of its own, and the output weighs the three, so the boundary can close around a group. Layers only collapse to one line without an activation, and training doesn't always find the fit: 5 of 10 random starts got all 40 right."
 part = "neural-networks#what-a-hidden-layer-adds"
 
 [[questions]]
