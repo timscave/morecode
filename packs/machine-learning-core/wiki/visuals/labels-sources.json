@@ -1,0 +1,7 @@
+{
+  "caption": "People uphold 10 of 50 claims a day; renters book; a rule flags a tool 14 days late; a model sees a bent blade.",
+  "columns": [
+    {"title": "A label at Borrowbench", "pictures": [{"kind": "records", "cols": ["source", "a label"], "rows": [["people", "claim upheld"], ["renters", "tool booked"], ["a rule", "14 days late"], ["a model", "bent blade seen"]]}]},
+    {"title": "How it is wrong", "pictures": [{"kind": "records", "cols": ["source", "its catch"], "rows": [["people", "slow, they disagree"], ["renters", "only what was shown"], ["a rule", "misses the rest"], ["a model", "its errors stay"]], "focus": 1}]}
+  ]
+}
