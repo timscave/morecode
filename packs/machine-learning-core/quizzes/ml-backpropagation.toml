@@ -1,0 +1,57 @@
+title = "Backpropagation"
+topic = "Deep learning"
+
+[[questions]]
+question = "On the way back, a slope of 0.4 reaches a ReLU neuron's output. On this example its sum before ReLU was −1.5. What gradient do the weights into it get from this example?"
+choices = [
+  { text = "0.4 times each of their inputs" },
+  { text = "0, as ReLU's slope is 0 below 0", right = true },
+  { text = "−0.6, which is 0.4 × (−1.5)" },
+  { text = "0.4 each, what reached the output" },
+]
+why = "Back through ReLU, the slope is multiplied by ReLU's own slope: 1 above 0, and 0 below. Nothing gets back through, so each weight's gradient is 0 for this example."
+part = "backpropagation#going-back"
+
+[[questions]]
+question = "On the way back to one weight, the slopes are 0.5 for the output's sum, 2 for the neuron's output and 1 through ReLU, and the weight multiplied an input of 3. What is its gradient?"
+choices = [
+  { text = "6.5, the sum of the slopes and the input" },
+  { text = "1, as the input is not a slope" },
+  { text = "3", right = true },
+  { text = "1.5" },
+]
+why = "By the chain rule the slopes multiply, and the last one, of the sum for the weight, is the input it multiplied: 0.5 × 2 × 1 × 3 = 3."
+part = "backpropagation#the-chain-rule"
+
+[[questions]]
+question = "A weight is used in two places. The gradient from its first use is 3, and from its second −1. What is the weight's gradient?"
+choices = [
+  { text = "3, the larger one" },
+  { text = "1, their mean" },
+  { text = "−3, their product" },
+  { text = "2", right = true },
+]
+why = "Each use sends its own gradient back, and they add up: 3 + (−1) = 2. Products are for steps one after another, not for two uses side by side."
+part = "backpropagation#a-weight-used-twice"
+
+[[questions]]
+question = "A network trains on batches of 64 photos, and runs out of memory on batches of 256. The weights are the same. Why?"
+choices = [
+  { text = "Training keeps every layer's activations for each photo of the batch: 4 times the photos, 4 times as many", right = true },
+  { text = "There is one gradient for each weight and each photo, kept until the step" },
+  { text = "The weights are copied once for each photo of the batch" },
+  { text = "A larger batch needs more layers" },
+]
+why = "Activations are kept for each example, as going back needs them, so they grow with the batch. The weights and their gradients are one set: the gradient of the batch is the mean over its photos."
+part = "backpropagation#what-training-keeps"
+
+[[questions]]
+question = "A PyTorch loop calls `loss.backward()` and `opt.step()` for each batch, but never `opt.zero_grad()`. What happens from the second batch on?"
+choices = [
+  { text = "Nothing changes: `backward()` replaces the old gradients" },
+  { text = "Each new gradient is added to the old ones, so every step also uses the earlier batches'", right = true },
+  { text = "The weights go back to where they started" },
+  { text = "`backward()` stops with an error" },
+]
+why = "PyTorch adds the gradients of each backward pass to those already there. Without clearing them, each step moves by the sum over all the batches so far."
+part = "backpropagation#one-training-step-in-code"

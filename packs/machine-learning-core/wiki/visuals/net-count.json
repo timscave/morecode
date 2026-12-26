@@ -1,0 +1,6 @@
+{
+  "caption": "A weight for every input of every neuron, and a bias for each neuron: 467 in all.",
+  "columns": [
+    {"title": "8 measures, 16, 16, 3 grades", "pictures": [{"kind": "records", "cols": ["layer", "weights", "biases", "all"], "rows": [["8 → 16", "128", "16", "144"], ["16 → 16", "256", "16", "272"], ["16 → 3", "48", "3", "51"], ["all", "432", "35", "467"]], "marks": {"3": "now"}, "focus": 3}]}
+  ]
+}
