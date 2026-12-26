@@ -2,6 +2,36 @@
 # docs/architecture/content.md, "The Machine learning pack". Ids start with `ml-`.
 
 [[cards]]
+id = "ml-learn-rules"
+part = "learning-from-data"
+question = "What does a model learn from examples that a rule written by hand does not, and what does it still need?"
+answer = "A model is fitted to examples, so when the world changes (scammers use new words) it is fitted again on new examples, and no one rewrites a rule. It still needs those examples: a new kind of case is flagged only once some of them have been checked and labelled."
+
+[[cards]]
+id = "ml-learn-kinds"
+part = "learning-from-data"
+question = "What is a learner given, and what does it give back, in supervised, unsupervised and reinforcement learning?"
+answer = "Supervised: examples with their answers (labels), and it learns to answer for new ones. Unsupervised: examples with no answers, and it finds structure such as groups. Reinforcement: no examples, only a reward after each try, and it learns what to try."
+
+[[cards]]
+id = "ml-learn-table"
+part = "learning-from-data"
+question = "In a table of examples for a model, what are the rows, the features and the label?"
+answer = "A row is one example, one for each thing you want to predict (a listing, if you predict a price for each listing). The features are the columns the model may use, and must be known when it is asked. The label is the answer to learn, such as the price a bike sold for; the row to predict has it empty."
+
+[[cards]]
+id = "ml-learn-wrong-tool"
+part = "learning-from-data"
+question = "When is a model the wrong tool?"
+answer = "When a rule is exact (a price under €5 is a typo), when there are no examples to learn from (no cargo e-bike has sold), or when nobody would act on the prediction. A model costs data, training, running and watching, so use one where nothing simpler works."
+
+[[cards]]
+id = "ml-learn-baseline"
+part = "learning-from-data"
+question = "What is a baseline, and why is one measured before a model?"
+answer = "A guess that needs no learning: the average for a number, the most common answer for a class. A model must beat it on the same rows, with the same measure. Always saying 'not a scam' is right on 99.5% of 20,000 listings with 1 scam in 200, and finds none, so 'right' alone says little when yeses are rare."
+
+[[cards]]
 id = "ml-linreg-model"
 part = "linear-regression"
 question = "What does linear regression predict, and what do its weight and its bias mean?"
@@ -30,3 +60,63 @@ id = "ml-linreg-measures"
 part = "linear-regression"
 question = "What do MAE, RMSE and R² each say about a model's predictions?"
 answer = "MAE is the mean size of a miss, in the label's units. RMSE is the square root of the mean squared error, in the same units, and grows above the MAE when a few misses are big. R² is the share of the spread in the labels that the model explains: 0 for always predicting the average, 1 for no error."
+
+[[cards]]
+id = "ml-descent-step"
+part = "gradient-descent"
+question = "What is one step of gradient descent on a weight w?"
+answer = '''Find the slope of the loss at w (how fast the loss rises as w rises), then move w against it: w ← w − η × slope, with η the learning rate. The steps shrink as the slope flattens near the bottom, where the slope is 0.'''
+
+[[cards]]
+id = "ml-descent-rate"
+part = "gradient-descent"
+question = "What goes wrong when the learning rate η is too small, and when it is too large?"
+answer = "Too small: the loss falls, but in very many steps. Too large: a step goes past the bottom to a point with a higher loss, and the next steps land further out each time, so the loss rises. η is chosen before training, not learned."
+
+[[cards]]
+id = "ml-descent-batches"
+part = "gradient-descent"
+question = "How do a step on all the data, on one example and on a batch differ?"
+answer = "All the data gives the exact slope but costs a pass over everything for each step. One example is cheap, but its slope is rough, so w wanders. A batch (32 examples, say) is close to the full slope at a fraction of the cost, and is what deep learning mostly uses."
+
+[[cards]]
+id = "ml-descent-scale"
+part = "gradient-descent"
+question = "Why does gradient descent zigzag when features are on very different scales, and what fixes it?"
+answer = "A weight on a feature with big numbers changes the loss far faster than one on small numbers, so the loss is a long narrow valley. The largest safe η is set by the steep side, so the flat side crawls. Standardising the features, with the mean and spread of the training rows, makes the valley round and the steps go straight."
+
+[[cards]]
+id = "ml-descent-epoch"
+part = "gradient-descent"
+question = "What are a step, a batch and an epoch, and how many steps are in one epoch?"
+answer = "A step changes the weights once, a batch is the examples one step reads, and an epoch is one pass over all of them. Steps in an epoch = examples ÷ batch size, rounded up: 6,000 bikes at 32 a step give 188 steps, 187 of 32 and a last one of 16 (187 if the short batch is dropped)."
+
+[[cards]]
+id = "ml-features-numbers"
+part = "features"
+question = "What is a feature, and what must be true of it when the model is asked for a prediction?"
+answer = "A feature is one number (or a short list of numbers) a model reads, made from the raw example: an age, a count of photos, the columns of a category. It must be known at that moment: a listing's age is, the price it finally sells for is not."
+
+[[cards]]
+id = "ml-features-standardise"
+part = "features"
+question = "How is a feature standardised, and which rows give the numbers used?"
+answer = "Take off the mean and divide by the spread (standard deviation), so it has mean 0 and spread 1. The mean and spread are worked out on the training rows only. Any other row, such as a bike listed tomorrow, is changed with those same two numbers, never with its own."
+
+[[cards]]
+id = "ml-features-categories"
+part = "features"
+question = "How can a category be given to a model, and when is each way used?"
+answer = "One column for each value (a 1 in the row's value, 0 elsewhere) when there is no order and few values. An ordered number when the values have an order with about equal steps, such as poor to like new. An embedding, a short list of learned numbers for each value, when there are very many values."
+
+[[cards]]
+id = "ml-features-missing"
+part = "features"
+question = "What are three ways to deal with a missing value, and what does each cost?"
+answer = "Drop the rows: simple, but the labels of those rows are lost. Fill in a number such as the mean of the training rows: rows stay, but the filled values look real. Fill in and add a flag column saying which were filled: the model can use the fact that it was missing."
+
+[[cards]]
+id = "ml-features-scaling-models"
+part = "features"
+question = "Which kinds of model need features on one scale, and which do not?"
+answer = "Models that add up features in distances (nearest neighbors, SVMs, k-means) or that fit by descent with one learning rate (linear models fitted that way, neural networks) need it. Trees, forests and boosting do not: a split compares one feature with a cut, so only the order of its values matters."

@@ -1,0 +1,57 @@
+title = "Features"
+topic = "Foundations"
+
+[[questions]]
+question = "The ten training bikes have a mean age of 5 and a spread of 3.10. A bike of 8 years comes in tomorrow. What is its standardised age?"
+choices = [
+  { text = "(8 − 5) / 3.10 = 0.97", right = true },
+  { text = "(8 − 5.27) / 3.10 = 0.88, with the mean of all 11 bikes" },
+  { text = "0, as a new bike is its own mean" },
+  { text = "8 / 3.10 = 2.58" },
+]
+why = "A later row is changed with the mean and spread of the training rows: (8 − 5) / 3.10 = 0.97. Working them out with the new bike in the rows would change the numbers the model was fitted with."
+part = "features#standardising-features"
+
+[[questions]]
+question = "Cranklet's `kind` has the values city, road and kids, in no order. A team writes them as 1, 2 and 3. What does that tell a linear model?"
+choices = [
+  { text = "Nothing: the model reads 1, 2 and 3 as names" },
+  { text = "That a kids bike is worth three times a city bike" },
+  { text = "That a road bike lies between the other two kinds", right = true },
+  { text = "That kind cannot be used as a feature" },
+]
+why = "A model reads the numbers as numbers: 2 is between 1 and 3, and one weight times the number moves the price in equal steps. With no order, a column for each kind is the way."
+part = "features#categories"
+
+[[questions]]
+question = "Cranklet encodes its 50,000 bike models as the 999 commonest and an `other` column. A bike of a model that no training row has is listed. What does the encoder give it?"
+choices = [
+  { text = "A column of its own, made when it first appears" },
+  { text = "An error, as with a column for each model" },
+  { text = "Zeros in all 1,000 columns" },
+  { text = "The `other` column, shared with the rare models", right = true },
+]
+why = "Rare models and unseen ones are put together in `other`, so a new model has a place. A column of its own would have no weight learned for it, and the model would be a different size after each new bike."
+part = "features#a-category-with-50000-values"
+
+[[questions]]
+question = "In 8 sold bikes, 2 were listed with no age. You fill the missing ages with the mean of the other 6, 3.5, and the model can tell which were filled. What did you add?"
+choices = [
+  { text = "A copy of the age column, with the mean in the gaps" },
+  { text = "A column with a 1 for the filled rows and 0 for the others", right = true },
+  { text = "A row for each bike without an age, with the mean as its price" },
+  { text = "A second label: whether the age was listed" },
+]
+why = "A flag column says which ages were filled in, so the model can learn from the fact that the age was missing as well as from the filled value. The mean itself comes from the training rows only."
+part = "features#a-missing-value"
+
+[[questions]]
+question = "A gradient-boosted tree model and a nearest-neighbors model are both fitted to the same rows, in which one feature is in euros up to 1,800 and another in years up to 11. You divide the euros by 100. What happens?"
+choices = [
+  { text = "Both models change, as a feature is smaller" },
+  { text = "The tree model is unchanged and the nearest-neighbors model can change", right = true },
+  { text = "Both are unchanged, as the order of the values is the same" },
+  { text = "The nearest-neighbors model is unchanged and the tree model can change" },
+]
+why = "Dividing by 100 keeps the order of the values, and a tree only compares a feature with a cut. Nearest neighbors adds up distances in all features, so shrinking one feature changes which bikes are nearest."
+part = "features#which-models-need-scaling"

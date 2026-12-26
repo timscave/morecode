@@ -1,0 +1,6 @@
+{
+  "caption": "An epoch is one pass over all the bikes. At 32 a step, 60 bikes take 2 steps, the second with 28. A day's 6,000 sales take 187 full steps and one of 16: 188.",
+  "columns": [
+    {"title": "Steps in one epoch", "pictures": [{"kind": "records", "cols": ["bikes", "a step", "steps", "last step"], "rows": [["60", "60", "1", "60"], ["60", "32", "2", "28"], ["60", "1", "60", "1"], ["6,000", "32", "188", "16"]], "marks": {"1": "now", "3": "now"}, "focus": 2}]}
+  ]
+}

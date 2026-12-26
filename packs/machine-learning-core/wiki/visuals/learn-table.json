@@ -1,0 +1,6 @@
+{
+  "caption": "One row for each bike. The first two columns are its features, the last is its label. The last row is the bike to predict.",
+  "columns": [
+    {"pictures": [{"kind": "records", "cols": ["age", "photos", "price"], "rows": [["1", "6", "€570"], ["2", "4", "€530"], ["2", "5", "€475"], ["3", "8", "€570"], ["4", "3", "€515"], ["4", "5", "?"]], "marks": {"5": "now"}, "focus": 2}]}
+  ]
+}

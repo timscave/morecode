@@ -1,0 +1,57 @@
+title = "Gradient descent"
+topic = "Foundations"
+
+[[questions]]
+question = "The loss of a line has a slope of +200 at w = 0, and the learning rate is η = 0.01. After one step, where is w?"
+choices = [
+  { text = "+2" },
+  { text = "−200" },
+  { text = "−2", right = true },
+  { text = "−0.2" },
+]
+why = "The step is η × slope = 0.01 × 200 = 2, taken against the slope: w ← 0 − 2 = −2. +2 goes uphill, −200 forgets η, and −0.2 divides by 1,000 rather than 100."
+part = "gradient-descent#the-slope-of-the-loss"
+
+[[questions]]
+question = "Two runs of gradient descent on the ten bikes. Run A's loss over its first 3 steps is 71,955, 62,594, 54,483. Run B's is 71,955, 83,010, 95,808. What explains run B?"
+choices = [
+  { text = "Its learning rate is too large: steps overshoot the bottom", right = true },
+  { text = "Its learning rate is too small, so each step is tiny and the loss moves little" },
+  { text = "It has found the bottom, and the loss only looks higher because the scale changed" },
+  { text = "It has too few bikes, so the slope it follows is wrong" },
+]
+why = "A loss that rises after a step means the step went past the bottom by more than the distance it began from. That is a learning rate that is too large. A rate that is too small, as in A, still lowers the loss."
+part = "gradient-descent#the-learning-rate"
+
+[[questions]]
+question = "A step reads a batch of 32 bikes, and the data has 6,000 bikes. How many steps make one epoch, if no bike is left out?"
+choices = [
+  { text = "187 steps, each with 32 bikes" },
+  { text = "188 steps: 187 with 32 bikes, one with 16", right = true },
+  { text = "188 steps, each with 32 bikes" },
+  { text = "6,000 steps, one for each bike, as an epoch reads each bike once" },
+]
+why = "6,000 ÷ 32 = 187.5, so 187 full batches use 5,984 bikes and a 188th step reads the last 16. 187 steps of 32 would leave 16 bikes out."
+part = "gradient-descent#epoch-batch-and-step"
+
+[[questions]]
+question = "A team changes its steps from a batch of 32 bikes to 1 bike. The learning rate and the number of steps stay the same. What changes in the path of w?"
+choices = [
+  { text = "Nothing changes: the same slope is found, only more slowly" },
+  { text = "It becomes steadier, because one bike is simpler to read than 32" },
+  { text = "It can no longer come near the best w, however many steps are taken" },
+  { text = "Each step is cheaper, but its slope is rougher, so w wanders about the bottom", right = true },
+]
+why = "One bike's slope differs from the full slope by chance, so w wanders. It still moves downhill on average and ends near the best w, as the picture's 40 steps show. A batch of 32 is rougher than all the data and steadier than 1."
+part = "gradient-descent#all-the-bikes-one-or-a-batch"
+
+[[questions]]
+question = "A linear model has two features: a bike's age in years, from 1 to 11, and its new price in euros, from 300 to 1,800. Fitted by descent on 6,000 bikes, w for the price barely moves when η is small enough not to diverge. What helps most?"
+choices = [
+  { text = "A larger η, so that w for the price moves further in each step" },
+  { text = "Dropping the new price, because its numbers are the big ones" },
+  { text = "Reading all 6,000 bikes in every step instead of a batch" },
+  { text = "Standardising both, with the mean and spread of the training rows", right = true },
+]
+why = "The feature with big numbers makes the loss steep along its weight, which caps η, so the other weights crawl. Standardising puts both on one scale. A larger η diverges, and reading more bikes does not change the shape of the valley."
+part = "gradient-descent#features-on-different-scales"
