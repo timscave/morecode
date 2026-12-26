@@ -679,6 +679,10 @@ introduces it, and its numbers are assumptions. A lesson adds the rows of its ow
 | Their line | ŷ = 640 − 45x (x the age, ŷ the price): mean squared error 1,890, MAE €36, RMSE €43, R² 0.91 on these ten. The flat line at €415: 21,330, MAE €120, RMSE €146. ŷ = 590 − 35x and ŷ = 690 − 55x: 2,850 each |
 | A bike far off | 10 years old, sold for €760: least squares gives ŷ = 573 − 23x, least absolute error ŷ = 612 − 41x |
 | Model year | 2026 minus the age. Weights of age and model year, and bias: (−45, 0, 640), (0, 45, −90,530) and (55, 100, −201,960) all give the line above |
+| Scam checks, for `learning-from-data` | People can check 500 listings a day (assumed), 2.5% of 20,000: the 500 highest scores wait for a person, 19,500 go live. A hand rule on `wire transfer`; a month later scams say `gift card`. Always saying `not a scam` is right on 19,900 of 20,000, 99.5%, and finds 0 of 100 scams |
+| Descent on the ten bikes, for `gradient-descent` | With b kept at 640 the loss of w is a curve with its bottom at −45, 1,890; at w = 0 it is 71,955 with slope +3,114. Rates 0.001, 0.01 and 0.03 (above about 0.029 it diverges). Two weights: from (0, 0) the loss is 193,555; ages as they are, η = 0.025: 9,101 after 100 steps; ages standardised (mean 5, spread 3.10), η = 0.4: 1,890 after 10 |
+| A day's sample, for `gradient-descent` | 60 sold city bikes (assumed): 30 ages from the ten's, each twice, as far above the line ŷ = 640 − 45x as below it, so the best line is again −45 and 640, with mean squared error 1,431. An epoch: 2 steps at 32 (32 and 28 bikes); a day's 6,000 sales at 32: 188 steps, the last with 16 |
+| For `features` | 50,000 bike models; a seller's earlier sales (6 sellers: 0, 2, 5, 12, 40, 4,000, assumed); eight of the bikes with two listed without an age (3.5 is the mean of the other six); the ten ages have mean 5 and spread 3.10, and an 8-year-old bike becomes 0.97 |
 
 **The example of Classical models is Potlark**, a made-up meal-kit subscription, with no link to
 Cranklet: a yes or no to predict (a subscriber who cancels), columns of numbers and of names (the

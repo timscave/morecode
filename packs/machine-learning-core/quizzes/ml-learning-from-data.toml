@@ -1,0 +1,57 @@
+title = "Learning from data"
+topic = "Foundations"
+
+[[questions]]
+question = "Cranklet's rule flags a listing that says `wire transfer`. This month 100 listings are scams: 10 say `wire transfer`, 70 say `gift card` and 20 say neither, and none says both. How many of these 100 scams does the rule flag?"
+choices = [
+  { text = "About 80, as a rule for one scam word catches the similar ones" },
+  { text = "All 100, as a rule is exact" },
+  { text = "Exactly 10, and it stays so until someone rewrites the rule", right = true },
+  { text = "10 now, and more later as it sees the new words" },
+]
+why = "A rule does only what it was written to do: it flags the 10 scams that say `wire transfer` and none of the 70 with `gift card`. A model fitted again on checked listings would pick the new words up, a rule would not."
+part = "learning-from-data"
+
+[[questions]]
+question = "Cranklet wants to sort its 20,000 daily listings into groups of alike listings. Nobody has named the groups, and no listing has a label. Which kind of learning is that?"
+choices = [
+  { text = "Unsupervised", right = true },
+  { text = "Supervised, as each listing has features" },
+  { text = "Reinforcement, as the groups are a reward" },
+  { text = "None, as a model cannot learn without labels" },
+]
+why = "With no labels, the learner finds structure in the rows themselves, here groups: that is unsupervised learning. Supervised learning needs the answer for each example, and reinforcement learning needs a reward after each try."
+part = "learning-from-data#three-kinds-of-learning"
+
+[[questions]]
+question = "Cranklet wants to predict, for each seller, whether they are a scammer. Its table has one row for each of 20,000 listings, and the 100 scam listings come from 40 sellers. What should one row of the table be?"
+choices = [
+  { text = "A listing, as the table has it, with the seller's label repeated" },
+  { text = "A seller, with the label and features such as their number of listings", right = true },
+  { text = "A day, with the number of scams on it" },
+  { text = "A word, with the number of scams it is in" },
+]
+why = "A row is one for each thing you predict. Here that is a seller, so the 20,000 listings must be summed up into one row for each seller: 40 of them with the label scammer. The model then answers for a new seller."
+part = "learning-from-data#a-table-of-examples"
+
+[[questions]]
+question = "Which of these is the best case for a model?"
+choices = [
+  { text = "A rule that holds every listing priced under €5 for a person to check" },
+  { text = "A score that picks which 500 of 20,000 new listings a person checks", right = true },
+  { text = "A price for cargo e-bikes, none of which have sold so far" },
+  { text = "A count of tomorrow's views that nobody has a use for" },
+]
+why = "A score chosen from past checked listings serves a decision that has to be made every day, and a rule that says yes or no does not rank them. The €5 rule is exact, 0 sales leave nothing to learn from, and a count nobody uses changes no decision."
+part = "learning-from-data#when-a-model-is-the-wrong-tool"
+
+[[questions]]
+question = "On a day with 20,000 listings, 100 are scams. A check says `not a scam` for every listing. On how many listings is it right, and how many scams does it find?"
+choices = [
+  { text = "19,900 listings, and 100 scams" },
+  { text = "100 listings, and 100 scams" },
+  { text = "19,900 listings, and 0 scams", right = true },
+  { text = "20,000 listings, and 0 scams" },
+]
+why = "It is right on every listing that is not a scam: 20,000 − 100 = 19,900, which is 99.5%. It finds none of the 100 scams. A model has to be judged against this guess, and on more than how often it is right."
+part = "learning-from-data#a-baseline-first"
