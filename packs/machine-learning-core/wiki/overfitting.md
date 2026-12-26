@@ -17,7 +17,7 @@ A model **overfits** when it learns its training examples, noise included, and d
 >
 > - These road bikes are made up: the price follows 100 + 520 × 0.7 to the power of the age, plus a random miss of about €30 on each bike. The error is the RMSE of [linear regression](wiki:linear-regression#how-good-the-line-is), in euros.
 > - A curve of degree 3 is still linear regression, with x, x² and x³ as three features. How new bikes are kept aside is [the next lesson](wiki:data-splits-and-leakage).
-> - The degree is a choice made before fitting, not a weight. Penalties on the weights are in Regularization, a lesson of Classical models.
+> - The degree is a choice made before fitting, not a weight. Penalties on the weights are in [Regularization](wiki:regularization#the-loss-with-its-penalty).
 
 ## Training and validation error as the model grows
 
@@ -82,12 +82,12 @@ Read the two errors first, then change the cheapest thing that fits what they sa
 - **Both errors high and close, so too stiff:** look for a feature that is missing, then a more flexible model: a curve of degree 3 for the line, €52 to €35.
 - **Training error far under validation, so too loose:** more examples first, if you can get them: 12 bikes to 100 takes the curve from €125 to €31.
 - **Then**: a simpler model, such as degree 3 for the curve, €35, or a penalty on the weights.
-- **Stop early** for a model trained in steps, at the lowest validation error.
+- **Stop early** for a model trained in steps, at the lowest validation error ([early stopping](wiki:regularization#early-stopping)).
 
 > **More detail.**
 >
 > - The numbers are medians of 100 sets, measured on 2,000 new bikes. 100 bikes cost more than a change of degree, which is why they come after a look at the errors.
-> - A penalty on the weights, and early stopping, are in Regularization, a lesson of Classical models.
+> - A penalty on the weights, and [early stopping](wiki:regularization#early-stopping), are in [Regularization](wiki:regularization).
 
 ## Past the classic picture
 

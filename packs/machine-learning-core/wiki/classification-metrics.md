@@ -138,4 +138,5 @@ A score is **calibrated** when, of the listings scored 0.8, about 80 in 100 are 
 > **More detail.**
 >
 > - A model trained with the scams counted more, or with fewer harmless examples, gives chances that are too high by a known amount. A threshold changes the decision without touching them.
+> - A model trained to give chances, such as [logistic regression](wiki:logistic-regression), may be closer to calibrated than one trained only to rank, but check it in the same way.
 > - In scikit-learn, `calibration_curve` gives the bins of this picture. A calibration step is fitted on data the model was not trained on.
