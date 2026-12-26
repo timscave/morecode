@@ -1,0 +1,57 @@
+title = "Training data and labels"
+topic = "ML in production"
+
+[[questions]]
+question = "Two reviewers label the same 100 claims. Each upholds 10 of them, and they agree on 90 of the 100. What is their kappa?"
+choices = [
+  { text = "0.90, the share they agree on" },
+  { text = "0.44", right = true },
+  { text = "0.82, the share chance alone would give" },
+  { text = "0.08, their agreement minus chance" },
+]
+why = '''By chance they would both uphold 0.1 × 0.1 = 0.01 and both reject 0.9 × 0.9 = 0.81: 0.82 together. Kappa is (0.90 − 0.82) / (1 − 0.82) = 0.44. Most claims are easy rejects, so 90% agreement is less than it looks.'''
+part = "training-data-and-labels#two-people-one-claim"
+
+[[questions]]
+question = "Owners can claim up to 28 days after a tool comes back. A model is trained on every rental up to yesterday, with no claim counted as a good rental. What does it learn?"
+choices = [
+  { text = "Nothing wrong: the rentals of the last 4 weeks are a small share of a year" },
+  { text = "That recent rentals are riskier than they are" },
+  { text = "Nothing about the last 4 weeks, which it leaves out as they have no label" },
+  { text = "That the renters of the last weeks are safer than they are", right = true },
+]
+why = "Bad rentals of the last weeks have not been claimed yet, so they are in the data as good ones. The model sees fewer bad rentals among recent renters than there are. Train only on weeks whose claims are all in."
+part = "training-data-and-labels#labels-that-come-late"
+
+[[questions]]
+question = "The rental check declines every new renter who asks for a tool worth over €400. A new model, trained on last year's rentals, says new renters' risk rises slowly with the tool's value up to €1,000. Why can't you trust it over €400?"
+choices = [
+  { text = "No new renter rented a tool over €400, so the model has no outcome there", right = true },
+  { text = "Tools over €400 are rented too rarely to fit a line" },
+  { text = "A rate that rises can't be fitted by a model" },
+  { text = "Labels of expensive tools come later than the others" },
+]
+why = "Those requests were declined, so they have no rental and no label. What the model says over €400 is carried on from cheaper tools. Approving a few at random shows what really happens there."
+part = "training-data-and-labels#outcomes-only-for-what-was-approved"
+
+[[questions]]
+question = "To train the rental check, you keep every bad rental and 1 good rental in 10. For renters whose rentals really go bad 1 time in 100, about what probability does the model give?"
+choices = [
+  { text = "0.001" },
+  { text = "0.01, as sampling doesn't change what is true" },
+  { text = "0.09", right = true },
+  { text = "0.5, as the classes are now balanced" },
+]
+why = '''The model now sees 200 bad rentals against about 1,980 good ones in that group: 200 / 2,180 = 0.09. To use it as a probability, correct it back with $$p = \frac{q}{q + 10(1 - q)}$$, which gives 0.01. A threshold, by contrast, changes no probability.'''
+part = "training-data-and-labels#one-in-a-thousand"
+
+[[questions]]
+question = "People can label 500 of the 10,000 return photos of a day. You want the photo model to improve, and a fair measure of how good it is. Which plan does both?"
+choices = [
+  { text = "All 500 at random" },
+  { text = "Most where the model is least sure, and some at random to measure on", right = true },
+  { text = "All 500 where the model is surest, as their labels will be the least wrong" },
+  { text = "All 500 where the model is least sure, and measure it on those" },
+]
+why = "The unsure photos teach the model most, but they are the hard ones, so a measure on them is unfair. A share picked at random gives the fair measure. Random alone is mostly easy photos, and the surest teach nothing new."
+part = "training-data-and-labels#which-examples-to-label-next"

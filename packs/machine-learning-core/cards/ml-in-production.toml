@@ -1,0 +1,68 @@
+# The deck of ML in production: five cards for each lesson, in the order of the table in
+# docs/architecture/content.md, "The Machine learning pack". Ids start with `ml-`.
+
+[[cards]]
+id = "ml-labels-sources"
+part = "training-data-and-labels"
+question = "Name four places labels come from, and the weakness of each."
+answer = "People, such as reviewers ruling on claims: careful, but slow, costly, and they disagree. What users did, such as bookings and clicks: free and plentiful, but only about what they were shown. Rules, such as \"not returned 14 days late\": cheap, but they miss what they don't name. Another model's answers: cheap, but its mistakes become labels."
+
+[[cards]]
+id = "ml-labels-agreement"
+part = "training-data-and-labels"
+question = '''Two reviewers label the same claims. Why is their share of agreement not enough, and what does kappa measure?'''
+answer = '''When most examples are easy, two people agree often by chance: at their own rates of saying yes, they would agree on many anyway. Kappa is $$κ = \frac{p_o - p_e}{1 - p_e}$$, with p_o the share they agree on and p_e the share expected by chance: 1 is full agreement, 0 no better than chance. 85% agreement with 65% by chance gives 0.57.'''
+
+[[cards]]
+id = "ml-labels-late"
+part = "training-data-and-labels"
+question = "A label is known only weeks after the event, such as a claim or a chargeback. What goes wrong if you train on the latest data, and what do you do?"
+answer = "The newest examples have no bad label yet, so they are counted as good, and the model learns that recent cases are safer than they are. Train only on examples whose labels are final, those older than the longest wait, and accept that the newest data is that old. Compare weeks at the same age."
+
+[[cards]]
+id = "ml-labels-selected"
+part = "training-data-and-labels"
+question = "A model declines risky requests, and the next model is trained on the outcomes of the approved ones. What is missing, and how do you get it?"
+answer = "The outcomes of every request the old model declined: they were never seen, so the new model knows nothing about them and carries on what it saw, often too hopefully. Approve a small share of them at random, with a guard such as a deposit, and in training count each one as the many declined requests it stands for."
+
+[[cards]]
+id = "ml-labels-rare"
+part = "training-data-and-labels"
+question = "With 1 positive in 1,000, what do class weights, sampling and a threshold each do to the probabilities a model gives?"
+answer = "Weighting the positives 10 times, or keeping 1 negative in 10, makes the model see 10 times the positives' share, so its probabilities come out too high: 0.09 for a real 0.01. They have to be corrected back where they are used as probabilities. A threshold leaves the probabilities as they are and moves only which of them lead to a decision."
+
+[[cards]]
+id = "ml-abtest-offline-online"
+part = "offline-and-online-evaluation"
+question = "Why can a model that scores better offline do worse in an A/B test?"
+answer = "The offline test uses past data: what users did with what the old model showed them, then. It can't see how users react to what the new model shows, or what has changed since. A ranking that puts last month's popular tools first scores well on last month's bookings, and fails when those tools are already booked."
+
+[[cards]]
+id = "ml-abtest-interval"
+part = "offline-and-online-evaluation"
+question = "An A/B test gives B − A = +0.47 ± 0.17 points with 95% confidence. What does the 95% mean, and what does a p-value say?"
+answer = "The range comes from a rule that, used on many tests, gives ranges holding the true gap 95 times in 100; it doesn't mean this range holds it with 95% probability. The p-value is how often a gap at least this large would come by chance if B changed nothing. The range narrows with the square root of the users: 4 times as many, half as wide."
+
+[[cards]]
+id = "ml-abtest-sample-size"
+part = "offline-and-online-evaluation"
+question = "How does the number of users an A/B test needs depend on the size of the effect to find?"
+answer = '''It grows with 1 over the effect squared: half the effect needs four times the users. For two rates p_A and p_B, a rise δ, a 5% risk and 80% power, each group needs
+
+$$
+n = \frac{7.85 \left( p_A(1 - p_A) + p_B(1 - p_B) \right)}{δ^2}
+$$
+
+From a 10% booking rate: 14,700 a group for +1 point, 57,800 for +0.5, 228,600 for +0.25.'''
+
+[[cards]]
+id = "ml-abtest-peeking"
+part = "offline-and-online-evaluation"
+question = "Why is it wrong to stop an A/B test as soon as it looks significant?"
+answer = "The 5% risk holds for one look at the planned end. Every extra look is another chance for a gap that is only noise to cross the line. In simulated tests with no real gap, 5% were wrong when looked at once, and 27% when they could stop at any of 25 looks. Fix the length in advance, or use a sequential test made for many looks."
+
+[[cards]]
+id = "ml-abtest-interference"
+part = "offline-and-online-evaluation"
+question = "In a marketplace, why can splitting users at random give a wrong A/B result, and what do you do instead?"
+answer = "The groups share the same supply: if B's users take the best items first, A's find fewer, so A does worse because of B and the gap is larger than a launch to all would give. Split by something that keeps them apart, such as whole cities, or switch a whole city between A and B every hour, and accept a wider range from fewer units."
