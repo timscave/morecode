@@ -6,7 +6,7 @@ order = 1
 
 ![A rule flags listings priced under 40% of the usual; a month later scams ask 60 to 70% from new sellers, which the rule misses and a model fitted to checked listings flags](visuals/learn-rule.json)
 
-A model finds a rule in examples, where you would otherwise write it by hand. [Cranklet](wiki:ml-foundations#the-marketplace-in-these-lessons), our example marketplace, wants to flag scams. Each listing has its price as a share of the usual price, and the days since its seller joined. A hand rule flags under 40%.
+A model finds a rule in examples, not by hand. [Cranklet](wiki:ml-foundations#the-marketplace-in-these-lessons), our example marketplace, wants to flag scams. A listing has its price as a share of the usual, and the days since its seller joined. A hand rule flags under 40%.
 
 - **A rule** stays as written: when scams ask 60 to 70% of the usual price, it flags none.
 - **A model** is fitted to checked listings, and fitted again when there are new ones.
