@@ -6,7 +6,7 @@ order = 7
 
 ![Ten days of listings, 1 in 200 a scam: a check that approves everything is right 99.5% of the time and finds no scam, and the real check is right 99.1%](visuals/metrics-never.json)
 
-A **classifier** answers yes or no. [Cranklet](wiki:ml-foundations#the-marketplace-in-these-lessons)'s scam check gives each listing a score from 0 to 1, and a listing at or above a threshold goes to a person. The share of answers that are right, its **accuracy**, hides what matters when scams are rare.
+A **classifier** answers yes or no. [Cranklet](wiki:ml-foundations#the-marketplace-in-these-lessons)'s scam check scores each listing from 0 to 1, and one at or above a threshold goes to a person. Its **accuracy**, the share right, hides what matters when scams are rare.
 
 - **Ten days of listings**: 200,000, of which 1,000 are scams, 1 in 200.
 - **A check that approves everything**: right on 199,000 listings, 99.5%, and it finds no scam.
@@ -17,6 +17,7 @@ A **classifier** answers yes or no. [Cranklet](wiki:ml-foundations#the-marketpla
 >
 > - The scores are made up for the pictures: scams score high, harmless listings low, with some overlap. A real check's scores come from its model.
 > - The class you look for, here a scam, is called the **positive** one. It is not a judgement that it is good.
+> - With rarer scams, training itself needs care: weights or sampling change the scores, a threshold does not. See [one in a thousand](wiki:training-data-and-labels#one-in-a-thousand).
 
 ## The confusion matrix
 
@@ -60,7 +61,7 @@ Here FN is the scams approved, so TP + FN is all the scams: 808 of 1,000, 80.8%.
 > **More detail.**
 >
 > - **F1** is one number for both: 2 × precision × recall / (precision + recall), here 0.48. It is low when either is low.
-> - Scores of the same check at one threshold. Both are measured on these ten days of listings, not on the ones the check was built from.
+> - Both are scores of one check at one threshold, measured on these ten days of listings, not on the ones the check was built from.
 
 ## Moving the threshold
 

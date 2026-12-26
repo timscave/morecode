@@ -35,12 +35,12 @@ def picture(k, new=False):
         ("versions tried", 0, 50),
         ("accuracy (%)", 30, 80),
         points=points,
-        lines=[line([(0, 50), (50, 50)], name="a coin", dashed=True)],
+        lines=[line([(0, 50), (50, 50)], dashed=True)],
         groups=("tried", "new"),
     )
 
 
-step(f"Fifty versions of the scam check, each built to guess at random. A test of 100 listings scores the first: {best[0] * 100:.0f}%.", picture(1))
+step(f"Fifty versions of the scam check, each guessing at random (dashed: 50%). A test of 100 listings scores the first: {best[0] * 100:.0f}%.", picture(1))
 step(f"After 10 versions the best has {best[9] * 100:.0f}% on the test. Pick it, and report that.", picture(10))
 step(f"After 50, version {chosen} has {best[49] * 100:.0f}%. Nothing but luck separates it from the rest.", picture(50))
 step(f"On 10,000 new listings the same version gets {fresh * 100:.0f}%, as a coin does. The test had been used up.", picture(50, new=True))

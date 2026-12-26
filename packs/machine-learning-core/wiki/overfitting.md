@@ -6,7 +6,7 @@ order = 6
 
 ![Twelve road bikes, fitted by a straight line, a curve of degree 3 and a curve of degree 9; twelve new bikes show which was too stiff and which learned its twelve by heart](visuals/overfit-fits.json)
 
-A model **overfits** when it learns its training examples, noise included, and does worse on new ones. [Cranklet](wiki:ml-foundations#the-marketplace-in-these-lessons)'s price model overfits once its curve has more freedom than twelve bikes can pin down. Too little freedom is **underfitting**.
+A model **overfits** when it learns its training examples, noise included, and does worse on new ones. [Cranklet](wiki:ml-foundations#the-marketplace-in-these-lessons)'s price model overfits once its curve is freer than twelve bikes allow. Too little freedom is **underfitting**.
 
 - **Too stiff**: a straight line is off by €41 on the twelve bikes it was fitted to, and by €67 on twelve new ones.
 - **Too loose**: a curve of degree 9, with 10 weights for 12 bikes, is off by €3 on its own twelve and by €918 on the new ones.
@@ -23,7 +23,7 @@ A model **overfits** when it learns its training examples, noise included, and d
 
 ![Curves of degree 1 to 9: the training error only falls, and the validation error is lowest at degree 3](visuals/overfit-grow.json)
 
-Make the model bigger and its error on the bikes it was fitted to only falls. Its error on bikes it has not seen, the **validation error**, falls and then rises. The size to keep is where the second one is lowest.
+Make the model bigger and its error on the bikes it was fitted to falls at every step. Its error on bikes it has not seen, the **validation error**, falls and then rises. The size to keep is where the second one is lowest.
 
 - **Training error**: €47 for a straight line, €28 at degree 2, €10 at degree 9.
 - **Validation error**: €52, €36, then lowest at degree 3, €35, and up to €125 at degree 9.
@@ -32,8 +32,8 @@ Make the model bigger and its error on the bikes it was fitted to only falls. It
 
 > **More detail.**
 >
-> - A curve of degree 9 has 10 weights, nearly as many as the 12 bikes. A curve with as many weights as bikes passes through every one of them, so its training error is 0.
-> - Below €30 on training bikes is not a sign by itself: a curve bends towards the noise of the very bikes it is fitted to.
+> - A curve of degree 9 has 10 weights, nearly as many as the 12 bikes. With bikes of different ages, a curve with as many weights as bikes passes through every one of them, so its training error is 0.
+> - A training error below €30 is no cause for joy: a curve bends towards the noise of the very bikes it is fitted to.
 > - Choosing the size by the validation error uses up that data a little. A test set that was never used to choose measures the choice ([Data splits and leakage](wiki:data-splits-and-leakage)).
 
 ## Bias and variance
@@ -55,7 +55,7 @@ Here the error is on a new bike of one age, bias is the average fit minus the ru
 > **More detail.**
 >
 > - At 2 years, in euros squared: the line has 2,100 (bias²) + 290 (variance) + 900 (noise²), and the curve has 25 + 13,500 + 900.
-> - You can't draw 200 sets of bikes in practice, so bias and variance are not measured. Their effects show in the training and validation errors, as in the next picture.
+> - In practice there is one set of bikes, not 200, so bias and variance are not measured like this. Their effects show in the training and validation errors, as in the next picture.
 > - Many more bikes make the fits of a method differ less: the variance falls, and the bias does not.
 
 ## What more data can fix
@@ -66,7 +66,7 @@ A **learning curve** gives the training and validation error as the examples to 
 
 - **A straight line**: €47 on training and €52 on validation with 12 bikes, €50 and €51 with 200. The two are close and stay at €50: a line fitted to more bikes is the same line.
 - **A curve of degree 9**: €10 and €125 with 12 bikes, a gap of €115. With 100 bikes €28 and €31, and the gap is closed.
-- **A wide gap** is variance, which more examples can shrink. **Two close, high lines** are bias, which more examples can't.
+- **A wide gap** is variance, which more examples can shrink. **Two close, high lines** are bias, which more examples do not remove.
 
 > **More detail.**
 >
@@ -98,7 +98,7 @@ The classic picture ends where a model has as many weights as examples. Some mod
 - **Up to 19 weights**: the validation error is lowest at 6, €72.
 - **At 20 weights**, as many as there are listings: it peaks at €372, and the training error reaches 0.
 - **Past 20**: the weights of the smallest size that still fit every listing. The validation error falls to €120 at 50 and then rises slowly, €131 at 200.
-- **Not a rule to ignore the first minimum**: here the second descent ends above the first best, €120 against €72.
+- **The first minimum still counts**: here the second descent ends above the first best, €120 against €72.
 
 > **More detail.**
 >

@@ -6,7 +6,7 @@ order = 5
 
 ![Cranklet's 6 million sold bikes cut by day into a training set of days 1 to 800, a validation set of days 801 to 900 and a test set of days 901 to 1,000, each with its job](visuals/splits-sets.json)
 
-A model's score means something only on rows it was not fitted to. [Cranklet](wiki:ml-foundations#the-marketplace-in-these-lessons) keeps its sold bikes in three sets, cut by day, and each has one job.
+A model's score on the rows it was fitted to says little about new ones. [Cranklet](wiki:ml-foundations#the-marketplace-in-these-lessons) keeps its sold bikes in three sets, cut by day, and each has one job.
 
 - **Training set**: days 1 to 800, 4,800,000 sales. The weights are fitted to it.
 - **Validation set**: days 801 to 900, 600,000 sales. It is for choices: which model, which settings.
@@ -42,7 +42,7 @@ With ten bikes there is no room for a validation set of its own. **Cross-validat
 
 - **Five folds of two bikes**: each bike is held out exactly once.
 - **Five scores**, mean absolute error on the two held out: €20, €47, €56, €49 and €50.
-- **Their mean**, €45, is the cross-validation score. It is a score for choosing between models, and it says how much a fold's score varies.
+- **Their mean**, €45, is the cross-validation score. It is a score for choosing between models, and the five scores show how much it varies.
 - **The line fitted to all ten**: €36 on the same ten bikes. That is kinder, as they are the bikes it was fitted to.
 
 > **More detail.**
@@ -78,7 +78,7 @@ Rows of one seller look alike. When a seller is in training and in test, a model
 - **A made-up sample**: 12 sellers with 4 listings each, half of them scammers, a seller's listings close to its usual photos and words.
 - **The model**: copy the label of the nearest training listing.
 - **Random split**: right on 10 of 12 held out, each next to its own seller.
-- **By seller**: 3 sellers held out, right on 5 of 12, no better than a coin.
+- **By seller**: 3 sellers held out, right on 5 of 12, below the 6 of a coin.
 - **Over 300 samples**: 90% against 45%.
 
 > **More detail.**
@@ -90,11 +90,11 @@ Rows of one seller look alike. When a seller is in training and in test, a model
 
 ![The price model's features and when each exists, and its error with and without the days a bike took to sell](visuals/splits-after.json)
 
-A feature has to exist when the model is asked. One that is only known after the answer, or that the answer changes, makes a score you can't have in use.
+A feature has to exist when the model is asked. One that is only known after the answer, or that the answer changes, makes a score you will not get in use.
 
 - **Days to sell**: a bike priced above the line sits longer before it sells, so the days follow the price.
 - **Fitted to 50 bikes, measured on 50 kept aside**: €33 with the age, €10 with the age and the days.
-- **In use** the seller has just listed the bike. The days don't exist yet, and the €10 can't be had.
+- **In use** the seller has just listed the bike. The days don't exist yet, and the €10 is out of reach.
 - **Ask of each feature**: what does it hold at the moment of the prediction, and is it the same value as in the rows?
 
 > **More detail.**
@@ -106,7 +106,7 @@ A feature has to exist when the model is asked. One that is only known after the
 
 ![60 bikes kept aside: with the seller's average price worked out over all rows the error is €38, from the training rows only €58](visuals/splits-fit.json)
 
-What a pipeline learns from data, such as a mean, a spread, an average per seller or the choice of features, is learned from the training rows, then applied to the rest. Learned from all rows, the others are in it.
+What a pipeline learns from data, such as a mean and a spread for scaling, a code for each category, an average per seller or the choice of features, is learned from the training rows, then applied to the rest. Learned from all rows, the rows kept aside are in it.
 
 - **Seller's average price as a feature**: 300 sellers, 3 bikes each, 60 bikes kept aside.
 - **Over all 900 bikes**: the average includes the bike's own price. Off by €38.
@@ -134,3 +134,4 @@ A score far above what you expected is a reason to look before you celebrate. Th
 >
 > - Look at the features the model leans on most: a leak shows up as one feature that is too useful.
 > - Compare the split that looks like use with an easier one: a big gap between the two is a leak, not bad luck.
+> - A good score on held-out past data is still a measure on the past. What users do with the model is measured by [an A/B test](wiki:offline-and-online-evaluation).
