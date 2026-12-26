@@ -701,6 +701,23 @@ away from finding products by their photo (a later case study), and add their ro
 | A weight used twice | cold room 3 read 2 °C and 4 °C, then 4 °C; ŷ = 0.5 × 2 + 0.5 × 4 = 3, squared error 1; gradients −4 and −8, sum −12 |
 | Memory, a batch of 1,000 apples | the grading network: 467 weights and 467 gradients; activations 43,000 in training, 32,000 when predicting; with 20 hidden layers of 16, 331,000 against 32,000 |
 
+**The example of ML in production is Borrowbench**, a made-up platform where people rent tools from
+their neighbours, with no link to Cranklet. It has late labels, labels people disagree on, outcomes
+seen only for what was approved, a rare bad class, live requests with a time limit and a world that
+changes, so the six lessons of the section go on using it. `ml-in-production.md` introduces it, and
+its numbers are assumptions:
+
+| What | How much |
+|---|---|
+| Requests and rentals | 10,400 booking requests a day; the rental check declines 400: 10,000 rentals a day, 70,000 a week |
+| Bad rentals | the tool kept, or broken by misuse, as the claims team rules: 1 in 1,000, 10 a day, 70 a week |
+| Claims | owners claim up to 28 days after a return: 50 a day, 10 upheld; assumed 4 in 10 of a week's bad rentals claimed in the first week, 7 in 10 by the second, 9 by the third, all by the fourth |
+| Its models | the rental check, which approves or declines a request in 50 ms when a renter taps Book; the search ranking, which orders the tools near a renter; a photo model, which says how likely a return photo shows damage |
+| Search | 500,000 different renters search in a week; 1 in 10 books (the booking rate, 10%), about 1.4 times each; new renters are 1 in 5 and book at 6%, returning ones at 11% |
+| A rule | a tool not back 14 days after its end date is a bad rental |
+| For `training-data-and-labels` | Ana and Ben on 200 claims: 30 both upheld, 140 both rejected, 20 and 10 split (85%, chance 65%, κ 0.57); with the rule "scratched is wear" 36, 154, 6 and 4 (95%, κ 0.85). New renters by tool value: the check declines over €400; risk 0.5 + v²/80,000 in 1,000; the line through the approved says 4.9 at €950, the explored 1 in 10 say 12. A renter of risk 1 in 100: 0.09 with a weight of 10 or 1 good kept in 10. 10,000 return photos a day, 500 labelled: 29, 0 and 243 damaged (wear included) at random, surest and least sure |
+| For `offline-and-online-evaluation` | the ranking "popular first": top-5 hit rate 42% against 38% on last month's searches, booking rate 9.6% against 10.0% (−0.4 ± 0.16). The ranking "free tools first": a week, 250,000 renters a group, +0.47 ± 0.17 points (returning +0.79 ± 0.20, new −0.79 ± 0.29). Renters a group for 80% power: 14,700 for +1 point, 57,800 for +0.5, 228,600 for +0.25, 1.4 million for +0.1. A/A tests with 25 looks: 27% wrong against 5% at the end. A test of the rental check, 1.0 to 0.8 bad in 1,000: 353,000 rentals a group, 14 weeks |
+
 `crates/morecode-judge/tests/machine_learning_pack.rs` holds all of this and has the tables above as
 its `PLAN`. It shares its checks with the two other packs of lessons (`tests/lesson_pack_common/`), and
 also fails when another shipped pack has a page of the plan.
@@ -1693,7 +1710,7 @@ some; a drawing has a `caption` and one to three `columns` of `pictures`, each c
 | `graph` | a tree or a graph | `nodes` `{id, text, x, y}`, with `y` the row from the top; `edges` `{from, to}`; `directed`; `labels` and `marks` by node id or `"from-to"`; `calls`, those that wait, the first one first |
 | `scene` | parts of a system joined by wires | [below](#scenes) |
 | `bars` | numbers drawn to scale, which grow when they are reached: the longest in 2.5 seconds | `bars` `{name, icon, value, text, mark}` |
-| `records` | the rows of a table | `cols`; `rows`; `focus`, the index of the column looked at; `marks` and `notes` by row |
+| `records` | the rows of a table, at most 36 characters across with its gaps | `cols`; `rows`; `focus`, the index of the column looked at; `marks` and `notes` by row |
 | `ring` | servers on a hash ring, and keys that walk clockwise to them | `size`, how many places it has, from 0 at the top; `nodes` `{id, name, at}`; `keys` `{at, to}`, which walk when they have a `to`; `arcs` `{from, to, mark}`, stretches of the circle; `marks` by node id; `gone`, the nodes that failed, and `hidden`, those not there yet; `title` and `note`, written in the middle |
 | `curves` | how fast each of some costs grows, drawn once when it is reached | `across` and `up` `{name, most}`, what each axis counts from 0 and where it ends; `lines` `{name, points, mark}`, each `{x, y}` in what the axes count |
 | `plot` | points on a plane, lines through them and the side of a boundary each group has; from step to step they slide | [below](#plots) |

@@ -11,3 +11,8 @@ group = "Foundations"
 name = "Deep learning"
 group = "Deep learning"
 after = ["Foundations"]
+
+[[topics]]
+name = "ML in production"
+group = "ML in production"
+after = ["Foundations"]

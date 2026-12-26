@@ -1,0 +1,57 @@
+title = "Offline tests and A/B tests"
+topic = "ML in production"
+
+[[questions]]
+question = "An A/B test reports that B books +0.47 ± 0.17 points more than A, with a 95% interval. Which statement is right?"
+choices = [
+  { text = "The true gap is between +0.30 and +0.64 with a probability of 95%" },
+  { text = "The rule that made it gives ranges that hold the true gap in 95 tests of 100", right = true },
+  { text = "95% of the renters in B booked more than those in A" },
+  { text = "If the test were run again, it would find a gap inside this range 95 times in 100" },
+]
+why = "The 95% belongs to the rule, over many tests: 95 in 100 of its ranges hold the true gap. A single range either holds it or not. It says nothing about single renters, and a test run again gives a range around another number."
+part = "offline-and-online-evaluation#split-at-random"
+
+[[questions]]
+question = "With 60,000 renters a group, a test finds a rise of 0.5 points in a 10% booking rate 4 times in 5. About how many renters a group does it need to find a rise of 0.25 points as often?"
+choices = [
+  { text = "About 85,000" },
+  { text = "About 120,000" },
+  { text = "60,000, as the booking rate is the same" },
+  { text = "About 240,000", right = true },
+]
+why = '''The renters needed grow with 1 over the rise squared: half the rise, four times the renters. 4 × 60,000 = 240,000; worked out exactly, 228,600 against 57,800.'''
+part = "offline-and-online-evaluation#how-many-renters"
+
+[[questions]]
+question = "A team looks at each of its A/B tests every day, and stops on the first day the 95% interval leaves 0. In tests where B changes nothing at all, how often do they declare a winner or a loser?"
+choices = [
+  { text = "More than 5% of the time, as each look is another chance for noise to cross", right = true },
+  { text = "5% of the time, as every look uses a 95% interval and so the risk stays the same" },
+  { text = "Less than 5%, as a test stopped early has fewer renters in it" },
+  { text = "Never, as the gap of such a test is 0" },
+]
+why = "The 5% holds for one look at a planned end. In 10,000 simulated tests with no real gap, 25 looks with a stop at the first one outside the range declared a gap 27% of the time."
+part = "offline-and-online-evaluation#looking-too-often"
+
+[[questions]]
+question = "Borrowbench tests a ranking that shows free tools first, with renters split at random. Both groups book from the same tools. B's renters book 1 point more than A's. Why may a launch to every renter give less than +1 point?"
+choices = [
+  { text = "A week is too short to measure a ranking" },
+  { text = "The booking rate of B counts renters who would have booked anyway" },
+  { text = "B's renters took free tools A's would have found, so A did worse because of B", right = true },
+  { text = "The coin put more new renters in A" },
+]
+why = "Both groups book from the same tools. Part of B's gain was taken from A, which a launch to all can't repeat. Splitting by city keeps the groups' tools apart."
+part = "offline-and-online-evaluation#when-renters-affect-each-other"
+
+[[questions]]
+question = "A test shows +0.47 ± 0.17 points for all renters. Afterwards you look at 20 slices, and one, renters of ladders, shows −1.2 ± 1.1. What do you conclude?"
+choices = [
+  { text = "B harms renters of ladders, so ship it to every renter except those who rent ladders" },
+  { text = "It may be chance, as 1 slice in 20 can fall outside by itself: test it again", right = true },
+  { text = "The result for all renters is wrong, as one slice disagrees" },
+  { text = "Nothing at all can be learned from slices" },
+]
+why = "Each range has a 5% risk, so of 20 slices looked at afterwards, about one will seem to differ by chance alone. A slice named before the test, like new renters, can be trusted more. Test this one again on its own."
+part = "offline-and-online-evaluation#better-on-average-worse-for-some"
