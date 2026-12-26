@@ -65,7 +65,7 @@ As λ grows, L2 makes the weights smaller and leaves none at 0. L1 sets the weak
 
 ## Choosing the strength
 
-![The training and validation errors of the recipe curve for λ from 0.00001 to 10: training only rises, validation falls to 0.079 at λ = 0.1 and rises again](visuals/regular-strength.json)
+![The training and validation errors of the recipe curve for λ from 0.00001 to 1,000: training only rises, validation falls to 0.079 at λ = 0.1 and rises again](visuals/regular-strength.json)
 
 λ is not learned from the training data, on which a smaller λ always fits better. It is chosen on a **validation set**: examples kept aside, on which each λ tried is measured.
 
