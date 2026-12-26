@@ -1,0 +1,8 @@
+{
+  "steps": [
+    {"say": "A visitor of Potlark gets one score z for each of the three boxes, from three weighted sums.", "picture": {"kind": "bars", "bars": [{"name": "Classic box", "value": 1.2, "text": "z = 1.2"}, {"name": "Veggie box", "value": 2.0, "text": "z = 2.0"}, {"name": "Quick box", "value": 0.4, "text": "z = 0.4"}]}},
+    {"say": "Softmax takes e to the power of each score: e^1.2 = 3.32, e^2.0 = 7.39, e^0.4 = 1.49, all above 0.", "picture": {"kind": "bars", "bars": [{"name": "Classic box", "value": 3.3201169227365472, "text": "3.32"}, {"name": "Veggie box", "value": 7.38905609893065, "text": "7.39"}, {"name": "Quick box", "value": 1.4918246976412703, "text": "1.49"}]}},
+    {"say": "Each is divided by their sum, 3.32 + 7.39 + 1.49 = **12.20**: 0.27, 0.61 and 0.12, which add up to 1.", "picture": {"kind": "bars", "bars": [{"name": "Classic box", "value": 0.27211847744896767, "text": "0.27"}, {"name": "Veggie box", "value": 0.6056108089617321, "text": "0.61", "mark": "now"}, {"name": "Quick box", "value": 0.12227071358930018, "text": "0.12"}]}},
+    {"say": "The answer is the box with the largest chance, **Veggie**: 0.61, and it had the largest score.", "picture": {"kind": "bars", "bars": [{"name": "Classic box", "value": 0.27211847744896767, "text": "27%"}, {"name": "Veggie box", "value": 0.6056108089617321, "text": "61%", "mark": "done"}, {"name": "Quick box", "value": 0.12227071358930018, "text": "12%"}]}}
+  ]
+}

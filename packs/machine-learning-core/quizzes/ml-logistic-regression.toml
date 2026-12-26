@@ -1,0 +1,57 @@
+title = "Logistic regression"
+topic = "Classical models"
+
+[[questions]]
+question = '''Potlark's model is $$ŷ = σ(0.71x − 3.3)$$, with x the weeks since a subscriber's last box. For one subscriber, the score 0.71x − 3.3 is exactly 0. What chance of cancelling does the model give?'''
+choices = [
+  { text = "0" },
+  { text = "0.5", right = true },
+  { text = "0.71, the weight" },
+  { text = "It depends on the bias, −3.3" },
+]
+why = "The sigmoid of 0 is 1 / (1 + 1) = 0.5. The bias is already in the score. A score of 0 is where the chance is 0.5, which is the decision boundary at a threshold of 0.5: 4.7 weeks for this model."
+part = "logistic-regression"
+
+[[questions]]
+question = "A model's score is 1.57 × (weeks since the last box) − 2.54 × (average stars) + 1.3, and it answers \"cancels\" above a chance of 0.5. A subscriber is 5 weeks away and gives 3.0 stars on average. What does it answer?"
+choices = [
+  { text = "Stays, as 3.0 stars weigh more than 5 weeks" },
+  { text = "Neither: its chance is not an answer" },
+  { text = "Cancels, as the score is 1.53, above 0", right = true },
+  { text = "Stays, as the score is below 2.2, the 90% line" },
+]
+why = "1.57 × 5 − 2.54 × 3.0 + 1.3 = 7.85 − 7.62 + 1.3 = 1.53. A score above 0 is a chance above 0.5, so with that threshold the answer is \"cancels\", with a chance of about 0.82."
+part = "logistic-regression#the-decision-boundary"
+
+[[questions]]
+question = "Ten subscribers all cancelled. Model A gave each of them a chance of 0.6. Model B gave 9 of them 0.99 and one of them 0.0001. Which has the lower log loss on these ten?"
+choices = [
+  { text = "B, as it is nearly sure and right on 9 of them" },
+  { text = "A", right = true },
+  { text = "The same, as both are right on most of them" },
+  { text = "Neither, without a threshold" },
+]
+why = "A: −log 0.6 = 0.51 for each, so 0.51. B: nine times −log 0.99 = 0.01, and −log 0.0001 = 9.21 for one, so (0.09 + 9.21) / 10 = 0.93. One sure and wrong chance costs more than nine sure and right ones save."
+part = "logistic-regression#log-loss"
+
+[[questions]]
+question = "In a cancel model, the weight of \"complaints this month\" is 0.69, and e to the power 0.69 is about 2. A subscriber has a chance of 0.20 to cancel. With one complaint more and nothing else changed, what is the chance?"
+choices = [
+  { text = "0.40, twice the chance" },
+  { text = "0.89, the chance plus the weight" },
+  { text = "0.69, the weight" },
+  { text = "About 0.33", right = true },
+]
+why = "The weight multiplies the odds, not the chance. Odds of 0.20 are 0.20 / 0.80 = 0.25; doubled, 0.5; and odds of 0.5 are a chance of 0.5 / 1.5 = 0.33."
+part = "logistic-regression#what-a-weight-means"
+
+[[questions]]
+question = "For one visitor, the scores of Classic, Veggie and Quick are 0.5, 0.5 and 1.5. e to the power 0.5 is 1.65, and to the power 1.5 is 4.48. What chance does softmax give Quick?"
+choices = [
+  { text = "0.60, its score divided by the sum of the scores" },
+  { text = "1, as it has the largest score" },
+  { text = "About 0.58", right = true },
+  { text = "About 0.33, as there are three boxes" },
+]
+why = "Softmax divides e to the power of each score by their sum: 4.48 / (1.65 + 1.65 + 4.48) = 4.48 / 7.78 = 0.58. Dividing the scores themselves gives 0.60, but softmax works on e to their power."
+part = "logistic-regression#more-than-two-classes"
