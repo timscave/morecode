@@ -694,11 +694,28 @@ those), and add their rows below:
 | Cancels | 1 subscriber in 10 cancels within four weeks: 20,000 |
 | A subscriber's row | 50 columns: 10 about the account and its boxes, and the stars given to 40 recipes of the menu |
 | The cancel model | gives every subscriber a chance to cancel each week; those above a threshold get an offer |
-| Ten subscribers, for `logistic-regression` | weeks since the last box 0, 1, 2, 3, 4, 6 (stayed) and 3, 5, 6, 8 (cancelled). Least squares: ŷ = 0.12x − 0.06, 1.40 at 12 weeks. Logistic: ŷ = σ(0.71x − 3.3), 50% at 4.7 weeks, 0.72 at 6, log loss 0.47 on the ten; e^0.71 = 2.03 |
+| Ten subscribers, for `logistic-regression` | weeks since the last box 0, 1, 2, 3, 4, 6 (stayed) and 3, 5, 6, 8 (cancelled). Least squares: ŷ = 0.12x − 0.06, 1.40 at 12 weeks. Logistic: ŷ = σ(0.71x − 3.3), 50% at 4.7 weeks, 0.72 at 6, log loss 0.47 on the ten; e^0.706 = 2.03; the odds table uses σ(0.706x − 3.298) |
 | Two features | 24 subscribers (seed 5), weeks since the last box and average stars: w₁ = 1.57, w₂ = −2.54, b = 1.3, 2 on the wrong side. 30 subscribers by weeks subscribed and stars (seed 4): 11 wrong with a straight line, 2 with (weeks − 6)², as the first boxes' discount ends after week 6 |
 | Three boxes for softmax | scores 1.2, 2.0, 0.4 for Classic, Veggie, Quick: chances 0.27, 0.61, 0.12 |
 | Twelve recipes, for `regularization` | stars by cooking time (seed 66), twelve more for validation; a curve of degree 9: MSE 0.001 with no penalty, λ = 0.1 kept (validation 0.079), flat at 3.86 stars with λ = 10; gradient descent with η = 0.1 is lowest on validation at step 45 (0.078) |
 | The cancel model's five features | weeks away, stars, late boxes, weeks subscribed, recipes in a box (no effect), on 600 subscribers (seed 7, 86 cancelled). At λ = 0.03 ridge keeps 5, elastic net (half of each) 3, lasso 2 |
+
+**The example of ML in production is Borrowbench**, a made-up platform where people rent tools from
+their neighbours, with no link to Cranklet. It has late labels, labels people disagree on, outcomes
+seen only for what was approved, a rare bad class, live requests with a time limit and a world that
+changes, so the six lessons of the section go on using it. `ml-in-production.md` introduces it, and
+its numbers are assumptions:
+
+| What | How much |
+|---|---|
+| Requests and rentals | 10,400 booking requests a day; the rental check declines 400: 10,000 rentals a day, 70,000 a week |
+| Bad rentals | the tool kept, or broken by misuse, as the claims team rules: 1 in 1,000, 10 a day, 70 a week |
+| Claims | owners claim up to 28 days after a return: 50 a day, 10 upheld; assumed 4 in 10 of a week's bad rentals claimed in the first week, 7 in 10 by the second, 9 by the third, all by the fourth |
+| Its models | the rental check, which approves or declines a request in 50 ms when a renter taps Book; the search ranking, which orders the tools near a renter; a photo model, which says how likely a return photo shows damage |
+| Search | 500,000 different renters search in a week; 1 in 10 books (the booking rate, 10%), about 1.4 times each; new renters are 1 in 5 and book at 6%, returning ones at 11% |
+| A rule | a tool not back 14 days after its end date is a bad rental |
+| For `training-data-and-labels` | Ana and Ben on 200 claims: 30 both upheld, 140 both rejected, 20 and 10 split (85%, chance 65%, κ 0.57); with the rule "scratched is wear" 36, 154, 6 and 4 (95%, κ 0.85). New renters by tool value: the check declines over €400; risk 0.5 + v²/80,000 in 1,000; the line through the approved says 4.9 at €950, the explored 1 in 10 say 12. A renter of risk 1 in 100: 0.09 with a weight of 10 or 1 good kept in 10. 10,000 return photos a day, 500 labelled: 29, 0 and 243 damaged (wear included) at random, surest and least sure |
+| For `offline-and-online-evaluation` | the ranking "popular first": top-5 hit rate 42% against 38% on last month's searches, booking rate 9.6% against 10.0% (−0.4 ± 0.16). The ranking "free tools first": a week, 250,000 renters a group, +0.47 ± 0.17 points (returning +0.79 ± 0.20, new −0.79 ± 0.29). Renters a group for 80% power: 14,700 for +1 point, 57,800 for +0.5, 228,600 for +0.25, 1.4 million for +0.1. A/A tests with 25 looks: 27% wrong against 5% at the end. A test of the rental check, 1.0 to 0.8 bad in 1,000: 353,000 rentals a group, 14 weeks |
 
 `crates/morecode-judge/tests/machine_learning_pack.rs` holds all of this and has the tables above as
 its `PLAN`. It shares its checks with the two other packs of lessons (`tests/lesson_pack_common/`), and
@@ -1692,7 +1709,7 @@ some; a drawing has a `caption` and one to three `columns` of `pictures`, each c
 | `graph` | a tree or a graph | `nodes` `{id, text, x, y}`, with `y` the row from the top; `edges` `{from, to}`; `directed`; `labels` and `marks` by node id or `"from-to"`; `calls`, those that wait, the first one first |
 | `scene` | parts of a system joined by wires | [below](#scenes) |
 | `bars` | numbers drawn to scale, which grow when they are reached: the longest in 2.5 seconds | `bars` `{name, icon, value, text, mark}` |
-| `records` | the rows of a table | `cols`; `rows`; `focus`, the index of the column looked at; `marks` and `notes` by row |
+| `records` | the rows of a table, at most 36 characters across with its gaps | `cols`; `rows`; `focus`, the index of the column looked at; `marks` and `notes` by row |
 | `ring` | servers on a hash ring, and keys that walk clockwise to them | `size`, how many places it has, from 0 at the top; `nodes` `{id, name, at}`; `keys` `{at, to}`, which walk when they have a `to`; `arcs` `{from, to, mark}`, stretches of the circle; `marks` by node id; `gone`, the nodes that failed, and `hidden`, those not there yet; `title` and `note`, written in the middle |
 | `curves` | how fast each of some costs grows, drawn once when it is reached | `across` and `up` `{name, most}`, what each axis counts from 0 and where it ends; `lines` `{name, points, mark}`, each `{x, y}` in what the axes count |
 | `plot` | points on a plane, lines through them and the side of a boundary each group has; from step to step they slide | [below](#plots) |

@@ -1,0 +1,7 @@
+{
+  "steps": [
+    {"say": "On last month's searches the booked tool is in the new ranking's top 5 more often: 42% to 38%.", "picture": {"kind": "records", "cols": ["measure", "old", "new"], "rows": [["top 5, offline", "38%", "42%"], ["booked, A/B", "not run", "not run"]], "marks": {"0": "now"}, "focus": 2}},
+    {"say": "In an A/B test, fewer renters who see it book: **9.6%** against 10.0%, −0.4 ± 0.16 points.", "picture": {"kind": "records", "cols": ["measure", "old", "new"], "rows": [["top 5, offline", "38%", "42%"], ["booked, A/B", "10.0%", "9.6%"]], "marks": {"1": "now"}, "focus": 2}},
+    {"say": "It put popular tools first: booked last month, but often already out on the day asked.", "picture": {"kind": "records", "cols": ["measure", "old", "new"], "rows": [["top 5, offline", "38%", "42%"], ["booked, A/B", "10.0%", "9.6%"]], "marks": {"1": "now"}, "focus": 2}}
+  ]
+}

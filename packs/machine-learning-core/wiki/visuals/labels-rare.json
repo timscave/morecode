@@ -1,0 +1,7 @@
+{
+  "caption": "For a renter who goes bad 1 time in 100, a weight or a sample makes the model say 0.09. A threshold leaves 0.01.",
+  "columns": [
+    {"title": "What training sees", "pictures": [{"kind": "records", "cols": ["change", "bad : good"], "rows": [["nothing", "1k : 999k"], ["bad × 10", "10k : 999k"], ["1 good in 10", "1k : 100k"], ["threshold", "1k : 999k"]]}], "note": "100 days, 1 in 1,000 bad"},
+    {"title": "What the model says", "pictures": [{"kind": "records", "cols": ["change", "says", "use it"], "rows": [["nothing", "0.01", "as it is"], ["bad × 10", "0.09", "correct back"], ["1 good in 10", "0.09", "correct back"], ["threshold", "0.01", "as it is"]], "focus": 1}], "note": "threshold: decline from 0.005"}
+  ]
+}
