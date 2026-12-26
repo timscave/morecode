@@ -9,7 +9,7 @@ choices = [
   { text = "0.82, the share chance alone would give" },
   { text = "0.08, their agreement minus chance" },
 ]
-why = '''By chance they would both uphold 0.1 × 0.1 = 0.01 and both reject 0.9 × 0.9 = 0.81: 0.82 together. Kappa is (0.90 − 0.82) / (1 − 0.82) = 0.44. Most claims are easy rejects, so 90% agreement is less than it looks.'''
+why = '''By chance they would both uphold 0.1 × 0.1 = 0.01 and both reject 0.9 × 0.9 = 0.81: 0.82 together. Kappa is (0.90 − 0.82) / (1 − 0.82) = 0.44. Most claims are rejects, so 90% agreement is less than it looks.'''
 part = "training-data-and-labels#two-people-one-claim"
 
 [[questions]]
@@ -46,12 +46,12 @@ why = '''The model now sees 200 bad rentals against about 1,980 good ones in tha
 part = "training-data-and-labels#one-in-a-thousand"
 
 [[questions]]
-question = "People can label 500 of the 10,000 return photos of a day. You want the photo model to improve, and a fair measure of how good it is. Which plan does both?"
+question = "People can label 500 of the 10,000 return photos of a day. You want the photo model to improve as fast as it can, and a fair measure of how good it is. Which plan fits best?"
 choices = [
   { text = "All 500 at random" },
   { text = "Most where the model is least sure, and some at random to measure on", right = true },
   { text = "All 500 where the model is surest, as their labels will be the least wrong" },
   { text = "All 500 where the model is least sure, and measure it on those" },
 ]
-why = "The unsure photos teach the model most, but they are the hard ones, so a measure on them is unfair. A share picked at random gives the fair measure. Random alone is mostly easy photos, and the surest teach nothing new."
+why = "The unsure photos often teach the model most, but they are the hard ones, so a measure on them is unfair. A share picked at random gives the fair measure. All at random is fair too, but slow, as most of those photos are easy, and the surest teach almost nothing."
 part = "training-data-and-labels#which-examples-to-label-next"

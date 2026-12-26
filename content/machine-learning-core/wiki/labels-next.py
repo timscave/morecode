@@ -21,7 +21,7 @@ def picks(seed):
     every = range(PHOTOS)
     chosen = {
         "random": rng.sample(every, BUDGET),
-        "surest": sorted(every, key=lambda i: -scores[i])[:BUDGET],
+        "surest": sorted(every, key=lambda i: -abs(scores[i] - 0.5))[:BUDGET],
         "unsure": sorted(every, key=lambda i: abs(scores[i] - 0.5))[:BUDGET],
     }
     found = {name: sum(damaged[i] for i in ids) for name, ids in chosen.items()}
@@ -31,15 +31,15 @@ def picks(seed):
 
 total, found, low, high = picks(672)
 assert round(total, -2) == 700 and (round(low, 2), round(high, 2)) == (0.25, 0.75)
-assert found == {"random": 29, "surest": 365, "unsure": 243}
+assert found == {"random": 29, "surest": 0, "unsure": 243}
 # Not one seed's luck: the order is the same on other days.
 for seed in range(20):
     other = picks(seed)[1]
-    assert other["random"] < 60 < other["unsure"] < other["surest"]
+    assert other["surest"] <= 2 < other["random"] < 60 < other["unsure"]
 
 
 still(
-    f"People label {BUDGET} of {PHOTOS:,} return photos a day. Those the model is least sure of ({low:.2f} to {high:.2f}) teach it most.",
+    f"People label {BUDGET} of {PHOTOS:,} return photos a day. Those the model is least sure of ({low:.2f} to {high:.2f}) often teach it most.",
     column(
         records(
             ["which 500", "damaged", "teach"],
@@ -47,6 +47,6 @@ still(
             focus="teach",
             now=2,
         ),
-        title="About 700 damaged photos a day",
+        title="About 700 show damage, wear included",
     ),
 )

@@ -29,7 +29,7 @@ step(
     s.draw(now=["claim", "claims"], badges={"claims": "upheld"}, moves=[go("claim", tag="claim")]),
 )
 step(
-    "28 days after the return no more claims can come: the rental is a final **bad** label.",
+    "The upheld claim makes the rental a **bad** label. One with no claim in 28 days becomes a good one.",
     s.draw(now=["label", "data"], badges={"data": "+1 bad rental"}, moves=[go("label", tag="bad")]),
 )
 step(

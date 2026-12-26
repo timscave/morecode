@@ -51,8 +51,8 @@ XS = [(i + 1) * LOOK / 1_000 for i in range(LOOKS)]
 def picture(count, stop=False, end=False):
     lines = [
         line([(0, 0), (260, 0)], dashed=True),
-        line([(x, edge(x * 1_000)) for x in XS]),
-        line([(x, -edge(x * 1_000)) for x in XS]),
+        line([(x, edge(x * 1_000)) for x in XS], mark="now"),
+        line([(x, -edge(x * 1_000)) for x in XS], mark="now"),
     ]
     for g, s in zip(drawn[:count], stopped[:count]):
         last = s if stop and s is not None else LOOKS - 1
@@ -69,7 +69,7 @@ step(
     picture(1),
 )
 step(
-    "20 such tests, looked at every 10,000 renters a group. Outside the lines, the range misses 0.",
+    "20 such tests, looked at every 10,000 renters a group. Outside the two smooth curves, a range misses 0.",
     picture(20),
 )
 step(

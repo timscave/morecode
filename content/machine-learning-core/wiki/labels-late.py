@@ -3,18 +3,18 @@ look clean, and a model trained on them learns that they were."""
 
 from visuals import box, line, plot, point, step
 
-WEEKS = list(range(1, 13))  # the week each tool came back; week 12 ended today
+WEEKS = list(range(1, 13))  # the week each tool came back; today is the end of week 13
 BAD_A_WEEK = 70  # assumed: 70,000 rentals a week, 1 in 1,000 bad
 CLAIMED_BY = [0.4, 0.7, 0.9, 1.0]  # assumed: the share of a week's bad rentals claimed 1, 2, 3 and 4 weeks on
 
 
 def known(week, today):
     """The bad rentals of a week of returns that have been claimed by the end of week `today`."""
-    waited = today - week + 1
+    waited = today - week  # whole weeks since the last return of that week
     return round(BAD_A_WEEK * CLAIMED_BY[min(waited, 4) - 1]) if waited >= 1 else None
 
 
-today = [known(w, 12) for w in WEEKS]
+today = [known(w, 13) for w in WEEKS]
 assert today[-4:] == [70, 63, 49, 28]
 missing = sum(BAD_A_WEEK - k for k in today)
 assert missing == 7 + 21 + 42 and missing == 70  # a whole week of bad rentals, counted as good
@@ -35,7 +35,7 @@ def picture(counts, labels=(), wait=False, mark_last=False):
 
 
 step(
-    "Assumed: 70 rentals in 70,000 go bad each week. Today the bad ones of week 12 are only **28**.",
+    "Each week 70 of 70,000 rentals go bad. At the end of week 13, only **28** of week 12's are known.",
     picture(today, labels=(11,)),
 )
 step(
@@ -47,10 +47,10 @@ step(
     picture(today, labels=(9, 10, 11), mark_last=True),
 )
 step(
-    "4 weeks later the same weeks are full: 70 each. The claims were late, not missing.",
+    "3 weeks later the same weeks are full: 70 each. The claims were late, not missing.",
     picture(in_four, labels=(11,)),
 )
 step(
-    "So train only on weeks whose claims are all in: 1 to 9 today. Weeks 10 to 12 wait.",
+    "So train only on weeks whose claims are all in: 1 to 9 today. Later weeks wait.",
     picture(today, labels=(11,), wait=True),
 )

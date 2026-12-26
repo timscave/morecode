@@ -11,7 +11,7 @@ answer = "People, such as reviewers ruling on claims: careful, but slow, costly,
 id = "ml-labels-agreement"
 part = "training-data-and-labels"
 question = '''Two reviewers label the same claims. Why is their share of agreement not enough, and what does kappa measure?'''
-answer = '''When most examples are easy, two people agree often by chance: at their own rates of saying yes, they would agree on many anyway. Kappa is $$κ = \frac{p_o - p_e}{1 - p_e}$$, with p_o the share they agree on and p_e the share expected by chance: 1 is full agreement, 0 no better than chance. 85% agreement with 65% by chance gives 0.57.'''
+answer = '''When one answer fits most of the examples, two people agree often by chance, each guessing at their own rate of saying yes. Kappa is $$κ = \frac{p_o - p_e}{1 - p_e}$$, with p_o the share they agree on and p_e the share expected by chance: 1 is full agreement, 0 no better than chance. 85% agreement with 65% by chance gives 0.57.'''
 
 [[cards]]
 id = "ml-labels-late"
@@ -65,4 +65,4 @@ answer = "The 5% risk holds for one look at the planned end. Every extra look is
 id = "ml-abtest-interference"
 part = "offline-and-online-evaluation"
 question = "In a marketplace, why can splitting users at random give a wrong A/B result, and what do you do instead?"
-answer = "The groups share the same supply: if B's users take the best items first, A's find fewer, so A does worse because of B and the gap is larger than a launch to all would give. Split by something that keeps them apart, such as whole cities, or switch a whole city between A and B every hour, and accept a wider range from fewer units."
+answer = "The groups share the same supply: if B's users take the best items first, A's find fewer, so A does worse because of B and the gap can be larger than a launch to all would give. Split by something that keeps them apart, such as whole cities, or switch a whole city between A and B every hour, and accept a wider range from fewer units."

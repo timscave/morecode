@@ -62,7 +62,7 @@ def picture(upto, mark=None):
     return plot(
         ("renters a group (k)", 0, 260),
         ("B − A (points)", -1.5, 1.5),
-        points=[point(xs[k], gaps[k][2], label=signed(gaps[k][2]), mark=mark or "now")],
+        points=[point(xs[k], gaps[k][2], label=signed(gaps[k][2]) if k < 24 else None, mark=mark or "now")],
         lines=[
             line([(0, 0), (260, 0)], dashed=True),
             line(upper),
@@ -82,11 +82,11 @@ step(
     picture(1),
 )
 step(
-    "At 60,000 a group, +0.46 ± 0.34: all of the range is above 0. 4 times the renters, half as wide.",
+    "At 60,000 a group, +0.46 ± 0.34: all of the range is above 0. The week is not over, so it goes on.",
     picture(2),
 )
 step(
-    "At 120,000, +0.45 ± 0.24. The test goes on: it was planned for a whole week, weekend included.",
+    "At 120,000, +0.45 ± 0.24: 4 times the renters of step 2, and a range half as wide.",
     picture(3),
 )
 step(

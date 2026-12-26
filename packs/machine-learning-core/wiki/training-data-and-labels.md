@@ -8,7 +8,7 @@ order = 1
 
 A **label** is the answer a model learns to give. For [Borrowbench](wiki:ml-in-production#the-tool-rental-in-these-lessons)'s rental check it is whether a rental went bad. A course hands you the labels. At work you find them, and each source is wrong in its own way.
 
-- **People**: the claims team rules on what owners report. The most careful source, and the slowest.
+- **People**: the claims team rules on what owners report. Often the most careful source, and the slowest.
 - **What users did**: a booking, a click, a return on time. Free and plentiful, and [logged as events](wiki:design-clickstream).
 - **A rule**: "not back 14 days after its end date" labels a rental bad with no person looking.
 - **Another model**: a photo model's answer, used as a label for something else.
@@ -22,7 +22,7 @@ A **label** is the answer a model learns to give. For [Borrowbench](wiki:ml-in-p
 
 ![Ana and Ben label the same 200 claims: they agree on 170, chance alone gives 65%, kappa is 0.57, and after a rule for scratches 0.85](visuals/labels-agree.json)
 
-When people label, they don't always agree, and a model can't be more consistent than its labels. Give the same examples to two people, measure their agreement beyond chance, and read the cases they split on.
+When people label, they don't always agree, and that noise limits what a model can learn and how well you can measure it. Give the same examples to two people, measure their agreement beyond chance, and read the cases they split on.
 
 $$
 κ = \frac{p_o - p_e}{1 - p_e}
@@ -30,7 +30,7 @@ $$
 
 Here p_o is the share of claims the two agree on (0.85), and p_e the share they would agree on by chance, each guessing at their own rate (0.65).
 
-- **Agreement**: 170 of 200 claims, 85%. It sounds high, but most claims are easy rejects.
+- **Agreement**: 170 of 200 claims, 85%. It sounds high, but most claims are rejects, so chance alone agrees often.
 - **Chance**: Ana upholds 50 of 200, Ben 40. Guessing at those rates, they would agree 65% of the time.
 - **Kappa**: 0.57 before the rule. 1 is full agreement, and 0 is no better than chance.
 - **The guide**: a rule for the cases they split on, "scratched is wear", and kappa is 0.85 on 200 new claims.
@@ -43,11 +43,11 @@ Here p_o is the share of claims the two agree on (0.85), and p_e the share they 
 
 ## Labels that come late
 
-![Bad rentals known by week of return: 70 a week until week 9, then 63, 49 and 28 as claims are still to come; 4 weeks later all are 70](visuals/labels-late.json)
+![Bad rentals known by week of return: 70 a week until week 9, then 63, 49 and 28 as claims are still to come; 3 weeks later all are 70](visuals/labels-late.json)
 
 A bad rental is known only when its owner claims, up to 4 weeks after the return. Until then the newest rentals look good, and a model trained on them learns that recent renters are safer than they are.
 
-- **Today**: week 12 shows 28 of its 70 bad rentals. Weeks 10 to 12 miss 70 between them.
+- **Today**, the end of week 13: week 12 shows 28 of its 70 bad rentals. Weeks 10 to 12 miss 70 between them.
 - **No claim yet is not a good rental**: it is a label still to come.
 - **Train on final labels**: only weeks whose claims are all in, 1 to 9 today.
 - **The cost**: the newest rentals the model learns from are about a month old.
@@ -100,12 +100,12 @@ Here q is what a model trained with each bad rental counted 10 times says (0.09)
 
 ## Which examples to label next
 
-![Of 10,000 return photos, 500 picked at random hold 29 damaged ones, the 500 the photo model is surest of 365, and the 500 it is least sure of 243](visuals/labels-next.json)
+![Of 10,000 return photos, 500 picked at random hold 29 damaged ones, the 500 the photo model is surest of none, and the 500 it is least sure of 243](visuals/labels-next.json)
 
-People can label only so many examples. Those where the model is least sure teach it most, and a share picked at random keeps a measure that is fair.
+People can label only so many examples. Those where the model is least sure often teach it most, and a share picked at random keeps a measure that is fair.
 
 - **At random**: 29 damaged photos in 500. A fair sample, and mostly easy.
-- **The surest**: 365 in 500. The model already gets these right.
+- **The surest**: 0 damaged in 500, all with a score near 0. The model already gets these right.
 - **The least sure**: scores from 0.25 to 0.75, 243 damaged. The cases it gets wrong.
 - **Mix the two**: most of the budget where it is unsure, and some at random to measure on.
 
@@ -113,4 +113,4 @@ People can label only so many examples. Those where the model is least sure teac
 >
 > - Choosing what to label from the model's own doubts is **active learning**. Picking the least sure is its simplest form, **uncertainty sampling**.
 > - The photos picked as unsure are not a fair test set, as they are the hard ones. Measure on the random ones.
-> - The picture assumes the photo model's probabilities are right: of photos it gives 0.5, half are damaged.
+> - The picture assumes the photo model's probabilities are right: of photos it gives 0.5, half are damaged. Damage here includes wear, which is not a bad rental.

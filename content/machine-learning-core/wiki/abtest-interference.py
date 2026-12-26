@@ -16,13 +16,13 @@ weeks = (days + 28) / 7  # and 4 more weeks for the last claims
 assert round(weeks) == 14
 
 still(
-    f"Renters share the same tools, so one group changes what the other finds. And the rental check would need {round(weeks)} weeks.",
+    f"Both groups book from the same tools, so one changes what the other finds. The rental check would need {round(weeks)} weeks.",
     column(
         records(["case", "why a split fails"], [["shared tools", "B takes A's tools"], ["rental check", f"{round(weeks)} weeks"], ["new terms", "all at once"]]),
         title="Why splitting renters fails",
     ),
     column(
-        records(["case", "instead"], [["shared tools", "split by city"], ["rental check", "a holdout"], ["new terms", "before & after"]], focus="instead"),
+        records(["case", "instead"], [["shared tools", "split by city"], ["rental check", "a long holdout"], ["new terms", "before & after"]], focus="instead"),
         title="What to do instead",
     ),
 )

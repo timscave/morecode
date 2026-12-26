@@ -35,10 +35,10 @@ why = "The 5% holds for one look at a planned end. In 10,000 simulated tests wit
 part = "offline-and-online-evaluation#looking-too-often"
 
 [[questions]]
-question = "Borrowbench tests a ranking that shows free tools first, with renters split at random. B's renters book 1 point more than A's. Why may a launch to every renter give less than +1 point?"
+question = "Borrowbench tests a ranking that shows free tools first, with renters split at random. Both groups book from the same tools. B's renters book 1 point more than A's. Why may a launch to every renter give less than +1 point?"
 choices = [
   { text = "A week is too short to measure a ranking" },
-  { text = "Rankings lose their effect once renters get used to them" },
+  { text = "The booking rate of B counts renters who would have booked anyway" },
   { text = "B's renters took free tools A's would have found, so A did worse because of B", right = true },
   { text = "The coin put more new renters in A" },
 ]

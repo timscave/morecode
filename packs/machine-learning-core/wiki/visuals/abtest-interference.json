@@ -1,7 +1,7 @@
 {
-  "caption": "Renters share the same tools, so one group changes what the other finds. And the rental check would need 14 weeks.",
+  "caption": "Both groups book from the same tools, so one changes what the other finds. The rental check would need 14 weeks.",
   "columns": [
     {"title": "Why splitting renters fails", "pictures": [{"kind": "records", "cols": ["case", "why a split fails"], "rows": [["shared tools", "B takes A's tools"], ["rental check", "14 weeks"], ["new terms", "all at once"]]}]},
-    {"title": "What to do instead", "pictures": [{"kind": "records", "cols": ["case", "instead"], "rows": [["shared tools", "split by city"], ["rental check", "a holdout"], ["new terms", "before & after"]], "focus": 1}]}
+    {"title": "What to do instead", "pictures": [{"kind": "records", "cols": ["case", "instead"], "rows": [["shared tools", "split by city"], ["rental check", "a long holdout"], ["new terms", "before & after"]], "focus": 1}]}
   ]
 }
