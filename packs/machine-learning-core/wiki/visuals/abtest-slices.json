@@ -1,0 +1,7 @@
+{
+  "caption": "B books more on average, +0.47 points, but fewer of the new renters, −0.79: a fifth of renters, worse off.",
+  "columns": [
+    {"title": "Booking rates", "pictures": [{"kind": "records", "cols": ["slice", "A", "B"], "rows": [["all renters", "10.0%", "10.5%"], ["returning", "11.0%", "11.8%"], ["new", "6.1%", "5.3%"]]}], "note": "250,000 renters a group"},
+    {"title": "The gap, 95% range", "pictures": [{"kind": "records", "cols": ["slice", "B − A"], "rows": [["all renters", "+0.47 ± 0.17"], ["returning", "+0.79 ± 0.20"], ["new", "−0.79 ± 0.29"]], "marks": {"2": "now"}, "focus": 1}], "note": "in points"}
+  ]
+}
