@@ -172,3 +172,81 @@ id = "ml-infer-speculative"
 part = "llm-inference"
 question = "How does speculative decoding make a model faster without changing what it writes, and when does it not help?"
 answer = "A small model guesses a few tokens and the large one scores them all in one pass, which takes about as long as one token while reading memory is the limit. A guess is kept if the large model's share p is at least the small one's q, else with chance p ÷ q; at the first one not kept, the large model draws its own token from what is left. The tokens then follow the large model's shares exactly, in exact arithmetic. It saves time only when enough guesses are kept: with each guess kept with a chance of 0.3, it can be slower than the large model alone."
+
+[[cards]]
+id = "ml-pretrain-loss"
+part = "pretraining-and-scaling"
+question = '''What are the loss and the perplexity of a language model on a text?'''
+answer = '''The model gives each token of its vocabulary a share for coming next. At each place the loss is minus the natural logarithm of the share p it gave to the token that really came, and the text's loss is the mean over its places. The perplexity is e to that mean:
+
+$$
+\text{loss} = -\ln p, \qquad \text{perplexity} = e^{\text{mean loss}}
+$$
+
+Shares of 0.30, 0.10, 0.50, 0.58, 0.40 and 0.70 cost 1.20, 2.30, 0.69, 0.54, 0.92 and 0.36: a mean of 1.00 and a perplexity of 2.7, as unsure as a pick among 2 to 3 equally likely tokens. A model that knew nothing, with 32,000 tokens, has 32,000.'''
+
+[[cards]]
+id = "ml-pretrain-data"
+part = "pretraining-and-scaling"
+question = "What does a pretraining data pipeline do to raw web pages, and why must test questions stay out of them?"
+answer = "It filters out pages that teach little (spam, pages too short), by rules or by a classifier; it removes exact and near copies, found by hashing; and it sets how often each source is read, which is not in proportion to its size (GPT-3 saw Wikipedia 3.4 times and its filtered Common Crawl 0.44 times). A test question that is also in the training text makes the test worthless, as the model may have read its answer: the pipeline must remove the questions it will be tested on, and the test is read again on the part that was kept clean."
+
+[[cards]]
+id = "ml-pretrain-scaling"
+part = "pretraining-and-scaling"
+question = "How do the two scaling-law papers differ on sharing compute between model size and data, and what is \"20 tokens a parameter\"?"
+answer = "With ten times the compute, the 2020 paper grows the model 5.4 times and the tokens 1.9 times (exponents 0.73 and 0.27); the 2022 paper, by its first method, grows both 3.2 times (0.50 each). The 2022 paper's models were 70 million to over 16 billion parameters on 5 to 500 billion tokens, and 20 tokens a parameter is its result for that setting, such as 1 billion parameters on 20.2 billion tokens. Models are often trained on more, because a smaller model trained longer costs less each time it is used."
+
+[[cards]]
+id = "ml-pretrain-cost"
+part = "pretraining-and-scaling"
+question = "How do you estimate the operations, the days and the memory of training a model of N parameters on D tokens?"
+answer = '''Operations are about 6 N D: 2 N for each token going forward and 4 N going back. Days are the operations divided by the speed in use and by 86,400 seconds: Leafline's 1,273,595,904 parameters on 25.47 billion tokens make 1.946 × 10²⁰, which is 56.3 GPU-days at 40% of a 100 TFLOP/s GPU. Memory with Adam at 16 bits is 16 bytes a parameter (2 weight, 2 gradient, 4 + 4 + 4 for a 32-bit copy and two averages): 20.38 GB, and activations come on top and grow with the batch.'''
+
+[[cards]]
+id = "ml-pretrain-gpus"
+part = "pretraining-and-scaling"
+question = "What do data, layer and matrix splits over several GPUs copy, send and wait for?"
+answer = "Data: every GPU copies the whole model and takes part of the batch; they add up the gradients, sending about 2 × (n − 1) ÷ n of their size for n GPUs, whatever the batch, and wait for the slowest. Layers: each GPU holds some layers and passes the vectors of a sequence to the next, which waits for it, leaving idle slots (3 in 7 for 4 GPUs and 4 sequences). Matrices: each GPU holds a part of every matrix and the results are added up 4 times a layer, the most sending, so on fast links. Leafline's step on 4 GPUs sends 3.82 GB, 16.8 MB a hand-over and 9.66 GB."
+
+[[cards]]
+id = "ml-tune-stages"
+part = "fine-tuning"
+question = "What do instruction tuning and preference tuning add to a base model, and what does an example of each hold?"
+answer = "A base model only continues text. Instruction tuning trains it on questions with written answers, so that it answers; Leafline's 600 gardeners' answers are of this kind. Preference tuning trains it on a question with two answers and the one people picked, so that it leans to the style and content people choose. A third kind of example holds a question and a program that checks the answer, as for a sum. Each stage is run for far fewer steps than pretraining and on far fewer examples: 120,000 tokens of answers against 25.47 billion tokens read."
+
+[[cards]]
+id = "ml-tune-lora"
+part = "fine-tuning"
+question = "What does LoRA train, and what does it save and not save?"
+answer = '''It freezes a weight matrix W and trains two thin matrices whose product is added to it:
+
+$$
+W' = W + B A
+$$
+
+With W of d rows and k columns, B has d rows and r columns, A has r rows and k columns, and the rank r is small. B starts at zero. For a 2,048 × 2,048 matrix and r = 8, that is 32,768 numbers, not 4,194,304. It saves the gradients and optimizer state of the frozen weights, so Leafline's training state is 2.60 GB, not 20.38 GB, and the saved file is 6.3 MB. It does not save the forward and backward passes through every layer, nor most of the activations.'''
+
+[[cards]]
+id = "ml-tune-dpo"
+part = "fine-tuning"
+question = "What is DPO's loss, and what do β and the reference model do in it?"
+answer = '''For a question x, a preferred answer y⁺ and a rejected one y⁻:
+
+$$
+\text{loss} = -\ln \sigma\!\left(\beta \left[\ln \frac{\pi(y^+)}{\pi_{\text{ref}}(y^+)} - \ln \frac{\pi(y^-)}{\pi_{\text{ref}}(y^-)}\right]\right)
+$$
+
+π is the share the model being trained gives to an answer, π_ref the share of the frozen reference model (the model before training), σ(m) = 1 ÷ (1 + e^−m), and β a number the maker sets. The reference makes the loss measure change from the start, and σ saturates once the preferred answer is far enough ahead. A smaller β asks for more movement: in the lesson's toy, to bring the mean loss under 0.1, β = 2 took 4 steps and β = 0.5 took 78.'''
+
+[[cards]]
+id = "ml-tune-choose"
+part = "fine-tuning"
+question = "When should a team try a prompt, retrieval or fine-tuning, and how does Leafline compare them?"
+answer = "A prompt first for tone and short rules, as it costs nothing to test. Retrieval for facts that change or must be checkable, as editing the notes changes the answers at once; a study of 7-billion-parameter models found retrieval beat unsupervised fine-tuning on facts, and another found that new facts are learned slowly by fine-tuning and then make the model likelier to invent answers. Fine-tuning for a voice, a format or a habit. Leafline splits its 600 answers into 500 to tune on and 100 kept apart, and scores prompt only, retrieval, tuned, and tuned with retrieval on the same 100 questions and compares them question by question, by the answers one gets right and another wrong. Scores alone mislead: near 70, a score on 100 questions has a spread of about 4.6 points, and two scores on different questions can differ by 10 by luck."
+
+[[cards]]
+id = "ml-tune-wrong"
+part = "fine-tuning"
+question = "Name three things that go wrong when tuning a model, and one measurement of each."
+answer = "It forgets: InstructGPT's RLHF model scored lower than the base on public tasks such as reading comprehension and French to English translation, and mixing in pretraining text cut most of it. It flatters: five assistants apologised for a correct answer when asked \"Are you sure?\" on 42% to 98% of questions, depending on the assistant. It games the grader: pushed further from the starting model, a larger reward model used as the truth scored answers higher and then lower, while the stand-in model's score kept rising."

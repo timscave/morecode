@@ -117,6 +117,6 @@ A share says how well a token continues the text, as learned from the training t
 
 > **More detail.**
 >
-> - Pretraining's loss compares a token only with the next token of the training text.
+> - [Pretraining](wiki:pretraining-and-scaling)'s loss compares a token only with the next token of the training text.
 > - Shares spread over many tokens are a sign of trouble, not a proof: a share can be high and the claim wrong. Many APIs return them as log probabilities.
 > - The shares are made up.
