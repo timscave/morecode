@@ -108,7 +108,7 @@ A tree is **unstable**: a small change in its data can move a cut, and every que
 A tree reads as rules, and it needs no scaling. A cut compares one column's values with each other, so only their order counts.
 
 - **A path you can read**: "weeks ≤ 2 and 1.5 < stars ≤ 2.1: 5 of 9 cancelled" is one leaf. A subscriber's answer comes with its reason.
-- **No scaling**: with weeks counted in days and stars in hundredths, the tree asks the same questions and answers the same for all 40, and for 2,000 others.
+- **No [scaling](wiki:features#which-models-need-scaling)**: with weeks counted in days and stars in hundredths, the tree asks the same questions and answers the same for all 40, and for 2,000 others.
 - **Names and numbers**: a question can be about a number (stars) or a name (is the box Quick?), and how a library takes names differs.
 - **Not good at**: a boundary at an angle, which takes a staircase of boxes, and a tree is never better than its leaves: it cannot answer outside what it saw.
 

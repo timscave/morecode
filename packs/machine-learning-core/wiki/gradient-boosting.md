@@ -63,7 +63,7 @@ The learning rate η sets how much of each tree is added. A smaller η takes mor
 Libraries speed boosting up and add penalties. They group each column's values into **bins** (a histogram), so a cut is tried between bins, and they handle **missing values** and put a **cost on leaves**.
 
 - **Bins**: up to 255 or 256 for each column, so trying cuts costs the number of bins, not the number of rows.
-- **Missing values**: XGBoost and scikit-learn's histogram version learn, at each split, which side rows with no value go to. LightGBM treats NaN as missing by default.
+- **[Missing values](wiki:features#a-missing-value)**: XGBoost and scikit-learn's histogram version learn, at each split, which side rows with no value go to. LightGBM treats NaN as missing by default.
 - **A cost for each leaf**: XGBoost adds γ for every leaf and λ on the leaf values. LightGBM asks a minimum gain for a split and has λ₁ and λ₂. scikit-learn's has an L2 term.
 
 > **More detail.**
@@ -79,7 +79,7 @@ On a table of rows and columns, boosted trees are often the first thing to try, 
 
 - **Medium-sized tables**: in one study of 45 tables, with about 10,000 rows, tree models stayed ahead of networks, tuning counted. Its title is "Why do tree-based models still outperform deep learning on tabular data?"
 - **Why trees fit**: no scaling, mixed columns, and little harm from useless columns.
-- **A network instead**: for images, sound and text, which are not columns.
+- **A network instead**: for images, sound and text, which are not columns: see [Deep learning](wiki:deep-learning).
 - **Neither wins everywhere**: for a very large table or a few rows, try both and compare on validation data.
 
 > **More detail.**
