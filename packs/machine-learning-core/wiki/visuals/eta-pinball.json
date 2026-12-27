@@ -1,0 +1,6 @@
+{
+  "caption": "A late minute costs 3, an early one 1. The mean, 24, gives 8.8; 27, the eighth, 7.8, the lowest.",
+  "columns": [
+    {"title": "Ten deliveries: 17 to 36 min", "pictures": [{"kind": "plot", "across": {"name": "time shown (min)", "from": 17, "to": 36}, "up": {"name": "average loss", "from": 0, "to": 25}, "points": [{"x": 24, "y": 8.8, "label": "mean"}, {"x": 27, "y": 7.8, "label": "27", "mark": "now"}], "lines": [{"points": [{"x": 17, "y": 21}, {"x": 18, "y": 18.4}, {"x": 19, "y": 15.8}, {"x": 20, "y": 13.6}, {"x": 21, "y": 11.8}, {"x": 22, "y": 10.4}, {"x": 23, "y": 9.4}, {"x": 24, "y": 8.8}, {"x": 25, "y": 8.2}, {"x": 26, "y": 8}, {"x": 27, "y": 7.8}, {"x": 28, "y": 8}, {"x": 29, "y": 8.2}, {"x": 30, "y": 8.4}, {"x": 31, "y": 9}, {"x": 32, "y": 9.6}, {"x": 33, "y": 10.2}, {"x": 34, "y": 10.8}, {"x": 35, "y": 11.4}, {"x": 36, "y": 12}], "name": "loss"}]}]}
+  ]
+}

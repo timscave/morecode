@@ -1,0 +1,6 @@
+{
+  "caption": "Day 7, which nothing was trained on: each one down the list costs less, three answers least.",
+  "columns": [
+    {"title": "Cost of day 7", "pictures": [{"kind": "bars", "bars": [{"name": "accept all", "value": 20000, "text": "€20,000", "icon": "file"}, {"name": "a rule", "value": 16780, "text": "€16,780", "icon": "shield"}, {"name": "model, 2 answers", "value": 9640, "text": "€9,640", "icon": "server"}, {"name": "model, 3 answers", "value": 7036, "text": "€7,036", "icon": "server", "mark": "now"}]}]}
+  ]
+}
