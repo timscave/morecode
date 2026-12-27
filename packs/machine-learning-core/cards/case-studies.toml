@@ -65,31 +65,31 @@ answer = "The minutes from paying, when the promise is made, to the door, from t
 id = "ml-support-handover"
 part = "design-support-assistant"
 question = "A shop's chat assistant answers from its help pages. When should it hand the chat to a person, and why is that a right outcome?"
-answer = "When the customer asks for one, when no source backs an answer, when the topic is on the shop's list (an injury, a lawyer, deleting an account), or after two failed turns in a row. A wrong answer that is believed costs more than a person's time, so a hand-over on a question the pages don't answer is what the test chats count as right. The person gets the turns, the order, the reason and a summary."
+answer = "When the customer asks for one, when no source backs an answer, when the topic is on the shop's list (an injury, a lawyer), after two failed turns in a row, or when the chance p that the answer is right is under 0.6. A wrong answer costs €10 and a hand-over €4, so answering pays only when 10(1 − p) < 4. A hand-over on a question the pages don't answer is what the test chats count as right. The person gets the turns, the order, the reason and a summary."
 
 [[cards]]
 id = "ml-support-refund"
 part = "design-support-assistant"
 question = "The model can ask for a refund. What decides it, and what stops a retry from paying twice?"
-answer = "The program decides, by rules in code that no wording changes: the signed-in customer's own order, delivered, within 30 days, not refunded yet, at most €50, and €100 a customer a month. Above a cap a team lead says yes. A key made for each refund before the first try is sent again on a retry, so the payment service answers with the first result and pays once."
+answer = "The program decides, by rules in code that no wording changes: the signed-in customer's own order, delivered less than 30 days ago, not refunded yet, at most €60, and €100 a customer a month. Above a cap a team lead says yes; a refund the rules refuse goes to a person. A key made for each refund before the first try is sent again on a retry, so the payment service answers with the first result and pays once."
 
 [[cards]]
 id = "ml-support-caps"
 part = "design-support-assistant"
-question = "Why do caps on refunds matter more than checking each one, at 300 refunds a day averaging €28?"
-answer = "A month is 9,000 refunds, €252,000. If 2 in 100 are not due, that is 180 refunds and €5,040; a ring of 100 accounts held at the caps takes at most €10,000. A person checking every refund at €4 would cost €36,000 a month, more than the mistakes it would stop. The caps bound the worst case, and a team lead looks above them."
+question = "300 refunds a day average €28, and 2 in 100 are not due. Should a person check each one, and what do the caps do?"
+answer = "A month is 9,000 refunds, €252,000, of which 180 are not due, €5,040. Checking each pays only if a check costs under €5,040 ÷ 9,000 = €0.56: about a minute at €30 an hour. At €4, a whole chat's 8 minutes, it would cost €36,000 a month. The caps bound a mistake or a fraud without stopping it: a ring of 100 accounts takes at most €10,000. A team lead looks above them."
 
 [[cards]]
 id = "ml-support-signals"
 part = "design-support-assistant"
 question = "Nobody labels a real support chat. Which signals measure the answers, and what does each miss?"
-answer = "People read a random 200 a week: honest, but an interval about 10 points wide. A model grader reads every chat, once checked against people on those 200. Solved, no second contact in 7 days, counts a customer who gave up as solved. Thumbs come from 4 chats in 100 and say what went wrong, not how often. A new prompt gets an A/B test with guardrails such as refunds a chat."
+answer = "People read a random 200 a week: honest, but two weeks compared need a gap of about 7 points to rule out chance. A model grader reads every chat, once checked against people on those 200. Solved, no second contact in 7 days, counts a customer who gave up as solved. Thumbs come from 4 chats in 100 and say what went wrong, not how often. A new prompt gets an A/B test with guardrails such as refunds a chat."
 
 [[cards]]
 id = "ml-support-tokens"
 part = "design-support-assistant"
 question = "Each turn of a chat reads the whole chat again. What does that do to the cost, and what cuts it without changing the answers?"
-answer = "Four turns read 3,650, 5,150, 6,650 and 8,150 tokens: the last costs almost twice the first, 8.58 cents in all with assumed prices. A cached start, the instructions and tools read at a tenth of the price, gives the same answers and saves about a quarter. Dropping earlier turns' chunks saves as much again but loses what they held. Still, a person costs €4 a chat: tokens are not the big cost."
+answer = "Four turns read 3,650, 5,150, 6,650 and 8,150 tokens: the last costs almost twice the first, 8.58 cents in all with assumed prices. A cached start, the instructions and tools read at a tenth of the price, gives the same answers and saves about a quarter. Dropping earlier turns' chunks saves as much again but loses what they held. Still, with the test's mix of chats tokens are 4.5% of a day's cost: people and wrong answers are the rest."
 
 [[cards]]
 id = "ml-extract-empty"
@@ -107,16 +107,16 @@ answer = "The lines add up to the net and net + tax = total; the date is real; t
 id = "ml-extract-calibrate"
 part = "design-document-extraction"
 question = "The reader's own score says 99.4 fields in 100 are under 0.5% wrong, and they are wrong 1.05% of the time. What do you do?"
-answer = "Calibrate it: on month 1's checked fields, replace each band of scores by its real share wrong, then check that on month 2, which the calibration didn't see. In the page's made-up month the calibrated score fills 69 fields in 100, wrong 0.10% of the time, and sends the rest to people. Calibrate again each month."
+answer = "Calibrate it: on month 1's checked fields, replace each band of scores by its real share wrong, then check that on month 2, which the calibration didn't see. In the page's made-up month the calibrated score fills 69 fields in 100, wrong 0.10% of the time, and sends the rest to people. Calibrate again each month, with a random set of invoices checked whole, as people's corrections never show the errors that passed."
 
 [[cards]]
 id = "ml-extract-invoice"
 part = "design-document-extraction"
 question = "Each of an invoice's 12 fields is right 99 times in 100. How often is the whole invoice right, and why does the firm care?"
-answer = "If fields are wrong independently, 0.99¹² = 0.886: 88.6 invoices in 100; at 0.999, 98.8. One wrong field is an invoice to fix, so the firm feels invoices. Errors that cluster in bad scans leave more invoices fully right at the same field rate."
+answer = "If fields are wrong independently, 0.99¹² = 0.886: 88.6 invoices in 100; at 0.999, 98.8. One wrong field is an invoice to fix, so the firm feels invoices. Counting the lines too, 3 lines of 3 values make 21 values and 81 in 100. Errors that cluster in bad scans leave more invoices fully right at the same field rate."
 
 [[cards]]
 id = "ml-extract-suppliers"
 part = "design-document-extraction"
-question = "A small reader scores 99.3 fields in 100 on a random split of invoices. Why is that number too high?"
-answer = "One supplier's invoices look alike, and a random split puts them on both sides, so the test holds layouts the model learned. Split by supplier, with 300 kept aside: it drops to 96.8, while the large model, trained on none of them, stays at 98.9. A new supplier's first invoices go to the large model and are checked whole."
+question = "A small reader scores 99.3 fields in 100 on a random split of invoices. Why is that too high for a new supplier's invoices?"
+answer = "One supplier's invoices look alike, and a random split puts them on both sides, so the test holds layouts the model learned. Split by supplier, with 300 kept aside: it drops to 96.8, while the large model, trained on none of them, stays at 98.9. A new supplier's first invoices are checked whole."

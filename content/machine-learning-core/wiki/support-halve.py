@@ -37,6 +37,14 @@ assert [round(v, 2) for v in (base, cached, short, no_model, small)] == [686.40,
 alone = [round(100 * (base - DAY * per_chat(WHOLE, True)) / base, 1), round(100 * (base - DAY * per_chat(SHORT, False)) / base, 1), 25.0]
 assert alone == [25.2, 25.2, 25.0] and round(100 * (1 - no_model / base)) == 62
 
+# Caching each turn's end too (a fold of the page): turn t reads the prompt of turn t − 1 from the cache and writes
+# what is new to it, if the next message comes within the cache's life; it loses nothing, against a shorter history.
+prompt = [START + ORDERS + CHUNKS + MESSAGE + (t - 1) * WHOLE for t in range(1, TURNS + 1)]
+new = [prompt[0] - START] + [prompt[t] - prompt[t - 1] for t in range(1, TURNS)]
+before = [START] + prompt[:-1]
+every_turn = DAY * (sum(b * CACHED + n * CACHE_WRITE for b, n in zip(before, new)) + TURNS * ANSWER * WRITTEN) / 1e6
+assert prompt == [3_650, 5_150, 6_650, 8_150] and round(every_turn, 2) == 346.38 and round(every_turn + writes, 2) == 348.54
+
 # The small model's risk, from 120 simple test chats answered by both: 6 the large one got right and the small one
 # wrong, 2 the other way. Exact two-sided McNemar p = 2 × (1 + 8 + 28) / 256 = 0.29. If it is really 4 worse in 120,
 # 1,200 chats a day at €10 a wrong answer cost €400 a day, against €46 it saves.
@@ -50,7 +58,7 @@ still(
             ("cached start", round(cached), f"€{cached:.0f}", "cache"),
             ("shorter history", round(short), f"€{short:.0f}", "file"),
             ("no model: tracking", round(no_model), f"€{no_model:.0f}", "phone", "now"),
-            ("small model too", round(small), f"€{small:.0f}", "server", "bad"),
+            ("small model too", round(small), f"€{small:.0f}", "server", None),
         ),
         title="The model's bill a day",
     ),

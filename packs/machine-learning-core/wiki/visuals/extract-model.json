@@ -1,6 +1,6 @@
 {
-  "caption": "New suppliers, assumed: templates read none, the large model 98.9 fields in 100, the small 96.8.",
+  "caption": "New suppliers, assumed: templates read none, the large model 98.9 fields in 100, small 96.8.",
   "columns": [
-    {"title": "2,000 checked invoices", "pictures": [{"kind": "records", "cols": ["new suppliers", "fields", "per 1,000"], "rows": [["templates", "none", "€0"], ["large model", "98.9%", "€16.50"], ["small model", "96.8%", "€1.50"]], "marks": {"1": "now"}, "focus": 1}], "note": "Cost a 1,000 invoices at assumed prices; the small one runs on Tallyford's own machines."}
+    {"title": "2,000 checked invoices", "pictures": [{"kind": "records", "cols": ["new suppliers", "fields", "per 1,000"], "rows": [["templates", "none", "€0"], ["large model", "98.9%", "€8.25"], ["small model", "96.8%", "€1.50"]], "marks": {"1": "now"}, "focus": 1}], "note": "Cost per 1,000 invoices at assumed batch prices; the small one runs on Tallyford's machines."}
   ]
 }

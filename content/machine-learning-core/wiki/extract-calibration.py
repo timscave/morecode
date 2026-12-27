@@ -4,7 +4,7 @@ fields are wrong on month 2. The fields and the model are made up."""
 import math
 import random
 
-from visuals import line, plot, point, step
+from visuals import column, line, plot, point, still
 
 # Tallyford's made-up fields. Each has a true chance of being wrong between 1 in 100,000 and 1 in 10; the model's own
 # score of being wrong is far smaller (too sure), with some noise. Months 1 and 2: 2,000 checked invoices each, 12
@@ -70,5 +70,21 @@ def picture(said, true):
 
 
 assert len(SAID) == 9  # the bins with a wrong field in either month; those below had none
-step("Its own score puts 99.4% of fields under 0.5% wrong; on month 2, those are wrong 1.05%.", picture(SAID, TRUE))
-step("Each bin's score replaced by its share wrong on month 1: on month 2, 69% filled, wrong 0.10%.", picture(AFTER, TRUE))
+# A zoom on 0 to 1% beside it: the bands month 1 puts under 0.5 are filled; one of them is wrong 0.58% on month 2,
+# and all that is filled together 0.10%.
+NEAR = [(x, y) for x, y in zip(AFTER, TRUE) if x <= 1 and y <= 1]
+assert len(NEAR) == 5 and all(x < 100 * FILL for x, _ in NEAR)
+still(
+    "A dot is a band of scores. Own score: 99.4% filled, 1.05% wrong; calibrated: 69%, 0.10% wrong.",
+    column(picture(SAID, TRUE), title="Its own score, month 2 (0 to 10%)"),
+    column(
+        plot(
+            ("chance wrong (%)", 0, 1),
+            ("share wrong (%)", 0, 1),
+            points=[point(x, y) for x, y in NEAR],
+            lines=[line([(0, 0), (1, 1)], dashed=True), line([(0.5, 0), (0.5, 1)], name="fill below")],
+            equal=True,
+        ),
+        title="Calibrated on month 1: zoom, 0 to 1%",
+    ),
+)

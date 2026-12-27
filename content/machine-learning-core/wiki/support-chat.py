@@ -4,7 +4,7 @@ the model asks for and the shop's program decides, and an answer with its source
 from visuals import at, go, scene, step
 
 ORDER, PRICE, DAYS = "K-40917", 39, 3  # a kettle, delivered 3 days ago
-ONE_CAP, DAYS_CAP = 50, 30  # the program's rules: a refund at most €50, within 30 days of delivery
+ONE_CAP, DAYS_CAP = 60, 30  # the program's rules: a refund at most €60, within 30 days of delivery
 assert PRICE <= ONE_CAP and DAYS <= DAYS_CAP
 
 s = scene(wide=(690, 300), narrow=(340, 450))

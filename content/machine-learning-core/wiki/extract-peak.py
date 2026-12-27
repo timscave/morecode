@@ -9,7 +9,7 @@ peak = MONTH * SHARE // 100 // LAST
 assert (usual, peak) == (40_000, 80_000)
 
 still(
-    "Assumed: 40,000 invoices a working day, 80,000 in a month's last five; so does people's queue.",
+    "Assumed: 40,000 invoices a working day, 80,000 in a month's last five, for people too.",
     column(
         bars(("a usual day", usual, f"{usual:,}", "file"), ("month end", peak, f"{peak:,}", "file", "now")),
         title="Invoices a working day",

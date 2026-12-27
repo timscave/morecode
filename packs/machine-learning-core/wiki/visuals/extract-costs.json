@@ -1,7 +1,7 @@
 {
-  "caption": "Assumed €20 a wrong field, €0.10 a look: filling costs less than a person from p = 0.995 up.",
+  "caption": "Assumed €20 a wrong field: filling (solid) costs less than a €0.10 look (dashed) from 0.995.",
   "columns": [
-    {"title": "Chance 0.90 to 1 (€0 to 2)", "pictures": [{"kind": "plot", "across": {"name": "chance right p", "from": 0.9, "to": 1}, "up": {"name": "cost (€)", "from": 0, "to": 2}, "lines": [{"points": [{"x": 1, "y": 0}, {"x": 0.9, "y": 2}], "name": "fill"}, {"points": [{"x": 1, "y": 0.1}, {"x": 0.9, "y": 0.1}], "name": "a person"}]}]},
-    {"title": "Zoom: 0.98 to 1 (€0 to 0.50)", "pictures": [{"kind": "plot", "across": {"name": "chance right p", "from": 0.98, "to": 1}, "up": {"name": "cost (€)", "from": 0, "to": 0.5}, "points": [{"x": 0.995, "y": 0.1, "label": "0.995", "mark": "now"}], "lines": [{"points": [{"x": 1, "y": 0}, {"x": 0.98, "y": 0.4}], "name": "fill"}, {"points": [{"x": 1, "y": 0.1}, {"x": 0.98, "y": 0.1}], "name": "a person"}]}]}
+    {"title": "Chance 0.90 to 1 (€0 to 2)", "pictures": [{"kind": "plot", "across": {"name": "chance right p", "from": 0.9, "to": 1}, "up": {"name": "cost (€)", "from": 0, "to": 2}, "lines": [{"points": [{"x": 0.9, "y": 2}, {"x": 1, "y": 0}]}, {"points": [{"x": 0.9, "y": 0.1}, {"x": 1, "y": 0.1}], "dashed": true}]}]},
+    {"title": "Zoom: 0.98 to 1 (€0 to 0.50)", "pictures": [{"kind": "plot", "across": {"name": "chance right p", "from": 0.98, "to": 1}, "up": {"name": "cost (€)", "from": 0, "to": 0.5}, "points": [{"x": 0.995, "y": 0.1, "label": "0.995", "mark": "now"}], "lines": [{"points": [{"x": 0.98, "y": 0.4}, {"x": 1, "y": 0}]}, {"points": [{"x": 0.98, "y": 0.1}, {"x": 1, "y": 0.1}], "dashed": true}]}]}
   ]
 }

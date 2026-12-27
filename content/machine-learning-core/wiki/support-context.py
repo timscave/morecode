@@ -5,7 +5,7 @@ from visuals import bars, column, still
 
 PARTS = [
     ("instructions", 1_500, "file"),
-    ("tools", 500, "key"),
+    ("tools", 500, "server"),
     ("orders", 400, "database"),
     ("4 help chunks", 1_200, "table"),
     ("the message", 50, "phone"),

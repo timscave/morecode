@@ -1,6 +1,6 @@
 {
   "caption": "Assumed: people judge 172 of 200 good, 80.5% to 90.1%; the other signals each miss something.",
   "columns": [
-    {"title": "Answers nobody labelled", "pictures": [{"kind": "records", "cols": ["signal", "it misses"], "rows": [["200 read a week", "under 5 points"], ["a model grader", "its own errors"], ["solved, 7 days", "who gave up"], ["thumbs, 4 in 100", "how often"], ["an A/B test", "weeks to run"]], "marks": {"0": "now"}, "focus": 1}]}
+    {"title": "Answers nobody labelled", "pictures": [{"kind": "records", "cols": ["signal", "it misses"], "rows": [["200 read a week", "under 7 points"], ["a model grader", "its own errors"], ["solved, 7 days", "who gave up"], ["thumbs, 4 in 100", "how often"], ["an A/B test", "weeks to run"]], "marks": {"0": "now"}, "focus": 1}]}
   ]
 }

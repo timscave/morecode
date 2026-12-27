@@ -14,7 +14,7 @@ still(
                 ["how many?", "1M a month"],
                 ["which fields?", "12, and lines"],
                 ["by hand now?", "72 s each"],
-                ["how fast?", "next morning"],
+                ["how fast?", "within a day"],
                 ["worse?", "wrong, not empty"],
             ],
         ),

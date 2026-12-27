@@ -1,5 +1,5 @@
 {
-  "caption": "Assumed: 40,000 invoices a working day, 80,000 in a month's last five; so does people's queue.",
+  "caption": "Assumed: 40,000 invoices a working day, 80,000 in a month's last five, for people too.",
   "columns": [
     {"title": "Invoices a working day", "pictures": [{"kind": "bars", "bars": [{"name": "a usual day", "value": 40000, "text": "40,000", "icon": "file"}, {"name": "month end", "value": 80000, "text": "80,000", "icon": "file", "mark": "now"}]}]}
   ]

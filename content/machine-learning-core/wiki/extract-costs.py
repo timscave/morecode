@@ -13,12 +13,12 @@ def picture(low):
         ("chance right p", low, 1),
         ("cost (€)", 0, 0.5 if low > 0.9 else 2),
         points=[point(FROM, LOOK, label="0.995", mark="now")] if low > 0.9 else [],
-        lines=[line([(1, 0), (low, round(WRONG * (1 - low), 3))], name="fill"), line([(1, LOOK), (low, LOOK)], name="a person")],
+        lines=[line([(low, round(WRONG * (1 - low), 3)), (1, 0)]), line([(low, LOOK), (1, LOOK)], dashed=True)],
     )
 
 
 still(
-    "Assumed €20 a wrong field, €0.10 a look: filling costs less than a person from p = 0.995 up.",
+    "Assumed €20 a wrong field: filling (solid) costs less than a €0.10 look (dashed) from 0.995.",
     column(picture(0.9), title="Chance 0.90 to 1 (€0 to 2)"),
     column(picture(0.98), title="Zoom: 0.98 to 1 (€0 to 0.50)"),
 )

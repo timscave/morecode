@@ -5,9 +5,9 @@ topic = "Case studies"
 question = "A wrong field costs €20 when it is found later, and a person's look at a field €0.10. A field's calibrated chance of being right is 0.99. Which costs less on average?"
 choices = [
   { text = "Filling it, as 0.99 is a high chance" },
-  { text = "A person's look: €0.10 against €0.20", right = true },
   { text = "Leaving it empty, which costs nothing" },
   { text = "Neither: both cost €0.10" },
+  { text = "A person's look: €0.10 against €0.20", right = true },
 ]
 why = "Filling costs 20 × (1 − 0.99) = €0.20 on average, twice a look. Filling pays only from 0.995, where 20 × 0.005 = €0.10. A field left empty is for one that isn't on the invoice; a missing total still has to be read."
 part = "design-document-extraction#metrics"
@@ -27,8 +27,8 @@ part = "design-document-extraction#a-field-that-is-wrong-is-worse-than-one-that-
 question = "A reader's own score is too sure, and is to be calibrated on checked fields of month 1 and month 2. How should the two months be used?"
 choices = [
   { text = "Fit and measure on month 2, the newest" },
-  { text = "Fit on both, as more fields give a better fit" },
   { text = "Fit on month 1 and measure on month 2", right = true },
+  { text = "Fit on both, as more fields give a better fit" },
   { text = "Neither: the schema already checks the answer" },
 ]
 why = "A calibration measured on the fields it was fitted on looks better than it is. Fitted on month 1 and measured on month 2, the page's made-up reader fills 69 fields in 100, wrong 0.10% of the time. The schema fixes the answer's form, not its truth."
@@ -37,8 +37,8 @@ part = "design-document-extraction#a-field-that-is-wrong-is-worse-than-one-that-
 [[questions]]
 question = "An invoice has 12 fields, each right 999 times in 1,000, and wrong independently of the others. About how many invoices in 100 have every field right?"
 choices = [
-  { text = "99.9" },
   { text = "98.8", right = true },
+  { text = "99.9" },
   { text = "88.6" },
   { text = "98.0" },
 ]
@@ -50,7 +50,7 @@ question = "A small reader gets 99.3 fields right in 100 on a random split of in
 choices = [
   { text = "99.3, from the most invoices" },
   { text = "98.9, the large model's" },
-  { text = "96.8", right = true },
+  { text = "96.8, from suppliers kept aside", right = true },
   { text = "98.1, the middle of the two splits" },
 ]
 why = "A random split puts one supplier's invoices on both sides, so the test holds layouts the reader learned. Suppliers kept aside are like new ones: 96.8."

@@ -3,17 +3,17 @@ when the request is sent twice, and sends a larger refund to a person for a yes.
 
 from visuals import at, go, scene, step
 
-ONE_CAP, MONTH_CAP, DAYS = 50, 100, 30  # euros a refund, euros a customer and month, days after delivery
+ONE_CAP, MONTH_CAP, DAYS = 60, 100, 30  # euros a refund, euros a customer and month, days after delivery
 ORDER, PRICE, AGE, THIS_MONTH = "K-40917", 39, 3, 0  # Hana's kettle: €39, delivered 3 days ago, nothing refunded this month
 assert PRICE <= ONE_CAP and THIS_MONTH + PRICE <= MONTH_CAP and AGE <= DAYS
 PANS = 80  # a set of pans, over the cap of one refund
 assert PANS > ONE_CAP
 
-s = scene(wide=(690, 280), narrow=(340, 440))
+s = scene(wide=(690, 320), narrow=(340, 440))
 s.part("bot", "server", at(70, 80, badge=(0, -46)), at(70, 60, badge=(0, -46)), name="Model")
 s.part("rules", "shield", at(270, 80, badge=(0, -46)), at(250, 60, badge=(0, -46)), name="Refund program")
 s.part("pay", "table", at(470, 80, badge=(0, -46), value=(100, 0)), at(250, 200, badge=(-80, -20), value=(0, 66)), name="Payments")
-s.part("orders", "database", at(270, 220, value=(110, 0)), at(70, 200, value=(0, 66)), name="Orders")
+s.part("orders", "database", at(270, 220, value=(0, 66)), at(70, 200, value=(0, 66)), name="Orders")
 s.part("lead", "person", at(470, 220, badge=(64, 0)), at(160, 360, badge=(0, -46)), name="Team lead")
 s.wire("request", "bot", "rules")
 s.wire("check", "rules", "orders", narrow={"points": [(236, 118), (236, 140), (70, 140), (70, 161)]})

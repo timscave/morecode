@@ -18,17 +18,17 @@ s.wire("take", "queue", "selin", narrow={})
 
 step(
     "Dario asks for the lid of a pan that came without one. The search finds no page about it.",
-    s.draw(now=["search", "help"], badges={"dario": "ask a person", "bot": "turn 1"}, values={"help": "no source"}, moves=[go("ask", "search", tag="lid?")]),
+    s.draw(now=["search", "help"], badges={"bot": "turn 1"}, values={"help": "no source"}, moves=[go("ask", "search", tag="lid?")]),
 )
 step(
     "The reply says it is not known and offers a person. Dario asks in other words: no source again.",
-    s.draw(now=["ask", "bot"], bad=["help"], badges={"dario": "ask a person", "bot": "turn 2"}, values={"help": "no source"}, moves=[go("-ask", tag="not known"), go("ask", tag="lid?")]),
+    s.draw(now=["ask", "bot"], bad=["help"], badges={"bot": "turn 2"}, values={"help": "no source"}, moves=[go("-ask", tag="not known"), go("ask", tag="lid?")]),
 )
 step(
     f"{FAILED} turns without a source: the program hands over, with the reason, the order and a summary.",
-    s.draw(now=["hand", "queue"], badges={"dario": "ask a person", "bot": "hand over"}, values={"queue": "K-51288, summary"}, moves=[go("hand", tag="summary")]),
+    s.draw(now=["hand", "queue"], badges={"bot": "hand over"}, values={"queue": "K-51288, summary"}, moves=[go("hand", tag="summary")]),
 )
 step(
     "Selin reads the summary and the turns, and answers in the same chat. Dario says nothing twice.",
-    s.draw(now=["take", "selin"], done=["queue"], badges={"dario": "ask a person", "selin": ("lid sent", "done")}, values={"queue": "K-51288, summary"}, moves=[go("take", tag="K-51288")]),
+    s.draw(now=["take", "selin"], done=["queue"], badges={"selin": ("lid sent", "done")}, values={"queue": "K-51288, summary"}, moves=[go("take", tag="K-51288")]),
 )

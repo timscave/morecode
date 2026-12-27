@@ -19,6 +19,10 @@ low, high = wilson(GOOD, READ)
 assert (round(100 * GOOD / READ), round(100 * low, 1), round(100 * high, 1)) == (86, 80.5, 90.1)
 WEEK = 8_000 * 7
 assert WEEK == 56_000
+# Two weeks of 200 compared: at 86% in both, a gap's 95% range under chance is ±1.96 × √(2 × 0.86 × 0.14 / 200),
+# 6.8 points, so a gap under about 7 points can't be told from chance (172 against 180 has Fisher p = 0.28).
+gap = 1.959964 * math.sqrt(2 * (GOOD / READ) * (1 - GOOD / READ) / READ)
+assert round(100 * gap, 1) == 6.8
 
 still(
     "Assumed: people judge 172 of 200 good, 80.5% to 90.1%; the other signals each miss something.",
@@ -26,7 +30,7 @@ still(
         records(
             ["signal", "it misses"],
             [
-                ["200 read a week", "under 5 points"],
+                ["200 read a week", "under 7 points"],
                 ["a model grader", "its own errors"],
                 ["solved, 7 days", "who gave up"],
                 ["thumbs, 4 in 100", "how often"],
