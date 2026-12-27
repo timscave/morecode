@@ -100,3 +100,33 @@ id = "ml-conv-tasks"
 part = "convolutional-networks"
 question = "What do classification, detection and segmentation each give for a photo?"
 answer = "Classification gives one answer for the whole photo, such as one of 3 grades. Detection gives a box and a class for each thing found, however many there are. Segmentation gives a class for each pixel, 4,096 labels for a 64 × 64 photo. They can share a body of convolutional layers that was trained to classify, with a different end for each."
+
+[[cards]]
+id = "ml-transfer-idea"
+part = "transfer-learning"
+question = "What is transfer learning, and what is trained when 300 photos are all there is?"
+answer = "Start from a network trained on a large set, cut off its head, and add a new head for your classes. A body that gives 2,048 numbers for a photo and 3 grades need a head of 2,048 × 3 + 3 = 6,147 numbers, a tiny part of the network. Training only those on 300 photos can work where training the whole body from scratch overfits. Whether it works is checked on validation photos."
+
+[[cards]]
+id = "ml-transfer-head-first"
+part = "transfer-learning"
+question = "Why train a new head with the body frozen before thawing the body, and which learning rates?"
+answer = "A random head gives large, meaningless gradients, which would flow back and damage the body's pretrained features. So freeze the body and train the head until it gives sensible answers. Then, if validation photos improve, thaw the body (or its last blocks) and train with a much smaller rate than the head's, such as 0.001 against 0.01, since its weights are already good."
+
+[[cards]]
+id = "ml-transfer-batchnorm"
+part = "transfer-learning"
+question = "What does freezing a body do to its batch normalisation layers, and what should you do?"
+answer = "Freezing stops the weights from changing, but a batch normalisation layer also stores a running mean and variance, which move in training mode: with a momentum of 0.1, ten batches bring a stored mean 65% of the way to the new photos' mean. Keep those layers in inference mode while the body is frozen and also after it is thawed, so the stored numbers keep the values the other weights were found for."
+
+[[cards]]
+id = "ml-transfer-augment"
+part = "transfer-learning"
+question = "Which changes to a training photo are safe for augmentation, and which are not?"
+answer = "A change is safe when the label stays true for the changed photo. For apples graded by their red share, a mirror image is safe: 24 of 36 red pixels before and after. Turning the colours is not: 12 red pixels, a shop apple labelled export. A crop that cuts out the only bruise is not either. Augment training photos only, not validation or test photos."
+
+[[cards]]
+id = "ml-transfer-choose"
+part = "transfer-learning"
+question = "How much of a pretrained network do you train with few photos, with many, alike or unlike the old ones?"
+answer = "A rule of thumb, to check on validation photos. Alike photos: with few, train the head only; with many, the head, then the body with a small rate. Unlike photos: with few, a classifier on the features of an earlier layer; with many, all layers starting from the pretrained weights. The fewer the photos and the less alike, the less to train."
