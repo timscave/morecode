@@ -1,5 +1,5 @@
 {
-  "caption": "First: a rule of thumb for what to try first. Second: Leafline's four variants, scored on the same 100 questions kept apart from the 500 answers that tune.",
+  "caption": "First: what to try first. Second: Leafline's four variants, all scored on the same 100 kept-apart questions.",
   "columns": [
     {"title": "A rule of thumb", "pictures": [{"kind": "records", "cols": ["what is wrong", "try first"], "rows": [["tone is off", "prompt, then tune"], ["facts change", "retrieval"], ["short rules", "in the prompt"], ["exact format", "tune, or check"]], "focus": 1}]},
     {"title": "Four variants, one test", "pictures": [{"kind": "records", "cols": ["variant", "tuned", "notes"], "rows": [["prompt only", "no", "no"], ["retrieval", "no", "yes"], ["tuned", "yes", "no"], ["tuned + retrieval", "yes", "yes"]], "focus": 0}]}

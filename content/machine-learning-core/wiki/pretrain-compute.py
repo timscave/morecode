@@ -29,7 +29,7 @@ LEAFLINE = 6 * PARAMETERS * 20 * PARAMETERS / PF_DAY
 assert round(LEAFLINE, 2) == 2.25
 
 still(
-    "The fitted loss falls about 11% for each tenfold of compute: 2.98 at 0.1 PF-day, 2.66 at 1. Drawn over the paper's runs, which end near 1 PF-day.",
+    "The fitted loss falls about 11% for each tenfold of compute: 2.98 at 0.1 PF-day, 2.66 at 1.",
     column(
         plot(
             ("log10 of PF-days", -4, 1),

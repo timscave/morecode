@@ -1,5 +1,5 @@
 {
-  "caption": "First: 25.47 billion tokens and 1.946 × 10²⁰ operations, at 40 TFLOP/s, make 56.3 GPU-days. Second: those days shared by 1, 8 or 64 GPUs.",
+  "caption": "First: the run at 40 TFLOP/s is 56.3 GPU-days. Second: those days shared by 1, 8 or 64 GPUs.",
   "columns": [
     {"title": "From 1,273,595,904 parameters", "pictures": [{"kind": "records", "cols": ["worked out", "number"], "rows": [["tokens", "25.47 billion"], ["operations", "1.946 × 10²⁰"], ["one GPU, in use", "40 TFLOP/s"], ["GPU-days", "56.3"]], "focus": 1}], "note": "assumed: 20 tokens each, 40% of 100 TFLOP/s"},
     {"title": "Days of training", "pictures": [{"kind": "bars", "bars": [{"name": "1 GPU", "value": 56.32105995436032, "text": "56.3 days"}, {"name": "8 GPUs", "value": 7.04013249429504, "text": "7.0 days"}, {"name": "64 GPUs", "value": 0.88001656178688, "text": "0.88 days"}]}], "note": "if every GPU stays at 40%"}

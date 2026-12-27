@@ -35,7 +35,7 @@ file_mb = attention * 2 / 1e6  # the saved adapter, at 16 bits
 assert round(file_mb, 1) == 6.3 and round(weights * 1000, 0) == 2547
 
 still(
-    "First: for one 2,048 × 2,048 matrix, rank 8 trains 32,768 numbers, 0.78% of its 4,194,304. Second: Leafline's training state would be 2.60 GB instead of 20.38 GB.",
+    "First: rank 8 trains 32,768 of a matrix's 4,194,304 numbers. Second: state of 2.60 GB, not 20.38.",
     column(
         bars(
             ("one matrix W, all of it", matrix, f"{matrix:,}"),

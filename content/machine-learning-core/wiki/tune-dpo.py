@@ -121,7 +121,7 @@ assert round(sigma(margin), 2) == 0.82 and round(-math.log(sigma(margin)), 2) ==
 assert [round(v, 2) for v in printed[10][:2]] == [0.74, 0.21]
 
 step("Step 0: the model is its reference. All 3 pairs have margin 0, σ(0) = 0.5, so the loss is ln 2 = 0.69.", picture(0))
-step(f"Step 1: every pair's loss pulls its preferred answer up and its rejected one down. Answer 1 goes from 30% to {printed[1][0] * 100:.0f}%.", picture(1))
+step(f"Step 1: each pair pulls its preferred answer up and its rejected one down; answer 1 goes 30% to {printed[1][0] * 100:.0f}%.", picture(1))
 step(f"Step 3: answer 1 is at {printed[3][0] * 100:.0f}%, answer 4 at {printed[3][3] * 100:.0f}%; answer 2 is both chosen (over 4) and rejected (by 1).", picture(3))
 step(f"Step 10: answer 1 at {printed[10][0] * 100:.0f}%. Pair 1 over 2: margin {margin:.2f}, σ = {sigma(margin):.2f}, loss {-math.log(sigma(margin)):.2f}.", picture(10))
 step(f"Step {stops[BETA]}: mean loss {losses[stops[BETA]]:.2f}. Answer 1 is at {printed[stops[BETA]][0] * 100:.0f}% and answer 4 at {snapshots[stops[BETA]][3] * 100:.1f}%.", picture(stops[BETA]))

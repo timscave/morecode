@@ -83,4 +83,4 @@ step("Step 0: B is zeros and A random, so B × A is zero and the layer still doe
 step(f"After 5 steps: B has moved, A hardly. Loss on the 50 training inputs {say(5)[0]}, from {say(0)[0]}.", picture(5))
 step(f"After 10 steps: B × A starts to show a pattern, and the loss is {say(10)[0]}.", picture(10))
 step(f"After 20 steps, loss {say(20)[0]}: both thin matrices move now, and every row of B × A is a multiple of A.", picture(20))
-step(f"After 40 steps, loss {say(40)[0]} on the 50 inputs it trained on and {say(40)[1]} on 50 new ones: 12 numbers did what 36 would.", picture(40))
+step(f"After 40 steps, loss {say(40)[0]} on 50 training inputs and {say(40)[1]} on 50 new ones: 12 numbers for 36.", picture(40))

@@ -26,7 +26,7 @@ assert TOP == 2.5 and gold(TOP) == 1.25
 assert gold(5) == 0.0
 
 still(
-    "First: three ways tuning goes wrong, each found by a paper. Second: an assumed picture of the last one, with the stand-in score rising while the true score peaks and falls.",
+    "First: three ways tuning goes wrong, each found by a paper. Second: the last one, as an assumed curve.",
     column(records(["goes wrong", "a paper found"], ROWS, focus="goes wrong"), title="Three ways it goes wrong"),
     column(
         plot(

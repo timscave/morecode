@@ -29,7 +29,7 @@ assert sum(tokens for _, tokens, _ in GPT3) == 499
 assert max(GPT3, key=lambda row: row[1])[2] < 1 and min(GPT3, key=lambda row: row[1])[2] > 3
 
 still(
-    "First: 8 made-up pages, 5 dropped and 3 kept. Second: GPT-3 saw its largest source, Common Crawl, 0.44 times and its smallest, Wikipedia, 3.4 times.",
+    "First: 8 made-up pages, 3 kept. Second: GPT-3 read Common Crawl 0.44 times, Wikipedia 3.4.",
     column(
         records(
             ["page", "verdict"],

@@ -42,7 +42,7 @@ assert round(again_one, 2) == 0.97 and round(again_eight, 2) == 7.73
 assert round(one / again_one, 1) == 7.0 and round(8 / 6 - 1, 2) == 0.33
 
 still(
-    "First: 16 bytes for each parameter. Second: 20.38 GB of weights, gradients and optimizer, and activations that grow with the batch: 6.74 GB for 1 sequence, 53.9 for 8.",
+    "First: 16 bytes a parameter. Second: 20.38 GB of state, and activations: 6.74 GB for 1 sequence, 53.9 for 8.",
     column(
         bars(*[(name, b, f"{b}") for name, b in BYTES.items()]),
         title="Bytes for each parameter",

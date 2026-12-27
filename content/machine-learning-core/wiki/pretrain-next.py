@@ -43,7 +43,7 @@ def table(upto, now=None, nothing=False):
 
 
 step(
-    "The text is its own label. 7 tokens give 6 questions with their answers: after Cover comes ␣the, after ␣the comes ␣basil, and so on.",
+    "The text is its own label: 7 tokens give 6 questions, each answered by the next token.",
     table(0),
 )
 for i in range(len(SHARES)):
@@ -53,10 +53,10 @@ for i in range(len(SHARES)):
         table(i + 1, now=i),
     )
 step(
-    f"The mean of the 6 losses is {TOTAL} ÷ 6 = {MEAN}. The perplexity is e^{MEAN} = {PERPLEXITY}: as unsure as a pick among 3 equally likely tokens.",
+    f"The mean loss is {TOTAL} ÷ 6 = {MEAN}; the perplexity is e^{MEAN} = {PERPLEXITY}, as unsure as 3 equal tokens.",
     table(len(SHARES)),
 )
 step(
-    "A model that knew nothing would give each of the 32,000 tokens a share of 1 ÷ 32,000: loss ln 32,000 = 10.37 at every place, perplexity 32,000.",
+    "Knowing nothing: 1 ÷ 32,000 for each token, loss ln 32,000 = 10.37 everywhere, perplexity 32,000.",
     table(len(SHARES), nothing=True),
 )

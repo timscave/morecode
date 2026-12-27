@@ -11,7 +11,7 @@ assert sum(share for _, share in ALONE) == sum(share for _, share in LAYOUT) == 
 assert all(len(name) <= 48 for name, _ in ALONE + LAYOUT)
 
 still(
-    "Made-up shares of what a base model writes next. After the question alone, an answer: 18%. After a question-and-answer layout, an answer: 90%, but it stops in 35%.",
+    "Made-up shares: after the question alone an answer is 18%; after a Question/Answer layout, 90%.",
     column(
         bars(*[(name, share, f"{share}%") for name, share in ALONE]),
         title="After “Why are my courgettes wilting?”",

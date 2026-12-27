@@ -31,7 +31,7 @@ OWN = 600 * 200
 assert OWN == 120_000 and round(100 * OWN / tokens, 4) == 0.0005  # per cent
 
 still(
-    "First: 25.47 billion tokens and 1.946 × 10²⁰ operations, at 40 TFLOP/s, make 56.3 GPU-days. Second: those days shared by 1, 8 or 64 GPUs.",
+    "First: the run at 40 TFLOP/s is 56.3 GPU-days. Second: those days shared by 1, 8 or 64 GPUs.",
     column(
         records(
             ["worked out", "number"],

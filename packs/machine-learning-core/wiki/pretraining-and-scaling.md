@@ -6,7 +6,7 @@ order = 6
 
 ![A sentence of 7 tokens makes 6 questions with answers; the share the model gave to each true next token costs a loss, whose mean is 1.14 and whose perplexity is 3.1](visuals/pretrain-next.json)
 
-**Pretraining** teaches a model to predict the next token of an enormous amount of text. The text is its own label: after every token the right answer is the token that really came next, and nobody writes it. [Leafline](wiki:language-models#the-gardening-app-in-these-lessons)'s model would read 25.47 billion tokens, each the answer to one question.
+**Pretraining** teaches a model to predict the next token of a vast amount of text, which is its own label. [Leafline](wiki:language-models#the-gardening-app-in-these-lessons)'s model would read 25.47 billion tokens, each the answer to one question.
 
 The model gives every token of its vocabulary a share for coming next. The **loss** at a place is minus the logarithm of the share it gave to the token that came. A text's loss is the mean over its places, and its **perplexity** is e to that mean.
 
@@ -32,7 +32,7 @@ Here p is the share the model gave to the token that really came next, ln the na
 
 Web pages are not training text yet. A pipeline **filters** out what teaches little, removes **copies**, and sets how often each source is read, its **mix**.
 
-- **Filter**: by rules, or by a classifier. GPT-3's was a logistic regression trained to tell Wikipedia, books and web pages Reddit users had linked from raw Common Crawl; 570 GB were kept of 45 TB of compressed text.
+- **Filter**: by rules, or by a classifier. GPT-3's was a logistic regression trained to tell WebText (pages Reddit users had linked), Wikipedia and books from raw Common Crawl; 570 GB were kept of 45 TB of compressed text.
 - **Copies**: exact copies, and near copies with a few words changed, are found by hashing. One paper found a sentence of 61 words more than 60,000 times in a web set.
 - **Mix**: sources are not read in proportion to their size. GPT-3 saw Wikipedia 3.4 times, and the filtered Common Crawl, its largest source, 0.44 times.
 - **Test text**: a test question that is also in the training text makes the test worthless, as the model may have read its answer. GPT-3's makers tried to remove such overlaps, and a bug in their filter left some. See [data splits and leakage](wiki:data-splits-and-leakage).
@@ -86,7 +86,7 @@ Here C is the operations of a training run, N the parameters and D the tokens it
 
 ![Leafline's model would read 25.47 billion tokens, need 1.946 × 10²⁰ operations and 56.3 GPU-days at 40 trillion a second; shared by 8 GPUs, 7.0 days, by 64, 0.88](visuals/pretrain-run.json)
 
-Take Leafline's model of 1,273,595,904 parameters and an assumption for each thing not known: 20 tokens for each parameter, and the GPU of [Making LLMs fast](wiki:llm-inference), 100 trillion operations a second at its peak, with 40% of that in use.
+Take Leafline's model of [1,273,595,904 parameters](wiki:transformer-block#counting-parameters). Two things are assumed: 20 tokens for each parameter, and the GPU of [Making LLMs fast](wiki:llm-inference), 100 trillion operations a second at its peak, 40% in use.
 
 - **Tokens**: 20 × 1,273,595,904 = 25.47 billion, about 19 billion words. Leafline's 600 answers are 120,000 tokens.
 - **Operations**: 6 × 1,273,595,904 × 25.47 billion = 1.946 × 10²⁰.
@@ -147,4 +147,4 @@ The result of pretraining is a **base model**. It continues text, and a question
 > **More detail.**
 >
 > - The shares are made up, to show what to expect, not measured on a model.
-> - Chat models are trained from a base model with answers written in a fixed layout of roles and an end-of-answer token.
+> - A base model writes with the loop of [Generating text](wiki:generating-text). Chat models are trained from a base model with answers written in a fixed layout of roles and an end-of-answer token.

@@ -17,7 +17,7 @@ ROWS = [
 assert all(len(r[0]) + 4 + 3 + 5 + 6 <= 32 for r in ROWS)
 
 still(
-    "What each method needs, as the papers describe it. Of these three, only RLHF trains a reward model, and only DPO needs no sampling.",
+    "What each method needs, as the papers describe it: of these three, only RLHF trains a reward model.",
     column(
         records(["needs", "RLHF", "DPO", "check"], ROWS, focus="needs"),
         title="Three ways to tune from rewards",

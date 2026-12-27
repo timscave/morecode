@@ -91,9 +91,9 @@ step(
 )
 step(
     "Split the matrices: each GPU holds a quarter of every matrix, 5.10 GB, and all 4 sequences go through.",
-    draw(["¼ of matrices"] * 4, shown=SUM_WIRES),
+    draw(["¼ of each"] * 4, shown=SUM_WIRES),
 )
 step(
     "Each layer's results are added, 4 times a layer: 96 times of 67.1 MB. Each GPU sends 9.66 GB, and waits.",
-    draw(["¼ of matrices"] * 4, shown=SUM_WIRES, now=SUM_WIRES, moves=[go(w, tag="9.66 GB") for w in SUM_WIRES], sum_value="96 × 67.1 MB"),
+    draw(["¼ of each"] * 4, shown=SUM_WIRES, now=SUM_WIRES, moves=[go(w, tag="9.66 GB") for w in SUM_WIRES], sum_value="96 sums"),
 )

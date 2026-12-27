@@ -1,5 +1,5 @@
 {
-  "caption": "What each method needs, as the papers describe it. Of these three, only RLHF trains a reward model, and only DPO needs no sampling.",
+  "caption": "What each method needs, as the papers describe it: of these three, only RLHF trains a reward model.",
   "columns": [
     {"title": "Three ways to tune from rewards", "pictures": [{"kind": "records", "cols": ["needs", "RLHF", "DPO", "check"], "rows": [["ranked pairs", "yes", "yes", "no"], ["reward model", "yes", "no", "no"], ["check program", "no", "no", "yes"], ["sampling", "yes", "no", "yes"], ["a reference", "yes", "yes", "yes"]], "focus": 0}]}
   ]

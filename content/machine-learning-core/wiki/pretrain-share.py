@@ -53,7 +53,7 @@ assert GROWTH == {"2020 paper": (5.4, 1.9), "2022 method 1": (3.2, 3.2), "2022 m
 assert all(abs(a + b - 1) < 1e-9 for a, b in ROWS.values())
 
 still(
-    "First: for Leafline's budget, the formula's loss is lowest near 43 tokens per parameter, and 0.006 higher at 20; labels are tokens per parameter. Second: what 10 times the compute buys.",
+    "First: lowest near 43 tokens a parameter (labels), 0.006 higher at 20. Second: 10 times the compute.",
     column(
         plot(
             ("log10 of parameters", 8.2, 9.8),
