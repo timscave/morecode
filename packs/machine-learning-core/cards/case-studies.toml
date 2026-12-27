@@ -1,0 +1,62 @@
+# The deck of Case studies: five cards for each design, in the order of the table in docs/architecture/content.md,
+# "The Machine learning pack". Ids start with `ml-`.
+
+[[cards]]
+id = "ml-fraud-accuracy"
+part = "design-fraud-detection"
+question = "One card payment in 1,000 is fraud. Why is accuracy no measure of a fraud check, and what do you measure instead?"
+answer = "Accepting every payment is already right 99.9% of the time, and a check that finds half the frauds may be right just as often, as it turns some good payers away. Put a price on each kind of mistake, a fraud let in and a good payer refused, and compare checks by their cost on a day they didn't learn from. Report precision and recall at the thresholds used."
+
+[[cards]]
+id = "ml-fraud-three-answers"
+part = "design-fraud-detection"
+question = "A fraud check can accept, ask the payer's bank to check the payer, or refuse. How do the costs of mistakes give its two thresholds?"
+answer = "For a payment with a chance p of fraud each answer has an expected cost, such as accept 100p, question 10p + 2(1 − p) and refuse 20(1 − p) euros. The cheapest answer changes where two of them are equal: question from p = 2/92, about 2.2 in 100, and refuse from 18/28, about 64 in 100. It only works if p is a real chance, so the scores must be calibrated."
+
+[[cards]]
+id = "ml-fraud-sampling"
+part = "design-fraud-detection"
+question = '''A fraud model is trained on every fraud and 1 good payment in 100. What do you do with what it says before a threshold reads it?'''
+answer = '''Correct it back: the sample makes the odds of fraud 100 times too high. With q what the model says, the chance for a real payment is $$p = \frac{q}{q + 100(1 - q)}$$, so 0.72 becomes 0.026. Then check on a day it wasn't trained on that the frauds it expects in each answer are close to those there were.'''
+
+[[cards]]
+id = "ml-fraud-late-labels"
+part = "design-fraud-detection"
+question = "Fraud labels come from disputes, which can arrive up to about 120 days after a payment. How do you train the model, and how do you see a new trick early?"
+answer = "Train on payments old enough that most of their disputes are in, such as 60 days, and accept that a few frauds are still marked good. The newest payments look clean only because their disputes haven't come. To see a new trick sooner, watch the early fraud warnings that card issuers send within days, and the shares refused and questioned."
+
+[[cards]]
+id = "ml-fraud-unseen"
+part = "design-fraud-detection"
+question = "A refused payment never gets a dispute. What does that do to the next model, and how do you fix it?"
+answer = "The next model learns nothing about the payments the last one refused, and it never sees a fraudster who has changed their ways among them. Let each refused payment through with a small chance, such as 0.05, and count each one let through 20 times in training. It costs money, nearly all of it frauds paid back."
+
+[[cards]]
+id = "ml-eta-two-estimates"
+part = "design-delivery-eta"
+question = "A food delivery app shows a time before the order and updates it on the way. How do the two estimates differ?"
+answer = "The promise is made before the order, from what is known then: the kitchen's queue, the distance, the hour, the weather. A wrong one costs orders when it is too long and refunds when it is too short. The update is made after each event, food ready or picked up, from the stages still to come; a wrong one costs a wait at the door."
+
+[[cards]]
+id = "ml-eta-quantile"
+part = "design-delivery-eta"
+question = '''A minute late costs three times a minute early. Which time should the app show, and why not the mean?'''
+answer = '''The time that 3 deliveries in 4 beat, the 75th percentile of similar deliveries: $$τ = \frac{3}{3 + 1}$$. Showing one minute later costs 1 for each delivery already early and saves 3 for each late one, which pays until 3 in 4 are early. Training with this weighted loss, the pinball loss, gives that percentile. The mean is what squared error gives, and is late too often.'''
+
+[[cards]]
+id = "ml-eta-stages"
+part = "design-delivery-eta"
+question = "Kitchen, courier and road each have a 90th percentile. Why can't a promise for 9 orders in 10 add them up?"
+answer = "The three are rarely all slow at once, so the 90th percentile of the whole order is usually below the sum of the stages'. In the page's example 17.6 + 9.3 + 8.7 = 35.6 minutes, against 31.3 for whole orders. Predict the whole order's percentile directly, and use stage models for the updates, where the stages already over are known."
+
+[[cards]]
+id = "ml-eta-coverage"
+part = "design-delivery-eta"
+question = "A range of times should hold 80 deliveries in 100. How do you check it, and what does an average hide?"
+answer = "Count the share of deliveries inside their range on later days the model didn't learn from, and break it down by hour, city and weather. One range for all orders can hold 80 in 100 overall while it holds 71 at dinner and 85 at lunch. Fit the range's ends for each group, or with those as features, and check each group again."
+
+[[cards]]
+id = "ml-eta-labels"
+part = "design-delivery-eta"
+question = "What is the label of a delivery time model, and what do you do with an order cancelled after 42 minutes?"
+answer = "The minutes from paying, when the promise is made, to the door, from the courier's tap checked against the GPS. A cancelled order is no label of 42 minutes, and dropping it leaves out the slowest orders: keep it as \"more than 42\". An order the kitchen refused never started, and belongs to another model."

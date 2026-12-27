@@ -1,0 +1,7 @@
+{
+  "caption": "Settle who pays for a mistake, how fast, and which answers there are; then what is left out.",
+  "columns": [
+    {"title": "Ask first", "pictures": [{"kind": "records", "cols": ["ask", "Paywren"], "rows": [["who pays?", "Paywren"], ["how fast?", "100 ms"], ["answers?", "accept/question/refuse"], ["a person?", "none in 100 ms"]]}]},
+    {"title": "Say these are out", "pictures": [{"kind": "records", "cols": ["left out", "why"], "rows": [["refunds", "no card is stolen"], ["stolen accounts", "checked at login"], ["bank transfers", "other labels"]]}]}
+  ]
+}

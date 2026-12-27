@@ -1,0 +1,6 @@
+{
+  "caption": "Day 7: accept all €20,000, the rule €16,780, the model €9,640 with two answers, €7,036 with three.",
+  "columns": [
+    {"title": "Cost of day 7", "pictures": [{"kind": "bars", "bars": [{"name": "accept all", "value": 20000, "text": "€20,000", "icon": "file"}, {"name": "a rule", "value": 16780, "text": "€16,780", "icon": "shield"}, {"name": "model, 2 answers", "value": 9640, "text": "€9,640", "icon": "server"}, {"name": "model, 3 answers", "value": 7036, "text": "€7,036", "icon": "server", "mark": "now"}]}]}
+  ]
+}

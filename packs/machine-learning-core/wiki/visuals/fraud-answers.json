@@ -1,0 +1,6 @@
+{
+  "caption": "Day 7: 48 frauds accepted, 71 questioned, 81 refused with 7 good payers. In all, €7,036.",
+  "columns": [
+    {"title": "Three answers, day 7", "pictures": [{"kind": "records", "cols": ["answer", "payments", "frauds", "cost"], "rows": [["accept", "199,148", "48", "€4,800"], ["question", "764", "71", "€2,096"], ["refuse", "88", "81", "€140"], ["all", "200,000", "200", "€7,036"]], "marks": {"3": "now"}, "focus": 3}]}
+  ]
+}

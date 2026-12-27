@@ -1,0 +1,6 @@
+{
+  "caption": "90th percentiles: kitchen 17.6 min, courier 9.3, road 8.7. Their sum is 35.6; the whole order's, 31.3.",
+  "columns": [
+    {"title": "90 in 100 within", "pictures": [{"kind": "bars", "bars": [{"name": "kitchen", "value": 17.6, "text": "17.6 min", "icon": "person"}, {"name": "courier's wait", "value": 9.3, "text": "9.3 min", "icon": "clock"}, {"name": "road", "value": 8.7, "text": "8.7 min", "icon": "phone"}, {"name": "sum of the three", "value": 35.6, "text": "35.6 min", "icon": "file", "mark": "bad"}, {"name": "the whole order", "value": 31.3, "text": "31.3 min", "icon": "file", "mark": "now"}]}]}
+  ]
+}

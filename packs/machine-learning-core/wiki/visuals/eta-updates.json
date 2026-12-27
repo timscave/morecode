@@ -1,0 +1,6 @@
+{
+  "caption": "Before: 27 min, range 17 to 31. Ready late at 15 min: 28. Picked up at 17: 25. Arrived at 24.6.",
+  "columns": [
+    {"title": "Nora's order, 19:02", "pictures": [{"kind": "plot", "across": {"name": "minutes since paying", "from": 0, "to": 30}, "up": {"name": "estimate (min)", "from": 15, "to": 35}, "points": [{"x": 0, "y": 26.9}, {"x": 15, "y": 28, "label": "ready"}, {"x": 17, "y": 25, "label": "picked up"}, {"x": 24.6, "y": 24.6, "label": "arrived", "mark": "now"}], "lines": [{"points": [{"x": 0, "y": 26.9}, {"x": 15, "y": 26.9}, {"x": 15, "y": 28}, {"x": 17, "y": 28}, {"x": 17, "y": 25}, {"x": 24.6, "y": 25}]}], "areas": [{"points": [{"x": 0, "y": 17.3}, {"x": 15, "y": 17.3}, {"x": 15, "y": 31.3}, {"x": 0, "y": 31.3}]}]}]}
+  ]
+}

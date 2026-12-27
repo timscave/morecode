@@ -1,0 +1,57 @@
+title = "Design fraud detection"
+topic = "Case studies"
+
+[[questions]]
+question = "A day has 100,000 card payments, 100 of them frauds. Check A accepts every payment. Check B refuses 150, of which 60 are frauds, and accepts the rest. A fraud let in costs €100 and a good payer refused €20. Which is right more often, and which costs less?"
+choices = [
+  { text = "B on both: it catches 60 frauds, so it is right 99.94% of the time and costs €4,000" },
+  { text = "A is right more often; B costs less", right = true },
+  { text = "A on both, as it turns no good payer away and so makes fewer mistakes of the costly kind" },
+  { text = "B is right more often, and A costs less, as it pays no good payer's lost sale" },
+]
+why = "A is wrong on the 100 frauds: right on 99,900, 99.90%, and €10,000. B lets 40 frauds in and refuses 90 good payers: 130 wrong, right on 99,870, 99.87%, and 40 × €100 + 90 × €20 = €5,800. Accuracy ranks the check that finds no fraud first."
+part = "design-fraud-detection#metrics"
+
+[[questions]]
+question = "A fraud let in costs €100, a good payer refused €20. Asking the payer's bank to check costs €2 for a good payer and €10 for a fraudster. A payment has a chance of 10 in 100 of being fraud. Which answer costs least, on average?"
+choices = [
+  { text = "Accept: €10" },
+  { text = "Refuse: €2, as it is fraud only 1 time in 10" },
+  { text = "Question: €2.80", right = true },
+  { text = "Refuse: €18" },
+]
+why = "Accept costs 0.1 × €100 = €10. Question costs 0.1 × €10 + 0.9 × €2 = €2.80. Refuse costs 0.9 × €20 = €18. Question is the cheapest, as 10 in 100 lies between the thresholds of 2.2 and 64 in 100."
+part = "design-fraud-detection#a-wrong-refusal-costs-a-customer"
+
+[[questions]]
+question = "A model is trained on every fraud and 1 good payment in 50, picked at random. For a payment it says 0.5. What is the chance of fraud for a real payment, where all good payments count?"
+choices = [
+  { text = "0.5, as the model was trained to give chances" },
+  { text = "About 0.010, 1 in 100" },
+  { text = "0.25, half of what it says" },
+  { text = "About 0.020, 1 in 51", right = true },
+]
+why = "Keeping 1 good payment in 50 makes the odds of fraud 50 times too high. Odds of 1 (0.5) become 1 in 50, a chance of 1 / 51 = 0.020: p = q / (q + 50(1 − q)) = 0.5 / 25.5. 0.010 corrects by 100, the page's sample, not this one."
+part = "design-fraud-detection#one-fraud-in-a-thousand"
+
+[[questions]]
+question = "A stream job counts each card's payments in the ten minutes before a payment, and the check reads that count. Some payments reach the stream a few seconds late. Three weeks later a training row is made for the payment. Which count should it hold?"
+choices = [
+  { text = "The count the check read for the payment, logged with it", right = true },
+  { text = "The count worked out again from all stored payments, which is complete by then" },
+  { text = "The card's count of today, the newest there is" },
+  { text = "The card's average count over the whole day" },
+]
+why = "The model must learn from what it will be given. A count made again later includes the payments that came late to the stream, which the check never saw. Today's count holds what happened after the payment, a leak. Log what was read, and train on that."
+part = "design-fraud-detection#the-last-ten-minutes"
+
+[[questions]]
+question = "A check refuses 100 payments a day, 90 of them frauds. To learn about them, each refused payment is let through with a chance of 0.1. A fraud let in costs €100, and a good payer refused €20. What does letting them through cost a day, on average?"
+choices = [
+  { text = "€880", right = true },
+  { text = "€900" },
+  { text = "€920, the frauds and the good payers" },
+  { text = "€1,000, 10 payments at €100" },
+]
+why = "On average 10 are let through a day, 9 of them frauds, paid back at €100: €900. The 1 good payer is no longer refused, which saves €20. €900 − €20 = €880. €920 adds the saving instead of taking it away."
+part = "design-fraud-detection#payments-you-never-learn-about"
