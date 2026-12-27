@@ -1,0 +1,19 @@
+{
+  "args": [
+    [
+      [1, "phone", "refunded", "19.70"],
+      [2, "online", "cancelled", "3.50"],
+      [3, "online", "paid", "11.20"],
+      [5, "phone", "refunded", "56.70"],
+      [7, "counter", "paid", "16.30"]
+    ]
+  ],
+  "expected": {
+    "columns": ["channel", "paid", "refunded", "cancelled"],
+    "rows": [
+      ["counter", "16.30", "0", "0"],
+      ["online", "11.20", "0", "3.50"],
+      ["phone", "0", "76.40", "0"]
+    ]
+  }
+}

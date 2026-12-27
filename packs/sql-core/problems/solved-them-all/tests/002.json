@@ -1,0 +1,20 @@
+{
+  "args": [
+    [
+      [4, "Paper Maze"]
+    ],
+    [
+      [1, 7, 4, "wrong answer"],
+      [2, 7, 4, "accepted"],
+      [3, 9, 4, "accepted"],
+      [5, 8, 4, null]
+    ]
+  ],
+  "expected": {
+    "columns": ["learner_id"],
+    "rows": [
+      [7],
+      [9]
+    ]
+  }
+}

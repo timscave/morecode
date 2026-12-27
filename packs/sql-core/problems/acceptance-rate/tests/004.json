@@ -1,0 +1,12 @@
+{
+  "args": [
+    [
+      [1, 1, null],
+      [2, 2, null]
+    ]
+  ],
+  "expected": {
+    "columns": ["problem_id", "rate"],
+    "rows": []
+  }
+}

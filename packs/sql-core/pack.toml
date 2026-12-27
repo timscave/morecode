@@ -12,6 +12,13 @@ problems = [
   "price-bands",
   "money-kept",
   "second-highest-wage",
+  "submissions-per-learner",
+  "often-solved-problems",
+  "revenue-by-status",
+  "solvers-per-problem",
+  "average-basket",
+  "solved-them-all",
+  "acceptance-rate",
 ]
 
 [[sources]]

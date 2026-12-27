@@ -1,0 +1,22 @@
+{
+  "args": [
+    [
+      [2, 2, 4, "time limit"],
+      [4, 4, 4, "accepted"],
+      [6, 4, 3, "time limit"],
+      [9, 3, 1, "wrong answer"],
+      [11, 1, 3, "accepted"],
+      [12, 3, 1, "accepted"],
+      [13, 3, 3, null],
+      [14, 3, 3, "time limit"],
+      [17, 1, 3, "time limit"],
+      [20, 1, 3, "accepted"],
+      [22, 4, 4, "time limit"],
+      [24, 1, 4, "accepted"]
+    ]
+  ],
+  "expected": {
+    "columns": ["problem_id", "solves"],
+    "rows": []
+  }
+}

@@ -247,7 +247,8 @@ def broken_rules(problem: Problem, cases: list) -> list[str]:
     return errors
 
 
-ORDER = re.compile(r"\border(ed)?\b[^.]*?\bby\b|\bin (\w+ )?order\b", re.IGNORECASE)
+# How a statement asks for an order, in the words the statements use.
+ORDER = re.compile(r"\bOrder the rows\b|\bin (alphabetical|the) order\b")
 TODAY = re.compile(r"\b(now|clock_timestamp|statement_timestamp)\s*\(|\bcurrent_|\blocaltime|\brandom\s*\(", re.IGNORECASE)
 
 

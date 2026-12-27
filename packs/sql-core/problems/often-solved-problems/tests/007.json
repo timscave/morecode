@@ -1,0 +1,35 @@
+{
+  "args": [
+    [
+      [2, 3, 12, "wrong answer"],
+      [5, 1, 3, "time limit"],
+      [6, 2, 8, null],
+      [7, 4, 8, "time limit"],
+      [9, 2, 3, "accepted"],
+      [10, 4, 8, "accepted"],
+      [12, 1, 12, "time limit"],
+      [13, 3, 9, "wrong answer"],
+      [14, 1, 12, "wrong answer"],
+      [16, 1, 8, "time limit"],
+      [19, 1, 9, "accepted"],
+      [20, 2, 8, "wrong answer"],
+      [23, 4, 6, "time limit"],
+      [25, 1, 6, "time limit"],
+      [26, 1, 8, "time limit"],
+      [29, 3, 9, "accepted"],
+      [30, 4, 8, "accepted"],
+      [32, 3, 3, "wrong answer"],
+      [35, 1, 6, "accepted"],
+      [36, 1, 8, "wrong answer"],
+      [38, 1, 12, "time limit"],
+      [40, 1, 6, null],
+      [43, 3, 12, "accepted"],
+      [44, 4, 6, "wrong answer"],
+      [47, 1, 6, "accepted"]
+    ]
+  ],
+  "expected": {
+    "columns": ["problem_id", "solves"],
+    "rows": []
+  }
+}
