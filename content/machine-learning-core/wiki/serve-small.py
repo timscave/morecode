@@ -7,9 +7,9 @@ WEIGHTS = 25_000_000
 MB = 1_000_000
 assert WEIGHTS * 4 / MB == 100  # 32 bits = 4 bytes each
 assert WEIGHTS * 1 / MB == 25  # 8 bits = 1 byte each
-assert WEIGHTS // 4 * 4 / MB == 25  # a student of a quarter of the weights, at 32 bits
+assert WEIGHTS // 4 == 6_250_000 and WEIGHTS // 4 * 4 / MB == 25  # a student of a quarter of the weights, at 32 bits
 
-LABEL_AND_LARGE = [("bent blade", 1, 0.95), ("scratch", 1, 0.60), ("clean", 0, 0.03)]
+LABEL_AND_LARGE = [("bent blade", "damaged", 0.95), ("scratch", "damaged", 0.60), ("clean", "clean", 0.03)]
 
 still(
     "The photo model is 100 MB at 32 bits, and the phone allows 30. Each way gives a different smaller model.",

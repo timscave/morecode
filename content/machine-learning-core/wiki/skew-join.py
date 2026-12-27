@@ -19,7 +19,7 @@ assert NUMBER == {"Mar 1": 0.0, "Mar 15": 1.0, "Mar 29": 2.0}
 assert (0 + 0 + 0 + 4) / 4 == 1.0 and (0 + 0 + 0 + 4 + 6) / 5 == 2.0
 
 DAY = {"Mar 1": 1, "Mar 4": 4, "Mar 15": 15, "Mar 20": 20, "Mar 29": 29}
-REQUESTS = [("Mar 4", "good"), ("Mar 20", "bad")]  # Omar's two requests, and how their rentals ended
+REQUESTS = [("Mar 4", "good"), ("Mar 20", "bad")]  # Omar's two requests, and how their rentals ended; the Mar 20 tool came back broken, 6 days late
 
 
 def as_today(request):
@@ -66,6 +66,6 @@ step(
     table({i: f"{as_then(LOG[i][0]):.1f}" for i in REQUEST_ROWS}, now=[0, 1, 2, 3]),
 )
 step(
-    "Mar 29's 2.0 includes the 6 days late of the Mar 20 rental itself, which nobody knew on Mar 20.",
+    "Mar 29's 2.0 holds the Mar 20 rental itself, back 6 days late and broken: a leak, as nobody knew it on Mar 20.",
     table({i: f"{as_today(LOG[i][0]):.1f}" for i in REQUEST_ROWS}, now=[3, 4]),
 )

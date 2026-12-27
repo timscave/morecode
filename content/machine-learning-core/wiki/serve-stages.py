@@ -13,36 +13,42 @@ TWO_STAGE = CHEAP_ALL + KEEP * BIG_MS
 assert (round(ALL_BIG), round(CHEAP_ALL), round(TWO_STAGE)) == (200, 10, 30)
 
 # Assumed: a searcher books one tool, which fits them by FIT above the average tool; each model sees a
-# tool's fit with its own noise, the cheap one a lot and the big one little.
+# tool's fit with its own noise, the cheap one a lot and the big one little. These scores are made up,
+# not from a real model. The big model's score of a tool is drawn first, and the cheap one's is drawn
+# from it: with the noises, they are correlated exactly as two noisy readings of one fit.
 FIT, NOISE_CHEAP, NOISE_BIG = 4.5, 2.0, 0.5
+SD_BIG = (1 + NOISE_BIG**2) ** 0.5
+SLOPE = 1 / (1 + NOISE_BIG**2)  # what the cheap score takes from the big one
+SD_REST = (1 + NOISE_CHEAP**2 - SLOPE) ** 0.5
 
 
 def searches(seed, count):
     """The share of searches where the booked tool is in the cheap model's 500, and in the top 5 of
     the big model alone, of both together, and of the cheap model alone."""
     rng = random.Random(seed)
+    gauss = rng.gauss
     kept = top_big = top_both = top_cheap = 0
     for _ in range(count):
-        fit = [rng.gauss(0, 1) for _ in range(TOOLS - 1)]
-        cheap = [f + rng.gauss(0, NOISE_CHEAP) for f in fit]
-        big = [f + rng.gauss(0, NOISE_BIG) for f in fit]
-        booked_cheap, booked_big = FIT + rng.gauss(0, NOISE_CHEAP), FIT + rng.gauss(0, NOISE_BIG)
+        big = [gauss(0, SD_BIG) for _ in range(TOOLS - 1)]
+        cheap = [SLOPE * b + gauss(0, SD_REST) for b in big]
+        booked_cheap, booked_big = FIT + gauss(0, NOISE_CHEAP), FIT + gauss(0, NOISE_BIG)
         above = sum(c > booked_cheap for c in cheap)
         top_cheap += above < TOP
         top_big += sum(b > booked_big for b in big) < TOP
         if above < KEEP:  # the booked tool is among the 500 the cheap model keeps
             kept += 1
-            rest = sorted(range(TOOLS - 1), key=lambda i: -cheap[i])[: KEEP - 1]
-            top_both += sum(big[i] > booked_big for i in rest) < TOP
+            cut = sorted(cheap)[-(KEEP - 1)]  # the other 499 it keeps
+            top_both += sum(b > booked_big for b, c in zip(big, cheap) if c >= cut) < TOP
     return kept / count, top_big / count, top_both / count, top_cheap / count
 
 
-kept, top_big, top_both, top_cheap = searches(21, 300)
+SEARCHES = 1_000
+kept, top_big, top_both, top_cheap = searches(21, SEARCHES)
 assert top_both <= kept  # the whole cannot find what the first stage dropped
-others = [searches(seed, 150) for seed in range(30, 34)]
-assert all(both <= k for k, _, both, _ in others)
-assert [round(100 * v) for v in (kept, top_big, top_both, top_cheap)] == [77, 95, 76, 13]
-assert all(0.74 <= k <= 0.81 and 0.94 <= b <= 1 and 0.07 <= c <= 0.14 for k, b, _, c in others)
+again = searches(22, 500)  # another run, to see that the numbers are the usual ones
+assert again[2] <= again[0]
+assert [round(100 * v) for v in (kept, top_big, top_both, top_cheap)] == [80, 97, 79, 11]
+assert abs(again[0] - kept) < 0.03 and abs(again[1] - top_big) < 0.02 and abs(again[3] - top_cheap) < 0.04
 
 s = scene(wide=(680, 140), narrow=(340, 330))
 FIGURES = [("near", "table", "5,000", "near a renter", 40), ("kept", "table", "500", "kept", 290), ("first", "table", "5", "shown first", 520)]
@@ -51,7 +57,7 @@ for i, (id, icon, figure, what, x) in enumerate(FIGURES):
 s.wire("cheap", "near", "kept", label="cheap: 10 ms", points=[(160, 40), (260, 40)], label_at=(160, 28), narrow={"points": [(60, 78), (60, 126)], "label_at": (76, 106)})
 s.wire("big", "kept", "first", label="big: 20 ms", points=[(400, 40), (490, 40)], label_at=(400, 28), narrow={"points": [(60, 198), (60, 246)], "label_at": (76, 226)})
 still(
-    f"Booked tool in the top 5, in 300 simulated searches. It is among the cheap model's 500 in {kept:.0%} of them, and the whole cannot do better.",
+    f"Booked tool in the top 5, in {SEARCHES:,} simulated searches with assumed scores. It is among the cheap model's 500 in {kept:.0%} of them, and the whole cannot do better.",
     column(s.draw(now=["cheap", "big"])),
     column(
         records(

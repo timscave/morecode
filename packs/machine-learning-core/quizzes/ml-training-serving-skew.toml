@@ -9,7 +9,7 @@ choices = [
   { text = "1.5 for both, as both use the same four rentals" },
   { text = "Training 1.5, server 6.0" },
 ]
-why = "The training job divides 4 + 2 by all 4 rentals: 1.5. The server's average has two numbers left: (4 + 2) ÷ 2 = 3.0. They would agree only for a renter who was never late, or always late."
+why = "The training job divides 4 + 2 by all 4 rentals: 1.5. The server's average has two numbers left: (4 + 2) ÷ 2 = 3.0. They agree for a renter who was always late. For one who was never late they agree only because this server turns the empty average (NULL in SQL) into 0."
 part = "training-serving-skew"
 
 [[questions]]
@@ -31,7 +31,7 @@ choices = [
   { text = "2.0, the true average at 14:20" },
   { text = "1.0, the number the server read", right = true },
 ]
-why = "Training must copy what the server had: the nightly 1.0, 12 hours old. With 2.0 the model would learn from a number that the server, reading the nightly job, never has. If the server read a number kept up to the minute, the row would hold 2.0."
+why = "Training must copy what the server had: the nightly 1.0, readable from 02:30 and 11 h 50 min old at 14:20. With 2.0 the model would learn from a number that the server, reading the nightly job, never has. If the server read a number kept up to the minute, the row would hold 2.0."
 part = "training-serving-skew#how-old-a-number-is"
 
 [[questions]]

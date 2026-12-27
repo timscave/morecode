@@ -100,10 +100,15 @@ assert all(r["server"][1] < r["train"][1] and r["server"][2] > r["train"][2] for
 assert all(0.08 <= r["server"][1] <= 0.14 and 0.12 <= r["train"][1] <= 0.27 for r in many)
 assert all(0.30 <= r["server"][2] <= 0.47 and 0.08 <= r["train"][2] <= 0.22 for r in many)
 assert shown["train"][0] < 0.04 and shown["server"][0] > 0.15
+assert round(sd / td, 1) == 4.6  # 4.6 times as many declined with the server's numbers
 
-# The picture: 40 of the 5,200 test renters, the training job's number against the server's.
-rows = shown["test"][:40]
+# The picture: 40 of the 5,200 test renters, every 130th from the 92nd, the training job's number against
+# the server's. Of all 5,200, 13% are declined only on the server's numbers.
 days = shown["days"]
+ONLY_ALL = sum(train < days <= server for train, server, _ in shown["test"]) / N
+assert round(100 * ONLY_ALL) == 13 and round(100 * sum(server == 0 for _, server, _ in shown["test"]) / N) == 35
+rows = shown["test"][91::130]
+assert len(rows) == 40
 assert all(server >= train for train, server, _ in rows)
 points = []
 for train, server, _ in rows:
@@ -112,7 +117,8 @@ for train, server, _ in rows:
     points.append(point(round(train, 2), round(server, 2), "same number" if same else "different", mark="bad" if skew_only else None))
 SAME = sum(server == train for train, server, _ in rows)
 ONLY = sum(train < days <= server for train, server, _ in rows)
-assert (SAME, ONLY) == (13, 8), (SAME, ONLY)
+NEVER = sum(server == 0 for _, server, _ in rows)
+assert (SAME, ONLY, NEVER) == (17, 5, 17), (SAME, ONLY, NEVER)  # all of the same are the never late, on the dot at 0, 0
 
 
 def percent(x, digits=0):
@@ -120,7 +126,7 @@ def percent(x, digits=0):
 
 
 still(
-    f"40 of the 5,200 test renters; the lines are the limit, {days:.2f} days. Squares: the numbers differ. Ringed: declined only on the server's ({ONLY} of 40).",
+    f"40 of the 5,200 test renters; the lines are the limit, {days:.2f} days. {NEVER} never late are one dot. Ringed: declined only on the server's, {ONLY} of 40; {ONLY_ALL:.0%} of all 5,200.",
     column(
         plot(
             ("training job", 0, 4),

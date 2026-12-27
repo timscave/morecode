@@ -77,25 +77,25 @@ answer = "A feature is worked out one way for training and another way when the 
 id = "ml-skew-average"
 part = "training-serving-skew"
 question = "A renter's last 5 rentals were 0, 0, 3, 0 and 2 days late, and the table leaves an on-time return empty. The training job counts empty as 0; the server's `AVG` skips it. What does each work out, and when do they agree?"
-answer = "Training: (0 + 0 + 3 + 0 + 2) ÷ 5 = 1.0. Server: (3 + 2) ÷ 2 = 2.5. The two agree for a renter who was always late or never late, and differ for one who was both. Two programs counting the same data differently give two numbers for the same renter."
+answer = "Training: (0 + 0 + 3 + 0 + 2) ÷ 5 = 1.0. Server: (3 + 2) ÷ 2 = 2.5. The two agree for a renter who was always late. They agree for one who was never late only because this server turns the empty average (SQL's `AVG` over no rows is NULL) into 0. They differ for one who was both. Two programs counting the same data differently give two numbers for the same renter."
 
 [[cards]]
 id = "ml-skew-join"
 part = "training-serving-skew"
 question = "Why must training join a feature to a request as it was at that moment, and not as it is today?"
-answer = "The newest value holds what happened after the request, even the outcome the row is about: a renter's average days late today counts the late return of the very rental to predict. The model learns from it, and the server never has it. Join each request to the newest value known before it, as the server would have read."
+answer = "The newest value holds what happened after the request, even the outcome the row is about: a renter's average days late today counts the late return of the very rental to predict, a leak. The model learns from it, and the server never has it. Join each request to the newest value known before it, as the server would have read."
 
 [[cards]]
 id = "ml-skew-age"
 part = "training-serving-skew"
 question = "A feature comes from a nightly job, from a job that runs by the minute, or from the request. Which number should a training row for a 14:20 request get?"
-answer = "The number the server would have read: for a nightly job the newest night before 14:20, 12 hours old or so, and not the exact value at 14:20. Each way trades freshness against cost: a job that is always on, or time taken from the request's own limit. Training must copy the way chosen, age included."
+answer = "The number the server would have read: for a nightly job the newest night before 14:20, readable from 02:30 and 11 h 50 min old, and not the exact value at 14:20. Each way trades freshness against cost: a job that is always on, or time taken from the request's own limit. Training must copy the way chosen, age included."
 
 [[cards]]
 id = "ml-skew-ways"
 part = "training-serving-skew"
 question = "How do you find skew, and what do one shared piece of code, a feature store and a log of what the model saw each leave to you?"
-answer = "Replay logged requests through the training code and compare its numbers with the server's, feature by feature, then look at the rows that differ. Shared code leaves the history the request does not carry. A store leaves your definitions, what empty means and how old a value may be. A log leaves the weeks before a new feature has examples, and keeps the server's bugs."
+answer = "Replay logged requests through the training code and compare its numbers with the server's, feature by feature, then look at the rows that differ. Shared code leaves the history the request does not carry. A store leaves your definitions, what empty means, how old a value may be, and a copy that can fail or lag. A log leaves the weeks before a new feature has examples, and keeps the server's bugs."
 
 [[cards]]
 id = "ml-serve-where"
@@ -106,23 +106,23 @@ answer = "Whether the input is known beforehand and when the answer is needed. A
 [[cards]]
 id = "ml-serve-time"
 part = "model-serving"
-question = "A rental check has 50 ms and its parts take 10 + 16 + 3 + 5 = 34 ms. Why is that not enough, and what happens when the model misses the limit?"
-answer = "A typical request is not the slowest. The mean says little: the slowest 1 in 100 (p99) decide, and the p99 of the parts do not add up to the total's. In the example, 0.97% of requests are over 50 ms. Give the model a timeout that leaves room for a fallback: approve all, decline all or a simple rule, chosen by cost, and count how often it answers."
+question = "A rental check has 50 ms and its parts take 4 + 8 + 14 + 3 = 29 ms. Why is that not enough, and what happens when the model is late?"
+answer = "A typical request is not the slowest. The mean says little: the slowest 1 in 100 (p99) decide, and the p99 of the parts do not add up to the total's. Give all that comes before the rules a deadline of 40 ms from the request's arrival; in the example 0.97% of requests, about 1 in 100, reach it with no answer, and a fallback answers in 1 ms: approve all, decline all or a simple rule, chosen by cost. With the deadline none of 100,000 ends over 50 ms. Count how often the fallback answers."
 
 [[cards]]
 id = "ml-serve-batch"
 part = "model-serving"
 question = "Why does batching raise throughput, and when does it raise latency too? Use a call of 6 ms plus 1 ms for each request."
-answer = "A call has a fixed time that a batch shares: 7 ms for 1 request, 14 ms for 8, so 143 requests a second against 571. A request waits for the others to fill the batch. At a request every 3 ms, batches of 8 keep every request under 35 ms while single ones queue up to 67; at a request every 10 ms, a batch of 8 makes the first wait 70 ms. So set a longest wait."
+answer = "A call has a fixed time that a batch shares: 7 ms for 1 request, 14 ms for 8, so 143 requests a second against 571. A request waits for the others to fill the batch. At a request every 3 ms, batches of 8 keep every request at or under 35 ms while single ones queue up to 67; at a request every 10 ms, the first of a batch of 8 waits 70 ms, 84 in all, and the 8 average 49. So set a longest wait."
 
 [[cards]]
 id = "ml-serve-stages"
 part = "model-serving"
 question = "A cheap model keeps 500 of 5,000 tools and a big model orders them. What does that save, and what does it bound?"
-answer = "Time: 5,000 × 0.002 + 500 × 0.04 = 30 ms, against 5,000 × 0.04 = 200 ms (assumed per-tool times). It bounds the result: a tool the cheap model drops is lost, so the top-5 hit rate of the pair cannot exceed the share of booked tools among the 500. Measure that recall of the first stage by itself."
+answer = "Time: 5,000 × 0.002 + 500 × 0.04 = 30 ms, against 5,000 × 0.04 = 200 ms (assumed per-tool times and scores). It bounds the result: a tool the cheap model drops is lost, so the top-5 hit rate of the pair cannot exceed the share of booked tools among the 500. Measure that recall of the first stage by itself."
 
 [[cards]]
 id = "ml-serve-small"
 part = "model-serving"
 question = "What do 8-bit quantization, pruning and distillation each do to a model's size and speed?"
-answer = "Quantization stores each weight in 8 bits, not 32: a quarter of the size. Speed depends on the hardware: faster where it has fast 8-bit arithmetic, slower on some old chips. Pruning sets weights to zero: the file and the sums stay as they were unless a kernel or the model's shape uses the zeros. Distillation trains a small student on a large model's probabilities (soft targets), so it is smaller, with fewer sums."
+answer = "Quantization stores each weight in 8 bits, not 32: a quarter of the size. Speed depends on the hardware: faster where it has fast 8-bit arithmetic, slower on some old chips. Pruning sets weights to zero: stored dense, the file and the sums stay as they were unless a kernel or the model's shape uses the zeros. Distillation trains a small student, with a quarter of the weights say, on a large model's probabilities (soft targets), so it is smaller, with fewer sums."

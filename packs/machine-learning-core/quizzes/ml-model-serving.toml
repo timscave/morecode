@@ -2,14 +2,14 @@ title = "Serving models"
 topic = "ML in production"
 
 [[questions]]
-question = "On a day, 200 requests of the rental check have no model answer in time: 192 ordinary, and 8 of the kind the check declines. An ordinary request goes bad 1 time in 1,000 and costs €150 when it does; the other kind 10 times in 1,000 and €650. Declining a request loses its €3 fee. The rule declines the 8 and approves the rest. Which answer costs least, and how much?"
+question = "On a day, 104 requests of the rental check have no model answer in time: 100 ordinary, and 4 of the kind the check declines. Late requests are like all requests. An ordinary request goes bad 1 time in 1,000 and costs €150 when it does; the other kind 10 times in 1,000 and €650. Declining a request loses its €3 fee. The rule declines the 4 and approves the rest. Which answer costs least, and how much?"
 choices = [
-  { text = "Approve all: €80.80" },
-  { text = "The rule: €28.80", right = true },
-  { text = "The rule: €14.40" },
-  { text = "Decline all: €576" },
+  { text = "Approve all: €41" },
+  { text = "The rule: €27", right = true },
+  { text = "The rule: €15" },
+  { text = "Decline all: €300" },
 ]
-why = "Rule: 192 × 1 in 1,000 × €150 = €28.80. Approve all adds 8 × 10 in 1,000 × €650 = €52, so €80.80. Decline all loses the €3 fee of the 192 ordinary requests: €576. €14.40 is the cost for 96, not 192."
+why = "The rule: claims of the 100 ordinary requests, 100 × 1 in 1,000 × €150 = €15, and the fee of the 4 it declines, 4 × €3 = €12: €27. Approve all adds 4 × 10 in 1,000 × €650 = €26 to the €15: €41. Decline all loses the fee of all 104, €312, and not of 100. €15 leaves out the fees of the 4."
 part = "model-serving#what-the-fallback-costs"
 
 [[questions]]
@@ -20,7 +20,7 @@ choices = [
   { text = "It is 30 ms, the slower part" },
   { text = "It cannot be worked out from those two numbers alone", right = true },
 ]
-why = "Percentiles of parts do not add up. The total's p99 depends on how the parts vary, and on how they vary together. In the page's simulation four parts with p99 of 20.1, 26.8, 4.8 and 12.7 ms, 64.4 in all, gave a total p99 of 49.9."
+why = "Percentiles of parts do not add up. The total's p99 depends on how the parts vary, and on how they vary together. It is not at most 50 either: a part that is very slow in 0.6% of requests leaves its p99 as it was, and two such parts make 1.2% of the requests slow, so the total's p99 can be far above 50. In the page's simulation four parts with p99 of 16.1, 24.5, 4.8 and 10.2 ms, 55.6 in all, gave a total p99 of 43.2."
 part = "model-serving#a-requests-50-ms"
 
 [[questions]]
@@ -49,8 +49,8 @@ part = "model-serving#a-cheap-model-first"
 question = "A model of 20 million weights takes 80 MB, each weight in 32 bits. Which result is certain?"
 choices = [
   { text = "Setting half the weights to zero, in the same matrices, makes it 40 MB" },
-  { text = "Storing each weight in 8 bits makes it 20 MB", right = true },
-  { text = "8 bits make it four times faster on any chip" },
+  { text = "Storing each weight in 8 bits, the weights take 20 MB", right = true },
+  { text = "8 bits make it run faster" },
   { text = "Setting half the weights to zero halves its time" },
 ]
 why = "20 million weights at 1 byte each are 20 MB. Zeros stored in full matrices take as much space and do the same sums, unless a kernel uses them. Speed with 8 bits depends on the hardware and the model: faster on some chips, and slower on some old ones."

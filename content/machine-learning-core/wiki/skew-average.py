@@ -12,7 +12,8 @@ def training_job(days):
 
 
 def server_query(days):
-    """The server's `AVG(days_late)`: SQL's AVG skips empty values (and gives 0 here when none is left)."""
+    """The server's `AVG(days_late)`: SQL's AVG skips empty values. With none left it is NULL, which this
+    server turns into 0 (a COALESCE), as the training job would get."""
     found = [d for d in days if d is not None]
     return sum(found) / len(found) if found else 0.0
 
