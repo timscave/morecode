@@ -725,6 +725,27 @@ away from finding products by their photo (a later case study), and add their ro
 | A weight used twice | cold room 3 read 2 °C and 4 °C, then 4 °C; ŷ = 0.5 × 2 + 0.5 × 4 = 3, squared error 1; gradients −4 and −8, sum −12 |
 | Memory, a batch of 1,000 apples | the grading network: 467 weights and 467 gradients; activations 43,000 in training, 32,000 when predicting; with 20 hidden layers of 16, 331,000 against 32,000 |
 
+**The example of LLM applications is Tidewell**, a made-up company that fits and services heat pumps
+in homes, with no link to Cranklet. Its staff ask an assistant that answers from the company's own
+texts: documents that change and that not everyone may read, codes that only a word search finds,
+a few actions through tools (some waiting for a person's yes), and a set of questions with known
+answers. `llm-applications.md` introduces it, and its numbers are assumptions. The section's lessons
+go on using it, stay away from a customer support assistant and from extracting fields of documents
+(later case studies), and add their rows below:
+
+| What | How much |
+|---|---|
+| Staff and questions | 2,000 staff, 1,400 of them engineers who visit homes; 6,000 questions a day |
+| Its texts | 20,000 documents (manuals of the Aurora 5, 7 and 9 and the Breeze 12 and 16, service bulletins, HR policies, safety rules) in 400,000 chunks; a job note for each visit: 4,000 visits a day, 300 days a year, 8 years, 9.6 million. 10 million chunks, vectors of 768 numbers: 30.7 GB |
+| Changes | about 30 documents a day: bulletins, new versions of manuals and policies |
+| Who may read | everyone: manuals, bulletins, policies, job notes; managers only: the managers' guide (pay bands, cases) |
+| Codes | fault codes such as E-417 (Aurora 9: defrost sensor; Aurora 7: fan motor too hot), part numbers such as TW-30418 (the Aurora 9's defrost sensor) |
+| Its tools | look up a job, check and order a part (over €250 a manager says yes), book leave (a manager says yes) |
+| Its test set | 120 questions with known answers and the chunks that hold them, written by the engineering leads and HR |
+| The leave policy | 4 sections, 74 words: Booking leave, Annual leave (25 days a year; up to 8 unused days carry over, used by 31 March), Sick leave, Time off in lieu (up to 3 days carry over). Version 7 of Monday 14 December 2026 raised the carry-over from 5 days to 8 |
+| For `vector-search` | 12 job notes and “outdoor unit ices up and stops” (made-up vectors of 2 numbers): defrost 2.0, frost stop 2.5, iced coil 3.1. HNSW on 59 notes (seed 6, M = 3, 6 links on the bottom layer, layers of 59, 21 and 9): the walk to (2, 2) computes 24 distances; on 1,000 questions ef = 1 finds the nearest 74% of the time (18 distances), ef = 8 97% (26); on 10 other graphs ef = 8 finds it 95% or more on 8, 74% on the worst. IVF on 40 notes (seed 4): lists of 13, 17 and 10; 1 probe 16 distances, 2 probes 33; on 1,000 questions 93% and 100%. Recall@10 against exact on 4,000 made-up vectors of 8 numbers in 40 lists: 1 probe 161 distances and 0.68, 4 probes 487 and 0.94, 12 probes 1,335 and 0.999, exact 4,000. “E-417, frozen solid”: BM25 (k1 1.2, b 0.75) 1.29 bulletin 31, 1.25 manual §7; made-up cosines 0.99, 0.98, 0.97, 0.93, 0.64; RRF (c = 60) bulletin 31 1/61 + 1/63 = 0.0323. Grades 1, 0, 2, 0, 1: recall@3 0.67, recall@5 1, reciprocal rank 1, DCG 2.39, ideal 3.13, NDCG@5 0.76; MRR with two other questions (first relevant 2nd and 4th) 0.58. A pay question among 45 chunks all may read and 14 for managers: after the search 2 of 5 left (23 distances), before 5 (45), during 5 (33) |
+| For `retrieval-augmented-generation` | “How many days of annual leave carry over?”: alone, the model writes 10 days (made up); with §3, 8 days. The job note “iced coil” and the others are made-up vectors. BM25 by sentence: “Up to 3 days carry over” 3.21 against 3.05; by section: Annual leave 2.92, Time off in lieu 1.36. Reranking “E-417 on an Aurora 7, fan stops”: BM25 finds 50 of 200 chunks, bulletin 44 4th; made-up reranker scores put it first (0.94). Index job at 02:00 adds only new documents. 18 of the 120 test questions wrong (assumed): 4 not there, 9 not found, 5 not used. Search as a tool: “E-417 Aurora 9”, then “TW-30418 fitting”, manual A9 §9 |
+
 **The example of ML in production is Borrowbench**, a made-up platform where people rent tools from
 their neighbours, with no link to Cranklet. It has late labels, labels people disagree on, outcomes
 seen only for what was approved, a rare bad class, live requests with a time limit and a world that

@@ -1,0 +1,62 @@
+# The deck of LLM applications: five cards for each lesson, in the order of the table in
+# docs/architecture/content.md, "The Machine learning pack". Ids start with `ml-`.
+
+[[cards]]
+id = "ml-vector-exact"
+part = "vector-search"
+question = "What does exact vector search do, and why do large systems use an approximate index instead?"
+answer = "Exact search measures the distance from the question's vector to every stored vector and returns the k nearest, so it is always right. Its work grows with the number of vectors: 10 million vectors of 768 numbers are 30.7 GB to read for every question. An approximate index such as HNSW or IVF compares the question with a small share of them and finds most, not all, of the true nearest."
+
+[[cards]]
+id = "ml-vector-hnsw-ivf"
+part = "vector-search"
+question = "How do HNSW and IVF each avoid comparing a question with every vector, and what does each setting trade?"
+answer = "HNSW links each vector to a few near ones, in layers with fewer vectors higher up. A search walks from an entry point to the linked vector nearest the question, layer by layer; ef, how many candidates it keeps on the bottom layer, trades speed for recall. IVF groups the vectors into lists around k-means centers, compares the question with the centers, and searches only the nearest few lists, the probes. More probes find more and cost more."
+
+[[cards]]
+id = "ml-vector-two-recalls"
+part = "vector-search"
+question = "An index has a recall of 0.95, and a retriever a recall@5 of 0.95. What does each say?"
+answer = "The index's recall is measured against exact search: of the k vectors exact search returns, 95% are returned by the index too. It says nothing about whether they are useful. The retriever's recall@5 is measured against the texts people marked relevant: 95% of those are in its first 5 results. A perfect index can still give a poor recall@5 when the vectors don't capture what is relevant."
+
+[[cards]]
+id = "ml-vector-hybrid"
+part = "vector-search"
+question = '''Why combine a word search with a vector search, and how does reciprocal rank fusion merge their lists?'''
+answer = '''A vector search finds texts with the same meaning in other words, but a rare string such as the fault code E-417 or a part number hardly moves an embedding. A word score such as BM25 finds exactly those strings. RRF gives each text $$\frac{1}{c + r}$$ for its rank r in each list, with c usually 60, and adds them up. It uses ranks, so scores on different scales need no tuning: 1st and 3rd give 1/61 + 1/63 = 0.0323.'''
+
+[[cards]]
+id = "ml-vector-filters"
+part = "vector-search"
+question = "A vector search must return only chunks the asker may read. What happens if the filter is applied after the search, before it, or during it?"
+answer = "After: the index returns its k nearest and the filter removes some, so fewer than k may be left, even none, while allowed chunks a little farther away are never seen. Before: an exact search over only the allowed chunks, right and fast when few are allowed, slow when most are. During: the index walks through every vector but keeps only allowed ones, so it returns k of them. Permissions are checked at search time from the asker's groups."
+
+[[cards]]
+id = "ml-rag-what"
+part = "retrieval-augmented-generation"
+question = "What is retrieval-augmented generation, and what does it change compared with asking a model alone?"
+answer = "A search finds the chunks of the company's own texts nearest the question, they go into the prompt beside it, and the model answers from them, naming the chunk each part came from. The model itself is not trained: what it knows about the company comes from the prompt, so a changed text changes the answers once it is indexed again. Asked alone, a model can only write what is likely, such as a number of leave days it never read."
+
+[[cards]]
+id = "ml-rag-chunks"
+part = "retrieval-augmented-generation"
+question = "What goes wrong when chunks are too small, and when they are too large?"
+answer = "Too small, such as one sentence: a chunk loses what it is about. “Up to 3 days carry over” can be found for a question about annual leave when it belongs to time off in lieu. Too large, such as a whole document: it is found for many questions, its vector mixes many topics, and the answer is one line among many in a long prompt, where models use the middle less well. A common start is a few hundred tokens, cut at headings, with each chunk's heading kept."
+
+[[cards]]
+id = "ml-rag-rerank"
+part = "retrieval-augmented-generation"
+question = "What does a reranker read that the first search doesn't, and why is it used only on the first few dozen results?"
+answer = "The first search compares vectors made apart: each chunk was embedded before any question. A reranker, a cross-encoder, reads the question and one chunk together as one text, so it sees how their words relate, such as “Aurora 7 only” against a question about an Aurora 7. It runs the model once for each pair, so it is used on the 50 or so that a fast search found, and the best 5 go into the prompt."
+
+[[cards]]
+id = "ml-rag-fresh"
+part = "retrieval-augmented-generation"
+question = "A policy changed yesterday and the assistant still gives the old answer. What is the likely cause and the fix?"
+answer = "The index still holds the old version's chunks: a job that only adds documents it has never seen skips a changed one, as it keeps its id. Send an event on each change or delete, and replace all chunks of that document, which each keep its id. Store each chunk's version and date, so an answer can cite them, and apply changes of who may read a document the same way."
+
+[[cards]]
+id = "ml-rag-wrong"
+part = "retrieval-augmented-generation"
+question = "An answer of a RAG assistant is wrong. In what order do you look for the cause, and what fixes each?"
+answer = "Is the answer in any document? If not, add the text, or have the assistant say it doesn't know. Is it among the chunks found for the question? If not, fix the search: word search, chunk size, a reranker. Was it in the prompt and the answer still wrong? Then fix the prompt or give fewer chunks. Retrieval makes made-up answers rarer and does not end them: a model can still mix up or add to what it read."

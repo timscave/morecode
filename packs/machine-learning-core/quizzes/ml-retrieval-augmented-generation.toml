@@ -1,0 +1,57 @@
+title = "Retrieval-augmented generation"
+topic = "LLM applications"
+
+[[questions]]
+question = "Tidewell's assistant gets its answers from a model that was never trained on Tidewell's texts. Why can it still answer how many days of leave carry over?"
+choices = [
+  { text = "The model learned the policy from earlier questions about it" },
+  { text = "The search puts section 3 of the policy in the prompt, and the model answers from it", right = true },
+  { text = "Most companies carry over 8 days, so the model guesses right" },
+  { text = "The embedding model stores the answer in the vector of the question" },
+]
+why = "Nothing about the model changes. The search finds the policy's section 3 and the prompt carries it, so the answer comes from that text, and cites it."
+part = "retrieval-augmented-generation"
+
+[[questions]]
+question = "The leave policy is cut into sentences. For “How many days of annual leave carry over?” the first chunk found is “Up to 3 days carry over to next year.”, from the section on time off in lieu. What change fixes this?"
+choices = [
+  { text = "Cut by section, with each chunk keeping its heading", right = true },
+  { text = "Return 1 chunk instead of 5, so the model is not confused" },
+  { text = "Use a larger language model to write the answer" },
+  { text = "Cut into still shorter pieces of a few words, so each is about one thing" },
+]
+why = "The sentence lost the heading that said what it is about. Cut by section, “Annual leave” holds the words of the question and the answer, 8 days, and comes first."
+part = "retrieval-augmented-generation#chunk-size"
+
+[[questions]]
+question = "A vector search returns 50 chunks for a question about an Aurora 7, and those about the Aurora 9 come first. A reranker puts the Aurora 7 bulletin first. What did it have that the vector search didn't?"
+choices = [
+  { text = "Vectors of more numbers for each chunk" },
+  { text = "The 50 chunks only, so the 10 million others couldn't come first" },
+  { text = "The question and each chunk read together, word by word", right = true },
+  { text = "Training on Tidewell's own bulletins" },
+]
+why = "The vector search compares vectors made apart, each chunk's before any question. A reranker reads the pair as one text, so “Aurora 7 only” in the chunk meets “Aurora 7” in the question."
+part = "retrieval-augmented-generation#reranking"
+
+[[questions]]
+question = "HR changed the leave policy on Monday at 16:00. On Tuesday the assistant still says 5 days and cites version 6. The index job runs every night at 02:00 and adds documents it has not seen. What is wrong?"
+choices = [
+  { text = "The policy is not a new document, so the job never replaced its chunks", right = true },
+  { text = "The job ran too early, before HR had saved the change to the policy" },
+  { text = "The model remembers the old answer, which it gave on Monday morning" },
+  { text = "The reranker prefers older chunks, as they were read more often" },
+]
+why = "The change came at 16:00, long before 02:00. The policy kept its id, so a job that only adds new documents skipped it and left version 6's chunks. An event on each change, and replacing that document's chunks, fixes it."
+part = "retrieval-augmented-generation#keeping-the-index-fresh"
+
+[[questions]]
+question = "On a test question, the chunk with the right answer was among the 5 in the prompt, and the answer was still wrong. Where is the fix?"
+choices = [
+  { text = "In the documents: add the missing text" },
+  { text = "In the answering: the prompt, or fewer chunks to read", right = true },
+  { text = "In the search: better chunks, a word search, a reranker" },
+  { text = "In the embedding model: train it on Tidewell's own chunks" },
+]
+why = "The text existed and was found, so it was not used: the cause is in how the model was asked to answer from it. Retrieval makes made-up answers rarer, not impossible."
+part = "retrieval-augmented-generation#why-an-answer-is-wrong"

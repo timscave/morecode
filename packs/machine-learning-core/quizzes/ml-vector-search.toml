@@ -1,0 +1,57 @@
+title = "Vector search"
+topic = "LLM applications"
+
+[[questions]]
+question = "An IVF index has 1,000 lists of about 10,000 vectors each. A search with 2 probes compares the question with every center first. About how many distances does it compute?"
+choices = [
+  { text = "About 2,000" },
+  { text = "About 21,000", right = true },
+  { text = "About 10 million" },
+  { text = "About 20,000, as the centers are not vectors" },
+]
+why = "It compares the question with the 1,000 centers, then with the vectors of the 2 nearest lists: 1,000 + 2 × 10,000 = 21,000, against 10 million for exact search. The centers are compared too, so they count."
+part = "vector-search#searching-a-few-lists"
+
+[[questions]]
+question = "An HNSW index returns 9 of the 10 vectors that exact search returns, for most questions. The team says its search is 90% right. Which measure did they compute, and what does it not say?"
+choices = [
+  { text = "recall@10 against the relevant chunks; it doesn't say how fast the index is" },
+  { text = "NDCG@10; it doesn't say whether the order is right" },
+  { text = "Recall against exact search; it doesn't say whether the 10 nearest answer the question", right = true },
+  { text = "The reciprocal rank; it doesn't count the other 9 results" },
+]
+why = "Comparing with exact search measures the index only. Whether the nearest vectors are the relevant ones is a question about the embeddings and the chunks, which recall@k against graded questions measures."
+part = "vector-search#recall-against-speed"
+
+[[questions]]
+question = "An engineer searches for the part number TW-30418. The vector search's first 5 chunks are about sensors, but none has the number, while one manual page does. What fixes this best?"
+choices = [
+  { text = "Use more probes, so that the vector search reads more of its lists and more chunks" },
+  { text = "Use vectors of more numbers, so that the part number is kept in them" },
+  { text = "Rerank the 5 chunks by their cosine with the question" },
+  { text = "Merge it with a word search such as BM25, which finds the exact string", right = true },
+]
+why = "A part number is a rare string that changes an embedding little, so the page is not near the question's vector at any setting of the index. A word search finds it exactly, and RRF merges the two lists by rank."
+part = "vector-search#words-and-vectors-together"
+
+[[questions]]
+question = "For one question, the results graded 2, 0, 1 are in places 1, 2 and 3 (grade 2 has the answer, 1 helps). With the gain equal to the grade and the discount 1 / log₂(rank + 1), what is DCG@3?"
+choices = [
+  { text = "3" },
+  { text = "2.63" },
+  { text = "2.5", right = true },
+  { text = "1.5" },
+]
+why = '''2 × 1 at rank 1, 0 at rank 2, and 1 × 1/log₂(4) = 0.5 at rank 3: 2 + 0 + 0.5 = 2.5. The best order, 2, 1, 0, would give 2 + 0.63 = 2.63, so NDCG@3 is 2.5 / 2.63 = 0.95.'''
+part = "vector-search#measuring-a-search"
+
+[[questions]]
+question = "A search asks the index for its 5 nearest chunks, then removes those the asker may not read. Of Tidewell's chunks, 1 in 10 is for managers only, but for pay questions most of the nearest are. What happens to an engineer's pay question?"
+choices = [
+  { text = "Fewer than 5 are left, maybe none, though allowed chunks about pay exist", right = true },
+  { text = "The index returns 5 allowed chunks, as it skips the ones the engineer may not read" },
+  { text = "Only the chunks for managers come back, as they are the nearest to the question" },
+  { text = "The search is slower, as it compares the question with every chunk" },
+]
+why = "Filtering after the search can only remove: of the 5 nearest, those for managers are dropped and nothing replaces them. Filtering during the search, or an exact search over the allowed chunks before, returns 5 allowed chunks."
+part = "vector-search#filters-updates-and-deletes"

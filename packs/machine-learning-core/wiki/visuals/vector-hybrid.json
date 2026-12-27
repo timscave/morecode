@@ -1,0 +1,8 @@
+{
+  "steps": [
+    {"say": "“E-417, frozen solid”. **BM25** scores the words: only bulletin 31 and manual §7 have E-417.", "picture": {"kind": "records", "cols": ["chunk", "BM25", "vector", "RRF"], "rows": [["bulletin 31", "1", "…", "…"], ["manual §7", "2", "…", "…"], ["note 58213", "–", "…", "…"], ["note 61007", "–", "…", "…"], ["manual §4", "–", "…", "…"]], "marks": {"0": "now", "1": "now"}, "focus": 1}},
+    {"say": "**Vectors** (made up) rank by meaning: the notes about ice first. To them E-417 is just a word.", "picture": {"kind": "records", "cols": ["chunk", "BM25", "vector", "RRF"], "rows": [["bulletin 31", "1", "3", "…"], ["manual §7", "2", "5", "…"], ["note 58213", "–", "1", "…"], ["note 61007", "–", "2", "…"], ["manual §4", "–", "4", "…"]], "marks": {"2": "now", "3": "now"}, "focus": 2}},
+    {"say": "**RRF** adds 1 / (60 + rank) from each list: bulletin 31, 1st and 3rd, gets 1/61 + 1/63 = 0.0323.", "picture": {"kind": "records", "cols": ["chunk", "BM25", "vector", "RRF"], "rows": [["bulletin 31", "1", "3", "0.0323"], ["manual §7", "2", "5", "0.0315"], ["note 58213", "–", "1", "0.0164"], ["note 61007", "–", "2", "0.0161"], ["manual §4", "–", "4", "0.0156"]], "marks": {"0": "now"}, "focus": 3}},
+    {"say": "The merged list has the fault code and the meaning: bulletin 31 says to fit sensor TW-30418.", "picture": {"kind": "records", "cols": ["chunk", "BM25", "vector", "RRF"], "rows": [["bulletin 31", "1", "3", "0.0323"], ["manual §7", "2", "5", "0.0315"], ["note 58213", "–", "1", "0.0164"], ["note 61007", "–", "2", "0.0161"], ["manual §4", "–", "4", "0.0156"]], "marks": {"0": "now", "1": "now", "2": "now", "3": "now", "4": "now"}, "focus": 3}}
+  ]
+}
