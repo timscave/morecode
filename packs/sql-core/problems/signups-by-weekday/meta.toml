@@ -1,0 +1,15 @@
+title = "Signups by Weekday"
+difficulty = "Medium"
+topics = ["Dates and text"]
+examples = [1, 2]
+
+[sql]
+ordered = true
+
+[[sql.tables]]
+name = "learners"
+key = ["id"]
+columns = [
+  { name = "id", type = "integer" },
+  { name = "joined_on", type = "date" },
+]

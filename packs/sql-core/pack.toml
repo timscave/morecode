@@ -42,6 +42,11 @@ problems = [
   "share-of-the-total",
   "practice-quartiles",
   "median-runtime",
+  "monthly-revenue",
+  "days-with-no-sales",
+  "signups-by-weekday",
+  "email-domains",
+  "account-ages",
 ]
 
 [[sources]]

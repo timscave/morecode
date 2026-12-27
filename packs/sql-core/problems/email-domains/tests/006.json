@@ -1,0 +1,20 @@
+{
+  "args": [
+    [
+      [3, "petra3@Mail.test"],
+      [6, "luca6@post.test"],
+      [7, "rosa7@post.test"],
+      [9, "jonas9@Mail.test"],
+      [11, null],
+      [13, "nadia13@uni.test"]
+    ]
+  ],
+  "expected": {
+    "columns": ["domain", "people"],
+    "rows": [
+      ["mail.test", 2],
+      ["post.test", 2],
+      ["uni.test", 1]
+    ]
+  }
+}
