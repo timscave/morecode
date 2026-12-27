@@ -1,0 +1,6 @@
+{
+  "caption": "Tidewell's fourth question of a chat, in tokens: one text of 4,440 in this order. Of an assumed window of 8,000, 3,560 are left for the answer.",
+  "columns": [
+    {"title": "One request, in tokens", "pictures": [{"kind": "bars", "bars": [{"name": "Instructions", "value": 500, "text": "500", "icon": "file"}, {"name": "Tools (3)", "value": 1000, "text": "1,000", "icon": "key"}, {"name": "Chunks (5)", "value": 2000, "text": "2,000", "icon": "file"}, {"name": "History (3)", "value": 900, "text": "900", "icon": "person"}, {"name": "Question", "value": 40, "text": "40", "icon": "person", "mark": "now"}, {"name": "Left to write", "value": 3560, "text": "3,560", "mark": "done"}]}]}
+  ]
+}

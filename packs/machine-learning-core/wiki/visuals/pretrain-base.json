@@ -1,0 +1,7 @@
+{
+  "caption": "Made-up shares: after the question alone an answer is 18%; after a Question/Answer layout, 90%.",
+  "columns": [
+    {"title": "After “Why are my courgettes wilting?”", "pictures": [{"kind": "bars", "bars": [{"name": "another question", "value": 52, "text": "52%"}, {"name": "a list of topics", "value": 20, "text": "20%"}, {"name": "an answer", "value": 18, "text": "18%"}, {"name": "something else", "value": 10, "text": "10%"}]}], "note": "made up"},
+    {"title": "After “Question: … Answer:”", "pictures": [{"kind": "bars", "bars": [{"name": "an answer, then another question", "value": 55, "text": "55%"}, {"name": "an answer, then it stops", "value": 35, "text": "35%"}, {"name": "something else", "value": 10, "text": "10%"}]}], "note": "made up"}
+  ]
+}

@@ -37,5 +37,9 @@ Many applications built on a language model at a company answer from its own tex
 
 ## The lessons of LLM applications
 
+- [Prompts and context](wiki:prompts-and-context): what a model really gets, what a change to the prompt does, how a long chat fits the window, and what a cached start saves.
 - [Vector search](wiki:vector-search): how the nearest of millions of vectors are found fast, how a word search joins in, and how a search is measured.
 - [Retrieval-augmented generation](wiki:retrieval-augmented-generation): how a model answers from documents it is given, and why such an answer can still be wrong.
+- [Evaluating LLM systems](wiki:llm-evaluation): how sure a test set makes you, how a model can grade answers, whether a new prompt is really better, and what a public benchmark says.
+- [Tools and agents](wiki:ai-agents): how a model asks for tools and a program runs them, what a loop of steps costs, and how to limit it.
+- [Prompt injection and guardrails](wiki:prompt-injection-and-guardrails): how a text gives a model orders, and why the checks that hold are the ones around the tools.

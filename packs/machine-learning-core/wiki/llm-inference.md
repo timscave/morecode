@@ -84,7 +84,7 @@ A weight stored in 8 bits instead of 16 takes half the memory, and in 4 bits a q
 
 > **More detail.**
 >
-> - Perplexity is e to the power of the mean log loss of the next token, on a held-out text, here WikiText2.
+> - Perplexity is e to the power of the mean log loss of the next token, on a held-out text, here WikiText2; [Pretraining and scaling](wiki:pretraining-and-scaling) works one out by hand.
 > - The numbers are from Table 3 of "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers" (2022). At 3 bits GPTQ got 20.97.
 > - "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale" (2022) reports no loss of quality at 8 bits, on models up to 175 billion parameters, with its handling of outlier values.
 > - Leafline would measure on its own questions, as a paper's text is not a gardener's. Fewer bits for any model, and other ways to a smaller one, are in [Serving models](wiki:model-serving#smaller-models).

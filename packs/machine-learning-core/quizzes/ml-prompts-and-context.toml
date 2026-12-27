@@ -1,0 +1,57 @@
+title = "Prompts and context"
+topic = "LLM applications"
+
+[[questions]]
+question = "On question 13 of a chat, Tidewell's prompt holds a start of 1,500 tokens, 5 chunks of 400, a history of 12 turns of 300 and the question of 40. The window is 8,000 tokens and the answer shares it. How many are left for the answer?"
+choices = [
+  { text = "4,460, which is the room before any history" },
+  { text = "860", right = true },
+  { text = "3,560, as in the picture of the fourth question" },
+  { text = "1,160, as at question 12, with 11 turns of history" },
+]
+why = "1,500 + 2,000 + 3,600 + 40 = 7,140 tokens are read, and 8,000 − 7,140 = 860. An answer of up to 1,000 no longer fits, so the history has to be cut, summarised or searched."
+part = "prompts-and-context#when-the-history-fills-the-window"
+
+[[questions]]
+question = "Tidewell's prompts have a start of 1,500 tokens and 2,040 more that change each time, 3,540 in all. A cache read costs 0.1 of an input token. What does a request cost, in input tokens at the full rate, when its start is read from the cache?"
+choices = [
+  { text = "354, the whole prompt at 0.1" },
+  { text = "2,040, the part that changes" },
+  { text = "3,915, the start written again at 1.25 times" },
+  { text = "2,190, the start at 150 plus 2,040", right = true },
+]
+why = "Only the start can be read from the cache: 1,500 × 0.1 = 150. The chunks and the question differ for every request, so they cost 2,040 in full. 150 + 2,040 = 2,190, 62% of 3,540."
+part = "prompts-and-context#the-cached-start"
+
+[[questions]]
+question = "An engineer puts the current time, to the second, in the first line of Tidewell's instructions, and the input cost of each request goes up, with the same prompts otherwise. What is the likely cause?"
+choices = [
+  { text = "The start differs for every request, so it is written again", right = true },
+  { text = "The cache is cleared every day at midnight" },
+  { text = "The time makes the prompt longer than the cache allows, so it is skipped" },
+  { text = "The time stamp pushes the chunks out of the window" },
+]
+why = "A cache hit needs the same text from the first token to the end of the cached start. A changed first line makes a different start, which is written again at 1.25 times its price. Put the time after the question."
+part = "prompts-and-context#the-cached-start"
+
+[[questions]]
+question = "A Tidewell lead adds “You are an expert heat pump engineer” to the instructions, and says three answers they tried look better. What is the sound next step?"
+choices = [
+  { text = "Keep it: a role was shown to raise accuracy" },
+  { text = "Keep it: three answers are enough to see the effect" },
+  { text = "Run both prompts on the 120 questions and compare", right = true },
+  { text = "Remove it, and keep the old prompt as it was" },
+]
+why = "A study of 162 roles on 2,410 factual questions found that adding one did not raise accuracy, so there is no rule either way. Three answers can't show a difference, and the 120 questions can."
+part = "prompts-and-context#what-a-change-to-the-prompt-does"
+
+[[questions]]
+question = "A paper found that models of 2023 used the middle of a long prompt worse than its start and end. Tidewell sends 10 chunks of 400 tokens and wants to know whether its own model does this. What should it do?"
+choices = [
+  { text = "Trust the paper: its models dipped in the middle, so ours will too" },
+  { text = "Move the answer's chunk to first, middle and last, and score each", right = true },
+  { text = "Assume no dip, as the paper's models are old" },
+  { text = "Ask the model which part of the prompt it read least" },
+]
+why = "The effect was measured on those models and depends on the model. Moving the chunk that holds the answer, for the questions that come with one, measures it on Tidewell's own model and questions."
+part = "prompts-and-context#a-fact-in-the-middle-of-a-long-text"

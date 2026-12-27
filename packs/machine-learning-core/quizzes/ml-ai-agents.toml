@@ -1,0 +1,57 @@
+title = "Tools and agents"
+topic = "LLM applications"
+
+[[questions]]
+question = "Tidewell's team adds an MCP server written by another company. It offers a tool, with a description of what the tool does. What does using MCP tell them about that tool's safety?"
+choices = [
+  { text = "Nothing: its specification treats tool descriptions as untrusted unless the server is trusted, and says it can't enforce security itself", right = true },
+  { text = "That the protocol checks each call against the signed-in user's rights before the tool runs" },
+  { text = "That the app compares the description with what the tool really does before it lists the tool" },
+  { text = "That the tool can only read, because the protocol only lets a server offer data" },
+]
+why = "MCP is a protocol between an app and servers that offer tools and data. The specification says descriptions of tool behaviour are untrusted unless they come from a trusted server, and that the protocol cannot enforce its security principles. Checking the rights of the user and a person's yes are the app's job."
+part = "ai-agents#tools-and-mcp"
+
+[[questions]]
+question = "Each Monday Tidewell wants a digest: list the new bulletins, summarise each one, and post the digest to the team. The steps never change. What fits best?"
+choices = [
+  { text = "An agent, so that the model can choose which bulletins to read and in which order" },
+  { text = "A workflow: the code fixes the order and calls the model to summarise each bulletin", right = true },
+  { text = "Several agents, one for each bulletin, with a lead agent that posts the digest to the team" },
+  { text = "An agent, because posting to the team is an action and a workflow can't act" },
+]
+why = "The steps are known beforehand, so code can fix them. That usually costs less, takes the same path each time, and each step can be tested alone. An agent fits when the next step depends on the last result, as it does for E-417."
+part = "ai-agents#a-workflow-or-an-agent"
+
+[[questions]]
+question = "A task has 20 steps in a row. Each step is right 90% of the time, the steps are independent, and a wrong step is never put right. About what share of runs are right in every step?"
+choices = [
+  { text = "About 90%" },
+  { text = "About 35%" },
+  { text = "About 12%", right = true },
+  { text = "About 50%" },
+]
+why = "0.9 multiplied 20 times is 0.12. About 35% is 0.9 multiplied 10 times, the chance for ten steps. 90% is the chance for one step, and 50% would need a check that puts wrong steps right."
+part = "ai-agents#ten-steps"
+
+[[questions]]
+question = "An agent's text starts at 2,000 tokens, and each turn adds 500. It runs 4 turns and writes its answer in the fourth. How many tokens does the model read over the 4 turns, all counted at full price?"
+choices = [
+  { text = "3,500" },
+  { text = "11,000", right = true },
+  { text = "8,000" },
+  { text = "4,000" },
+]
+why = "Each turn reads the whole text so far: 2,000 + 2,500 + 3,000 + 3,500 = 11,000. 3,500 is what the last turn reads, 8,000 is 2,000 read four times, and 4,000 is the start plus four times 500."
+part = "ai-agents#what-a-long-run-costs"
+
+[[questions]]
+question = "An agent orders the part TW-30418, €38. The call times out and the program sends it again. Two sensors arrive. Which change prevents this?"
+choices = [
+  { text = "Ask a manager to say yes to every order, however small, so that nobody can order twice by mistake or by a retry" },
+  { text = "Have the model write a new key each time it retries, so that the tool can tell the attempts apart and answer each" },
+  { text = "Cap the run at 12 turns and 40,000 tokens, so that a second order is not sent after a time-out" },
+  { text = "A key the program makes before the first send and repeats on a retry; the tool returns the first answer", right = true },
+]
+why = "A retry with the same key is recognised: the tool answers it with the first answer and orders nothing more, and it refuses the same key on a different order. A new key for each try is a new order. A yes for every order asks a person about both calls, and a cap on turns doesn't stop one retry."
+part = "ai-agents#before-what-cant-be-undone"

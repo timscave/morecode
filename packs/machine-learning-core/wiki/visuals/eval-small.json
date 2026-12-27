@@ -1,0 +1,7 @@
+{
+  "caption": "Tidewell, 95% intervals: 5 of 5 right allows 57% to 100% of all questions; 102 of 120 allows 78% to 90%. Questions assumed to be drawn like the ones asked.",
+  "columns": [
+    {"title": "Intervals", "pictures": [{"kind": "plot", "across": {"name": "share right (%)", "from": 0, "to": 100}, "up": {"name": "questions asked", "from": 0, "to": 130}, "points": [{"x": 100, "y": 5, "mark": "now"}, {"x": 85, "y": 120, "mark": "now"}], "lines": [{"points": [{"x": 100, "y": 5}, {"x": 56.6, "y": 5}]}, {"points": [{"x": 90.3, "y": 120}, {"x": 77.5, "y": 120}]}]}]},
+    {"title": "The same, as numbers", "pictures": [{"kind": "records", "cols": ["questions", "right", "interval"], "rows": [["5", "5 of 5", "57% to 100%"], ["120", "102 of 120", "78% to 90%"]], "focus": 2}]}
+  ]
+}

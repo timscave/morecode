@@ -1,0 +1,7 @@
+{
+  "steps": [
+    {"say": "A base model is given “Why are my courgettes wilting?” and goes on with more questions, no answer.", "picture": {"kind": "records", "cols": ["tuned on", "the model writes"], "rows": [["nothing", "Why are my tomatoes"], ["", "splitting? Why are my"], ["", "beans not climbing?"], ["", "How do I stop slugs"], ["", "eating my lettuce?"], ["", ""], ["", ""]], "focus": 1}},
+    {"say": "After tuning on instructions, questions with written answers, it answers, but in a general way.", "picture": {"kind": "records", "cols": ["tuned on", "the model writes"], "rows": [["answers", "Courgettes can wilt for"], ["", "many reasons. Check the"], ["", "water, the light, pests"], ["", "and the soil. You could"], ["", "also feed the plant."], ["", ""], ["", ""]], "focus": 1}},
+    {"say": "After tuning on preferences, it leans to what gardeners picked: the cause first, then one thing to do.", "picture": {"kind": "records", "cols": ["tuned on", "the model writes"], "rows": [["picks", "Most likely too little"], ["", "water in the heat: the"], ["", "leaves wilt at noon and"], ["", "recover by evening."], ["", "Today: water deeply at"], ["", "the base, early, and"], ["", "not on the leaves."]], "focus": 1}}
+  ]
+}
