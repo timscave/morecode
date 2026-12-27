@@ -34,19 +34,19 @@ LINES = {"weights": weights, "keys, values": keys_and_values, "parameters": para
 
 def picture(now, *at):
     """The three lines up to 2,000 tokens, with the values of one of them at some lengths. The axis
-    goes on past them, which leaves room for their names."""
+    across goes on past them, which leaves room for their names; the one up ends at 64 million."""
     return plot(
-        ("tokens", 0, 2_800),
-        ("millions of numbers", 0, 70),
+        ("tokens", 0, 3_200),
+        ("millions of numbers", 0, 64),
         lines=[
             line([(n, f(n)) for n in range(0, 2_001, 50)], name=name, mark="now" if name == now else None)
             for name, f in LINES.items()
         ],
-        points=[point(n, LINES[now](n), label=f"{LINES[now](n):.3g}", mark="now") for n in at],
+        points=[point(n, LINES[now](n), label=f"{LINES[now](n):.3g}" if n < 2_000 else None, mark="now") for n in at],
     )
 
 
 step("A question with its notes, **1,000 tokens**: 16 million attention weights in one layer, one per pair and head.", picture("weights", 1_000))
-step("Twice the tokens, **2,000**: 64 million weights, 4 times as many. Each new token pairs with all the others.", picture("weights", 1_000, 2_000))
+step("Twice the tokens, **2,000**: 64 million weights, 4 times as many. Each token pairs with every other.", picture("weights", 1_000, 2_000))
 step("The keys and values only double: 4.1 million numbers for 1,000 tokens, 8.2 million for 2,000.", picture("keys, values", 1_000, 2_000))
-step("The four matrices the layer learned stay as they are: 16.8 million parameters at any length.", picture("parameters", 1_000, 2_000))
+step("The four matrices the layer learned stay as they are: 16.8 million parameters at any length.", picture("parameters", 500))

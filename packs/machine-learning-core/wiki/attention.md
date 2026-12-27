@@ -121,14 +121,14 @@ Each head has a weight for every pair of tokens, so twice as many tokens make fo
 
 ## Order
 
-![Without positions, kills gets the same output in frost kills basil and basil kills frost; with rotary positions, a query and a key two places apart score 0.63 wherever they are](visuals/attn-positions.json)
+![Without positions, kills gets the same output in frost kills basil and basil kills frost; with rotary positions, a query and a key two places apart score 0.62 wherever they are](visuals/attn-positions.json)
 
 Attention compares tokens by their vectors, not their places, so without a mask it can't tell frost kills basil from basil kills frost. Models add each token's place: to its vector, or by turning its query and key.
 
 - **No positions**: with full attention, kills gets (1.23, 0.23) in both orders.
 - **Absolute**: a vector for each place, often learned, is added to the token's vector. GPT-2 has 1,024, and none for place 1,025.
 - **Rotary (RoPE)**: each pair of numbers of a query and a key is turned by an angle that grows with the place, faster for some pairs than for others.
-- **Only the distance counts**: the made-up q at 3 and k at 1 score 0.63, and so do q at 6 and k at 4.
+- **Only the distance counts**: the made-up q at 3 and k at 1 score 0.62, and so do q at 6 and k at 4.
 
 > **More detail.**
 >

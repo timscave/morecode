@@ -747,7 +747,7 @@ introduces it, and its numbers are assumptions. A lesson adds its rows below:
 | √dₖ | on random vectors, seed 128: spread of q·k 2.0 at dₖ = 4 and 11.3 at 128; the largest of 8 weights 0.91 on average at 128, 0.36 once divided (0.35 at dₖ = 4) |
 | The mask | the 6 tokens of “it”, made-up scores; basil's row: 0.16, 0.16, 0.44 before the mask (0.76 left), 0.21, 0.21, 0.58 after |
 | Longer texts, one layer | 16 n² attention weights: 16 million at 1,000 tokens, 64 million at 2,000; keys and values 2 × 2,048 n: 4.1 and 8.2 million; attention parameters 4 × 2,048²: 16.8 million |
-| Rotary positions | one pair turned 20° a place, q (1, −0.2), k (0.7, 0): q at 3 and k at 1 score 0.63, as do q at 6 and k at 4 |
+| Rotary positions | one pair turned 25° a place, q (0.8, −0.14), k (1, 0): q at 3 and k at 1 score 0.62, as do q at 6 and k at 4 |
 
 **The example of ML in production is Borrowbench**, a made-up platform where people rent tools from
 their neighbours, with no link to Cranklet. It has late labels, labels people disagree on, outcomes
