@@ -1,0 +1,6 @@
+{
+  "caption": "A first try, not a rule: what to start with on each kind of data, then compare on validation data.",
+  "columns": [
+    {"title": "what to try first", "pictures": [{"kind": "records", "cols": ["the data", "try first"], "rows": [["table, medium", "boosted trees"], ["table, few rows", "simple model"], ["image, sound, text", "a network"], ["table, very large", "trees, network"], ["to be explained", "tree, logistic"]], "marks": {"0": "now"}, "focus": 1}]}
+  ]
+}

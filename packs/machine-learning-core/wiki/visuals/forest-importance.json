@@ -1,0 +1,7 @@
+{
+  "caption": "Signup minute has no effect, yet takes 19% of the impurity importance; shuffling it costs 0.8 points.",
+  "columns": [
+    {"title": "share of the Gini taken off", "pictures": [{"kind": "records", "cols": ["column", "impurity"], "rows": [["weeks away", "25%"], ["stars", "29%"], ["late boxes", "6%"], ["subscribed", "18%"], ["recipes", "3%"], ["signup minute", "19%"]], "marks": {"5": "now"}}]},
+    {"title": "shuffled: rise in share wrong", "pictures": [{"kind": "records", "cols": ["column", "points"], "rows": [["weeks away", "+14.1"], ["stars", "+9.1"], ["late boxes", "+0.5"], ["subscribed", "−1.0"], ["recipes", "−0.4"], ["signup minute", "+0.8"]], "marks": {"5": "now"}}]}
+  ]
+}
