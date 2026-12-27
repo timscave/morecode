@@ -1,7 +1,6 @@
-# SQL: the fifth subject (draft)
+# SQL: the fifth subject
 
-Status: in 0.12.0. What is left: when it is settled,
-the decisions go to [`plan.md`](../plan.md) and the rest to the architecture files.
+Status: built, and released in 0.12.0. How it works is in the architecture files; this is why.
 
 SQL is practised as Python is: a list of problems, an editor, Run and Submit, history, reviews and a
 learning path. The engine is PostgreSQL itself. It is a subject of its own with Learn and Problems,
