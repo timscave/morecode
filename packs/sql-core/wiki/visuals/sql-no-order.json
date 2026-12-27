@@ -1,0 +1,8 @@
+{
+  "caption": "The same three orders. Only `ORDER BY` promises which one comes first.",
+  "columns": [
+    {"title": "No ORDER BY", "pictures": [{"kind": "records", "cols": ["id", "total"], "rows": [["2", "14.00"], ["1", "6.90"], ["3", "3.80"]]}], "note": "One day this."},
+    {"title": "No ORDER BY", "pictures": [{"kind": "records", "cols": ["id", "total"], "rows": [["3", "3.80"], ["2", "14.00"], ["1", "6.90"]]}], "note": "Another day this. Both are right."},
+    {"title": "ORDER BY id", "pictures": [{"kind": "records", "cols": ["id", "total"], "rows": [["1", "6.90"], ["2", "14.00"], ["3", "3.80"]], "marks": {"0": "done", "1": "done", "2": "done"}}], "note": "Always this."}
+  ]
+}

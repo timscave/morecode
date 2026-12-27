@@ -1,0 +1,17 @@
+{
+  "args": [
+    [
+      [1, "Mug", "12.00"],
+      [2, "Mug", "12.00"],
+      [5, "Mug", null]
+    ]
+  ],
+  "expected": {
+    "columns": ["name", "band"],
+    "rows": [
+      ["Mug", "ask us"],
+      ["Mug", "splurge"],
+      ["Mug", "splurge"]
+    ]
+  }
+}

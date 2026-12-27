@@ -1,0 +1,26 @@
+{
+  "args": [
+    [
+      [2, "Dario", "Graz"],
+      [4, "Zeno", "Graz"],
+      [7, "Wren", "Oslo"],
+      [10, "Lena", "Turin"],
+      [13, "Otis", null],
+      [15, "Goran", null],
+      [16, "Ines", "Porto"],
+      [17, "Rosa", "Lisbon"],
+      [20, "Suki", null],
+      [23, "Lena", "Porto"]
+    ]
+  ],
+  "expected": {
+    "columns": ["city"],
+    "rows": [
+      ["Graz"],
+      ["Lisbon"],
+      ["Oslo"],
+      ["Porto"],
+      ["Turin"]
+    ]
+  }
+}

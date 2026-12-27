@@ -1,0 +1,26 @@
+{
+  "args": [
+    [
+      [3, "Large Scone", "2.00", 0],
+      [5, "Large Croissant", "2.00", 12],
+      [8, "Iced Mocha", "2.00", 40],
+      [11, "Flat White", "8.90", 40],
+      [14, "Iced Espresso", "9.90", 0],
+      [16, "Large Pencil", "8.80", 40],
+      [17, "Blue Pencil", "1.60", 12],
+      [20, "Blue Scone", "2.00", 0],
+      [21, "Blue Scone", "4.40", 3],
+      [24, "Blue Scone", "2.00", 3],
+      [25, "Blue Rye Loaf", null, 3],
+      [27, "Large Croissant", "2.00", 40]
+    ]
+  ],
+  "expected": {
+    "columns": ["name", "price"],
+    "rows": [
+      ["Blue Pencil", "1.60"],
+      ["Large Croissant", "2.00"],
+      ["Iced Mocha", "2.00"]
+    ]
+  }
+}

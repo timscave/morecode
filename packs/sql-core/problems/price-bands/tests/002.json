@@ -1,0 +1,19 @@
+{
+  "args": [
+    [
+      [1, "Scone", "2.99"],
+      [2, "Mocha", "3.00"],
+      [3, "Mug", "9.99"],
+      [4, "Teapot", "10.00"]
+    ]
+  ],
+  "expected": {
+    "columns": ["name", "band"],
+    "rows": [
+      ["Mocha", "regular"],
+      ["Mug", "regular"],
+      ["Scone", "small treat"],
+      ["Teapot", "splurge"]
+    ]
+  }
+}

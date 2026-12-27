@@ -1,0 +1,47 @@
+{
+  "args": [
+    [
+      [1, "Iced Mug", "3.60"],
+      [3, "Oat Notebook", "8.80"],
+      [5, "Blue Mug", "10.00"],
+      [8, "Blue Notebook", "10.00"],
+      [10, "Iced Notebook", "13.40"],
+      [12, "Oat Scone", "3.00"],
+      [14, "Small Notebook", "5.10"],
+      [17, "Large Rye Loaf", "10.10"],
+      [20, "Oat Notebook", "8.80"],
+      [22, "Iced Rye Loaf", "12.70"],
+      [25, "Scone", "1.40"],
+      [27, "Large Scone", "8.20"],
+      [29, "Small Pencil", null],
+      [31, "Croissant", "3.00"],
+      [32, "Large Croissant", "10.00"],
+      [35, "Small Mocha", "4.40"],
+      [38, "Scone", "10.00"],
+      [41, "Large Pencil", "13.80"]
+    ]
+  ],
+  "expected": {
+    "columns": ["name", "band"],
+    "rows": [
+      ["Blue Mug", "splurge"],
+      ["Blue Notebook", "splurge"],
+      ["Croissant", "regular"],
+      ["Iced Mug", "regular"],
+      ["Iced Notebook", "splurge"],
+      ["Iced Rye Loaf", "splurge"],
+      ["Large Croissant", "splurge"],
+      ["Large Pencil", "splurge"],
+      ["Large Rye Loaf", "splurge"],
+      ["Large Scone", "regular"],
+      ["Oat Notebook", "regular"],
+      ["Oat Notebook", "regular"],
+      ["Oat Scone", "regular"],
+      ["Scone", "small treat"],
+      ["Scone", "splurge"],
+      ["Small Mocha", "regular"],
+      ["Small Notebook", "regular"],
+      ["Small Pencil", "ask us"]
+    ]
+  }
+}

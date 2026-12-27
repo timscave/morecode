@@ -1,0 +1,13 @@
+{
+  "args": [
+    [
+      [1, "Uma", "Porto"]
+    ]
+  ],
+  "expected": {
+    "columns": ["city"],
+    "rows": [
+      ["Porto"]
+    ]
+  }
+}

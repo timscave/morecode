@@ -1,0 +1,21 @@
+{
+  "args": [
+    [
+      [3, "Mei", "Graz"],
+      [5, "Edda", "Porto"],
+      [7, "Dario", "Lisbon"],
+      [8, "Sami", "Turin"],
+      [11, "Emil", "Graz"],
+      [13, "Goran", "Porto"]
+    ]
+  ],
+  "expected": {
+    "columns": ["city"],
+    "rows": [
+      ["Graz"],
+      ["Lisbon"],
+      ["Porto"],
+      ["Turin"]
+    ]
+  }
+}

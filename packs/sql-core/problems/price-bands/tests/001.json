@@ -1,0 +1,19 @@
+{
+  "args": [
+    [
+      [1, "Espresso", "2.20"],
+      [2, "Flat White", "3.80"],
+      [3, "Weekend Crate", "21.00"],
+      [4, "Breakfast Box", null]
+    ]
+  ],
+  "expected": {
+    "columns": ["name", "band"],
+    "rows": [
+      ["Breakfast Box", "ask us"],
+      ["Espresso", "small treat"],
+      ["Flat White", "regular"],
+      ["Weekend Crate", "splurge"]
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "args": [
+    [
+      [1, "Uma", "Turin"],
+      [2, "Zeno", "Porto"],
+      [3, "Abel", "Graz"],
+      [4, "Ivo", "Porto"]
+    ]
+  ],
+  "expected": {
+    "columns": ["city"],
+    "rows": [
+      ["Graz"],
+      ["Porto"],
+      ["Turin"]
+    ]
+  }
+}
