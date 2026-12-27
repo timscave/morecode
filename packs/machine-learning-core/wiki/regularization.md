@@ -6,7 +6,9 @@ order = 2
 
 ![A curve of degree 9 through twelve recipes' ratings swings off the chart; as the penalty λ grows it calms down, and at λ = 10 it is flat](visuals/regular-calm.json)
 
-**Regularization** keeps a model simple by making large weights cost something in training. A curve of degree 9 through the stars that twelve [Potlark](wiki:classical-models#the-company-in-these-lessons) recipes got swings wildly; a penalty on its weights calms it.
+**Regularization** keeps a model simple by making large weights cost something in training.
+
+A curve of degree 9 through the stars that twelve [Potlark](wiki:classical-models#the-company-in-these-lessons) recipes got swings wildly, [overfitting](wiki:overfitting); a penalty on its weights calms it.
 
 - **No penalty**: the curve misses the twelve by 0.001 (mean squared error, in stars squared), and swings off the chart.
 - **λ**, the strength of the penalty: the larger it is, the more a weight costs.
@@ -17,7 +19,7 @@ order = 2
 >
 > - The curve is ŷ = b + w₁u + w₂u² + … + w₉u⁹, with u the cooking time scaled to −1 to 1: one feature, and nine weights.
 > - Its error on the twelve recipes is measured on the training data, so it can only rise with λ. Whether the curve guesses other recipes better is measured on others ([below](#choosing-the-strength)).
-> - scikit-learn calls the strength `alpha`, in `LogisticRegression` since version 1.10; before, that took `C`, which is 1/`alpha`. Each scales its loss in its own way, so an `alpha` is not this page's λ.
+> - scikit-learn calls the strength `alpha`, in `LogisticRegression`, where it replaces `C`, which is 1/`alpha`, from version 1.10. Each scales its loss in its own way, so an `alpha` is not this page's λ.
 
 ## The loss with its penalty
 
@@ -45,7 +47,7 @@ The same letters, with |wⱼ| the size of a weight, its sign left out. This is L
 > **More detail.**
 >
 > - The penalty is for training only. To say how good a model is, measure it without the penalty, on validation or test data.
-> - In gradient descent, L2 multiplies every weight by 1 − 2ηλ at each step before the usual one, hence its other name, **weight decay**. Many books put λ/2 in front, and get 1 − ηλ.
+> - In [gradient descent](wiki:gradient-descent), L2 multiplies every weight by 1 − 2ηλ at each step before the usual one, hence its other name, **[weight decay](wiki:optimizers#weight-decay-in-adam-and-adamw)**. Many books put λ/2 in front, and get 1 − ηλ.
 
 ## Smaller weights, or none
 
@@ -78,7 +80,7 @@ As λ grows, L2 makes the weights smaller and leaves none at 0. L1 sets the weak
 > **More detail.**
 >
 > - Try values ten times apart first, then closer ones around the best. With four values in each factor of ten, this curve's best is near λ = 0.06, with 0.074.
-> - With few examples, each λ can be tried on several splits in turn, which is **cross-validation**.
+> - With few examples, each λ can be tried on several splits in turn, which is **[cross-validation](wiki:data-splits-and-leakage#cross-validation)**.
 
 ## Early stopping
 

@@ -16,7 +16,7 @@ A model can answer before it is asked, when it is asked, or on the device that h
 >
 > - The 60,000 tools are assumed. Answers made ahead of time are as old as the last run.
 > - KServe, for one, wraps a model as a service on Kubernetes that scales with its traffic.
-> - Tokens and caches of language models are in a later lesson, the lesson on making LLMs fast.
+> - Tokens and caches of language models are in [Making LLMs fast](wiki:llm-inference), with [fewer bits](wiki:llm-inference#fewer-bits) for them.
 
 ## A request's 50 ms
 
@@ -56,7 +56,7 @@ A call to a model on a GPU has a fixed time, often large next to the time of one
 
 ![5,000 tools near a renter go through a cheap model to 500 and a big model to the top 5: 30 ms, against 200 ms for the big model on all 5,000; the scores are assumed](visuals/serve-stages.json)
 
-Scoring all 5,000 tools near a renter with the big model takes 200 ms. A cheap model keeps 500 and the big one orders them: 30 ms. The booked tool has to be among the 500, so that bounds the whole.
+Scoring all 5,000 tools near a renter with the big model takes 200 ms. A cheap model keeps 500 and the big one orders them: 30 ms, as in [video recommendations](wiki:design-recommendations#model). The booked tool has to be among the 500, so that bounds the whole.
 
 - **Cost**: 5,000 × 0.002 ms + 500 × 0.04 ms = 10 + 20 = 30 ms, against 5,000 × 0.04 = 200 ms. Both times per tool are assumed.
 - **The bound**: in 1,000 simulated searches, with scores made up for the picture, the booked tool is among the 500 in 80%, and in the top 5 of both models in 79%. It cannot be more.

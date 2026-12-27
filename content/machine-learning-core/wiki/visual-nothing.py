@@ -41,13 +41,13 @@ SOLD_LINE = [(t, shown(TEST[0], t)) for t in reversed(THRESHOLDS)]
 OTHER_LINE = [(t, shown(TEST[1], t)) for t in reversed(THRESHOLDS)]
 
 still(
-    "Chosen on validation photos: 0.69. On test photos 94.5% of sold things get results, and 5.5% of the others.",
+    "Chosen on validation photos: 0.69. Test photos given results: 94.5% of sold things (solid), 5.5% of others (dashed).",
     column(
         plot(
             ("threshold", 0.45, 1.0),
             ("given results (%)", 0, 100),
             points=[point(T, TEST_SOLD, label="94.5", mark="now"), point(T, TEST_OTHER, label="5.5", mark="now")],
-            lines=[line(SOLD_LINE, name="sold"), line(OTHER_LINE, name="not sold")],
+            lines=[line(SOLD_LINE), line(OTHER_LINE, dashed=True)],
         ),
         title="Test photos, best cosine",
         note="Assumed cosines: 400 photos of each kind to choose and 400 more to measure.",

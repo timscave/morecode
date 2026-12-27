@@ -57,7 +57,7 @@ Every line has its loss, and one line has the lowest: the **least-squares** line
 > **More detail.**
 >
 > - The formula is the **normal equation**. It solves for all the weights together, and its work grows fast with the number of features.
-> - The steps are **gradient descent**, the next lesson. It also fits models that have no such formula, such as neural networks.
+> - The steps are **gradient descent**, [the next lesson](wiki:gradient-descent). It also fits models that have no such formula, such as neural networks.
 > - The bottom is a single line as long as the ages are not all the same. Ten bikes of one age give no slope.
 
 ## One bike far off
@@ -91,9 +91,9 @@ A weight says how much ŷ changes when its feature goes up by one and the others
 >
 > - Features that say the same, or nearly, are called **collinear**. When it is nearly, a little noise in the prices swings their weights far, while the predictions barely change.
 > - So a model used only to predict may keep both. What you can't do is explain it with its weights.
-> - Comparing two weights needs features in comparable units: a weight for each year and one for each gram are not on one scale.
+> - Comparing two weights needs features in [comparable units](wiki:features#standardising-features): a weight for each year and one for each gram are not on one scale.
 > - A weight describes the data, not a cause. These bikes are also older models, and more worn.
-> - A penalty on large weights also settles them. That is **regularization**, a lesson of Classical models.
+> - A penalty on large weights also settles them. That is **regularization**, [a lesson of Classical models](wiki:regularization).
 
 ## How good the line is
 
@@ -104,7 +104,7 @@ Once a line is fitted, say how far off its predictions are. MAE and RMSE are in 
 - **MAE**, mean absolute error: €36, the size of a typical miss.
 - **RMSE**, root mean squared error: €43. It grows above the MAE when a few misses are big.
 - **R²**: 0.91 of the spread in prices is explained. The average gets 0, and a perfect line 1.
-- **On the training data**: these are the ten bikes it was fitted to. Bikes it has never seen give a fairer score.
+- **On the training data**: these are the ten bikes it was fitted to. Bikes it has never seen give a [fairer score](wiki:data-splits-and-leakage).
 
 > **More detail.**
 >

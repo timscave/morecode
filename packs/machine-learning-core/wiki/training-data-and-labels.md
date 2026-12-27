@@ -55,7 +55,7 @@ A bad rental is known only when its owner claims, up to 4 weeks after the return
 > **More detail.**
 >
 > - The 70, 4 in 10 and other numbers are assumed. To find the real wait, count how long claims took to arrive in past months.
-> - Card payments are the same: a chargeback can come weeks after the payment, so fraud labels mature late too.
+> - Card payments are the same: a chargeback can come weeks after the payment, so [fraud labels](wiki:design-fraud-detection#labels-that-come-weeks-later) mature late too.
 > - To compare a new week with an old one, compare both at the same age: week 12 after one week against week 8 after one week.
 
 ## Outcomes only for what was approved
@@ -72,14 +72,14 @@ The model that decides who may rent also decides which outcomes are ever seen. T
 > **More detail.**
 >
 > - The rates of the circles are assumed, and the squares are drawn from them with a fixed seed: 2,000 rentals in each band. Over 200 such years the €950 band always came out above the line.
-> - Exploring costs money: these renters go bad more often. A smaller share costs less and takes longer to learn from.
-> - Lending, insurance and moderation have the same gap: only what was let through is ever followed up.
+> - Exploring costs money: these renters go bad more often. A smaller share costs less and takes longer to learn from. A ranking has the same need: [a model that learns from what it showed](wiki:retraining-and-rollout#a-model-that-learns-from-what-it-showed).
+> - Lending, insurance and [moderation](wiki:design-content-moderation#data-and-features) have the same gap: only what was let through is ever followed up.
 
 ## One in a thousand
 
 ![For a renter whose real risk is 1 in 100, weighting the bad rentals or keeping 1 good rental in 10 makes the model say 0.09; a threshold of 0.005 leaves it at 0.01](visuals/labels-rare.json)
 
-With 1 bad rental in 1,000, a model that approves everyone is right 99.9% of the time, and useless. Weights or sampling make the bad ones count more and change the probabilities. A threshold changes only the decision.
+With 1 bad rental in 1,000, a model that approves everyone is right 99.9% of the time, and [useless](wiki:classification-metrics). Weights or sampling make the bad ones count more and change the probabilities. A threshold changes only the decision.
 
 $$
 p = \frac{q}{q + 10(1 - q)}
@@ -89,8 +89,8 @@ Here q is what a model trained with each bad rental counted 10 times says (0.09)
 
 - **A weight of 10 on bad rentals**: the model says 0.09 for a renter whose rentals go bad 1 time in 100.
 - **Keep 1 good rental in 10**: training is about 10 times smaller, and the model says 0.09 too.
-- **A threshold**: train on all of them, keep the 0.01, and decline from 0.005 instead of 0.5.
-- **Correct it back** where the number is used as a probability: to price a deposit, or to count bad rentals to expect.
+- **A threshold**: train on all of them, keep the 0.01, and [decline from 0.005](wiki:classification-metrics#choosing-the-threshold-from-the-costs) instead of 0.5.
+- **Correct it back** where the number is used as a probability: to price a deposit, or to count bad rentals to expect, as [fraud](wiki:design-fraud-detection#one-fraud-in-a-thousand) and [ad clicks](wiki:design-ad-click-prediction#a-chance-that-is-money) do.
 
 > **More detail.**
 >
@@ -113,4 +113,4 @@ People can label only so many examples. Those where the model is least sure ofte
 >
 > - Choosing what to label from the model's own doubts is **active learning**. Picking the least sure is its simplest form, **uncertainty sampling**.
 > - The photos picked as unsure are not a fair test set, as they are the hard ones. Measure on the random ones.
-> - The picture assumes the photo model's probabilities are right: of photos it gives 0.5, half are damaged. Damage here includes wear, which is not a bad rental.
+> - The picture assumes the photo model's probabilities are [right](wiki:classification-metrics#calibration): of photos it gives 0.5, half are damaged. Damage here includes wear, which is not a bad rental.

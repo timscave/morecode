@@ -33,7 +33,7 @@ Each step multiplies the first reading's effect by the weight w_h and by tanh's 
 - **After 1 reading**: a change of 1 in x₁ changes the state by 0.54. After 5: 0.062. After 10: 0.0013.
 - **After 30 readings**, 5 hours: 0.00000000013, about 10⁻¹⁰ with these readings. Most of the fall is tanh's slope: 0.9²⁹ alone is 0.047.
 - **Worked out** in the source, step by step, and checked by nudging x₁ a millionth. The state hardly knows the door opened.
-- **The other way**: if weight times slope is above 1, the product grows and the gradient explodes. Clipping it is the usual remedy.
+- **The other way**: if weight times slope is above 1, the product grows and the gradient explodes. [Clipping it](wiki:training-deep-networks#clipping-a-gradient) is the usual remedy.
 
 > **More detail.**
 >
@@ -70,7 +70,7 @@ To forecast, cut the past into windows: seven days of highest readings in, the n
 
 - **The series is made up**: cold room 3, a reading every 10 minutes for 140 days, hotter on weekdays when its door opens.
 - **No later day chose anything**: the size and the steps were chosen on days 99 to 119, the network fitted again on days 1 to 119 (112 windows) and scored once on days 120 to 140.
-- **Not shuffled**: a random split would put days after the test day into training.
+- **Not shuffled**: [a random split](wiki:data-splits-and-leakage#a-random-split-lets-the-future-in) would put days after the test day into training.
 - **Three forecasts**: 1.82 °C for a Monday that was 1.63, 1.83 for a Thursday that was 2.12, 1.36 for a Saturday that was 1.36.
 
 > **More detail.**
@@ -100,9 +100,9 @@ Before a network, try numbers you already have: the average, yesterday's reading
 
 Three families can read a series. They differ in what they are handed, how the work grows with the length, and how much data they want.
 
-- **Lags and trees**: the last values, averages and the weekday, as columns of a table for a boosted tree. Cheap, and a strong second baseline.
+- **Lags and trees**: the last values, averages and the weekday, as columns of a table for a [boosted tree](wiki:gradient-boosting#boosted-trees-on-tables). Cheap, and a strong second baseline.
 - **Recurrent**: a state carried from step to step, so a stream can be read as it arrives. 1,008 steps, one after another.
-- **Transformer**: looks back at every step at once, with [attention](wiki:attention). 1,008 readings make 1,016,064 pairs, all at once, and it usually wants more data.
+- **[Transformer](wiki:transformer-block)**: looks back at every step at once, with [attention](wiki:attention). 1,008 readings make 1,016,064 pairs, all at once, and it usually wants more data.
 - **Start** with a baseline, then lags in a tree, and move on when the network beats them on later days.
 
 > **More detail.**

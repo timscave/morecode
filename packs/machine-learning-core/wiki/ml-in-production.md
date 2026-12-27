@@ -15,7 +15,7 @@ A course gives you clean labels and one score. At work you find the labels, prov
 > **More detail.**
 >
 > - In an interview this is the second half of most designs: once the model is chosen, how do you get its labels, show it works, serve it, and know when it stops working.
-> - Pipelines, queues and the feature store are taught in System design and Data engineering, such as [the feature store](wiki:design-feature-store). These lessons link to them.
+> - Pipelines, queues and the feature store are taught in System design and Data engineering, such as [a log of events](wiki:logs-and-kafka) and [the feature store](wiki:design-feature-store). These lessons link to them.
 
 ## The tool rental in these lessons
 

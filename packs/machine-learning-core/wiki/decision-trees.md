@@ -91,7 +91,7 @@ Left alone, a tree keeps asking until each leaf holds only cancels or only stays
 
 ![Two trees of two questions each, from the 40 subscribers and from the same 40 with 4 swapped for others: the first question moves from weeks ≤ 2 to weeks ≤ 4](visuals/tree-unstable.json)
 
-A tree is **unstable**: a small change in its data can move a cut, and every question below it. Averaging many trees, the next lesson's forest, calms that.
+A tree is **unstable**: a small change in its data can move a cut, and every question below it. Averaging many trees, [the next lesson's forest](wiki:random-forests), calms that.
 
 - **Swap 4 of the 40** subscribers for 4 others, 1,000 times: the first question changed in 82 of them, and some cut in 684, even if only from 2.1 to 2.2.
 - **Answers move less**: some answer changed for 475 of the 1,000 swaps, and for 6.3% of 2,000 others on average.

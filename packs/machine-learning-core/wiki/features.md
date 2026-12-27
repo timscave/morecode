@@ -15,7 +15,7 @@ A model reads numbers. A **feature** is one number, or a short list of them, mad
 > **More detail.**
 >
 > - Making features is **feature engineering**, and on tables, it often matters more than the choice of model.
-> - The rest of this lesson takes each case in turn. Features at serving time are a later lesson.
+> - The rest of this lesson takes each case in turn. Features at serving time are [a later lesson](wiki:training-serving-skew).
 
 ## Standardising features
 
@@ -23,7 +23,7 @@ A model reads numbers. A **feature** is one number, or a short list of them, mad
 
 To **standardise** a number is to take off the mean and divide by the spread, so that it has mean 0 and spread 1. Features then have comparable sizes, and gradient descent runs straight, as the last lesson showed.
 
-- **The mean and spread** are worked out on the training rows only, then kept.
+- **The mean and spread** are worked out on the [training rows only](wiki:data-splits-and-leakage#learned-from-the-training-rows-only), then kept.
 - **Any other row**, such as a bike that arrives tomorrow, is changed with those same two numbers.
 - **The same holds** for the categories an encoder knows and the number that fills a gap.
 
@@ -45,7 +45,7 @@ A category is not a number. Writing city as 1, road as 2 and kids as 3 would tel
 > **More detail.**
 >
 > - One column for each value is called one-hot encoding. A linear model reads the steps of an ordered number as equal, so it fits only if one grade is about as far as the next.
-> - An embedding starts as random numbers, and training moves bikes that sell alike closer. A later lesson uses it for words.
+> - An embedding starts as random numbers, and training moves bikes that sell alike closer. [A later lesson](wiki:tokens-and-embeddings) uses it for words.
 
 ## A category with 50,000 values
 

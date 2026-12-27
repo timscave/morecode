@@ -17,6 +17,7 @@ order = 6
 >
 > - Whether features learned on other photos help with apples is for validation photos to say: the picture cannot show it.
 > - A body trained on Pomwick's own 60,000 photos of older varieties can be the start too. Photos are often scaled up to the size the body was trained on.
+> - Language models are adapted the same way: [fine-tuning](wiki:fine-tuning).
 
 ## Freeze, train the head, thaw
 
@@ -26,7 +27,7 @@ A new head starts at random, so its first gradients are large and say little. Tr
 
 - **Head first**: once the head gives sensible answers, its gradients are small, and the body can adapt without being wrecked.
 - **Two rates**: the picture uses 0.01 for the head and 0.001 for the body (assumed). The body's weights are already good, so they move in smaller steps.
-- **Batch normalisation** stores a mean and a variance. In PyTorch they keep moving in training mode though the weights are frozen: call `eval()` on those layers. In Keras, `trainable = False` already sets them to inference mode.
+- **[Batch normalisation](wiki:training-deep-networks#normalising-a-layers-numbers)** stores a mean and a variance. In PyTorch they still move in training mode with the weights frozen: call `eval()` on them. In Keras, `trainable = False` already sets them to inference mode.
 - **Thawing is optional**: with 300 photos it can help a little or overfit quickly, and validation photos tell which.
 
 > **More detail.**

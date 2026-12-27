@@ -86,5 +86,5 @@ def draw(labels):
 still(
     "k-means (k = 2) cuts across the bands, 11 in the wrong band, at a lower inertia (51.1) than the bands (68.0). DBSCAN follows them.",
     column(draw(means), title="k-means, k = 2", note="Inertia 51.1; the two bands as groups: 68.0."),
-    column(draw(found), title="DBSCAN, eps 0.51, 5 points", note="1 subscriber is noise (red ring)."),
+    column(draw(found), title="DBSCAN, eps 0.51, 5 points", note="1 subscriber is noise (ringed)."),
 )

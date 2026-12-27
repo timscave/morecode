@@ -96,14 +96,14 @@ def picture(trees, extra=None):
 
 trees, shown = [], []
 first, error0 = picture(trees)
-step(f"The first guess is the mean, 2.5 boxes, for all 24 subscribers (the green line). Dashed: the gaps. Mean squared error **{error0:.3f}**.", first)
+step(f"The first guess is the mean, 2.5 boxes, for all 24 subscribers (the solid line). Dashed: the gaps. Mean squared error **{error0:.3f}**.", first)
 errors = [error0]
 for k in range(3):
     gaps = [y - guess_at(trees, x) for x, y in zip(X, Y)]
     tree = small_tree(X, gaps)
     cuts = sorted(cuts_of(tree))
     both, _ = picture(trees, extra=tree)
-    step(f"Tree {k + 1} is fitted to the gaps, not to the boxes: {len(cuts) + 1} leaves, with cuts at {', '.join(f'{c:.2f}' for c in cuts)}. Dashed green: the guess with it added.", both)
+    step(f"Tree {k + 1} is fitted to the gaps, not to the boxes: {len(cuts) + 1} leaves, with cuts at {', '.join(f'{c:.2f}' for c in cuts)}. The dashed staircase: the guess with it added.", both)
     trees.append(tree)
     now, error = picture(trees)
     errors.append(error)

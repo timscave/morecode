@@ -125,6 +125,8 @@ Put a price on each mistake, and the lowest total cost gives the threshold. The 
 > - The costs are guesses: a refund, a lost buyer, a minute of a person's time. Ask the people who pay them. The point is that the threshold follows from them, not from 0.5.
 > - The 2 in 100 rule assumes the score is a chance. The scores here are not, as the next section shows, so the best threshold was found by trying them.
 > - Choosing the threshold and measuring it on the same days would flatter it, as for a test set used to choose ([the lesson on splits](wiki:data-splits-and-leakage#the-test-set-used-again-and-again)).
+> - The case studies set their cut-offs this way: [fraud detection](wiki:design-fraud-detection#a-wrong-refusal-costs-a-customer) and [content moderation](wiki:design-content-moderation#one-threshold-for-each-harm).
+> - So do the [support assistant](wiki:design-support-assistant#metrics) and [document extraction](wiki:design-document-extraction#metrics).
 
 ## Calibration
 

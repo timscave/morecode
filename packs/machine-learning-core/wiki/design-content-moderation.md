@@ -34,7 +34,7 @@ Count **views of harmful posts per 10,000 views**: one post can be seen once or 
 
 > **More detail.**
 >
-> - Meta reports **prevalence**: estimated views of violating content divided by all content views, from samples of views labelled by reviewers. YouTube's **violative view rate** (spam left out) is the share of views on violating videos, from a sample sent to reviewers (2021).
+> - Meta reports **prevalence**: estimated views of violating content divided by all content views, from samples of views labelled by reviewers. YouTube's **violative view rate** is the share of views on violating videos, from a sample sent to reviewers (2021).
 
 ## Data and features
 

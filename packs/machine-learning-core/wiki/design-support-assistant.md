@@ -31,7 +31,7 @@ $$
 10(1 - p) < 4
 $$
 
-Here p, the chance that the answer is right, must be above 0.6. It is a second model's score that the source backs the answer, calibrated on past chats. No source, no answer, whatever p is.
+Here p, the chance that the answer is right, must be above 0.6. It is a second model's score that the source backs the answer, [calibrated](wiki:classification-metrics#calibration) on past chats. No source, no answer, whatever p is.
 
 - **Before it ships**: 300 test chats from past ones, each with its right outcome: an answer and its source, or a hand-over.
 - **Once used**: signals for chats nobody labelled ([below](#measuring-answers-nobody-labelled)).
@@ -57,7 +57,7 @@ Nothing is trained. The model sees the [prompt](wiki:prompts-and-context) the pr
 The simplest first: the search alone, showing help pages. The 6 chats in 10 about an order still reach a person: 4,800 a day, €19,200.
 
 - **Then a large model** with the chunks, the orders and two tools: ask for a refund, hand over.
-- **Chosen on the 300**: a version is kept if it beats the last, [question by question](wiki:llm-evaluation#does-the-new-prompt-help). Its €566 is a best case: the chosen one is scored once on fresh chats.
+- **Chosen on the 300**: a version is kept if it beats the last, [question by question](wiki:llm-evaluation#does-the-new-prompt-help). Its €566 is [a best case](wiki:llm-evaluation#choosing-on-the-test-set): the chosen one is scored once on fresh chats.
 
 > **More detail.**
 >
@@ -99,7 +99,7 @@ The caps bound a mistake or a fraud, and don't stop it. Checking each refund by 
 > **More detail.**
 >
 > - A customer who isn't signed in gets the help pages only, and a link to sign in.
-> - Stripe's API, for one, takes an `Idempotency-Key` and answers a retry with the first result for at least 24 hours; the same key with other parameters is an error.
+> - Stripe's API v1, for one, takes an `Idempotency-Key` and answers a retry with the first result for at least 24 hours; the same key with other parameters is an error.
 
 ### Measuring answers nobody labelled
 
@@ -120,7 +120,7 @@ Each turn reads the whole chat again, with every earlier turn's chunks. With the
 
 ![Assumed: €686 a day, €516 with the cached start, €343 with a shorter history, €258 with no model for tracking; a small model too, €212](visuals/support-halve.json)
 
-- **The cached start**: read at a tenth of the price, [only the start marked](wiki:prompts-and-context#the-cached-start). Same answers.
+- **The cached start**: read at a tenth of the price (assumed), [only the start marked](wiki:prompts-and-context#the-cached-start). Same answers.
 - **A shorter history**: earlier turns without their chunks, whose details are then gone.
 - **No model for tracking**: a button shows the parcel's status; a lost one goes on to the model.
 - **A small model** for simple chats saves €46 a day, but may break more answers than it fixes: if real, €400 a day.

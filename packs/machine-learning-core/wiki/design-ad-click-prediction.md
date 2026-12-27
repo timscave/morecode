@@ -30,7 +30,7 @@ Ask how the chance is used: here it sets who wins and what is paid.
 At 1 click in 100, always saying no click is right 99% of the time. Score the chances.
 
 - **[Log loss](wiki:logistic-regression#log-loss)** on a later day, over a constant guess's at the training rate: 0.0517 ÷ 0.0544 = 0.950.
-- **Calibration**: expected over real clicks, overall and by ad, page and position.
+- **[Calibration](wiki:classification-metrics#calibration)**: expected over real clicks, overall and by ad, page and position.
 - **Once used**: revenue and clicks for 1,000 views, in an [A/B test](wiki:offline-and-online-evaluation).
 
 > **More detail.**
@@ -150,7 +150,7 @@ Here c is the ad's clicks, v its views, and the start counts as n views (2,000):
 
 A page sells one place, and every ad of its auction is scored there. Top places sell for more and better ads win them, so the logs flatter the top, and its clicks go into those ads' weights.
 
-- **The position as a feature**, in training and scoring. This assumes it multiplies every ad's odds by one factor, and that the features hold why an ad won the top.
+- **The position as a feature**, in training and scoring, as for [a home page](wiki:design-recommendations#what-it-chose-to-show). This assumes it multiplies every ad's odds by one factor, and that the features hold why an ad won the top.
 - **Or a model of being seen** times one of a click once seen, assuming being seen depends on the position and device, not the ad.
 - **Both need the same ads in several places**: 20 to 60 in 100 of an ad's views are at the top.
 

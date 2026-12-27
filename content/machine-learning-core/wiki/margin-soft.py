@@ -106,6 +106,6 @@ def drawn(C):
 
 counts = {C: (sum(inside(*lines[C], i) for i in range(48)), round(wrong(*lines[C], train, y) * 48)) for C in CS}
 assert [counts[C] for C in (0.1, 1, 100)] == [(29, 10), (24, 8), (21, 10)]
-step("C = 0.1: street 2.68 wide; 29 of 48 inside it or wrong (red ring), 10 wrong. 19.3% wrong on validation.", drawn(0.1))
+step("C = 0.1: street 2.68 wide; 29 of 48 inside it or wrong (ringed), 10 wrong. 19.3% wrong on validation.", drawn(0.1))
 step("C = 1: street 1.65; 24 inside or wrong, 8 wrong. 18.0% wrong on validation.", drawn(1))
 step("C = 100: street 1.05; 21 inside or wrong, 10 wrong. 19.3% wrong on validation.", drawn(100))

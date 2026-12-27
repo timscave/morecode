@@ -21,7 +21,7 @@ Here x is a token's vector coming in, d numbers long, m is x with attention's up
 
 > **More detail.**
 >
-> - Training follows the slope of the loss back through the layers. Through the adds it reaches every layer directly, not only through all the layers above it.
+> - Training follows the slope of the loss [back through the layers](wiki:backpropagation). Through the adds it reaches every layer directly, not only through all the layers above it.
 > - "On Layer Normalization in the Transformer Architecture" (2020) found that post-norm needs a learning rate that starts small and rises (a warm-up), and pre-norm trains without one.
 > - This norm is RMSNorm, with a learned gain for each number, 1 here. [Layer normalisation](wiki:training-deep-networks#normalising-a-layers-numbers), the 2017 kind, also subtracts the mean first and adds a learned shift.
 
@@ -33,7 +33,7 @@ Attention is the one part of a block where tokens exchange anything: basil's upd
 
 - **Attention**: mixes across tokens, with weights worked out again for each text.
 - **Feed-forward**: two matrices with an activation between them, 4 times as wide inside as the vector: 8,192 in Leafline's model.
-- **Same for every token**: one small neural network, run on each token's vector separately.
+- **Same for every token**: one small [neural network](wiki:neural-networks), run on each token's vector separately.
 - **Why both**: attention's output is a weighted sum of values, and the activation lets the block compute new features from what was gathered.
 
 > **More detail.**
@@ -47,7 +47,7 @@ Attention is the one part of a block where tokens exchange anything: basil's upd
 
 The same block is used three ways. An **encoder** lets each token see the whole text, a **decoder** only the tokens up to it, so it can write, and an **encoder-decoder** reads one text with an encoder and writes another with a decoder.
 
-- **Encoder**, as BERT: reads a whole question to sort it into frost, pests or watering, or to make a vector to search by. It writes no text.
+- **Encoder**, as BERT: reads a whole question to sort it into frost, pests or watering, or to make a vector to [search by](wiki:vector-search). It writes no text.
 - **Decoder**, as GPT-2 and Leafline's model: masked attention, the [causal mask](wiki:attention#the-mask), so each place predicts the next token.
 - **Encoder-decoder**, as the 2017 model and T5: its decoder also has **cross-attention**, queries from its tokens, keys and values from the encoder's.
 - **Which one**: Leafline writes answers, so a decoder. Large decoders can also sort and translate from a prompt; small encoders do sorting and search cheaply.
@@ -66,7 +66,7 @@ How many parameters a model has follows from its sizes. In each of Leafline's 24
 
 - **Attention**: 4 × 2,048² = 16.8 million a layer, for W_Q, W_K, W_V and the output matrix W_O.
 - **Feed-forward**: two big matrices in each layer, 33.6 million parameters: two thirds of the layer, 63% of the whole model.
-- **Embedding table**: 32,000 × 2,048 = 65.5 million, used again to score the next token.
+- **Embedding table**: 32,000 × 2,048 = 65.5 million, used again to [score the next token](wiki:generating-text).
 - **Memory**: at 2 bytes each, the 1.27 billion parameters take 2.55 GB before anything is computed.
 
 > **More detail.**
@@ -96,7 +96,7 @@ A **mixture-of-experts** layer replaces a feed-forward layer by several, the exp
 
 ![The transformer then and now: the norm on each branch's input, RMSNorm, SwiGLU, rotary positions, shared keys and values, decoders alone, and experts in some](visuals/block-since.json)
 
-The block of 2017 is still there in today's language models, with changes from later papers. Many recent open models use most of them, not all.
+The block of 2017 is still there in today's language models, with changes from later papers.
 
 - **The norm**: on each branch's input since GPT-2 (2019), and RMSNorm from "Root Mean Square Layer Normalization" (2019).
 - **The feed-forward layer**: SwiGLU, a gated layer, from "GLU Variants Improve Transformer" (2020).

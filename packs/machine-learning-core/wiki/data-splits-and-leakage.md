@@ -49,7 +49,7 @@ With ten bikes there is no room for a validation set of its own. **Cross-validat
 >
 > - After the choice, the model to use is fitted to all ten bikes, and a test set that was never used says how good it is.
 > - The five scores differ a lot: €20 for the fold with the 2 and the 5 year old bikes, €56 for the one with the 4 and the 11 year old. With so few bikes, a fold is noisy.
-> - When the positives are rare, as scams are, cut the folds so that each keeps the share of positives of the whole (stratified folds). A fold with no scam at all has no recall to measure.
+> - When the positives are rare, as scams are, cut the folds so that each keeps the share of positives of the whole (stratified folds). A fold with no scam at all has no [recall](wiki:classification-metrics#precision-and-recall) to measure.
 > - Folds must follow how the model will be used. In scikit-learn, `GroupKFold` keeps a group's rows together, and `TimeSeriesSplit` keeps the order of time.
 
 ## A random split lets the future in

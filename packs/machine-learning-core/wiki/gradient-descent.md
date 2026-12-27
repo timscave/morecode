@@ -30,7 +30,7 @@ order = 3
 > **More detail.**
 >
 > - For this loss with b at 640, so for w alone, any η above about 0.029 diverges: a step then overshoots by more than the distance it began from.
-> - A good η at the start may be too large near the bottom. Changing η as training goes is a later lesson.
+> - A good η at the start may be too large near the bottom. Changing η as training goes is [a later lesson](wiki:optimizers#warm-up-then-a-cosine).
 
 ## The slope of the loss
 

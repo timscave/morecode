@@ -110,6 +110,7 @@ A test set made once ages: about 30 of Tidewell's documents change a day, and it
 > **More detail.**
 >
 > - A question that came from a failure is likely to be hard, so a set grown only from thumbs down scores lower than the questions staff really ask.
+> - [A support assistant](wiki:design-support-assistant#measuring-answers-nobody-labelled) measures chats that nobody labelled, and an [agent](wiki:ai-agents#ten-steps) is run on questions with known answers.
 
 ## Public benchmarks
 

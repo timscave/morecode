@@ -34,7 +34,7 @@ A layer between the inputs and the output is a **hidden layer**. Each of its ReL
 > **More detail.**
 >
 > - That last fact, the **universal approximation theorem**, says nothing about how many neurons it takes, nor whether training finds the weights. For some functions, more layers need far fewer neurons than one wide layer.
-> - Training here is 4,000 steps of gradient descent. From the 5 other starts it stops with 2 to 13 apples wrong.
+> - Training here is 4,000 steps of [gradient descent](wiki:gradient-descent). From the 5 other starts it stops with 2 to 13 apples wrong.
 > - The 40 apples are made up: the 20 that kept well are near the target, the 20 others farther off on every side.
 
 ## Why an activation
@@ -56,7 +56,7 @@ Without an activation, a layer only multiplies and adds, and so does the next: t
 
 ![The sigmoid σ from 0 to 1, tanh from −1 to 1, ReLU at 0 below 0 and z above, and GELU, a smooth ReLU](visuals/net-activations.json)
 
-An activation bends a neuron's sum z. ReLU and GELU are common in hidden layers today. σ and tanh squash the sum between two values, which suits a chance, or a gate in a recurrent network.
+An activation bends a neuron's sum z. ReLU and GELU are common in hidden layers today. σ and tanh squash the sum between two values, which suits a chance, or a gate in a [recurrent network](wiki:recurrent-networks#the-gates-of-an-lstm).
 
 - **σ, the sigmoid**: from 0 to 1, and 0.5 at z = 0, as in logistic regression.
 - **tanh**: from −1 to 1, and 0 at z = 0.
@@ -82,7 +82,7 @@ A layer that joins every input to every neuron, a **dense layer**, has a weight 
 > **More detail.**
 >
 > - The 8 measures are weight, width, height, red share, spots, bruised area, sugar and firmness.
-> - A photo of 64 × 64 pixels in 3 colours is 12,288 numbers. A dense layer of 256 neurons on it has 3,145,728 weights, which is one reason photos get convolutional networks.
+> - A photo of 64 × 64 pixels in 3 colours is 12,288 numbers. A dense layer of 256 neurons on it has 3,145,728 weights, which is one reason photos get [convolutional networks](wiki:convolutional-networks).
 > - In scikit-learn 1.10, `MLPClassifier` is such a network, with one hidden layer of 100 ReLU neurons by default.
 
 ## The last layer and the loss

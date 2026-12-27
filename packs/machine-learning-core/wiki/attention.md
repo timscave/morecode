@@ -6,7 +6,7 @@ order = 2
 
 ![A recurrent network passes one state from word to word, so basil has been passed on twice by the end; with attention the last word looks at every word directly](visuals/attn-why.json)
 
-A recurrent network reads a question one word at a time and passes one state on, so the end of a long question has to hold all of it. **Attention** keeps a vector for every token, and lets each token take what it needs from the others directly.
+A [recurrent network](wiki:recurrent-networks) reads a question one word at a time and passes one state on, so the end of a long question has to hold all of it. **Attention** keeps a vector for every token, and lets each token take what it needs from the others directly.
 
 - **One state**: by the last word, basil has been passed on twice, mixed with everything read since.
 - **A look at every token**: frost reaches basil in one step, however far back it is.
@@ -14,7 +14,7 @@ A recurrent network reads a question one word at a time and passes one state on,
 
 > **More detail.**
 >
-> - Attention was first added to recurrent networks, for translation. The transformer, the next lesson, kept the attention and dropped the recurrence.
+> - Attention was first added to recurrent networks, for translation. The transformer, [the next lesson](wiki:transformer-block), kept the attention and dropped the recurrence.
 > - What a token takes from the others is a weighted average of their values. The weights are what this lesson draws.
 
 ## Who “it” is
@@ -68,13 +68,13 @@ Here Q, K and V hold the queries, keys and values, one row for each token, and d
 > **More detail.**
 >
 > - The standard deviation is the square root of the variance. The assumption is roughly true at the start of training, when the weights are random.
-> - The slope: when one weight is near 1, a small change of the scores barely changes the weights, so the gradients for Q and K are near 0.
+> - The slope: when one weight is near 1, a small change of the scores barely changes the weights, so the [gradients](wiki:backpropagation) for Q and K are near 0.
 
 ## The mask
 
 ![Full attention over 6 tokens; the mask hides the tokens after each one, and softmax shares each row again: basil's weight on itself goes from 0.44 to 0.58](visuals/attn-mask.json)
 
-A model that writes one token after another can't look at tokens it hasn't written yet. The **causal mask** hides, for each token, every token after it, and softmax shares the weight among those left.
+A model that [writes one token after another](wiki:generating-text) can't look at tokens it hasn't written yet. The **causal mask** hides, for each token, every token after it, and softmax shares the weight among those left.
 
 - **Causal**: each token sees itself and the tokens before it. GPT-2 and Leafline's model work this way.
 - **Full**: every token sees all of them, as in BERT, which reads a whole text and writes none.
@@ -106,7 +106,9 @@ One head gives each token one weighted average. Several heads, each with its own
 
 ![Curves against the number of tokens: the attention weights grow 4 times from 1,000 to 2,000 tokens, the keys and values twice, and the parameters stay flat](visuals/attn-cost.json)
 
-Each head has a weight for every pair of tokens, so twice as many tokens make four times as many. These weights are worked out for each text, not learned. The keys and values only double, and the matrices the model learned stay the same size.
+Each head has a weight for every pair of tokens, so twice as many tokens make four times as many. These weights are worked out for each text, not learned.
+
+The keys and values only [double](wiki:llm-inference#how-big-the-cache-gets), and the matrices the model learned stay the same size.
 
 - **1,000 tokens**, a question with its notes: 16 million weights in one layer of Leafline's model.
 - **2,000 tokens**: 64 million weights, 4 times as many.

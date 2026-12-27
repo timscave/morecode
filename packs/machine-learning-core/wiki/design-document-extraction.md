@@ -29,7 +29,7 @@ $$
 
 Here p is the chance that a field is right, from a calibrated score: above 0.995, filling costs less. That takes a person as always right and every wrong field at €20; a bank account needs a higher bar than a date.
 
-- **So**: fill from 0.995, send a person the rest, and leave empty what isn't on the invoice.
+- **So**: fill from 0.995, send a person the rest, and leave empty what isn't on the invoice. The cut-off is [chosen from the costs](wiki:classification-metrics#choosing-the-threshold-from-the-costs).
 - **Before it ships**: fields and invoices right, on checked invoices of suppliers it never saw.
 - **Once used**: what people correct, and each month a random set of invoices checked whole, so errors that passed are seen too.
 
@@ -54,7 +54,7 @@ The simplest first: a template for each large supplier, reading fields at fixed 
 > **More detail.**
 >
 > - A photo is straightened, a scan read as an image; an e-invoice is data already and needs no model.
-> - OpenAI's and Anthropic's pages on structured outputs (December 2026) say their setting makes a reply fit a JSON schema. OpenAI's adds that business rules the schema doesn't express are still the app's to check; Anthropic's, that a refusal or the token limit can end a reply early.
+> - Both providers' structured-output pages (checked December 2026) say a reply follows your JSON schema. OpenAI's: business rules the schema can't express are still yours to check. Anthropic's: a refusal or the token limit can end a reply early, and rarely a reply may not match.
 > - A field that may stay empty must allow `null` in the schema, or the model has to invent a due date.
 
 ## Serving and monitoring

@@ -79,7 +79,7 @@ Here C is the operations of a training run, N the parameters and D the tokens it
 > **More detail.**
 >
 > - At 10²¹ operations the 2022 paper reads 4.68 billion parameters from the 2020 fit and 2.86 billion from its own first method. It trained 4.74 and 2.80 billion, and the smaller reached the lower training loss.
-> - The 2024 papers name causes: counting non-embedding rather than all parameters, at small sizes (Pearce and Song), and the cost of the last layer, warm-up and optimizer tuning (Porian and others), which gave excellent agreement with the 2022 paper once corrected.
+> - The 2024 papers name causes: counting non-embedding rather than all parameters, at small sizes (one paper), and the cost of the last layer, warm-up and optimizer tuning (the other), which gave excellent agreement with the 2022 paper once corrected.
 > - The curve is the 2022 paper's formula (Appendix D.2), 1.693 + 406.4 ÷ N^0.339 + 410.7 ÷ D^0.285, with the unrounded constants of Table 3 of a 2024 replication. The rounded ones printed in the paper (1.69, 0.34, 0.28) put the lowest point at 43 a parameter, and the replication found that rounding biases predictions.
 
 ## What Leafline's run would need

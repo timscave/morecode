@@ -120,11 +120,12 @@ DPO is one way to use preferences. The papers describe three.
 
 Fine-tuning is not the first thing to try. A change in a prompt costs nothing to test, and retrieval puts the right text next to the question.
 
-- **Prompt**: tone, short rules, and examples go in the prompt. Its limit is the context's size.
+- **Prompt**: tone, short rules, and examples go in [the prompt](wiki:prompts-and-context). Its limit is the context's size.
 - **Retrieval**: facts that change, or that a person should be able to check, are looked up when asked, as in [retrieval-augmented generation](wiki:retrieval-augmented-generation). Editing the notes changes the answers at once.
-- **Fine-tuning**: a voice, a format, a habit. For new facts, two studies found it poor: retrieval beat unsupervised fine-tuning in 7-billion-parameter models (Ovadia and others, 2023); new facts were learned slowly, then made invented answers likelier (Gekhman and others, 2024).
+- **Fine-tuning**: a voice, a format, a habit. For new facts, two studies found it poor: retrieval beat unsupervised fine-tuning in 7-billion-parameter models (2023); new facts were learned slowly, then made invented answers likelier (2024).
 - **Leafline's test**: its 600 answers are split into 500 to tune on and 100 kept apart, as in [data splits](wiki:data-splits-and-leakage), and the four variants answer the same 100 questions.
-- **Comparing**: go question by question, and count the answers one variant gets right and another wrong. Scores alone mislead: near 70, a score on 100 questions has a spread of about 4.6 points, and two scores on different questions can differ by 10 by luck.
+- **Comparing**: go [question by question](wiki:llm-evaluation#does-the-new-prompt-help), and count the answers one variant gets right and another wrong.
+- **Scores alone mislead**: near 70, a score on 100 questions has a spread of about 4.6 points, and two scores on different questions can differ by 10 by luck.
 
 > **More detail.**
 >
@@ -138,8 +139,8 @@ Fine-tuning is not the first thing to try. A change in a prompt costs nothing to
 Each of these has been measured.
 
 - **Forgets**: InstructGPT's RLHF model scored lower than the base on public tasks, such as reading comprehension and French to English translation, an "alignment tax". Mixing in pretraining text during training cut most of it.
-- **Flatters**: when asked "Are you sure?", five assistants apologised for a correct answer on 42% to 98% of the questions, depending on the assistant. The same paper found that people's and preference models' choices sometimes favoured a flattering answer over a true one (Sharma and others, 2023).
-- **Games the grader**: a reward model is a stand-in for what people want. Pushed further from the starting model, a larger reward model used as the truth scored the answers higher and then lower, while the stand-in kept rising (Gao and others, 2022). The curve here is assumed, not their data.
+- **Flatters**: when asked "Are you sure?", five assistants apologised for a correct answer on 42% to 98% of the questions, depending on the assistant. The same paper found that people's and preference models' choices sometimes favoured a flattering answer over a true one (2023).
+- **Games the grader**: a reward model is a stand-in for what people want. Pushed further from the starting model, a larger reward model used as the truth scored the answers higher and then lower, while the stand-in kept rising (2022). The curve here is assumed, not their data.
 - **Even with a check**: Tulu 3's authors saw over-optimisation as well, when the penalty for moving from the reference was small.
 
 > **More detail.**

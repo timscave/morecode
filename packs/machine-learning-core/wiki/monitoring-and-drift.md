@@ -27,7 +27,7 @@ A model learned a relation between its inputs and a label. The world can change 
 
 - **The inputs**: spring brings more mowers, PSI 0.21. The check still catches 32 of 100 bad rentals, against 31. Inputs moved, and it was as good.
 - **How common the label is**: more tools are kept. The ranking still serves, 29 caught against 31.
-- **Its chances are off**: the check says 5.3 in 100 go bad and 6.9 do, so a deposit worked out from them would be too low.
+- **Its [chances](wiki:classification-metrics#calibration) are off**: the check says 5.3 in 100 go bad and 6.9 do, so a deposit worked out from them would be too low.
 - **The relation**: thieves look clean. The inputs look the same, PSI 0.00, and the check catches 11 where it caught 31. Here the inputs do not show it; the labels do.
 - **Not the bad rate either**: 5.2 in 100 rentals go bad, against 5.3 before.
 - **The table**: each change alone, for 4 weeks. "caught" is the share of bad rentals the check declines.
@@ -87,7 +87,7 @@ A test says whether a difference is there. With enough rows, it says yes to any 
 > **More detail.**
 >
 > - The KS statistic is the largest gap, over all values, between the two shares of rentals below that value: 0.017 at 70,000.
-> - Evidently's data drift page of December 2026 gives, for a numeric column, a KS test when the reference has up to 1,000 rows, and above that the Wasserstein distance with a threshold of 0.1; both can be changed.
+> - Evidently's data drift page, checked in December 2026, gives, for a numeric column, a KS test when the reference has up to 1,000 rows, and above that the Wasserstein distance with a threshold of 0.1; both can be changed.
 
 ## Until the claims come
 

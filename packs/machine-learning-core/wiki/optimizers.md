@@ -63,6 +63,7 @@ Here m̂ is a running average of the gradient, v̂ one of its square, both corre
 > **More detail.**
 >
 > - In plain gradient descent the two are one rule: w − η (g + λw) is (1 − ηλ) w − η g. Adam's division is what separates them.
+> - Here L2 is the penalty λw²/2, as PyTorch has it. [Regularization](wiki:regularization#the-loss-with-its-penalty) writes λw², which doubles the pull: 1 − 2ηλ.
 > - The gradients of a are 0, and those of b −5 and +5 in turn: made up, to give b a large gradient. As its first gradient is −5, b drifts up to 1.018 even with no decay.
 > - Both runs use η = 0.01 and β = 0.9, 0.999. The steps of a shorten from 0.0100 to 0.0099 at step 10 and 0.0052 at step 90, as the average of g² still remembers larger gradients.
 

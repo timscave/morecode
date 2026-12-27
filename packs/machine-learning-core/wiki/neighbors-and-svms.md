@@ -14,7 +14,7 @@ $$
 
 Here dist is the distance between two subscribers, x₁, x₂ and so on are the columns of one of them, and x₁′, x₂′ the same columns of the other.
 
-- **Scale first**: each column is shifted and scaled with the training rows' mean and spread. Otherwise a column in large numbers decides the distance. Here, without scaling, the 5 nearest would share only 3 subscribers with these 5.
+- **[Scale first](wiki:features#which-models-need-scaling)**: each column is shifted and scaled with the training rows' mean and spread. Otherwise a column in large numbers decides the distance. Here, without scaling, the 5 nearest would share only 3 subscribers with these 5.
 - **The vote**: 4 of the 5 nearest cancelled, so the answer is cancels, a rough chance of 0.8. It comes from 5 subscribers, so it is a thin one.
 - **Two answers**: an odd k cannot tie.
 

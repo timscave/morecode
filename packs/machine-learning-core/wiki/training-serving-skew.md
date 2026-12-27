@@ -10,7 +10,7 @@ order = 3
 
 - **Two programs**: the training job and the server each work out "average days late", and they can differ on the same renter.
 - **No sign**: the offline test looks fine, and bad rentals show only weeks later ([labels come late](wiki:training-data-and-labels#labels-that-come-late)).
-- **Not drift**: here two programs disagree today. In drift the world changes under the model, which is the subject of this section's lesson on monitoring and drift.
+- **Not drift**: here two programs disagree today. In drift the world changes under the model, which is the subject of this section's lesson on [monitoring and drift](wiki:monitoring-and-drift).
 
 > **More detail.**
 >

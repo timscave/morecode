@@ -10,7 +10,7 @@ order = 2
 
 - **Embedding model**: turns a text into a vector, an [embedding](wiki:tokens-and-embeddings), 768 numbers at Tidewell. The question and the notes go through the same model.
 - **Nearest**: by distance, or by [cosine similarity](wiki:tokens-and-embeddings#comparing-two-vectors), the closeness of two directions.
-- **k nearest**: the search returns the k closest, here 3, in order.
+- **k nearest**: the search returns the k closest, here 3, in order, as [k-nearest neighbors](wiki:neighbors-and-svms) does.
 - **Exact search**: measures the distance to every vector. Right every time, and slow on 10 million.
 
 > **More detail.**
@@ -40,7 +40,7 @@ An **approximate** index finds most of the nearest vectors with far less work. *
 
 ![k-means puts 40 notes into 3 lists; a question near a border is compared with the 3 centers, searched in the nearest list only, and then in two](visuals/vector-ivf.json)
 
-**IVF** cuts the vectors into lists with k-means, each list around its center. A question is compared with the centers, then only with the vectors of the few nearest lists: the **probes**.
+**IVF** cuts the vectors into lists with [k-means](wiki:clustering), each list around its center. A question is compared with the centers, then only with the vectors of the few nearest lists: the **probes**.
 
 - **1 probe**: 3 + 13 = 16 distances, and this question's nearest note is missed: it is just over the border.
 - **2 probes**: 3 + 13 + 17 = 33 distances, of 40, and found.
@@ -130,5 +130,5 @@ Many questions come with a condition: one model of heat pump, or only what the a
 >
 > - In many libraries a delete in HNSW marks the vector: searches step through it but don't return it, until the graph is repaired or built again. FAISS's HNSW index has no delete. An update is a delete and an insert.
 > - In Elasticsearch's `knn` query, only its own `filter` (and an alias's) is applied during the search; every other filter in the query, one beside it in a `bool` too, is applied after, and may leave fewer than k.
-> - A cache of answers or search results has to be keyed by the asker's groups too, or a manager's answer reaches an engineer.
+> - A [cache](wiki:caching-basics) of answers or search results has to be keyed by the asker's groups too, or a manager's answer reaches an engineer.
 > - Permissions copied onto chunks have to change when a person's groups or a document's readers do. Row rules are taught in [Privacy and access](wiki:privacy-and-access#row-and-column-rules).
