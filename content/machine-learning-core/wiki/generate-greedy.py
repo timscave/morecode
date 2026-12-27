@@ -26,7 +26,8 @@ tree = graph(PLACES, EDGES, directed=True)
 labels = {a: f"{s}" for a, s in FIRST.items()}  # a first token's share, beside it
 labels |= {b: f"{s}" for after in THEN.values() for b, s in after.items()}  # a second token's share, under it
 labels |= {"comma": "0.4: 0.20", "if": "0.9: 0.27"}  # and the share of the two-token text
-picture = tree.draw(open=["Yes", "comma", ("start", "Yes"), ("Yes", "comma")], done=["Only", "if", ("start", "Only"), ("Only", "if")], labels=labels)
+# Only itself has no mark: its badge would touch its label.
+picture = tree.draw(open=["Yes", "comma", ("start", "Yes"), ("Yes", "comma")], done=["if", ("start", "Only"), ("Only", "if")], labels=labels)
 for node in picture["nodes"]:
     node["text"] = SHOWN.get(node["id"], node["text"])
 

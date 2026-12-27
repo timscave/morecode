@@ -38,7 +38,7 @@ Here pᵢ is the share of token i, zᵢ its score, T the temperature, and the su
 > **More detail.**
 >
 > - T never changes the order of the tokens: the likeliest stays the likeliest. The five tokens are treated here as if they were the only ones.
-> - On a real server the same prompt can still give different answers. vLLM's documentation says it does not guarantee reproducible results by default; batch invariance, the same hardware and the same version are needed (December 2026).
+> - On a real server the same prompt can still give different answers. vLLM's documentation says it does not guarantee reproducible results by default: a server needs its batch invariance, and the same hardware and version (December 2026).
 
 ## Cutting the tail
 
