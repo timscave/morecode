@@ -1,0 +1,57 @@
+title = "PCA and dimensionality reduction"
+topic = "Classical models"
+
+[[questions]]
+question = "For 24 subscribers, the spread along the salads axis is 0.42 and along the bowls axis 0.27. Along the first direction it is 0.64. What is it along the direction at a right angle to the first?"
+choices = [
+  { text = "0.05", right = true },
+  { text = "0.64, the same, as the arrow can point either way" },
+  { text = "0.15, the gap between 0.42 and 0.27" },
+  { text = "0.69, the two spreads added" },
+]
+why = "Over the two columns the total spread stays 0.42 + 0.27 = 0.69 whatever the direction, and the two at right angles share it: 0.64 + 0.05. The sign of an arrow does not change a spread, but a right angle is another direction."
+part = "dimensionality-reduction"
+
+[[questions]]
+question = "A column of bowls is changed from orders a week to orders in 12 weeks, so its numbers are 12 times larger. What happens to the first direction of PCA, with and without scaling each column first?"
+choices = [
+  { text = "Without scaling it is the same; with scaling it turns toward the bowls, the bigger column" },
+  { text = "It is the same either way, as PCA cares about the shape of the rows only" },
+  { text = "Without scaling it turns toward the bowls; with scaling it does not change", right = true },
+  { text = "With scaling it turns toward the bowls; without scaling it is the same" },
+]
+why = "PCA follows spread, and spread depends on the unit: the bowls' spread went from 0.27 to 38.6 and the first direction went from (0.79, 0.61) to (0.09, 1.00). Dividing each column by its spread gave (0.71, 0.71) in either unit."
+part = "dimensionality-reduction#scale-first"
+
+[[questions]]
+question = "On Potlark's 50 dish columns the first 3 directions keep 20.33%, 19.13% and 17.96% of the variance, the 4th 12.31%. To predict who cancels, Potlark keeps the first 3. What is the risk?"
+choices = [
+  { text = "None: the directions that keep the most variance keep the most about the label" },
+  { text = "Every model on the scores does worse than one on the 50 columns" },
+  { text = "The 4th direction, which tells best who cancels, is dropped", right = true },
+  { text = "The scores would not be at right angles to each other any more" },
+]
+why = "PCA never sees the label. Here the 4th direction has an area under the curve of 0.71 for who cancels, and the 1st 0.55. A share of the variance is a way to choose, to be checked on validation data."
+part = "dimensionality-reduction#how-many-directions"
+
+[[questions]]
+question = "Rebuilding the 50 dish counts from 5 directions gives an error of 1.00 dishes on 1,000 subscribers, from 10 gives 0.95, and the counts carry about 1 dish of noise. What does the small drop tell?"
+choices = [
+  { text = "That 50 numbers would still leave an error of 0.9" },
+  { text = "That the 5 extra directions hold little but noise", right = true },
+  { text = "That the error must fall by 0.05 for every 5 directions added" },
+  { text = "That PCA failed on the other 40 directions, which should be dropped" },
+]
+why = "The counts have noise of 1 dish, so about 1.0 is near the floor. The extra 5 directions mostly follow noise. Keeping all 50 would rebuild the counts exactly, noise included, which is not the aim."
+part = "dimensionality-reduction#squeezing-and-rebuilding"
+
+[[questions]]
+question = "t-SNE maps 60 subscribers in 3 groups of 50 columns. In the columns the veggie–family gap is 1.3 times the quick–family gap; on each of 12 maps, from 12 starts, it is 1.8 to 2.1 times. What is fair to say?"
+choices = [
+  { text = "The 12 maps agree with each other, so the gap really is 1.8 to 2.1 times" },
+  { text = "The columns are wrong, as 12 maps agree against them and the maps use all 50 columns" },
+  { text = "Take the mean of the 12 maps, 1.9, as the gap" },
+  { text = "A map is read for who is near; its gaps can be stretched even when all starts agree", right = true },
+]
+why = "t-SNE keeps nearest neighbors, not the gaps between groups, and here it stretched them the same way from every start: agreement between starts does not make a gap true. Use a map to see who is near, and measure in the columns."
+part = "dimensionality-reduction#maps-of-many-columns"

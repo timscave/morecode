@@ -1,0 +1,57 @@
+title = "Clustering"
+topic = "Classical models"
+
+[[questions]]
+question = "In k-means, a group of 3 subscribers is at (0, 1), (2, 1) and (1, 4) in two scaled columns. Where does the move step put its center?"
+choices = [
+  { text = "(1, 1), the middle of each column" },
+  { text = "(1, 2)", right = true },
+  { text = "(2, 4), the largest of each column" },
+  { text = "(1, 4), the subscriber farthest from the rest" },
+]
+why = "The move step sets the center to the mean of the group: (0 + 2 + 1) ÷ 3 = 1 and (1 + 1 + 4) ÷ 3 = 2. The middle value would be a different method, k-medians."
+part = "clustering"
+
+[[questions]]
+question = "Potlark runs k-means with 3 centers picked at random and it stops at inertia 38.2. Over 1,000 random starts, 784 reach 8.3 and the rest end higher. What does it do?"
+choices = [
+  { text = "Keeps it, as k-means is built to stop only at the lowest possible inertia" },
+  { text = "Raises k until the inertia falls under 38.2" },
+  { text = "Keeps it, as the inertia stopped falling" },
+  { text = "Runs it again from other starts and keeps the lowest inertia", right = true },
+]
+why = "k-means stops where the inertia no longer falls, which may be a worse place than another start reaches. Running again, or starting with k-means++, and comparing the inertia of runs with the same k, is the usual cure. A different k cannot be compared by inertia."
+part = "clustering#a-good-start-and-a-bad-start"
+
+[[questions]]
+question = "For 48 subscribers spread evenly, with no groups, k-means with k = 2 to 8 gives silhouettes between 0.39 and 0.46. What does a silhouette of 0.46 for some k show on a table of Potlark's?"
+choices = [
+  { text = "Strong groups, as 0.46 is high on a scale that goes up to 1, and no groups would be near 0" },
+  { text = "Little on its own: it was reached with no groups, so check the groups' use", right = true },
+  { text = "That the k is the right one, as 0.46 is the highest it can be" },
+  { text = "Nothing, as the silhouette is random for every table" },
+]
+why = "A silhouette is a hint. Evenly spread points can score 0.46 because every k-means cut leaves subscribers nearer their own group than another, though no groups exist. Groups are worth keeping if they hold up on other rows and differ in something that matters."
+part = "clustering#how-many-groups"
+
+[[questions]]
+question = "On two curved bands of 30 subscribers, k-means with k = 2 ends at inertia 51.1, and the bands taken as the two groups have 68.0. Which is true?"
+choices = [
+  { text = "The bands are not real groups, as another grouping has a lower inertia than they do" },
+  { text = "k-means failed to converge, as the bands should have the lowest inertia" },
+  { text = "Inertia favors round groups, so a cut across the bands beats the bands themselves", right = true },
+  { text = "A larger k would join the bands, as each extra center lowers the inertia" },
+]
+why = "Inertia is a squared distance to a center, so it prefers round groups of a similar size. Cutting across a curved band lowers it; DBSCAN, which follows neighbors, found the two bands, 29 and 30 subscribers and 1 noise point."
+part = "clustering#groups-that-are-not-round"
+
+[[questions]]
+question = "k-means makes 3 groups on 600 subscribers. On 600 others, 8 of 228, 24 of 226 and 20 of 146 cancelled in the quick, veggie and family groups. What can Potlark say from these counts?"
+choices = [
+  { text = "All three groups differ, as the cancels rise by group, 3.5%, 10.6% and 13.7%, so offers can follow that order" },
+  { text = "The quick group cancels less; veggie and family, 24 of 226 against 20 of 146, are too few to say", right = true },
+  { text = "Nothing, as the groups were made without the cancel column" },
+  { text = "The groups cause the cancels, so offers can be aimed at them" },
+]
+why = "The cancel column was kept out of making the groups, so it can judge them. 8 of 228 against about 11 to 14% is a difference; 24 of 226 against 20 of 146 is one these counts cannot show, though other draws of 600 would often show it. A group is not a cause."
+part = "clustering#is-a-clustering-useful"
