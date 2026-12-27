@@ -29,7 +29,7 @@ $$
 
 Here p is the chance that a field is right, from a calibrated score: above 0.995, filling costs less. That takes a person as always right and every wrong field at €20; a bank account needs a higher bar than a date.
 
-- **So**: fill from 0.995, send a person the rest, and leave empty what isn't on the invoice. The cut-off is [chosen from the costs](wiki:classification-metrics#choosing-the-threshold-from-the-costs).
+- **So**: fill from 0.995, send a person the rest, and leave empty what isn't on the invoice. The cut-off is [chosen from the costs](wiki:classification-metrics#choosing-the-threshold-from-the-costs), as in [the support assistant](wiki:design-support-assistant#metrics).
 - **Before it ships**: fields and invoices right, on checked invoices of suppliers it never saw.
 - **Once used**: what people correct, and each month a random set of invoices checked whole, so errors that passed are seen too.
 
