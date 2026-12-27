@@ -1,0 +1,57 @@
+title = "Overfitting, bias and variance"
+topic = "Foundations"
+
+[[questions]]
+question = "A price model has an RMSE of €5 on its 200 training bikes and €60 on 200 bikes kept aside. Every price misses its rule by about €30 anyway. What do the two numbers say?"
+choices = [
+  { text = "It underfits: both errors are far from 0" },
+  { text = "It is well fitted: the training error is below the validation error, as it should be" },
+  { text = "It has learned the noise of its training bikes, and a simpler model or more bikes should help", right = true },
+  { text = "Nothing, until it is measured on the test set" },
+]
+why = "An error of €5 on the training bikes is far below the €30 that no model can beat on new ones, and the €60 on bikes kept aside is much higher: the model has learned its own bikes' noise, which is overfitting."
+part = "overfitting"
+
+[[questions]]
+question = "Curves of degree 1 to 9 are fitted to 12 bikes. The median validation errors are €52, €36, €35, €36, €38, €41, €47, €73 and €125, and the training errors fall from €47 to €10. Which degree do you keep?"
+choices = [
+  { text = "Degree 9: it has the lowest training error" },
+  { text = "Degree 1: it has the simplest curve" },
+  { text = "Degree 5: halfway between the simplest and the loosest" },
+  { text = "Degree 3: it has the lowest validation error", right = true },
+]
+why = "The size to keep is where the error on bikes not fitted is lowest, here degree 3 at €35. The training error always falls with more freedom, so it can't pick the size."
+part = "overfitting#training-and-validation-error-as-the-model-grows"
+
+[[questions]]
+question = "A straight line is fitted to each of 200 different sets of 12 bikes. At age 2 the rule says €355. The 200 fits average €309 there and differ from each other by about €17. How would you describe the method?"
+choices = [
+  { text = "High variance: the fits differ, and each is a bad guess of the rule" },
+  { text = "High bias, low variance: the fits agree with each other and miss the rule", right = true },
+  { text = "Low bias and low variance: the fits differ little, so it is a good method" },
+  { text = "High bias and high variance: €46 and €17 are both large numbers" },
+]
+why = "Their average is €46 under the rule, a bias, and they differ little from one another, a low variance. A line is too stiff for prices that bend, and a different set of bikes does not change that."
+part = "overfitting#bias-and-variance"
+
+[[questions]]
+question = "With 12 bikes, a curve of degree 9 has €10 on training and €125 on new bikes. A straight line has €47 and €52. Cranklet can get 88 more bikes. For which model would they help?"
+choices = [
+  { text = "The line: its two errors are close, so it has the most room to improve" },
+  { text = "The curve: its gap is variance, and with 100 bikes it reaches €28 and €31", right = true },
+  { text = "Both about the same, as more examples help every model equally" },
+  { text = "Neither: a training error under the validation error is normal, so nothing is wrong" },
+]
+why = "The curve's gap between €10 and €125 comes from variance, which more bikes shrink. The line's two errors are close and high: it is too stiff, and more bikes give it nearly the same line, near €50."
+part = "overfitting#what-more-data-can-fix"
+
+[[questions]]
+question = "A price model fitted to 20 listings has 6 weights and €72 on new listings, 20 weights and €372, 50 weights and €120. Which statement does this support?"
+choices = [
+  { text = "The error rose with every weight added, as 20 is worse than 6" },
+  { text = "The error fell with every weight added, as 50 is better than 20" },
+  { text = "Past 20 weights, the error fell again, but stayed above that of 6 weights", right = true },
+  { text = "The best model is the one with as many weights as listings, as it has no training error" },
+]
+why = "At 20 weights the model passes through every listing and its validation error peaks. Past that point it fell again, to €120 at 50, but not under the €72 of the model with 6 weights. Whether the second descent ends lower depends on the data and the model."
+part = "overfitting#past-the-classic-picture"

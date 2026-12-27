@@ -683,6 +683,15 @@ introduces it, and its numbers are assumptions. A lesson adds the rows of its ow
 | Descent on the ten bikes, for `gradient-descent` | With b kept at 640 the loss of w is a curve with its bottom at −45, 1,890; at w = 0 it is 71,955 with slope +3,114. Rates 0.001, 0.01 and 0.03 (above about 0.029 it diverges). Two weights: from (0, 0) the loss is 193,555; ages as they are, η = 0.025: 9,101 after 100 steps; ages standardised (mean 5, spread 3.10), η = 0.4: 1,890 after 10 |
 | A day's sample, for `gradient-descent` | 60 sold city bikes (assumed): 30 ages from the ten's, each twice, as far above the line ŷ = 640 − 45x as below it, so the best line is again −45 and 640, with mean squared error 1,431. An epoch: 2 steps at 32 (32 and 28 bikes); a day's 6,000 sales at 32: 188 steps, the last with 16 |
 | For `features` | 50,000 bike models; a seller's earlier sales (6 sellers: 0, 2, 5, 12, 40, 4,000, assumed); eight of the bikes with two listed without an age (3.5 is the mean of the other six); the ten ages have mean 5 and spread 3.10, and an 8-year-old bike becomes 0.97 |
+| Sets, for `data-splits-and-leakage` | days 1 to 800 train (4,800,000 sales), 801 to 900 validate (600,000), 901 to 1,000 test (600,000). A test of 100 listings and 50 versions of the scam check that guess at random (seed 3): the best of 1, 10 and 50 gets 51%, 62% and 66% (a lucky draw: over 2,000 runs the best of 10 and of 50 average 58% and 61%), and the one chosen, version 38, 50% on 10,000 new listings. The folds of the ten city bikes (seed 3): MAE €20.31, €47.22, €56.24, €48.64 and €50.40, mean €44.56, against €36 for the line on all ten |
+| Splits by date and by seller | one 5-year-old bike's price on 40 days (seed 9): random split MAE €13.6, by date €29.4, which is a model used for 10 days without retraining: over 300 months €14 against €25, and the first day ahead €18, the tenth €33. 12 sellers with 4 listings each (seed 1): the nearest-neighbour check is right on 10 of 12 at random and 5 of 12 by seller; over 300 samples 90% against 45%. 50 bikes kept aside (seed 4): MAE €33 from the age alone, €10 with the days to sell. 300 sellers with 3 bikes, 60 kept aside (seed 1): the seller's average over all rows RMSE €38, over the training rows only €58, for bikes of sellers already in training |
+| The road bike, for `overfitting` | price = 100 + 520 × 0.7^age euros (age 1 to 12) and a miss of about €30, rounded to €5. Twelve bikes (seed 1262) and curves of degree 1, 3 and 9: RMSE on the twelve €48, €26 and €10, on twelve new bikes, all inside the ages of the twelve, €51, €33 and €50; each number is within the middle half of the draws of the first 3,000 seeds whose new bikes are inside. Medians over 100 sets, on 2,000 new bikes of 1 to 12 years, some outside the ages of a set: line €52, degree 3 €35, degree 9 €125 (€51 and €31 with 100 bikes); on new bikes of 2 to 11 years only, €44, €33 and €44 |
+| Bias and variance | 200 sets of 12 bikes: at age 2 the rule says €355, the line's fits average €309 and differ by €17, those of degree 9 average €350 and differ by €116 |
+| Double descent | 20 listings, 200 numbers of which the j-th matters 1/(j + 1), a miss of 0.5 (€50), 30 repeats, least squares of the smallest weights through the first p numbers: €72 at 6 weights, €372 at 20, €120 at 30 to 50, €131 at 200 |
+| Ten days of listings, for `classification-metrics` | 200,000 listings of which 1,000 scams; the score of a scam is Beta(4, 2), of a harmless listing Beta(1, 7), to 3 decimals (seed 11). At 0.5: 808 scams sent, 192 approved, 1,575 harmless sent, 197,425 approved: precision 33.9%, recall 80.8%, F1 0.478, AUC 0.989, AP 0.720. At 0.3 and 0.7: 17,532 and 502 sent. With ten times the harmless listings: accuracy 99.2%, false positive rate and AUC unchanged, precision 4.9%, AP 0.499 |
+| Ten more days | the same kind of listings, seed 12: where a threshold chosen on the first ten days and the scores' bins are tried |
+| Its costs | €100 for a scam that gets through, €2 for each listing sent, a scam or not: €24.0k at 0.5 (192 × €100 + 2,383 × €2), €20.3k at 0.42 (the lowest on the first ten days), €100k for sending nothing, €400k for everything; 0.42 costs €20.2k on the next ten days. At €500 the first days choose 0.34: €51.0k there, and on the next ten days €48.6k against €57.4k at 0.42 |
+| Its calibration | bins of 0.1 learned on the first ten days: 0.4 to 0.5 is 109 scams of 4,197 (2.6 in 100), 0.8 to 0.9 is 170 of 171; on the next ten days 107 of 4,216 (2.5 in 100) and 166 of 169 |
 
 **The example of Classical models is Potlark**, a made-up meal-kit subscription, with no link to
 Cranklet: a yes or no to predict (a subscriber who cancels), columns of numbers and of names (the
@@ -724,6 +733,30 @@ away from finding products by their photo (a later case study), and add their ro
 | The network of `backpropagation` | apple 118, y = 0 (went soft). Into h₁: 0.5, −1, b −1; into h₂: 1, 1, b 1; into ŷ: 1, −1, b 1. Forward: h = 1, 2; z = 0, ŷ = 0.5, log loss 0.693. Gradients: z 0.5; output weights 0.5, 1, bias 0.5; h₁ 0.5, h₂ −0.5; into h₁ 1, −0.5, 0.5; into h₂ −1, 0.5, −0.5; x₁ −0.25. One step, η = 0.1: h = 0.7, 2.3, ŷ = 0.286, loss 0.337 |
 | A weight used twice | cold room 3 read 2 °C and 4 °C, then 4 °C; ŷ = 0.5 × 2 + 0.5 × 4 = 3, squared error 1; gradients −4 and −8, sum −12 |
 | Memory, a batch of 1,000 apples | the grading network: 467 weights and 467 gradients; activations 43,000 in training, 32,000 when predicting; with 20 hidden layers of 16, 331,000 against 32,000 |
+
+**The example of Language models is Leafline**, a made-up app where gardeners ask about their plants
+and a language model writes the answer, with no link to Cranklet. It has short questions sent with
+long notes, answers written one token at a time, a second language, many requests a day and a few
+hundred answers of its own, so the seven lessons of the section go on using it. `language-models.md`
+introduces it, and its numbers are assumptions. A lesson adds its rows below:
+
+| What | How much |
+|---|---|
+| Questions | 50,000 a day, 6,000 in the busiest hour (spring weekend mornings); 1 in 5 in German, the rest in English |
+| A question | about 30 words, 40 tokens; sent with the gardener's notes (their plants, recent messages): about 1,000 tokens |
+| An answer | about 150 words, 200 tokens: 10 million answer tokens a day |
+| Its model | assumed: a vocabulary of 32,000 tokens, vectors of 2,048 numbers, 24 layers, 16 heads of 128 numbers, room for 4,096 tokens; causal attention |
+| Its own answers | 600, written by Leafline's gardeners in the voice the app wants: the likely cause first, then one thing to do today |
+| The tokenizer of `tokens-and-embeddings` | byte-level BPE trained in the pictures' sources on 40 of Leafline's questions, 244 merges: 500 tokens. “Why are my courgettes wilting?” is 8 tokens (Why, ␣are, ␣my, ␣courgett, es, ␣wilt, ing, ?), ids 266, 298, 271, 447, 273, 408, 289, 63; ␣seedlings is one id, 322; “When should I plant the peas?” 7 tokens, its German 25 |
+| Five words for BPE | sowing 6, sow 4, mowing 3, weeding 3, mow 2, and growing never seen: merges o·w (15), i·n (12, a tie with n·g), in·g (12), s·ow (10), sow·ing (6); growing becomes g·r·ow·ing |
+| Made-up word vectors | tomato (4, 3), pepper (3, 4), courgette (4.5, 1), basil (−3, 4), mint (−4.5, 2), parsley (−1.5, 5.5), frost (1, −4.5), rain (−1, −3.5), sun (2, −2.5). tomato and pepper: dot product 24, cosine 0.96; with pepper doubled 48 and 0.96; tomato and basil 0 |
+| Word2vec in 2 numbers | 24 sentences, 42 words, window 2, 3 random words, η = 0.05, seed 0: after 300 passes cosine 0.99 or more inside crops and herbs, −0.17 at most across; 7 other seeds part them too |
+| “it” in `attention` | frost hit basil so cover it: made-up scores 1, 0, 3, −1, 0, 0, weights 0.10, 0.04, 0.77, 0.01, 0.04, 0.04 |
+| Query, key and value | frost, kills, basil, dₖ = 4, made up: Q (1, −1, 1, 0), (−1, 1, −1, 1), (0, 0, 1, −1); K (−1, 1, 2, 2), (1, 0, 2, 2), (0, 2, 1, −1); V (1, 0), (1, 0), (2, 1). Scores 0, 3, −1 / 2, −1, 0 / 0, 0, 2; ÷ 2; weights 0.16, 0.74, 0.10 / 0.63, 0.14, 0.23 / 0.21, 0.21, 0.58; outputs (1.10, 0.10), (1.23, 0.23), (1.58, 0.58) |
+| √dₖ | on random vectors, seed 128: spread of q·k 2.0 at dₖ = 4 and 11.3 at 128; the largest of 8 weights 0.91 on average at 128, 0.36 once divided (0.35 at dₖ = 4) |
+| The mask | the 6 tokens of “it”, made-up scores; basil's row: 0.16, 0.16, 0.44 before the mask (0.76 left), 0.21, 0.21, 0.58 after |
+| Longer texts, one layer | 16 n² attention weights: 16 million at 1,000 tokens, 64 million at 2,000; keys and values 2 × 2,048 n: 4.1 and 8.2 million; attention parameters 4 × 2,048²: 16.8 million |
+| Rotary positions | one pair turned 25° a place, q (0.8, −0.14), k (1, 0): q at 3 and k at 1 score 0.62, as do q at 6 and k at 4 |
 
 **The example of ML in production is Borrowbench**, a made-up platform where people rent tools from
 their neighbours, with no link to Cranklet. It has late labels, labels people disagree on, outcomes
