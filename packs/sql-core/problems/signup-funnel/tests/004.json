@@ -1,0 +1,13 @@
+{
+  "args": [
+    [
+      [1, 1, "first_solve", "2026-03-02 09:00:00"]
+    ]
+  ],
+  "expected": {
+    "columns": ["visited", "signed_up", "first_run", "first_solve"],
+    "rows": [
+      [0, 0, 0, 0]
+    ]
+  }
+}

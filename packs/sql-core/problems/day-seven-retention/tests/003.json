@@ -1,0 +1,10 @@
+{
+  "args": [
+    [],
+    []
+  ],
+  "expected": {
+    "columns": ["joined_on", "learners", "returned", "retention"],
+    "rows": []
+  }
+}

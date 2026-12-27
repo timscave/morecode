@@ -47,6 +47,14 @@ problems = [
   "signups-by-weekday",
   "email-domains",
   "account-ages",
+  "longest-streak",
+  "missing-receipt-numbers",
+  "sessions-from-events",
+  "signup-funnel",
+  "day-seven-retention",
+  "duplicate-customers",
+  "overlapping-bookings",
+  "peak-learners-online",
 ]
 
 [[sources]]

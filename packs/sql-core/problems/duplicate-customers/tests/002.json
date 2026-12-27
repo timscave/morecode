@@ -1,0 +1,15 @@
+{
+  "args": [
+    [
+      [3, "Hana", "hana@mail.test"],
+      [7, "Hana", "hana@post.test"],
+      [8, "Milo", "HANA@post.test"]
+    ]
+  ],
+  "expected": {
+    "columns": ["id", "keep_id"],
+    "rows": [
+      [8, 7]
+    ]
+  }
+}

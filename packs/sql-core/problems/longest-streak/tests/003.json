@@ -1,0 +1,9 @@
+{
+  "args": [
+    []
+  ],
+  "expected": {
+    "columns": ["learner_id", "longest_streak"],
+    "rows": []
+  }
+}
