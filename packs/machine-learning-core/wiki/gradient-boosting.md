@@ -44,7 +44,7 @@ A forest grows its trees side by side, each on its own draw, and averages them. 
 
 ![Validation error against the number of trees for three learning rates: 0.5 is lowest at 3 trees, 0.1 at 20, 0.02 at 101, and each rises as trees are added, while the training error of 0.1 keeps falling](visuals/boost-rate.json)
 
-The learning rate η sets how much of each tree is added. A smaller η takes more trees. Too many trees overfit: training error keeps falling, and validation error falls and rises. The number of trees is chosen on validation data.
+The learning rate η sets how much of each tree is added. A smaller η takes more trees. Too many trees [overfit](wiki:overfitting): training error keeps falling, and validation error falls and rises. The number of trees is chosen on validation data.
 
 - **Lowest validation error** (150 subscribers to train, 300 to validate): 0.840 at 3 trees for η = 0.5, 0.805 at 20 for η = 0.1, 0.808 at 101 for η = 0.02.
 - **Run on to 300 trees**: validation 1.429, 1.046 and 0.886, while training for η = 0.1 falls to 0.169.

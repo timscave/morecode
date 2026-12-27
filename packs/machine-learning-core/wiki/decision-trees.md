@@ -14,7 +14,7 @@ A **decision tree** answers by asking about one column at a time. [Potlark](wiki
 
 > **More detail.**
 >
-> - A leaf can give its share, 5 of 9, as a chance. A chance from 9 subscribers is a thin one.
+> - A leaf can give its share, 5 of 9, as a chance. A chance from 9 subscribers is a thin one. Turning a chance into an answer takes a [threshold](wiki:classification-metrics#moving-the-threshold).
 > - Here the tree sees two columns, weeks since the last box and average stars. Each subscriber's late boxes and weeks subscribed are left out of this lesson's 40.
 
 ## Choosing the first question
@@ -63,7 +63,7 @@ Left alone, a tree keeps asking until each leaf holds only cancels or only stays
 - **On the 40**: 0 wrong, against 5 for the tree of depth 3.
 - **On 2,000 other subscribers** (677 cancel, 1 in 3, not Potlark's 1 in 10): 533 wrong for the full tree, 546 for depth 3. This sample is lucky for the full tree.
 - **On 301 other samples of 40**, scored on the same 2,000: the full tree is wrong on 562 at the median, depth 3 on 500, and the full tree is the worse in 233 of 301. Do not stop at one sample.
-- **Overfitting**: the small leaves fit the chance of these 40 subscribers, not the rule behind them.
+- **[Overfitting](wiki:overfitting)**: the small leaves fit the chance of these 40 subscribers, not the rule behind them.
 
 > **More detail.**
 >
@@ -74,8 +74,9 @@ Left alone, a tree keeps asking until each leaf holds only cancels or only stays
 
 ![The share wrong against the depth of a tree on 3,000 training and 3,000 validation subscribers: training falls to 5.6%, validation is lowest at depth 3 with 18.7%](visuals/tree-depth.json)
 
-**Depth**, the **smallest leaf** and **pruning** hold a tree back. Training error always prefers the bigger tree, so each is chosen on a validation set, and a test set is used once at the end. These 3,000s cancel about 1 in 3, as the 2,000 did.
+**Depth**, the **smallest leaf** and **pruning** hold a tree back. Training error always prefers the bigger tree, so each is chosen on a validation set, and a [test set](wiki:data-splits-and-leakage#the-test-set-used-again-and-again) is used once at the end.
 
+- **The 3,000s**: 3,000 to train, 3,000 to validate and 3,000 to test; about 1 in 3 cancel, as in the 2,000, not Potlark's 1 in 10.
 - **Depth**: validation is lowest at depth 3, 18.7%. Training keeps falling, to 5.6% at depth 14.
 - **Smallest leaf** of 50 subscribers: validation stays at 19.2% from depth 6 on, as no cut may leave a leaf smaller than that.
 - **Test**: depth 3 gets 20.4% wrong on 3,000 other subscribers, above the 18.7% it was picked for. Over 100 other draws the test error was on average 0.3 points above the validation error, and about 0.9 points either way: most of this gap is luck. Always saying stays is wrong 33%.

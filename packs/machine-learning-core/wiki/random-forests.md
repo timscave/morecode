@@ -70,7 +70,7 @@ A tree never saw about 37% of the subscribers, so they test it for free. For eac
 
 ![With more trees the variance of the forest's answer falls from 0.137 for one tree to 0.018 for 99, and the share wrong falls from 28.0% to 20.7% and flattens](visuals/forest-more.json)
 
-Averaging trees takes out the part of their error that comes from the luck of the draw, the **variance**. With more trees it falls toward a floor above 0. Adding trees does not make a forest overfit more.
+Averaging trees takes out the part of their error that comes from the luck of the draw, the [**variance**](wiki:overfitting#bias-and-variance). With more trees it falls toward a floor above 0. Adding trees does not make a forest overfit more.
 
 - **Variance** of a subscriber's chance, over 24 training sets of 300: 0.137 for 1 tree, 0.027 for 11, 0.020 for 31, 0.018 for 99.
 - **Share wrong** on 500 new subscribers: 28.0%, 22.1%, 21.4%, 20.7%. After 31 trees it stays within 1.2 points.

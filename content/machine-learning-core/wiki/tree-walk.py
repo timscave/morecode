@@ -74,7 +74,6 @@ def grow(idx, depth):
 t = tree(grow(range(40), 3))
 root = t.root
 labels = {(node, child): "yes" if child is node.left else "no" for node in t if node.left for child in (node.left, node.right)}
-counts = {node: f"{node.cancels}/{node.size}" for node in t if not node.left}
 
 # A new subscriber, not one of the 40: 1 week since the last box, 2.0 stars on average.
 WALK = (1, 2.0)
@@ -90,7 +89,7 @@ assert (leaf.cancels, leaf.size) == (5, 9)
 
 def picture(k):
     """The first k nodes of the path are passed, the next is the one asked now."""
-    return t.draw(done=path[:k], now=path[k], labels=labels | (counts if k == len(path) - 1 else {}))
+    return t.draw(done=path[:k], now=path[k], labels=labels | ({path[-1]: f"{path[-1].cancels} of {path[-1].size}"} if k == len(path) - 1 else {}))
 
 
 step("Potlark's cancel tree, grown from 40 subscribers. A new subscriber: 1 week away, 2.0 stars on average.", t.draw(labels=labels))
