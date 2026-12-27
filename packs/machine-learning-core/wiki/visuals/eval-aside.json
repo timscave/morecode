@@ -1,0 +1,7 @@
+{
+  "caption": "20 prompts that are all right 85 times in 100, each scored on the 120: the best looks right 91 times in 100 on them, and 85 on 120 new questions. Assumed.",
+  "columns": [
+    {"title": "Right, in 100", "pictures": [{"kind": "bars", "bars": [{"name": "Best of 20", "value": 90.7832390882415, "text": "91%", "mark": "bad"}, {"name": "Same, new 120", "value": 85.0, "text": "85%", "mark": "done"}]}], "note": "the best of 20 on the 120 it was picked on"},
+    {"title": "Keep 60 aside", "pictures": [{"kind": "records", "cols": ["kept", "questions", "interval"], "rows": [["picked on", "60", "–"], ["aside", "60", "74% to 92%"], ["all 120", "120", "78% to 90%"]], "focus": 2}], "note": "at 85% right: 51 of 60, 102 of 120"}
+  ]
+}
