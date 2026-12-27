@@ -1,9 +1,9 @@
-"""Priya's photo of a chair at Settlewood: the chair is found and cropped, made a vector, searched among 50 million
-images, and the closest products in stock come back within 200 ms."""
+"""Priya's photo of a chair at Settlewood: the chair is found and cropped, made a vector, searched among the images in
+stock of 50 million, ranked again with full vectors, and the closest products come back within 200 ms."""
 
 from visuals import at, go, scene, step
 
-NEAREST, PRODUCTS = 200, 20  # images returned by the index, and products left once grouped and filtered
+NEAREST, PRODUCTS = 200, 20  # images in stock returned by the index, and products left once ranked again and grouped
 BEST, NOTHING_UNDER = 0.91, 0.69  # the Arlo chair's cosine (made up), and the threshold of visual-nothing.py
 assert BEST >= NOTHING_UNDER
 
@@ -18,7 +18,7 @@ s.wire("send", "priya", "app")
 s.wire("crop", "app", "find", leave="bottom", enter="top", shift=(-14, 0), narrow={"points": [(236, 118), (236, 140), (70, 140), (70, 172)]})
 s.wire("vec", "app", "embed", leave="bottom", enter="top", shift=(14, 0), narrow={"points": [(264, 118), (264, 172)]})
 s.wire("search", "app", "index", narrow={"points": [(292, 60), (322, 60), (322, 370), (286, 370)]})
-s.wire("filter", "index", "stock")
+s.wire("filter", "stock", "index")
 
 step(
     "Priya photographs a chair in a friend's kitchen and sends it. Settlewood has 200 ms to answer.",
@@ -33,10 +33,14 @@ step(
     s.draw(now=["vec", "embed"], badges={"find": "1 chair", "embed": "256 numbers"}, values={"index": "50M images"}, moves=[go("vec", tag="crop")]),
 )
 step(
-    f"The index returns the {NEAREST} nearest images; grouped by product and filtered, {PRODUCTS} are in stock.",
-    s.draw(now=["search", "filter", "index", "stock"], badges={"index": f"{NEAREST} nearest", "stock": f"{PRODUCTS} in stock"}, values={"index": "50M images"}, moves=[go("search", "filter", tag="vector")]),
+    f"The index searches only the images in stock and at the price, and returns the {NEAREST} nearest.",
+    s.draw(now=["search", "filter", "index", "stock"], badges={"index": f"{NEAREST} nearest", "stock": "in stock"}, values={"index": "50M images"}, moves=[go("search", tag="vector"), go("filter", tag="in stock")]),
+)
+step(
+    f"Settlewood ranks the {NEAREST} again with full vectors and groups them by product: {PRODUCTS} are left.",
+    s.draw(now=["search", "app"], back=["search"], badges={"app": f"{PRODUCTS} products"}, values={"index": "50M images"}, moves=[go("-search", tag=f"{NEAREST} images")]),
 )
 step(
     f"The Arlo oak chair comes first, at a cosine of {BEST}: above {NOTHING_UNDER}, so not “nothing close”.",
-    s.draw(now=["send", "priya"], back=["send"], badges={"priya": ("Arlo chair", "done"), "stock": f"{PRODUCTS} in stock"}, values={"index": "50M images"}, moves=[go("-send", tag="20 results")]),
+    s.draw(now=["send", "priya"], back=["send"], badges={"priya": ("Arlo chair", "done"), "app": f"{PRODUCTS} products"}, values={"index": "50M images"}, moves=[go("-send", tag="20 results")]),
 )

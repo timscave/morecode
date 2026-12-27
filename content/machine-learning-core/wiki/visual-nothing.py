@@ -32,9 +32,11 @@ assert T == 0.69
 TEST_SOLD, TEST_OTHER = shown(TEST[0], T), shown(TEST[1], T)
 assert (shown(VALIDATION[0], T), shown(VALIDATION[1], T)) == (95.0, 6.2)
 assert (TEST_SOLD, TEST_OTHER) == (94.5, 5.5)  # on the test photos: 94.5 in 100 keep results, 5.5 in 100 others get some
-# Over seeds 1 to 11 the threshold is 0.66 to 0.70, and on the test photos 92.5 to 97.8 in 100 sold things get results.
+# Over seeds 0 to 999, 95 in 100 runs choose 0.67 to 0.70; on the test photos 92 to 98 in 100 sold things get results,
+# and 4 to 11 in 100 other things, 7 in the middle run: seed 9's 5.5 is on the low side, as the page says.
 
-# Each line is drawn from the highest threshold down, so that its name is written at 0.5, where the two are apart.
+# Each line is drawn from the highest threshold down, so that its name is written at 0.5, where the two are apart;
+# the axis starts at 0.45, so that the names are clear of it.
 SOLD_LINE = [(t, shown(TEST[0], t)) for t in reversed(THRESHOLDS)]
 OTHER_LINE = [(t, shown(TEST[1], t)) for t in reversed(THRESHOLDS)]
 
@@ -42,7 +44,7 @@ still(
     "Chosen on validation photos: 0.69. On test photos 94.5% of sold things get results, and 5.5% of the others.",
     column(
         plot(
-            ("threshold", 0.5, 1.0),
+            ("threshold", 0.45, 1.0),
             ("given results (%)", 0, 100),
             points=[point(T, TEST_SOLD, label="94.5", mark="now"), point(T, TEST_OTHER, label="5.5", mark="now")],
             lines=[line(SOLD_LINE, name="sold"), line(OTHER_LINE, name="not sold")],

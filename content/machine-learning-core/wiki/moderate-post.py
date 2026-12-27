@@ -5,8 +5,9 @@ from visuals import at, go, scene, step
 
 CHANCE, LOOK, ALONE = 0.62, 0.1, 0.95  # scam: a person looks from 0.1 (moderate-threshold.py), the model alone from 0.95
 assert LOOK <= CHANCE < ALONE
-HARM = round(3_000 * CHANCE * 4)  # views to come × chance × severity, as in moderate-queue.py
-assert HARM == 7_440
+VIEWS, MISS = 2_000, 10  # views to come if left up, and a missed scam's cost in reviews, as in moderate-queue.py
+HARM = round(VIEWS * CHANCE * MISS)
+assert HARM == 12_400
 
 s = scene(wide=(690, 300), narrow=(340, 460))
 s.part("author", "phone", at(60, 70, badge=(0, -48)), at(70, 60, badge=(0, -44)), name="Author")
@@ -34,7 +35,7 @@ step(
     s.draw(now=["score", "model"], badges={"lists": "no match", "model": f"scam {CHANCE}"}, moves=[go("score", tag="7746")]),
 )
 step(
-    f"It stays up but is kept out of feeds, and waits: 3,000 views to come × {CHANCE} × 4 = {HARM:,}.",
+    f"Kept out of feeds, it waits: {VIEWS:,} views to come if left up × {CHANCE} × {MISS} = {HARM:,}.",
     s.draw(now=["wait", "queue"], badges={"model": f"scam {CHANCE}", "queue": f"2nd, {HARM:,}"}, moves=[go("wait", tag="7746")]),
 )
 step(

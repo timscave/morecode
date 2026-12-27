@@ -2,6 +2,6 @@
   "caption": "Ask which similar is meant. Settlewood shows the same product first, then the same style.",
   "columns": [
     {"title": "What similar can mean", "pictures": [{"kind": "records", "cols": ["similar", "pairs from"], "rows": [["same product", "its own photos"], ["same style", "people's labels"], ["bought after", "clicks, orders"]], "marks": {"0": "now"}}]},
-    {"title": "What each costs", "pictures": [{"kind": "records", "cols": ["similar", "costs"], "rows": [["same product", "none if not sold"], ["same style", "labels by hand"], ["bought after", "its own picks"]], "marks": {"0": "now"}}]}
+    {"title": "What each costs", "pictures": [{"kind": "records", "cols": ["similar", "costs"], "rows": [["same product", "empty if not sold"], ["same style", "hand labels"], ["bought after", "repeats its picks"]], "marks": {"0": "now"}}]}
   ]
 }

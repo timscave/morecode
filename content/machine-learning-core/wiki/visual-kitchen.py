@@ -54,15 +54,16 @@ def recalls(seed):
 SHOWN = recalls(SEED)
 assert SHOWN == [1.0, 0.38, 0.78, 0.86], SHOWN
 # Over seeds 0 to 99 (a run of about 90 seconds, kept here) the medians are 1.00, 0.39, 0.78 and 0.85: seed 35 is typical.
+# Kitchen photos range 0.27 to 0.47 over those seeds, 0.33 to 0.43 in 90 of 100: "0.3 to 0.5" on the page.
 MEDIANS = [1.0, 0.39, 0.775, 0.85]
 assert all(abs(a - b) <= 0.02 for a, b in zip(SHOWN, MEDIANS))
 
 still(
-    "Made-up vectors, 200 photos: recall@10 is 1.00 on studio photos and 0.38 on kitchen ones.",
+    "Made-up vectors, 200 photos: studio photos, the wrong test, give 1.00; kitchen photos give 0.38.",
     column(
         bars(
             *[
-                (name, value, f"{value:.2f}", "file" if name == "studio photos" else "phone", "bad" if name == "studio photos" else "now" if i == 3 else None)
+                (name, value, f"{value:.2f}", "file" if name == "studio photos" else "phone", "now" if i == 3 else None)
                 for i, ((name, _), value) in enumerate(zip(CASES, SHOWN))
             ]
         ),

@@ -22,7 +22,7 @@ LOOK = [round(1 / cost, 2) for _, cost in MISS]
 assert LOOK == [0.5, 0.1, 0.2, 0.05, 0.01]
 
 still(
-    "The same model gives spam a precision of 90.1% and threats 4.3%; a costly miss is looked at sooner.",
+    "Spam's precision is 90.1%, threats' 4.3%; the costlier a miss, the lower the chance a person looks from.",
     column(
         records(
             ["harm", "rate", "precision"],

@@ -26,10 +26,10 @@ part = "design-visual-search#model"
 [[questions]]
 question = "A team measures recall@10 on 2,000 studio photos of its products that training never used: 0.98. Shoppers will send phone photos of rooms. What should it do before it trusts the number?"
 choices = [
-  { text = "Nothing more: the 2,000 photos were kept out of training, so 0.98 holds for new ones" },
-  { text = "Measure recall@1 on the same studio photos, which is stricter" },
   { text = "Measure on labelled shoppers' photos, such as review photos kept aside", right = true },
-  { text = "Measure the studio photos again with crops and other light added" },
+  { text = "Measure recall@1 on the same studio photos, which is stricter" },
+  { text = "Nothing more: the 2,000 photos were kept out of training, so 0.98 holds for new ones" },
+  { text = "Train on more studio photos until recall@10 on them reaches 0.99" },
 ]
 why = "Kept out of training is not enough: the studio photos are not what shoppers send. Studio photos share a clean background, while a shopper's photo has a room around the object. Only labelled photos of the kind that will be searched, such as review photos, say how it will do."
 part = "design-visual-search#a-kitchen-photo-against-a-studio-photo"
@@ -50,8 +50,8 @@ question = "The same sofa is sold by two sellers under two product numbers. In c
 choices = [
   { text = "Nothing: the loss only pulls a pair together" },
   { text = "It pulls them together, as their cosine is high" },
-  { text = "It pushes them apart, as a false negative", right = true },
-  { text = "It skips the batch, as one product appears twice" },
+  { text = "It pushes them apart: to the loss they are two products", right = true },
+  { text = "It skips the batch, as the same product can't be both a pair and a negative" },
 ]
 why = "The loss treats every other photo of the batch as another product, and lowers its share of the softmax: it pushes the two photos of one sofa apart. Merging duplicates before training, by the maker's code or a near-identical photo, removes it."
 part = "design-visual-search#pairs-temperature-and-false-negatives"

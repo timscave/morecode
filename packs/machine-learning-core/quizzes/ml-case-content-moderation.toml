@@ -15,7 +15,7 @@ part = "design-content-moderation#metrics"
 [[questions]]
 question = "A model finds 9 harmful posts in 10 and flags 1 harmless post in 1,000. Threats are 1 post in 10,000. Of the posts it flags as threats, about how many are threats?"
 choices = [
-  { text = "About 8 in 100", right = true },
+  { text = "About 8 in 100: far more harmless posts are flagged", right = true },
   { text = "About 90 in 100, as it finds 9 in 10" },
   { text = "About 99.9 in 100, as it flags only 1 harmless post in 1,000" },
   { text = "About 47 in 100" },
@@ -24,11 +24,11 @@ why = "Of a million posts, 100 are threats and 90 are flagged; of the 999,900 ot
 part = "design-content-moderation#one-threshold-for-each-harm"
 
 [[questions]]
-question = "The band between two thresholds sends 24,000 posts a day to people. A post takes 30 seconds, and a person reviews at most 5 hours a day. How many people does it take, and on a day with twice the posts in the band?"
+question = "The band between two thresholds sends 24,000 posts a day to people. A post takes 30 seconds, and a person reviews at most 5 hours a day. How many people does it take, and on a day with twice the posts in the band, at the same thresholds?"
 choices = [
   { text = "20, then 40" },
-  { text = "40, then 40, as the thresholds stay the same" },
-  { text = "40, then 80", right = true },
+  { text = "40, then 40, as each person works faster on a busy day" },
+  { text = "40, then 80 people", right = true },
   { text = "200, then 400" },
 ]
 why = "24,000 × 30 s = 720,000 s, 200 hours, and 200 ÷ 5 = 40 people. Twice the posts in the band is twice the hours: 80. 200 is the hours, not the people."
@@ -38,20 +38,20 @@ part = "design-content-moderation#who-decides-the-model-a-person-or-both"
 question = "Authors appeal removed posts, and 1 removal in 5 that is appealed is overturned. What can a platform learn from appeals about the harmful posts it misses?"
 choices = [
   { text = "That about 1 harmful post in 5 is missed, as 1 removal in 5 is wrong" },
-  { text = "Nothing: misses are left up and never appealed; a random sample of views measures them", right = true },
-  { text = "Nothing, as authors appeal every removal whether it was right or not" },
+  { text = "Nothing: misses stay up and unappealed; a sample of views measures them", right = true },
+  { text = "Which harms are missed most, from the harms of the overturned removals" },
   { text = "Their number, as the users who report a post left up count each miss" },
 ]
-why = "An appeal is about a removed post, so appeals measure wrong removals. A missed harmful post stays up and nobody appeals it; user reports cover only what was seen and reported. Labelling a random sample of views measures what is missed."
-part = "design-content-moderation#dialects-irony-and-getting-around-it"
+why = "An appeal is about a removed post, so appeals show only the wrong removals that were appealed. A missed harmful post stays up and nobody appeals it; user reports cover only what was seen and reported. A sample of views measures what is missed: for a rare harm, drawn more where the model's chance is high, with each view weighted by 1 ÷ its chance of being drawn."
+part = "design-content-moderation#data-and-features"
 
 [[questions]]
-question = "Two posts wait for a person. A is a threat: chance 0.4, severity 50, 100 views to come. B is harassment: chance 0.5, severity 3, 4,000 views to come. The queue is ordered by views to come × chance × severity. Which goes first?"
+question = "Two posts wait for a person. A is a threat: chance 0.4, a miss costs 100 reviews, 100 views to come if left up. B is harassment: chance 0.5, a miss costs 5 reviews, 4,000 views to come. The queue is ordered by views to come × chance × the cost of a miss. Which goes first?"
 choices = [
   { text = "A, as a threat goes before harassment whatever the views" },
-  { text = "A: 2,000 against 600" },
-  { text = "B: 6,000 against 2,000", right = true },
+  { text = "A: 4,000 against 1,000" },
   { text = "Neither: they go in the order they came" },
+  { text = "B: 10,000 against 4,000", right = true },
 ]
-why = "A: 100 × 0.4 × 50 = 2,000. B: 4,000 × 0.5 × 3 = 6,000. B is about to be seen by many more people. 600 uses 400 views instead of 4,000."
+why = "A: 100 × 0.4 × 100 = 4,000. B: 4,000 × 0.5 × 5 = 10,000. B is about to be seen by many more people. 1,000 uses 400 views instead of 4,000."
 part = "design-content-moderation#who-decides-the-model-a-person-or-both"

@@ -58,7 +58,7 @@ assert (round(HOURS), round(HOURS / HOURS_A_DAY)) == (145, 29)
 assert (round(3 * HOURS), round(3 * HOURS / HOURS_A_DAY)) == (435, 87)  # a day with three times the posts
 
 still(
-    "Expected a day: 7,445 removed alone, 17,396 to people, 1,900 harassment posts missed.",
+    "Harassment alone, a day: 7,445 removed by the model, 17,396 to people, 1,900 missed.",
     column(
         records(
             ["who", "harassment", "other"],
@@ -73,7 +73,7 @@ still(
             [["posts", f"{QUEUE:,}"], ["hours at 30 s", f"{HOURS:.0f}"], ["people at 5 h", f"{HOURS / HOURS_A_DAY:.0f}"], ["3 times the posts", f"{3 * HOURS / HOURS_A_DAY:.0f} people"]],
             now=3,
         ),
-        title="The people it takes",
-        note="Assumed: 30 s a post and 5 hours of review a person a day.",
+        title="People for harassment",
+        note="Assumed: 30 s a post, 5 hours of review a person a day. Other harms add to these.",
     ),
 )

@@ -1,7 +1,7 @@
 {
-  "caption": "Expected a day: 7,445 removed alone, 17,396 to people, 1,900 harassment posts missed.",
+  "caption": "Harassment alone, a day: 7,445 removed by the model, 17,396 to people, 1,900 missed.",
   "columns": [
     {"title": "Harassment, by chance", "pictures": [{"kind": "records", "cols": ["who", "harassment", "other"], "rows": [["model ≥ 0.90", "7,073", "372"], ["person ≥ 0.20", "11,027", "6,369"], ["nothing", "1,900", "19.97M"]], "marks": {"1": "now"}}]},
-    {"title": "The people it takes", "pictures": [{"kind": "records", "cols": ["to people", "a day"], "rows": [["posts", "17,396"], ["hours at 30 s", "145"], ["people at 5 h", "29"], ["3 times the posts", "87 people"]], "marks": {"3": "now"}}], "note": "Assumed: 30 s a post and 5 hours of review a person a day."}
+    {"title": "People for harassment", "pictures": [{"kind": "records", "cols": ["to people", "a day"], "rows": [["posts", "17,396"], ["hours at 30 s", "145"], ["people at 5 h", "29"], ["3 times the posts", "87 people"]], "marks": {"3": "now"}}], "note": "Assumed: 30 s a post, 5 hours of review a person a day. Other harms add to these."}
   ]
 }

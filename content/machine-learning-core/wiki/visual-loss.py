@@ -15,21 +15,24 @@ COSINE = [
     [0.03, 0.15, 0.68, 0.10],
     [0.69, 0.05, 0.12, 0.79],
 ]
+# After some training on hard negatives (made up): the two oak chairs are pushed apart, to cosines of 0.45 and 0.43.
+APART = [row[:] for row in COSINE]
+APART[0][3], APART[3][0] = 0.45, 0.43
 
 
-def chances(tau):
+def chances(tau, cosine=COSINE):
     """A softmax along each row of cosine ÷ τ."""
     out = []
-    for row in COSINE:
+    for row in cosine:
         e = [math.exp(c / tau) for c in row]
         out.append([round(x / sum(e), 2) for x in e])
     return out
 
 
-def loss(tau):
+def loss(tau, cosine=COSINE):
     """Minus the log of the chance on the right partner, the diagonal, for each row, and their mean."""
     each = []
-    for i, row in enumerate(COSINE):
+    for i, row in enumerate(cosine):
         e = [math.exp(c / tau) for c in row]
         each.append(-math.log(e[i] / sum(e)))
     return [round(x, 2) for x in each], round(sum(each) / len(each), 2)
@@ -40,19 +43,20 @@ assert loss(WARM) == ([1.05, 0.96, 0.98, 1.06], 1.01)
 assert loss(COLD) == ([0.29, 0.01, 0.01, 0.31], 0.15)
 assert chances(WARM)[0] == [0.35, 0.17, 0.16, 0.31] and chances(COLD)[0] == [0.75, 0.0, 0.0, 0.25]
 assert chances(COLD)[3] == [0.27, 0.0, 0.0, 0.73]
+assert loss(COLD, APART)[1] == 0.02 and chances(COLD, APART)[0] == [0.97, 0.0, 0.0, 0.02]
 DIAGONAL = [(i, i) for i in range(4)]
 
 
-def picture(right=None, now=None, shown=None):
+def picture(right=None, now=None, shown=None, cosine=COSINE):
     hidden = [[None] * 4 for _ in range(4)]
     return matrix(
-        grid(COSINE, "cosine", rows=ROWS, cols=COLS, scale=(0, 1), key=True, now=now),
+        grid(cosine, "cosine", rows=ROWS, cols=COLS, scale=(0, 1), key=True, now=now),
         grid(shown or hidden, "chance", rows=ROWS, cols=COLS, scale=(0, 1), key=True, done=right, now=now if shown else None),
         signs="→",
     )
 
 
-step("4 shoppers' photos (rows) and the studio photos of their products (columns): their cosines.", picture(now=DIAGONAL))
+step("Cosines of 4 shoppers' photos (rows) with their products' studio photos (columns); chances next.", picture(now=DIAGONAL))
 step("At τ = 1, each row's softmax is nearly flat: 0.35 on Arlo's own photo. The mean loss is 1.01.", picture(right=DIAGONAL, shown=chances(WARM)))
-step("At τ = 0.1, Arlo gets 0.75 and the lamp and the rug 0.99: the mean loss falls to 0.15.", picture(right=DIAGONAL, shown=chances(COLD)))
-step("What is left is the two oak chairs: Bram takes 0.25 of Arlo's row. Training pushes them apart.", picture(right=DIAGONAL, now=[(0, 3), (3, 0)], shown=chances(COLD)))
+step("At τ = 0.1 the lamp's and the rug's own get 0.99; Bram takes 0.25 of Arlo's row. Loss: 0.15.", picture(right=DIAGONAL, now=[(0, 3), (3, 0)], shown=chances(COLD)))
+step("Training pushes the oak chairs apart, to a cosine of 0.45: Arlo gets 0.97, and the loss is 0.02.", picture(right=DIAGONAL, now=[(0, 3), (3, 0)], shown=chances(COLD, APART), cosine=APART))

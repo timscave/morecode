@@ -16,7 +16,7 @@ still(
     column(
         records(
             ["similar", "costs"],
-            [["same product", "none if not sold"], ["same style", "labels by hand"], ["bought after", "its own picks"]],
+            [["same product", "empty if not sold"], ["same style", "hand labels"], ["bought after", "repeats its picks"]],
             now=0,
         ),
         title="What each costs",

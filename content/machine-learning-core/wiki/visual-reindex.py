@@ -8,8 +8,8 @@ HOURS = IMAGES / (GPUS * A_SECOND) / 3600
 BUILD = 1  # hours to build the new index (assumed)
 NEW_A_DAY = 50_000  # new images a day (assumed)
 assert round(HOURS, 1) == 3.5
-MEANWHILE = NEW_A_DAY * (HOURS + BUILD) / 24
-assert round(MEANWHILE, -2) == 9_300  # images added while the new index is made, embedded by both models
+MEANWHILE = NEW_A_DAY * (round(HOURS, 1) + BUILD) / 24  # from the 3.5 h shown, plus the hour to build
+assert round(MEANWHILE, -2) == 9_400  # images added while the new index is made, embedded by both models
 INDEX_GB = 3.6  # visual-bytes.py: 64-byte codes and 8-byte ids
 
 still(
@@ -20,7 +20,7 @@ still(
             [
                 ["embed 50M again", f"{HOURS:.1f} h on {GPUS} GPUs"],
                 ["build the index", f"{BUILD} h"],
-                ["9,300 new images", "embedded twice"],
+                [f"{round(MEANWHILE, -2):,.0f} new images", "embedded twice"],
                 ["both indexes", f"2 × {INDEX_GB} GB"],
                 ["5% of searches", "an A/B test"],
                 ["all searches", "old kept 7 days"],

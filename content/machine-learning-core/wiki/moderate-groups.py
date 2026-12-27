@@ -8,7 +8,7 @@ AVERAGE = round(sum(share * rate for _, share, rate in GROUPS), 2)
 assert AVERAGE == 1.16 and abs(sum(s for _, s, _ in GROUPS) - 1) < 1e-9
 
 still(
-    "Assumed: 1.16 harmless posts in 1,000 flagged on average, but 4.0 in the dialect's posts.",
+    "Assumed rates: 1.16 in 1,000 on average, 4.0 in the dialect's posts. The paper's were 46 and 9 in 100.",
     column(
         records(
             ["speakers", "posts", "flagged"],
