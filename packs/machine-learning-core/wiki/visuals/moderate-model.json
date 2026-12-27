@@ -1,0 +1,7 @@
+{
+  "caption": "One network reads the text, the photo and the account; a head for each harm gives its own chance.",
+  "columns": [
+    {"title": "What it reads", "pictures": [{"kind": "records", "cols": ["reads", "with"], "rows": [["the text", "a language model"], ["the photo", "a CNN, pretrained"], ["the account", "age, removals"]]}]},
+    {"title": "A chance for each harm", "pictures": [{"kind": "records", "cols": ["head", "post 7746"], "rows": [["spam", "0.20"], ["scam", "0.62"], ["harassment", "0.01"], ["threat", "0.00"], ["violence", "0.00"]], "marks": {"1": "now"}, "focus": 1}]}
+  ]
+}

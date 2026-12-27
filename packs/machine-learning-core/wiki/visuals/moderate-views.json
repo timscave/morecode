@@ -1,0 +1,6 @@
+{
+  "caption": "Counted in posts, the spam is 400 times the threat; counted in views, the threat is 7.5 times the spam.",
+  "columns": [
+    {"title": "Two misses of a day", "pictures": [{"kind": "records", "cols": ["missed", "views each", "views"], "rows": [["400 spam posts", "10", "4,000"], ["1 threat", "30,000", "30,000"]], "marks": {"1": "now"}, "focus": 2}]}
+  ]
+}

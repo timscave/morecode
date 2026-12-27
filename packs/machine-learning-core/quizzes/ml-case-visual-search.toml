@@ -1,0 +1,57 @@
+title = "Design visual search"
+topic = "Case studies"
+
+[[questions]]
+question = "A shop's photo search holds 20 million images, each a vector of 512 numbers. How much memory do the vectors take as 4-byte numbers, and compressed to 32-byte codes with an 8-byte id each?"
+choices = [
+  { text = "41 GB and 0.64 GB" },
+  { text = "10 GB and 0.8 GB" },
+  { text = "41 GB and 0.8 GB", right = true },
+  { text = "82 GB and 1.6 GB" },
+]
+why = "512 × 4 = 2,048 bytes a vector, and 20 million × 2,048 bytes = 41 GB. A code and its id are 32 + 8 = 40 bytes: 20 million × 40 = 0.8 GB. 0.64 GB leaves out the ids, and 10 GB counts one byte a number."
+part = "design-visual-search#fifty-million-images-in-200-ms"
+
+[[questions]]
+question = "In a batch, a shopper's photo has a cosine of 0.8 with its product's studio photo, 0.7 with a look-alike chair and 0.1 with two other products. The contrastive loss divides the cosines by the temperature before a softmax. What happens to the chance on the right photo when the temperature goes from 1 to 0.1?"
+choices = [
+  { text = "It stays the same, as the order of the cosines doesn't change" },
+  { text = "It rises from about 0.35 to 0.73, and most of the rest goes to the chair", right = true },
+  { text = "It falls, as dividing by 0.1 makes the cosines of the negatives ten times larger too" },
+  { text = "It rises to nearly 1, as a small temperature removes all the negatives" },
+]
+why = "At τ = 1 the four numbers e^0.8, e^0.7, e^0.1 and e^0.1 are close: 0.35 on the right one. At τ = 0.1 they are e^8, e^7, e^1 and e^1: the right one gets 0.73 and the chair 0.27. The order is the same, but the softmax is sharper, so the loss now comes from the look-alike."
+part = "design-visual-search#model"
+
+[[questions]]
+question = "A team measures recall@10 on 2,000 studio photos of its products that training never used: 0.98. Shoppers will send phone photos of rooms. What should it do before it trusts the number?"
+choices = [
+  { text = "Measure on labelled shoppers' photos, such as review photos kept aside", right = true },
+  { text = "Measure recall@1 on the same studio photos, which is stricter" },
+  { text = "Nothing more: the 2,000 photos were kept out of training, so 0.98 holds for new ones" },
+  { text = "Train on more studio photos until recall@10 on them reaches 0.99" },
+]
+why = "Kept out of training is not enough: the studio photos are not what shoppers send. Studio photos share a clean background, while a shopper's photo has a room around the object. Only labelled photos of the kind that will be searched, such as review photos, say how it will do."
+part = "design-visual-search#a-kitchen-photo-against-a-studio-photo"
+
+[[questions]]
+question = "A better embedding model is ready. The index holds 30 million images, and 3 GPUs embed 1,000 images a second each. What is the plan?"
+choices = [
+  { text = "Embed only new images with the new model, as both give 256 numbers" },
+  { text = "Embed all again, about 28 hours, and replace the old index in place" },
+  { text = "Embed all again, about 2.8 hours, then move every search at once" },
+  { text = "Embed all again, about 2.8 hours, into a second index; test it on a few searches", right = true },
+]
+why = "Vectors of two models can't be compared, so every image is embedded again: 30 million ÷ 3,000 a second = 10,000 seconds, 2.8 hours. A second index beside the old one lets a small share of searches test it, and keeps the way back. Better offline is not yet better for shoppers."
+part = "design-visual-search#a-new-model-makes-every-vector-useless"
+
+[[questions]]
+question = "The same sofa is sold by two sellers under two product numbers. In contrastive training, a photo of one and a studio photo of the other land in the same batch. What does the loss do?"
+choices = [
+  { text = "Nothing: the loss only pulls a pair together" },
+  { text = "It pulls them together, as their cosine is high" },
+  { text = "It pushes them apart: to the loss they are two products", right = true },
+  { text = "It skips the batch, as the same product can't be both a pair and a negative" },
+]
+why = "The loss treats every other photo of the batch as another product, and lowers its share of the softmax: it pushes the two photos of one sofa apart. Merging duplicates before training, by the maker's code or a near-identical photo, removes it."
+part = "design-visual-search#pairs-temperature-and-false-negatives"

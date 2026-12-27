@@ -1,0 +1,6 @@
+{
+  "caption": "At τ = 0.1, random negatives give a loss of 0.002 and other oak chairs 0.51. A false one gives 0.91.",
+  "columns": [
+    {"title": "Arlo's photo, right one at 0.82", "pictures": [{"kind": "records", "cols": ["negatives", "cosines", "loss"], "rows": [["random", "0.10 0.05 0.02", "0.002"], ["hard", "0.71 0.66 0.62", "0.51"], ["one false", "0.86 0.10 0.05", "0.91"]], "marks": {"1": "now"}, "focus": 2}], "note": "One false: S-88310 is the same chair from a second seller, counted as another product."}
+  ]
+}

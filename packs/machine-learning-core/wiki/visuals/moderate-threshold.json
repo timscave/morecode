@@ -1,0 +1,7 @@
+{
+  "caption": "Spam's precision is 90.1%, threats' 4.3%; the costlier a miss, the lower the chance a person looks from.",
+  "columns": [
+    {"title": "Finds 9 in 10, flags 1 in 1,000", "pictures": [{"kind": "records", "cols": ["harm", "rate", "precision"], "rows": [["spam", "1 in 100", "90.1%"], ["harassment", "1 in 1,000", "47.4%"], ["threat", "1 in 20,000", "4.3%"]], "marks": {"2": "now"}, "focus": 2}]},
+    {"title": "Assumed costs, in reviews", "pictures": [{"kind": "records", "cols": ["harm", "a miss", "look from"], "rows": [["spam", "2 reviews", "0.5"], ["scam", "10 reviews", "0.1"], ["harassment", "5 reviews", "0.2"], ["violence", "20 reviews", "0.05"], ["threat", "100 reviews", "0.01"]], "marks": {"2": "now"}, "focus": 2}]}
+  ]
+}
