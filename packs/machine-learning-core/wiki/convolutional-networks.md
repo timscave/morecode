@@ -67,7 +67,7 @@ Here n is the photo's width in pixels, p the padding on each side, k the filter'
 - **A quarter of the numbers**: 6 × 6 = 36 become 3 × 3 = 9.
 - **The convolution before it** is equivariant: move the photo and its map moves too.
 - **Pooling adds some invariance**: the pooled map is the same when the strongest number moves inside its block, and changes when it crosses into the next.
-- **Only small shifts**, then, and not all of them.
+- **Small shifts only**, and not every one.
 
 > **More detail.**
 >
