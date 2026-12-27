@@ -1,0 +1,21 @@
+format = 1
+name = "sql-core"
+version = "0.1.0"
+licence = "AGPL-3.0-only"
+subject = "sql"
+# SQL lessons and problems, in the order of the learning path (roadmaps/sql.toml).
+problems = [
+  "big-orders",
+  "not-invited-by-learner-one",
+  "cheapest-in-stock",
+  "where-learners-live",
+  "price-bands",
+  "money-kept",
+  "second-highest-wage",
+]
+
+[[sources]]
+name = "PostgreSQL Exercises"
+url = "https://github.com/AlisdairO/pgexercises"
+licence = "BSD-2-Clause"
+provides = "the skills practised and their order"

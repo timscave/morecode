@@ -1,0 +1,38 @@
+The MoreCode SQL pack
+
+The pack's content (the statements, the tables and their rows, the hints, the solutions, the
+reference queries and the lessons) is original work and is AGPL-3.0-only, as the rest of MoreCode.
+The names of people, shops and products in it are made up.
+
+The skills the problems practise, and their order, follow the project below. Its statements, tables
+and data are not used. Its copyright and permission notice follows in full.
+
+--------------------------------------------------------------------------------
+PostgreSQL Exercises
+https://pgexercises.com
+https://github.com/AlisdairO/pgexercises
+commit c226557fd393c6c977d4ec398caa5a4cec2089c4
+
+Used for: the skills to practise and the order to practise them in.
+
+Copyright (c) 2013-2014, Alisdair Owens
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted
+provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions
+and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, this list of
+conditions and the following disclaimer in the documentation and/or other materials provided with
+the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR
+IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR
+CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER
+IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
