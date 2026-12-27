@@ -1,0 +1,6 @@
+{
+  "caption": "1 photo of 5 finds its product first, 3 in the first 10: recall@1 is 0.2, recall@10 0.6.",
+  "columns": [
+    {"title": "Five shoppers' photos", "pictures": [{"kind": "records", "cols": ["photo", "rank", "in 1", "in 10"], "rows": [["Arlo chair", "1", "yes", "yes"], ["floor lamp", "4", "no", "yes"], ["wool rug", "12", "no", "no"], ["sofa", "2", "no", "yes"], ["shelf", "over 50", "no", "no"], ["recall", "", "0.2", "0.6"]], "marks": {"5": "now"}, "focus": 3}]}
+  ]
+}

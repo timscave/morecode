@@ -1,0 +1,6 @@
+{
+  "caption": "Made-up vectors, 200 photos: recall@10 is 1.00 on studio photos and 0.38 on kitchen ones.",
+  "columns": [
+    {"title": "Recall@10, 1,000 products", "pictures": [{"kind": "bars", "bars": [{"name": "studio photos", "value": 1.0, "text": "1.00", "icon": "file", "mark": "bad"}, {"name": "kitchen photos", "value": 0.38, "text": "0.38", "icon": "phone"}, {"name": "cropped", "value": 0.78, "text": "0.78", "icon": "phone"}, {"name": "cropped, changed photos", "value": 0.86, "text": "0.86", "icon": "phone", "mark": "now"}]}], "note": "Studio photos are what the shop has; shoppers send kitchen photos. Crop and changes are assumed."}
+  ]
+}

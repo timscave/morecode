@@ -1,0 +1,6 @@
+{
+  "caption": "Assumed: 3.5 h to embed 50 million images on 4 GPUs, and two indexes of 3.6 GB while both run.",
+  "columns": [
+    {"title": "Moving to a new model", "pictures": [{"kind": "records", "cols": ["step", "takes"], "rows": [["embed 50M again", "3.5 h on 4 GPUs"], ["build the index", "1 h"], ["9,300 new images", "embedded twice"], ["both indexes", "2 × 3.6 GB"], ["5% of searches", "an A/B test"], ["all searches", "old kept 7 days"]], "marks": {"3": "now"}}]}
+  ]
+}

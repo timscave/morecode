@@ -60,3 +60,69 @@ id = "ml-eta-labels"
 part = "design-delivery-eta"
 question = "What is the label of a delivery time model, and what do you do with an order cancelled after 42 minutes?"
 answer = "The minutes from paying, when the promise is made, to the door, from the courier's tap checked against the GPS. An order cancelled for being slow would have taken more than 42 minutes: with the pinball loss, count it as late for any time shown under 42, as dropping it leaves out the slowest orders. Drop a cancel that has nothing to do with the wait, such as a wrong address. An order the kitchen refused never started, and belongs to another model."
+
+[[cards]]
+id = "ml-visual-similar"
+part = "design-visual-search"
+question = "A shop wants a search by photo that shows similar products. What do you ask first, and why?"
+answer = "What similar means: the same product, the same style, or what people buy after looking. Each needs other pairs to learn from: photos of one product are labelled for free, a style needs people's labels, and clicks or orders follow what the search already showed. A shop that shows the same product first, then the same style, needs a way to say when it doesn't sell the product."
+
+[[cards]]
+id = "ml-visual-contrastive"
+part = "design-visual-search"
+question = '''How is a photo search's embedding model trained on pairs, and what does the temperature do?'''
+answer = '''With a contrastive loss: in a batch of pairs, each shopper's photo should pick the studio photo of its own product among all of them. The cosines are divided by the temperature τ, a softmax of each row gives chances, and the loss is minus the log of the chance on the right one:
+
+$$
+L = -\log \frac{e^{s_{+} / τ}}{\sum_{j} e^{s_{j} / τ}}
+$$
+
+Here sⱼ is the cosine with studio photo j and s₊ the one of its own product. A small τ, such as 0.1, sharpens it: easy negatives then count for nearly nothing, and the loss comes from look-alikes. A copy of the same product under another number, counted as a negative, is a false negative: the loss pushes two photos of one product apart.'''
+
+[[cards]]
+id = "ml-visual-shopper-photos"
+part = "design-visual-search"
+question = "A photo search finds the right product in its first 10 results for 98 of 100 studio photos. Why is that not enough, and what helps shoppers' photos?"
+answer = "Shoppers send photos of a room with the object in it, in other light, and the studio photos all share a clean background. Measure recall@k on labelled shoppers' photos, such as review photos kept out of training. What helps: find the object first and search with a crop, and train on changed photos (crops, other light, rooms pasted behind) so that the model gives the background less weight."
+
+[[cards]]
+id = "ml-visual-memory"
+part = "design-visual-search"
+question = "How much memory do 50 million image vectors of 256 numbers take, and how is a search over them kept fast?"
+answer = "As 4-byte numbers, 256 × 4 = 1,024 bytes a vector, 51.2 GB; as 2-byte numbers 25.6 GB; compressed to a 64-byte code with an 8-byte id, 3.6 GB. An approximate index, such as IVF with codes, compares a photo with the vectors of a few lists only; its recall against exact search is measured on shoppers' photos and tuned with the number of lists searched. Filters such as in stock apply during the search, as filtering afterwards can leave too few."
+
+[[cards]]
+id = "ml-visual-new-model"
+part = "design-visual-search"
+question = "A new embedding model is better. Why can't it simply replace the old one, and how do you switch?"
+answer = "Its vectors can't be compared with the old ones, so every stored image has to be embedded again: 50 million at an assumed 4,000 a second is about 3.5 hours. Build a second index beside the first, embed new products with both models meanwhile, send a small share of searches to the new one in an A/B test, then all, and keep the old index for a while to go back."
+
+[[cards]]
+id = "ml-moderate-views"
+part = "design-content-moderation"
+question = "Why does a social network measure views of harmful posts per 10,000 views rather than harmful posts, and how is it measured?"
+answer = "One harmful post can be seen once or a million times, so what harms people is the views. Draw a random sample of all views, have people label the posts shown, and divide the harmful views by all the views sampled: at about 1 in 1,000, some 100,000 labelled views give an interval of about a fifth either way. Meta reports this as prevalence and YouTube as its violative view rate, each from samples labelled by reviewers."
+
+[[cards]]
+id = "ml-moderate-policy"
+part = "design-content-moderation"
+question = "A platform's policy changes, or a new scam appears. What can act before a trained model has labels, and how is each checked?"
+answer = "A rule or a list (a link, a phrase, a known photo) ships in minutes, checked on last week's posts it would have hit. A language model that reads the policy as text is ready in hours, but costs more a post, so it reads only the posts a cheap model or a rule sends, and is checked on a few hundred posts the policy team labelled. A trained model comes in days or weeks, once there are labels, and is the cheapest a post."
+
+[[cards]]
+id = "ml-moderate-who-decides"
+part = "design-content-moderation"
+question = "How do two thresholds split the work between a moderation model and people, and how many people does it take?"
+answer = "Above the upper threshold the model removes alone, set where its removals reach the precision asked for, such as 95 in 100. Between the two a person decides, and below nothing happens. The posts in the middle times the seconds a post gives the hours: 17,396 posts at an assumed 30 s are 145 hours, 29 people at 5 hours of review each. On a day with three times the posts, order the queue by expected harm, views to come × chance × severity, so the worst wait least."
+
+[[cards]]
+id = "ml-moderate-rare"
+part = "design-content-moderation"
+question = "Why does each harm need its own thresholds, and what does a rare harm do to precision?"
+answer = "Harms differ in how often they occur and in what a miss costs. A model that finds 9 harmful posts in 10 and flags 1 harmless post in 1,000 is right 90 times in 100 on spam that is 1 post in 100, but 4.3 times in 100 on threats that are 1 post in 20,000: the harmless posts flagged outnumber the threats. From the costs, a person looks when the chance times a miss's cost is more than a review costs, so a costly harm is looked at from a low chance."
+
+[[cards]]
+id = "ml-moderate-groups"
+part = "design-content-moderation"
+question = "A harassment model flags 1.2 harmless posts in 1,000 on average. What can that hide, and what do appeals miss?"
+answer = "One group of speakers, such as a dialect, can have several times the average: measure flagged harmless posts for each group. A 2019 paper found a classifier trained on one public set of tweets flagged 46% of harmless tweets in African American English as offensive, against 9% in white-aligned English, though its accuracy was higher on the first. Appeals only come from removed posts, so they measure wrong removals and never the misses: a random sample of views does."

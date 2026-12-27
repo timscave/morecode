@@ -1,0 +1,6 @@
+{
+  "caption": "Assumed: 1.16 harmless posts in 1,000 flagged on average, but 4.0 in the dialect's posts.",
+  "columns": [
+    {"title": "Harmless posts flagged, per 1,000", "pictures": [{"kind": "records", "cols": ["speakers", "posts", "flagged"], "rows": [["standard English", "70%", "0.8"], ["regional dialect", "10%", "4.0"], ["Spanish", "20%", "1.0"], ["all", "100%", "1.16"]], "marks": {"1": "now"}, "focus": 2}]}
+  ]
+}

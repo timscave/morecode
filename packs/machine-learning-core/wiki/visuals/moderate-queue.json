@@ -1,0 +1,6 @@
+{
+  "caption": "Harassment seen by 5,000 more comes first, post 7746 second; first in, first out would take spam.",
+  "columns": [
+    {"title": "Views to come × chance × severity", "pictures": [{"kind": "records", "cols": ["post", "product", "harm"], "rows": [["harassment", "5,000×0.6×3", "9,000"], ["7746 scam", "3,000×0.62×4", "7,440"], ["threat", "200×0.3×50", "3,000"], ["spam", "800×0.9×1", "720"]], "marks": {"1": "now"}, "focus": 2}]}
+  ]
+}

@@ -22,3 +22,5 @@ Each case study is one interview question: here is a business, design the model 
 
 - [Design fraud detection](wiki:design-fraud-detection): one payment in a thousand, 100 ms to answer, and labels that come weeks later.
 - [Design delivery time estimates](wiki:design-delivery-eta): a time that is better early than late, a range that has to hold, and a new city with no past.
+- [Design visual search](wiki:design-visual-search): what similar means, a shopper's photo against a studio one, and fifty million images in 200 ms.
+- [Design content moderation](wiki:design-content-moderation): views of harmful posts, people and a model deciding together, and a threshold for each harm.
