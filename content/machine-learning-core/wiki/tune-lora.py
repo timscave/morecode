@@ -86,7 +86,7 @@ def say(t):
     return f"{train:.3f}" if train >= 0.001 else f"{train:.4f}", f"{new:.3f}" if new >= 0.001 else f"{new:.4f}"
 
 
-step("Step 0: B is zeros and A random, so B × A is zero and the layer still does what W did.", picture(0))
+step("Step 0: B is zeros and A random, so B × A is zero. The goal is a made-up change of rank 1.", picture(0))
 step(f"After 5 steps (seed 3): B has moved, A hardly. Loss on 50 training inputs {say(5)[0]}, from {say(0)[0]}.", picture(5))
 step(f"After 10 steps: B × A starts to show a pattern, and the loss is {say(10)[0]}.", picture(10))
 step(f"After 20 steps, loss {say(20)[0]}: both thin matrices move now, and every row of B × A is a multiple of A.", picture(20))
