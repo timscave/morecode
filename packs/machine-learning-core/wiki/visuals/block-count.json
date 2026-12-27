@@ -1,0 +1,6 @@
+{
+  "caption": "Leafline's model, 1.27 billion parameters: feed-forward 805.3 M (63%), attention 402.7 M, the embedding table 65.5 M, norms 0.1 M.",
+  "columns": [
+    {"title": "Parameters, in millions", "pictures": [{"kind": "bars", "bars": [{"name": "feed-forward, 24 layers", "value": 805.3, "text": "805.3 M", "mark": "now"}, {"name": "attention, 24 layers", "value": 402.7, "text": "402.7 M"}, {"name": "embedding table", "value": 65.5, "text": "65.5 M"}, {"name": "norms", "value": 0.1, "text": "0.1 M"}]}], "note": "assumed sizes, counted"}
+  ]
+}

@@ -40,3 +40,6 @@ Classical models learn from tables: a row for each example, a column for each fe
 - [Decision trees](wiki:decision-trees): questions one at a time, how the first is chosen, and why a tree grown to the end overfits.
 - [Bagging and random forests](wiki:random-forests): many trees that vote, why they must differ, and the rows left out that test them.
 - [Gradient boosting](wiki:gradient-boosting): trees that correct each other, the learning rate, and when to try it first.
+- [Nearest neighbors and SVMs](wiki:neighbors-and-svms): a vote of the nearest rows, k, scaling, the widest street between groups, soft margins and kernels.
+- [Clustering](wiki:clustering): k-means and its start, how many groups, groups that are not round, and DBSCAN.
+- [PCA and dimensionality reduction](wiki:dimensionality-reduction): the directions of most spread, scaling, how many to keep, and maps that mislead.

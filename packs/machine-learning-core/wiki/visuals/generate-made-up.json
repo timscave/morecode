@@ -1,0 +1,6 @@
+{
+  "caption": "On one scale: “Basil is killed by” → ␣frost, 88%. “Leafline Gold ripens in” → ␣July, 31%, close to the others: a likely month, not a known one.",
+  "columns": [
+    {"title": "The next token, on one scale", "pictures": [{"kind": "bars", "bars": [{"name": "“Basil is killed by” → ␣frost", "value": 88, "text": "88%", "mark": "now"}, {"name": "“Basil is killed by” → 3 others", "value": 12, "text": "12%"}, {"name": "“Leafline Gold ripens in” → ␣July", "value": 31, "text": "31%", "mark": "now"}, {"name": "“Leafline Gold ripens in” → ␣August", "value": 28, "text": "28%"}, {"name": "“Leafline Gold ripens in” → ␣June", "value": 22, "text": "22%"}, {"name": "“Leafline Gold ripens in” → ␣September", "value": 19, "text": "19%"}]}]}
+  ]
+}

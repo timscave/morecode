@@ -1,0 +1,6 @@
+{
+  "caption": "Nearest ÷ farthest distance: independent columns, under 0.05 at 2 and 0.63 at 50; moving together, 0.04 and 0.26.",
+  "columns": [
+    {"title": "Mean of 200 subscribers, 150 others each", "pictures": [{"kind": "plot", "across": {"name": "columns", "from": 0, "to": 50}, "up": {"name": "nearest ÷ farthest", "from": 0, "to": 1}, "lines": [{"points": [{"x": 2, "y": 0.046}, {"x": 5, "y": 0.192}, {"x": 10, "y": 0.329}, {"x": 15, "y": 0.412}, {"x": 20, "y": 0.477}, {"x": 30, "y": 0.54}, {"x": 40, "y": 0.592}, {"x": 50, "y": 0.626}], "name": "independent"}, {"points": [{"x": 2, "y": 0.041}, {"x": 5, "y": 0.152}, {"x": 10, "y": 0.201}, {"x": 15, "y": 0.226}, {"x": 20, "y": 0.249}, {"x": 30, "y": 0.252}, {"x": 40, "y": 0.271}, {"x": 50, "y": 0.262}], "name": "together"}]}], "note": "1 means every other subscriber is as far as the nearest."}
+  ]
+}
