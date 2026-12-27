@@ -31,7 +31,7 @@ choices = [
   { text = "Neither, as the cache saves all the work on the notes" },
   { text = "Both, 3 times each" },
 ]
-why = "The first token works through all the notes, so its computing grows 3 times, plus more for the attention scores. Each next token still reads the 2.55 GB of weights, and the cache only grows from 0.2 to 0.59 GB: about 15% more reading."
+why = "The first token works through all the notes, so its computing grows 3 times, plus more for the attention scores. Each next token still reads the 2.55 GB of weights, and the cache only grows from 0.2 to 0.59 GB: about 14% more reading."
 part = "llm-inference#two-speeds"
 
 [[questions]]

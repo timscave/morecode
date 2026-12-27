@@ -31,8 +31,8 @@ The cache holds a key and a value for each layer, each head and each token read 
 
 > **More detail.**
 >
-> - Leafline's model has a key and value head for each query head. The variant with 4 is assumed, and would need training or, as the paper "GQA" (2023) does, a short uptraining.
-> - That paper reports quality close to 16 heads at a speed close to 1 head shared by all, multi-query attention.
+> - Leafline's model has a key and value head for each query head. The variant with 4 is assumed, and would need training or, as the paper "GQA" (2023) does, more training with 5% of the first training's compute.
+> - That paper reports quality close to multi-head attention, at a speed close to multi-query attention: one key and value head shared by all.
 > - The paper on PagedAttention, "Efficient Memory Management for Large Language Model Serving with PagedAttention" (2023), stores the cache in blocks taken as an answer grows, not 4,096 tokens' worth at its start.
 
 ## Two speeds
@@ -48,7 +48,7 @@ The **time to first token** is mostly the work on the 1,000 tokens of notes, all
 
 > **More detail.**
 >
-> - The GPU's two speeds are round numbers, assumed, and real work reaches only a part of either. The times are floors: 200 tokens take at least 0.55 s, and the queue comes on top.
+> - The GPU's two speeds are round numbers, assumed, and real work reaches only a part of either. The times are floors: 200 tokens take at least 0.55 s, and the queue comes on top. Measure the slow requests too, by [percentiles](wiki:model-serving#a-requests-50-ms).
 > - The attention scores add about 8% to the first token's computing at 1,000 tokens, and more on longer texts.
 > - Each answer reads its own cache: 100 answers of 1,200 tokens read 23.6 GB of it a step, so a big batch is held back by memory again.
 
@@ -68,6 +68,7 @@ A fixed batch starts together and ends with its longest answer, so a place freed
 > - Continuous batching is from "Orca: A Distributed Serving System for Transformer-Based Generative Models" (2022), which calls it iteration-level scheduling.
 > - The requests are made up. A step is assumed to take the same time with 1, 2 or 3 answers, which holds while reading the weights is the limit.
 > - A request that joins needs its notes worked through first. Servers fit that into the steps, which the picture leaves out.
+> - Batching for any model, and how long to wait for a batch to fill, is in [Serving models](wiki:model-serving#one-at-a-time-or-in-batches).
 
 ## Fewer bits
 
@@ -84,7 +85,7 @@ A weight stored in 8 bits instead of 16 takes half the memory, and in 4 bits a q
 >
 > - Perplexity is e to the power of the mean log loss of the next token, on text the model was not trained on. The numbers are from Table 3 of "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers" (2022), on WikiText2. At 3 bits GPTQ got 20.97.
 > - "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale" (2022) reports no loss of quality at 8 bits, on models up to 175 billion parameters.
-> - Leafline would measure on its own questions, as a paper's text is not a gardener's.
+> - Leafline would measure on its own questions, as a paper's text is not a gardener's. Fewer bits for any model, and other ways to a smaller one, are in [Serving models](wiki:model-serving#smaller-models).
 
 ## Guess and check
 

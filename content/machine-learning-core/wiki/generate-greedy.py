@@ -18,13 +18,13 @@ assert best == ("Only", "if") and round(texts[best], 2) == 0.27
 beam = sorted(FIRST, key=FIRST.get, reverse=True)[:2]
 assert max((t for t in texts if t[0] in beam), key=texts.get) == best
 
-PLACES = {"start": (3.5, 0), "Yes": (1.5, 1), "Only": (5, 1), "No": (7, 1),
-          "comma": (0, 2), "stop": (1.5, 2), "but": (3, 2), "if": (4.5, 2), "with": (6, 2)}
+PLACES = {"start": (2.5, 0), "Yes": (1.5, 1), "Only": (5, 1), "No": (7, 1),
+          "comma": (0, 2), "stop": (1.5, 2), "but": (3, 2), "if": (5, 2), "with": (6.5, 2)}
 EDGES = [("start", a) for a in FIRST] + [(a, b) for a, after in THEN.items() for b in after]
 tree = graph(PLACES, EDGES, directed=True)
 labels = {("start", a): f"{s}" for a, s in FIRST.items()}
-labels |= {(a, b): f"{s}" for a, after in THEN.items() for b, s in after.items()}
-labels |= {"comma": "0.20", "if": "0.27"}
+labels |= {b: f"{s}" for after in THEN.values() for b, s in after.items()}  # a second token's share, under it
+labels |= {"comma": "0.4: 0.20", "if": "0.9: 0.27"}  # and the share of the two-token text
 picture = tree.draw(open=["Yes", "comma", ("start", "Yes"), ("Yes", "comma")], done=["Only", "if", ("start", "Only"), ("Only", "if")], labels=labels)
 for node in picture["nodes"]:
     node["text"] = SHOWN.get(node["id"], node["text"])

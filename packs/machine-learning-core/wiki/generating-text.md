@@ -113,7 +113,7 @@ A share says how well a token continues the text, as learned from the training t
 - **Seen often**: “Basil is killed by” → ␣frost, 88%.
 - **Never seen**: Leafline Gold, made up here, still gets a month: ␣July 31%, ␣August 28%.
 - **What the gardener reads**: “They ripen in July.” The 31% is not in the text.
-- **What helps**: the facts given in the prompt, an answer that may say “I don't know”, and checks of the claims.
+- **What helps**: the facts given in the prompt, as [retrieval](wiki:retrieval-augmented-generation) does, an answer that may say “I don't know”, and checks.
 
 > **More detail.**
 >
