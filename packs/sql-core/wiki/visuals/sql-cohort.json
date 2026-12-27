@@ -1,0 +1,8 @@
+{
+  "steps": [
+    {"say": "Four learners who joined on the same day. This is the group, and all four count.", "picture": {"kind": "records", "cols": ["name", "day 1", "day 3", "day 7"], "rows": [["Nour", "", "", ""], ["Ivo", "", "", ""], ["Mei", "", "", ""], ["Lena", "", "", ""]], "marks": {"0": "open", "1": "open", "2": "open", "3": "open"}}},
+    {"say": "Who submitted something exactly 1 day later? 2 of 4, or 50 percent.", "picture": {"kind": "records", "cols": ["name", "day 1", "day 3", "day 7"], "rows": [["Nour", "yes", "", ""], ["Ivo", "no", "", ""], ["Mei", "yes", "", ""], ["Lena", "no", "", ""]], "marks": {"0": "now", "2": "now"}, "focus": 1}},
+    {"say": "3 days later: 2 of 4, or 50 percent. They are not the same people.", "picture": {"kind": "records", "cols": ["name", "day 1", "day 3", "day 7"], "rows": [["Nour", "yes", "yes", ""], ["Ivo", "no", "yes", ""], ["Mei", "yes", "no", ""], ["Lena", "no", "no", ""]], "marks": {"0": "now", "1": "now"}, "focus": 2}},
+    {"say": "7 days later: 2 of 4, or 50 percent. Mei came back on day 6, which is not day 7.", "picture": {"kind": "records", "cols": ["name", "day 1", "day 3", "day 7"], "rows": [["Nour", "yes", "yes", "yes"], ["Ivo", "no", "yes", "no"], ["Mei", "yes", "no", "no"], ["Lena", "no", "no", "yes"]], "marks": {"0": "now", "2": "bad", "3": "now"}, "focus": 3}}
+  ]
+}

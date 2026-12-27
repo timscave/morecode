@@ -1,0 +1,41 @@
+{
+  "args": [
+    [
+      [3, "Small Mocha"],
+      [5, "Iced Rye Loaf"],
+      [7, "Small Notebook"],
+      [10, "Large Flat White"],
+      [13, "Large Pencil"]
+    ],
+    [
+      [1, 13],
+      [1, 10],
+      [1, 5],
+      [1, 3],
+      [4, 5],
+      [5, 13],
+      [5, 5],
+      [6, 10],
+      [7, 10],
+      [7, 7],
+      [7, 5],
+      [7, 13],
+      [10, 5],
+      [11, 10],
+      [11, 13],
+      [14, 5],
+      [14, 13],
+      [14, 7]
+    ]
+  ],
+  "expected": {
+    "columns": ["product", "with_product", "orders"],
+    "rows": [
+      ["Iced Rye Loaf", "Large Pencil", 4],
+      ["Large Flat White", "Large Pencil", 3],
+      ["Iced Rye Loaf", "Small Notebook", 2],
+      ["Iced Rye Loaf", "Large Flat White", 2],
+      ["Small Notebook", "Large Pencil", 2]
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "args": [
+    [
+      [1, "Tiny Clock", "trees", 10],
+      [2, "River Yard", "trees", null],
+      [3, "Lost Keys", "trees", 11]
+    ]
+  ],
+  "expected": {
+    "columns": ["id", "title", "topic", "minutes"],
+    "rows": [
+      [3, "Lost Keys", "trees", 11]
+    ]
+  }
+}

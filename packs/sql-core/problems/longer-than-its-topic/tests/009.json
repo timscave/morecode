@@ -1,0 +1,57 @@
+{
+  "args": [
+    [
+      [3, "Tiny Harbour", "graphs", 50],
+      [5, "Tiny Yard", "arrays", 55],
+      [6, "Tiny Yard", "strings", 60],
+      [8, "Tiny Keys", "trees", 15],
+      [10, "Night Keys", "arrays", null],
+      [13, "Paper Maze", "graphs", 40],
+      [15, "Paper Shift", "arrays", 45],
+      [17, "Lost Clock", "trees", null],
+      [20, "Quiet Letters", "graphs", 10],
+      [21, "Copper Bridge", "graphs", 40],
+      [24, "Copper Maze", "trees", null],
+      [26, "Lost Bowls", "hashing", 40],
+      [29, "Lost Yard", "strings", 10],
+      [30, "River Clock", "trees", 60],
+      [32, "Lost Keys", "arrays", 35],
+      [33, "Glass Maze", "arrays", 20],
+      [36, "Double Letters", "arrays", 60],
+      [38, "Night Shift", "hashing", 35],
+      [40, "Winter Shift", "hashing", 15],
+      [43, "Paper Yard", "arrays", 25],
+      [46, "Glass Keys", "trees", 45],
+      [49, "Night Letters", "graphs", 50],
+      [52, "Tiny Maze", "graphs", 55],
+      [55, "Paper Shift", "graphs", 25],
+      [58, "Glass Shift", "strings", 55],
+      [60, "Winter Clock", "trees", null],
+      [63, "Double Letters", "arrays", 45],
+      [64, "Paper Bowls", "arrays", 45],
+      [66, "River Letters", "graphs", null],
+      [68, "Glass Yard", "graphs", null]
+    ]
+  ],
+  "expected": {
+    "columns": ["id", "title", "topic", "minutes"],
+    "rows": [
+      [3, "Tiny Harbour", "graphs", 50],
+      [5, "Tiny Yard", "arrays", 55],
+      [6, "Tiny Yard", "strings", 60],
+      [13, "Paper Maze", "graphs", 40],
+      [15, "Paper Shift", "arrays", 45],
+      [21, "Copper Bridge", "graphs", 40],
+      [26, "Lost Bowls", "hashing", 40],
+      [30, "River Clock", "trees", 60],
+      [36, "Double Letters", "arrays", 60],
+      [38, "Night Shift", "hashing", 35],
+      [46, "Glass Keys", "trees", 45],
+      [49, "Night Letters", "graphs", 50],
+      [52, "Tiny Maze", "graphs", 55],
+      [58, "Glass Shift", "strings", 55],
+      [63, "Double Letters", "arrays", 45],
+      [64, "Paper Bowls", "arrays", 45]
+    ]
+  }
+}

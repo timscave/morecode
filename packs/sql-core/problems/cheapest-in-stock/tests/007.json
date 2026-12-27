@@ -1,0 +1,22 @@
+{
+  "args": [
+    [
+      [2, "Oat Notebook", "1.40", 3],
+      [3, "Iced Pencil", "7.90", 0],
+      [4, "Small Mug", "2.00", 12],
+      [7, "Rye Loaf", "1.50", 0],
+      [9, "Large Flat White", null, 12],
+      [12, "Iced Scone", "2.00", 40],
+      [13, "Large Espresso", "12.00", 3],
+      [14, "Oat Rye Loaf", "2.00", 12]
+    ]
+  ],
+  "expected": {
+    "columns": ["name", "price"],
+    "rows": [
+      ["Oat Notebook", "1.40"],
+      ["Small Mug", "2.00"],
+      ["Iced Scone", "2.00"]
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "args": [
+    [
+      [1, 1, 3, "0.10"]
+    ]
+  ],
+  "expected": {
+    "columns": ["average_basket"],
+    "rows": [
+      ["0.30"]
+    ]
+  }
+}

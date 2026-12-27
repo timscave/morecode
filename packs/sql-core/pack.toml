@@ -1,0 +1,64 @@
+format = 1
+name = "sql-core"
+version = "0.1.0"
+licence = "AGPL-3.0-only"
+subject = "sql"
+# SQL lessons and problems, in the order of the learning path (roadmaps/sql.toml).
+problems = [
+  "big-orders",
+  "not-invited-by-learner-one",
+  "cheapest-in-stock",
+  "where-learners-live",
+  "price-bands",
+  "money-kept",
+  "second-highest-wage",
+  "submissions-per-learner",
+  "often-solved-problems",
+  "revenue-by-status",
+  "solvers-per-problem",
+  "average-basket",
+  "solved-them-all",
+  "acceptance-rate",
+  "orders-with-names",
+  "customers-who-never-ordered",
+  "paid-more-than-the-manager",
+  "unsold-in-march",
+  "revenue-per-category",
+  "the-doubled-total",
+  "study-partners",
+  "bought-together",
+  "longer-than-its-topic",
+  "latest-order",
+  "share-of-the-category",
+  "above-average-spenders",
+  "invitation-chain",
+  "what-is-in-the-box",
+  "leaderboard",
+  "top-three-wages",
+  "gift-card-balance",
+  "seven-day-average",
+  "day-over-day",
+  "first-and-last-order",
+  "share-of-the-total",
+  "practice-quartiles",
+  "median-runtime",
+  "monthly-revenue",
+  "days-with-no-sales",
+  "signups-by-weekday",
+  "email-domains",
+  "account-ages",
+  "longest-streak",
+  "missing-receipt-numbers",
+  "sessions-from-events",
+  "signup-funnel",
+  "day-seven-retention",
+  "duplicate-customers",
+  "overlapping-bookings",
+  "peak-learners-online",
+]
+
+[[sources]]
+name = "PostgreSQL Exercises"
+url = "https://github.com/AlisdairO/pgexercises"
+licence = "BSD-2-Clause"
+provides = "the skills practised and their order"

@@ -1,0 +1,13 @@
+{
+  "args": [
+    [
+      [1, "cancelled", "30.00", null]
+    ]
+  ],
+  "expected": {
+    "columns": ["id", "kept"],
+    "rows": [
+      [1, "0"]
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "args": [
+    [
+      [1, "Edda", null],
+      [4, "Quinn", 1],
+      [5, "Jonas", 4],
+      [6, "Emil", 1],
+      [8, "Hana", 6],
+      [11, "Lena", null],
+      [13, "Lena", 6],
+      [16, "Nour", null],
+      [17, "Kaia", null],
+      [18, "Wren", null],
+      [21, "Celia", 1],
+      [22, "Emil", 1],
+      [23, "Dario", null],
+      [26, "Mei", 16],
+      [27, "Rosa", null],
+      [30, "Zeno", 1],
+      [33, "Ivo", 1],
+      [34, "Ilse", 4],
+      [36, "Ivo", null],
+      [37, "Anouk", 18],
+      [39, "Lena", 1],
+      [42, "Anouk", 1],
+      [44, "Rosa", 18],
+      [45, "Anouk", 27],
+      [46, "Nour", null],
+      [49, "Zeno", 33]
+    ]
+  ],
+  "expected": {
+    "columns": ["id", "name"],
+    "rows": [
+      [1, "Edda"],
+      [5, "Jonas"],
+      [8, "Hana"],
+      [11, "Lena"],
+      [13, "Lena"],
+      [16, "Nour"],
+      [17, "Kaia"],
+      [18, "Wren"],
+      [23, "Dario"],
+      [26, "Mei"],
+      [27, "Rosa"],
+      [34, "Ilse"],
+      [36, "Ivo"],
+      [37, "Anouk"],
+      [44, "Rosa"],
+      [45, "Anouk"],
+      [46, "Nour"],
+      [49, "Zeno"]
+    ]
+  }
+}

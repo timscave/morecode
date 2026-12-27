@@ -1,0 +1,9 @@
+{
+  "args": [
+    []
+  ],
+  "expected": {
+    "columns": ["role", "name", "hourly_wage"],
+    "rows": []
+  }
+}

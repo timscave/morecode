@@ -1,0 +1,12 @@
+{
+  "args": [
+    [
+      [1, 1, "cancelled", "90.00"],
+      [2, 1, "paid", "10.00"]
+    ]
+  ],
+  "expected": {
+    "columns": ["id", "customer_id", "total"],
+    "rows": []
+  }
+}

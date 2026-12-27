@@ -1,0 +1,8 @@
+{
+  "steps": [
+    {"say": "Six orders. The question: how many, and how much money, for **each** channel?", "picture": {"kind": "records", "cols": ["id", "channel", "total"], "rows": [["1", "counter", "7"], ["2", "online", "14"], ["3", "counter", "4"], ["5", "online", "12"], ["6", "counter", "2"], ["9", "counter", "9"]]}},
+    {"say": "`GROUP BY channel` puts rows with the same channel together: two groups.", "picture": {"kind": "records", "cols": ["id", "channel", "total"], "rows": [["1", "counter", "7"], ["3", "counter", "4"], ["6", "counter", "2"], ["9", "counter", "9"], ["2", "online", "14"], ["5", "online", "12"]], "marks": {"0": "now", "1": "now", "2": "now", "3": "now", "4": "open", "5": "open"}, "focus": 1}},
+    {"say": "The aggregates run once for each group: `count(*)` and `sum(total)`. Each group becomes one row.", "picture": {"kind": "records", "cols": ["id", "channel", "total"], "rows": [["1", "counter", "7"], ["3", "counter", "4"], ["6", "counter", "2"], ["9", "counter", "9"], ["2", "online", "14"], ["5", "online", "12"]], "marks": {"0": "now", "1": "now", "2": "now", "3": "now", "4": "open", "5": "open"}, "notes": {"0": "4 rows, sum 22", "4": "2 rows, sum 26"}, "focus": 2}},
+    {"say": "`HAVING count(*) >= 3` looks at the groups. The one with 2 rows is dropped as a whole.", "picture": {"kind": "records", "cols": ["id", "channel", "total"], "rows": [["1", "counter", "7"], ["3", "counter", "4"], ["6", "counter", "2"], ["9", "counter", "9"], ["2", "online", "14"], ["5", "online", "12"]], "marks": {"0": "done", "1": "done", "2": "done", "3": "done", "4": "bad", "5": "bad"}, "notes": {"0": "4 rows: kept", "4": "2 rows: dropped"}}}
+  ]
+}

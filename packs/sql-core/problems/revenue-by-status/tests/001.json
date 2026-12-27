@@ -1,0 +1,18 @@
+{
+  "args": [
+    [
+      [1, "counter", "paid", "6.90"],
+      [2, "online", "paid", "14.00"],
+      [3, "counter", "paid", "3.80"],
+      [4, "online", "refunded", "12.50"],
+      [5, "counter", "cancelled", "2.20"]
+    ]
+  ],
+  "expected": {
+    "columns": ["channel", "paid", "refunded", "cancelled"],
+    "rows": [
+      ["counter", "10.70", "0", "2.20"],
+      ["online", "14.00", "12.50", "0"]
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "caption": "Two people earn 15. Only the rows from there on differ.",
+  "columns": [
+    {"pictures": [{"kind": "records", "cols": ["wage", "row_number", "rank", "dense_rank"], "rows": [["24", "1", "1", "1"], ["18", "2", "2", "2"], ["15", "3", "3", "3"], ["15", "4", "3", "3"], ["13", "5", "5", "4"]], "marks": {"2": "open", "3": "open"}, "notes": {"4": "rank skips 4"}}]}
+  ]
+}

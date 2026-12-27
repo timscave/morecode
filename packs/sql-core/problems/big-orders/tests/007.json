@@ -1,0 +1,28 @@
+{
+  "args": [
+    [
+      [3, 4, "paid", "17.10"],
+      [6, null, "paid", "50.00"],
+      [7, 5, "paid", "56.50"],
+      [8, 2, "cancelled", "39.30"],
+      [11, 7, "paid", "12.70"],
+      [14, 6, "cancelled", "24.20"],
+      [15, null, "refunded", "46.40"],
+      [17, null, "paid", "46.90"],
+      [18, null, "refunded", "50.00"],
+      [19, 8, "refunded", "50.00"],
+      [20, null, "paid", "49.60"],
+      [23, 3, "paid", "38.50"],
+      [24, 2, "cancelled", "7.50"],
+      [25, 2, "paid", "40.90"],
+      [28, null, "paid", "35.60"]
+    ]
+  ],
+  "expected": {
+    "columns": ["id", "customer_id", "total"],
+    "rows": [
+      [6, null, "50.00"],
+      [7, 5, "56.50"]
+    ]
+  }
+}

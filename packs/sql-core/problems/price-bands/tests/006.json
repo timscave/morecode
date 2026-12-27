@@ -1,0 +1,23 @@
+{
+  "args": [
+    [
+      [3, "Flat White", "9.40"],
+      [5, "Small Pencil", "10.90"],
+      [7, "Iced Mocha", "12.80"],
+      [9, "Croissant", "3.00"],
+      [12, "Small Mocha", "10.00"],
+      [13, "Oat Rye Loaf", "12.60"]
+    ]
+  ],
+  "expected": {
+    "columns": ["name", "band"],
+    "rows": [
+      ["Croissant", "regular"],
+      ["Flat White", "regular"],
+      ["Iced Mocha", "splurge"],
+      ["Oat Rye Loaf", "splurge"],
+      ["Small Mocha", "splurge"],
+      ["Small Pencil", "splurge"]
+    ]
+  }
+}

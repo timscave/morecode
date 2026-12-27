@@ -1,0 +1,12 @@
+{
+  "args": [
+    [],
+    [
+      [1, null]
+    ]
+  ],
+  "expected": {
+    "columns": ["id", "name", "email"],
+    "rows": []
+  }
+}

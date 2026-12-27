@@ -1,0 +1,9 @@
+{
+  "args": [
+    []
+  ],
+  "expected": {
+    "columns": ["channel", "paid", "refunded", "cancelled"],
+    "rows": []
+  }
+}

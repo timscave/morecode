@@ -1,0 +1,19 @@
+{
+  "args": [
+    [
+      [1, "Two Bowls", "arrays", 10],
+      [2, "Lost Keys", "arrays", 20],
+      [3, "Train Yard", "graphs", 45],
+      [4, "Night Shift", "graphs", 30],
+      [5, "Glass Bridge", "graphs", 30],
+      [6, "Paper Maze", "graphs", null]
+    ]
+  ],
+  "expected": {
+    "columns": ["id", "title", "topic", "minutes"],
+    "rows": [
+      [2, "Lost Keys", "arrays", 20],
+      [3, "Train Yard", "graphs", 45]
+    ]
+  }
+}

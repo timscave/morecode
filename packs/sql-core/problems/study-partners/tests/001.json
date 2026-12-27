@@ -1,0 +1,19 @@
+{
+  "args": [
+    [
+      [1, "Nour", "Lisbon"],
+      [2, "Ivo", "Oslo"],
+      [3, "Mei", "Lisbon"],
+      [4, "Lena", null],
+      [5, "Otis", "Turin"],
+      [6, "Ines", "Oslo"]
+    ]
+  ],
+  "expected": {
+    "columns": ["first", "second", "city"],
+    "rows": [
+      ["Nour", "Mei", "Lisbon"],
+      ["Ivo", "Ines", "Oslo"]
+    ]
+  }
+}

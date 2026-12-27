@@ -1,0 +1,31 @@
+{
+  "args": [
+    [
+      [2, "Notebook", "10.00"],
+      [5, "Iced Mug", "13.10"],
+      [7, "Iced Rye Loaf", "3.00"],
+      [9, "Oat Notebook", "6.20"],
+      [11, "Oat Mocha", "6.80"],
+      [13, "Notebook", null],
+      [14, "Small Croissant", "3.00"],
+      [15, "Large Mug", "2.90"],
+      [17, "Blue Espresso", "14.60"],
+      [19, "Oat Mocha", "14.80"]
+    ]
+  ],
+  "expected": {
+    "columns": ["name", "band"],
+    "rows": [
+      ["Blue Espresso", "splurge"],
+      ["Iced Mug", "splurge"],
+      ["Iced Rye Loaf", "regular"],
+      ["Large Mug", "small treat"],
+      ["Notebook", "ask us"],
+      ["Notebook", "splurge"],
+      ["Oat Mocha", "regular"],
+      ["Oat Mocha", "splurge"],
+      ["Oat Notebook", "regular"],
+      ["Small Croissant", "regular"]
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "steps": [
+    {"say": "Six people in two roles. Who are the two best paid of **each**?", "picture": {"kind": "records", "cols": ["role", "name", "wage", "place"], "rows": [["barista", "Suki", "15.50", ""], ["baker", "Wren", "18.00", ""], ["barista", "Pavel", "15.00", ""], ["baker", "Tomas", "17.50", ""], ["barista", "Zeno", "13.50", ""], ["baker", "Uma", "16.00", ""]]}},
+    {"say": "`PARTITION BY role ORDER BY hourly_wage DESC`: each role by itself, the highest first.", "picture": {"kind": "records", "cols": ["role", "name", "wage", "place"], "rows": [["baker", "Wren", "18.00", ""], ["baker", "Tomas", "17.50", ""], ["baker", "Uma", "16.00", ""], ["barista", "Suki", "15.50", ""], ["barista", "Pavel", "15.00", ""], ["barista", "Zeno", "13.50", ""]], "marks": {"0": "now", "1": "now", "2": "now", "3": "open", "4": "open", "5": "open"}}},
+    {"say": "`row_number()` counts, and starts again at 1 with the next role.", "picture": {"kind": "records", "cols": ["role", "name", "wage", "place"], "rows": [["baker", "Wren", "18.00", "1"], ["baker", "Tomas", "17.50", "2"], ["baker", "Uma", "16.00", "3"], ["barista", "Suki", "15.50", "1"], ["barista", "Pavel", "15.00", "2"], ["barista", "Zeno", "13.50", "3"]], "marks": {"0": "now", "3": "now"}, "focus": 3}},
+    {"say": "The query around it keeps `place <= 2`. That is two rows from each role.", "picture": {"kind": "records", "cols": ["role", "name", "wage", "place"], "rows": [["baker", "Wren", "18.00", "1"], ["baker", "Tomas", "17.50", "2"], ["baker", "Uma", "16.00", "3"], ["barista", "Suki", "15.50", "1"], ["barista", "Pavel", "15.00", "2"], ["barista", "Zeno", "13.50", "3"]], "marks": {"0": "done", "1": "done", "2": "bad", "3": "done", "4": "done", "5": "bad"}}}
+  ]
+}

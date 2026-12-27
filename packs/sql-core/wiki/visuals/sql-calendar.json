@@ -1,0 +1,9 @@
+{
+  "steps": [
+    {"say": "`generate_series` makes a row for each day, whether something happened or not.", "picture": {"kind": "records", "cols": ["day", "order ids", "orders"], "rows": [["2 March", "", ""], ["3 March", "", ""], ["4 March", "", ""], ["5 March", "", ""], ["6 March", "", ""]]}},
+    {"say": "The left join looks for the orders of each day.", "picture": {"kind": "records", "cols": ["day", "order ids", "orders"], "rows": [["2 March", "1, 2", ""], ["3 March", "3, 5", ""], ["4 March", "", ""], ["5 March", "", ""], ["6 March", "", ""]], "marks": {"0": "now", "1": "now"}, "focus": 1}},
+    {"say": "4 March finds none. A left join keeps it, with NULL.", "picture": {"kind": "records", "cols": ["day", "order ids", "orders"], "rows": [["2 March", "1, 2", ""], ["3 March", "3, 5", ""], ["4 March", "NULL", ""], ["5 March", "", ""], ["6 March", "", ""]], "marks": {"2": "bad"}, "focus": 1}},
+    {"say": "The other days find theirs.", "picture": {"kind": "records", "cols": ["day", "order ids", "orders"], "rows": [["2 March", "1, 2", ""], ["3 March", "3, 5", ""], ["4 March", "NULL", ""], ["5 March", "6", ""], ["6 March", "9", ""]], "marks": {"2": "open", "3": "now", "4": "now"}, "focus": 1}},
+    {"say": "`count(o.id)` does not count NULL, so the empty day has 0.", "picture": {"kind": "records", "cols": ["day", "order ids", "orders"], "rows": [["2 March", "1, 2", "2"], ["3 March", "3, 5", "2"], ["4 March", "NULL", "0"], ["5 March", "6", "1"], ["6 March", "9", "1"]], "marks": {"0": "done", "1": "done", "2": "done", "3": "done", "4": "done"}, "focus": 2}}
+  ]
+}

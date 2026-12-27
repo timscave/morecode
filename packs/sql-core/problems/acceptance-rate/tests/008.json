@@ -1,0 +1,47 @@
+{
+  "args": [
+    [
+      [2, 8, "accepted"],
+      [4, 8, "accepted"],
+      [5, 9, "accepted"],
+      [8, 7, "accepted"],
+      [11, 11, "accepted"],
+      [12, 11, null],
+      [15, 11, "time limit"],
+      [18, 2, "wrong answer"],
+      [19, 8, "wrong answer"],
+      [20, 9, "accepted"],
+      [23, 2, "time limit"],
+      [25, 2, "accepted"],
+      [26, 8, "time limit"],
+      [28, 9, "wrong answer"],
+      [31, 9, "time limit"],
+      [34, 2, null],
+      [37, 8, null],
+      [39, 8, "time limit"],
+      [41, 11, null],
+      [43, 2, "time limit"],
+      [46, 7, null],
+      [49, 7, "accepted"],
+      [51, 2, "wrong answer"],
+      [53, 5, null],
+      [54, 5, "accepted"],
+      [55, 5, null],
+      [58, 5, "time limit"],
+      [59, 8, "time limit"],
+      [61, 9, null],
+      [62, 8, null]
+    ]
+  ],
+  "expected": {
+    "columns": ["problem_id", "rate"],
+    "rows": [
+      [2, "20.0"],
+      [8, "33.3"],
+      [5, "50.0"],
+      [9, "50.0"],
+      [11, "50.0"],
+      [7, "100.0"]
+    ]
+  }
+}

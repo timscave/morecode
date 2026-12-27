@@ -1,0 +1,27 @@
+{
+  "args": [
+    [
+      [1, "Espresso"],
+      [3, "Croissant"],
+      [4, "Rye Loaf"],
+      [6, "Breakfast Box"],
+      [7, "Weekend Crate"]
+    ],
+    [
+      [6, 1, 1],
+      [6, 3, 2],
+      [7, 4, 1],
+      [7, 6, 2]
+    ]
+  ],
+  "expected": {
+    "columns": ["product", "ingredient", "quantity"],
+    "rows": [
+      ["Breakfast Box", "Croissant", 2],
+      ["Breakfast Box", "Espresso", 1],
+      ["Weekend Crate", "Croissant", 4],
+      ["Weekend Crate", "Espresso", 2],
+      ["Weekend Crate", "Rye Loaf", 1]
+    ]
+  }
+}

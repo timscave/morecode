@@ -1,0 +1,25 @@
+{
+  "args": [
+    [
+      [1, "Uma", null],
+      [2, "Uma", null],
+      [3, "Uma", null],
+      [4, "Uma", null],
+      [5, "Uma", null],
+      [6, "Uma", null],
+      [7, "Uma", null]
+    ]
+  ],
+  "expected": {
+    "columns": ["id", "name"],
+    "rows": [
+      [1, "Uma"],
+      [2, "Uma"],
+      [3, "Uma"],
+      [4, "Uma"],
+      [5, "Uma"],
+      [6, "Uma"],
+      [7, "Uma"]
+    ]
+  }
+}

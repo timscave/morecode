@@ -1,0 +1,10 @@
+{
+  "args": [
+    [],
+    []
+  ],
+  "expected": {
+    "columns": ["product", "with_product", "orders"],
+    "rows": []
+  }
+}

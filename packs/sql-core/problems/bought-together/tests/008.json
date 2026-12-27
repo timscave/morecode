@@ -1,0 +1,63 @@
+{
+  "args": [
+    [
+      [1, "Oat Flat White"],
+      [4, "Mug"],
+      [5, "Small Flat White"],
+      [6, "Oat Espresso"],
+      [9, "Flat White"],
+      [12, "Small Flat White"]
+    ],
+    [
+      [1, 4],
+      [1, 6],
+      [4, 4],
+      [4, 9],
+      [4, 6],
+      [6, 1],
+      [6, 12],
+      [8, 9],
+      [8, 6],
+      [8, 5],
+      [8, 12],
+      [10, 12],
+      [10, 4],
+      [10, 9],
+      [13, 1],
+      [16, 12],
+      [16, 6],
+      [16, 5],
+      [16, 4],
+      [18, 1],
+      [18, 12],
+      [20, 4],
+      [20, 1],
+      [23, 9],
+      [23, 4],
+      [25, 12],
+      [25, 4],
+      [25, 1],
+      [28, 4],
+      [28, 1],
+      [30, 4],
+      [30, 6],
+      [33, 9],
+      [36, 4]
+    ]
+  ],
+  "expected": {
+    "columns": ["product", "with_product", "orders"],
+    "rows": [
+      ["Mug", "Oat Espresso", 4],
+      ["Oat Flat White", "Mug", 3],
+      ["Oat Flat White", "Small Flat White", 3],
+      ["Mug", "Flat White", 3],
+      ["Mug", "Small Flat White", 3],
+      ["Small Flat White", "Oat Espresso", 2],
+      ["Small Flat White", "Small Flat White", 2],
+      ["Oat Espresso", "Flat White", 2],
+      ["Oat Espresso", "Small Flat White", 2],
+      ["Flat White", "Small Flat White", 2]
+    ]
+  }
+}

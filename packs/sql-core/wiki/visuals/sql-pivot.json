@@ -1,0 +1,7 @@
+{
+  "caption": "The group makes the row, and the condition makes the column.",
+  "columns": [
+    {"title": "orders", "pictures": [{"kind": "records", "cols": ["channel", "status", "total"], "rows": [["counter", "paid", "7"], ["online", "paid", "14"], ["counter", "paid", "4"], ["online", "refunded", "12"]]}]},
+    {"title": "A row for each channel", "pictures": [{"kind": "records", "cols": ["channel", "paid", "refunded"], "rows": [["counter", "11", "NULL → 0"], ["online", "14", "12"]], "marks": {"0": "open"}}], "note": "The counter has no refund. The sum of no rows is NULL."}
+  ]
+}

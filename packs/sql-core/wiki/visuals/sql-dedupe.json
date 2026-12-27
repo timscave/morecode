@@ -1,0 +1,8 @@
+{
+  "steps": [
+    {"say": "Five customers. Is somebody there twice?", "picture": {"kind": "records", "cols": ["id", "email", "place"], "rows": [["1", "rosa@mail.test", ""], ["2", "bram@post.test", ""], ["4", "ROSA@mail.test", ""], ["5", "dario@mail.test", ""], ["6", "Rosa@mail.test", ""]]}},
+    {"say": "In small letters and put together, three of them have one address.", "picture": {"kind": "records", "cols": ["id", "email", "place"], "rows": [["2", "bram@post.test", ""], ["5", "dario@mail.test", ""], ["1", "rosa@mail.test", ""], ["4", "rosa@mail.test", ""], ["6", "rosa@mail.test", ""]], "marks": {"2": "now", "3": "now", "4": "now"}, "focus": 1}},
+    {"say": "`row_number()` counts inside each address, the smallest id first.", "picture": {"kind": "records", "cols": ["id", "email", "place"], "rows": [["2", "bram@post.test", "1"], ["5", "dario@mail.test", "1"], ["1", "rosa@mail.test", "1"], ["4", "rosa@mail.test", "2"], ["6", "rosa@mail.test", "3"]], "marks": {"2": "now", "3": "now", "4": "now"}, "focus": 2}},
+    {"say": "Number 1 stays. The others are the duplicates.", "picture": {"kind": "records", "cols": ["id", "email", "place"], "rows": [["2", "bram@post.test", "1"], ["5", "dario@mail.test", "1"], ["1", "rosa@mail.test", "1"], ["4", "rosa@mail.test", "2"], ["6", "rosa@mail.test", "3"]], "marks": {"0": "done", "1": "done", "2": "done", "3": "bad", "4": "bad"}, "focus": 2}}
+  ]
+}

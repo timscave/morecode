@@ -1,0 +1,18 @@
+{
+  "args": [
+    [
+      [2, "Teapot", "4.00", 1],
+      [4, "Sugar Bowl", "4.00", 1],
+      [7, "Napkins", "4.00", 9],
+      [9, "Coaster", "4.00", 3]
+    ]
+  ],
+  "expected": {
+    "columns": ["name", "price"],
+    "rows": [
+      ["Teapot", "4.00"],
+      ["Sugar Bowl", "4.00"],
+      ["Napkins", "4.00"]
+    ]
+  }
+}

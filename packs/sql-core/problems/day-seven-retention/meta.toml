@@ -1,0 +1,24 @@
+title = "Day-Seven Retention"
+difficulty = "Hard"
+topics = ["Interview patterns"]
+examples = [1, 2]
+
+[sql]
+ordered = true
+
+[[sql.tables]]
+name = "learners"
+key = ["id"]
+columns = [
+  { name = "id", type = "integer" },
+  { name = "joined_on", type = "date" },
+]
+
+[[sql.tables]]
+name = "submissions"
+key = ["id"]
+columns = [
+  { name = "id", type = "integer" },
+  { name = "learner_id", type = "integer" },
+  { name = "submitted_at", type = "timestamp" },
+]

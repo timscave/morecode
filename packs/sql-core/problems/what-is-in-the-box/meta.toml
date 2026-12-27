@@ -1,0 +1,23 @@
+title = "What Is in the Box"
+difficulty = "Hard"
+topics = ["Subqueries and CTEs"]
+examples = [1, 2]
+
+[sql]
+
+[[sql.tables]]
+name = "products"
+key = ["id"]
+columns = [
+  { name = "id", type = "integer" },
+  { name = "name", type = "text" },
+]
+
+[[sql.tables]]
+name = "product_parts"
+key = ["product_id", "part_id"]
+columns = [
+  { name = "product_id", type = "integer" },
+  { name = "part_id", type = "integer" },
+  { name = "quantity", type = "integer" },
+]

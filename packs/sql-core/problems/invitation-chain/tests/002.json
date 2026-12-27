@@ -1,0 +1,17 @@
+{
+  "args": [
+    [
+      [2, "Vera", 9],
+      [5, "Hana", null],
+      [9, "Milo", 5]
+    ]
+  ],
+  "expected": {
+    "columns": ["name", "started_by", "steps"],
+    "rows": [
+      ["Vera", "Hana", 2],
+      ["Hana", "Hana", 0],
+      ["Milo", "Hana", 1]
+    ]
+  }
+}

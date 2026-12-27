@@ -1,0 +1,14 @@
+{
+  "args": [
+    [
+      [2, "Uma", "UMA@MAIL.TEST"],
+      [3, "Uma", "uma@mail.test"]
+    ]
+  ],
+  "expected": {
+    "columns": ["id", "keep_id"],
+    "rows": [
+      [3, 2]
+    ]
+  }
+}

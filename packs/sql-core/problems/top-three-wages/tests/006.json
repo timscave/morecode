@@ -1,0 +1,29 @@
+{
+  "args": [
+    [
+      [3, "Jonas", "clerk", "18.00"],
+      [6, "Anouk", "barista", "14.00"],
+      [7, "Anouk", "baker", "19.50"],
+      [10, "Farah", "clerk", "14.50"],
+      [12, "Ivo", "barista", "12.00"],
+      [15, "Nadia", "barista", "19.50"],
+      [18, "Dario", "baker", "13.50"],
+      [20, "Suki", "clerk", "20.00"],
+      [22, "Luca", "clerk", "13.00"],
+      [25, "Quinn", "clerk", "17.50"]
+    ]
+  ],
+  "expected": {
+    "columns": ["role", "name", "hourly_wage"],
+    "rows": [
+      ["baker", "Anouk", "19.50"],
+      ["baker", "Dario", "13.50"],
+      ["barista", "Anouk", "14.00"],
+      ["barista", "Ivo", "12.00"],
+      ["barista", "Nadia", "19.50"],
+      ["clerk", "Jonas", "18.00"],
+      ["clerk", "Quinn", "17.50"],
+      ["clerk", "Suki", "20.00"]
+    ]
+  }
+}

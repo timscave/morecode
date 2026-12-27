@@ -1,0 +1,9 @@
+{
+  "steps": [
+    {"say": "Five orders, at five different times. Grouped as they are, that is five groups.", "picture": {"kind": "records", "cols": ["ordered_at", "day"], "rows": [["2 Mar 08:15", ""], ["2 Mar 10:00", ""], ["3 Mar 08:05", ""], ["3 Mar 19:00", ""], ["5 Mar 09:00", ""]]}},
+    {"say": "`date_trunc('day', ordered_at)` sets the hours and minutes to zero.", "picture": {"kind": "records", "cols": ["ordered_at", "day"], "rows": [["2 Mar 08:15", "2 Mar 00:00"], ["2 Mar 10:00", ""], ["3 Mar 08:05", ""], ["3 Mar 19:00", ""], ["5 Mar 09:00", ""]], "marks": {"0": "now"}, "focus": 1}},
+    {"say": "8:15 and 10:00 of the same day become the **same** value.", "picture": {"kind": "records", "cols": ["ordered_at", "day"], "rows": [["2 Mar 08:15", "2 Mar 00:00"], ["2 Mar 10:00", "2 Mar 00:00"], ["3 Mar 08:05", ""], ["3 Mar 19:00", ""], ["5 Mar 09:00", ""]], "marks": {"0": "now", "1": "now"}, "focus": 1}},
+    {"say": "The same for the others. Three different values are left.", "picture": {"kind": "records", "cols": ["ordered_at", "day"], "rows": [["2 Mar 08:15", "2 Mar 00:00"], ["2 Mar 10:00", "2 Mar 00:00"], ["3 Mar 08:05", "3 Mar 00:00"], ["3 Mar 19:00", "3 Mar 00:00"], ["5 Mar 09:00", "5 Mar 00:00"]], "marks": {"2": "now", "3": "now", "4": "open"}, "focus": 1}},
+    {"say": "Group by that value: 2 on 2 Mar, 2 on 3 Mar, 1 on 5 Mar. 4 March is missing, as no row has it.", "picture": {"kind": "records", "cols": ["ordered_at", "day"], "rows": [["2 Mar 08:15", "2 Mar 00:00"], ["2 Mar 10:00", "2 Mar 00:00"], ["3 Mar 08:05", "3 Mar 00:00"], ["3 Mar 19:00", "3 Mar 00:00"], ["5 Mar 09:00", "5 Mar 00:00"]], "marks": {"0": "done", "1": "done", "2": "done", "3": "done", "4": "done"}, "focus": 1}}
+  ]
+}

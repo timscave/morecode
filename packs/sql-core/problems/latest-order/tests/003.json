@@ -1,0 +1,10 @@
+{
+  "args": [
+    [],
+    []
+  ],
+  "expected": {
+    "columns": ["customer_id", "name", "order_id", "total"],
+    "rows": []
+  }
+}

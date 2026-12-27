@@ -1,0 +1,41 @@
+{
+  "args": [
+    [
+      [3, "River Bowls"],
+      [5, "Copper Harbour"],
+      [6, "Tiny Maze"]
+    ],
+    [
+      [3, 8, 5, "accepted"],
+      [5, 11, 3, "accepted"],
+      [8, 11, 6, "wrong answer"],
+      [9, 2, 6, "accepted"],
+      [11, 2, 5, null],
+      [12, 5, 5, "accepted"],
+      [13, 5, 3, "accepted"],
+      [15, 8, 5, "accepted"],
+      [18, 5, 5, "accepted"],
+      [20, 2, 5, "time limit"],
+      [23, 8, 5, null],
+      [25, 5, 5, "accepted"],
+      [27, 8, 5, "accepted"],
+      [29, 8, 6, "accepted"],
+      [32, 8, 3, "accepted"],
+      [35, 5, 3, "wrong answer"],
+      [38, 8, 3, "accepted"],
+      [39, 5, 6, "time limit"],
+      [42, 11, 6, "accepted"],
+      [43, 11, 6, "time limit"],
+      [44, 2, 3, "accepted"],
+      [45, 2, 5, "accepted"],
+      [46, 2, 6, "accepted"]
+    ]
+  ],
+  "expected": {
+    "columns": ["learner_id"],
+    "rows": [
+      [2],
+      [8]
+    ]
+  }
+}

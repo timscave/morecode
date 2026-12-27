@@ -1,0 +1,23 @@
+{
+  "args": [
+    [
+      [1, "Abel", "abel@mail.test"],
+      [2, "Anouk", "anouk@mail.test"],
+      [3, "Edda", "edda@mail.test"],
+      [5, "Nour", "nour@mail.test"]
+    ],
+    [
+      [1, 3],
+      [4, 3],
+      [5, 1],
+      [6, 3]
+    ]
+  ],
+  "expected": {
+    "columns": ["id", "name", "email"],
+    "rows": [
+      [2, "Anouk", "anouk@mail.test"],
+      [5, "Nour", "nour@mail.test"]
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "args": [
+    [
+      [2, "Suki", "suki@mail.test"],
+      [5, "Quinn", "quinn@mail.test"],
+      [7, "Nadia", "nadia@mail.test"],
+      [8, "Uma", "uma@mail.test"],
+      [9, "Nadia", null],
+      [10, "Emil", "emil@mail.test"],
+      [13, "Milo", "milo@mail.test"],
+      [16, "Edda", "edda@mail.test"],
+      [18, "Abel", "abel@mail.test"],
+      [20, "Ilse", "ilse@mail.test"],
+      [23, "Rosa", "rosa@mail.test"],
+      [24, "Edda", "edda@mail.test"],
+      [27, "Edda", "edda@mail.test"],
+      [28, "Bram", "bram@mail.test"],
+      [30, "Ivo", null]
+    ],
+    [
+      [2, 10],
+      [4, 5],
+      [7, 28],
+      [9, 16],
+      [12, 23],
+      [14, null],
+      [17, 23],
+      [19, 9],
+      [20, 18],
+      [23, 7],
+      [24, 10],
+      [25, 7],
+      [28, 18],
+      [29, 9],
+      [31, 5]
+    ]
+  ],
+  "expected": {
+    "columns": ["id", "name", "email"],
+    "rows": [
+      [2, "Suki", "suki@mail.test"],
+      [8, "Uma", "uma@mail.test"],
+      [13, "Milo", "milo@mail.test"],
+      [20, "Ilse", "ilse@mail.test"],
+      [24, "Edda", "edda@mail.test"],
+      [27, "Edda", "edda@mail.test"],
+      [30, "Ivo", null]
+    ]
+  }
+}

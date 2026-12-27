@@ -1,0 +1,12 @@
+{
+  "args": [
+    [
+      [1, "Mug", "9.00", 0],
+      [2, "Mug", null, 5]
+    ]
+  ],
+  "expected": {
+    "columns": ["name", "price"],
+    "rows": []
+  }
+}

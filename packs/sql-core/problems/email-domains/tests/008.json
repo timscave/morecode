@@ -1,0 +1,39 @@
+{
+  "args": [
+    [
+      [1, null],
+      [2, "tomas2@post.test"],
+      [5, null],
+      [7, null],
+      [8, null],
+      [9, null],
+      [11, "goran11@uni.test"],
+      [14, null],
+      [15, null],
+      [16, "mei16@Mail.test"],
+      [19, "yara19@post.test"],
+      [21, "kaia21@Mail.test"],
+      [24, "emil24@post.test"],
+      [27, "celia27@post.test"],
+      [30, "luca30@post.test"],
+      [32, "zeno32@uni.test"],
+      [33, "sami33@Mail.test"],
+      [36, "edda36@uni.test"],
+      [39, "nadia39@post.test"],
+      [42, null],
+      [44, "bram44@mail.test"],
+      [45, "wren45@post.test"],
+      [47, "bram47@mail.test"],
+      [48, "abel48@mail.test"],
+      [49, "tomas49@Mail.test"]
+    ]
+  ],
+  "expected": {
+    "columns": ["domain", "people"],
+    "rows": [
+      ["mail.test", 7],
+      ["post.test", 7],
+      ["uni.test", 3]
+    ]
+  }
+}

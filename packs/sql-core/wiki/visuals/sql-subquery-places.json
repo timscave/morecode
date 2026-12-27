@@ -1,0 +1,8 @@
+{
+  "caption": "What a query gives decides where it can stand.",
+  "columns": [
+    {"title": "One value", "pictures": [{"kind": "array", "cells": ["8.03"], "marks": {"0": "done"}}], "note": "`total > (…)`: one column, one row."},
+    {"title": "A list", "pictures": [{"kind": "array", "cells": ["1", "2", "3"], "marks": {"0": "done", "1": "done", "2": "done"}}], "note": "`id IN (…)`: one column, any number of rows."},
+    {"title": "A table", "pictures": [{"kind": "records", "cols": ["customer", "spent"], "rows": [["1", "28.20"], ["2", "14.00"]], "marks": {"0": "done", "1": "done"}}], "note": "`FROM (…) spending`: with a name of its own."}
+  ]
+}

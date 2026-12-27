@@ -1,0 +1,12 @@
+{
+  "args": [
+    [
+      [1, "Rosa"]
+    ],
+    []
+  ],
+  "expected": {
+    "columns": ["id", "customer", "total"],
+    "rows": []
+  }
+}
