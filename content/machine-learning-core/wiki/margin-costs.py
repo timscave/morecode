@@ -10,9 +10,9 @@ assert SUPPORTS * D == 1_000_000  # the products of one prediction of the kernel
 assert D + 1 == 51  # the numbers a linear model keeps: d weights and a bias
 
 still(
-    "n is the number of rows, d the columns. At Potlark n = 200,000 and d = 50: a nearest-neighbors prediction takes 10 million products; a linear one, 50.",
+    "n rows, d columns: at Potlark n = 200,000 and d = 50. Nearest neighbors takes 10 million products a prediction, a linear SVM 50.",
     column(
-        records(["model", "work"], [["nearest", "none: keeps the rows"], ["linear SVM", "almost linear in n"], ["kernel SVM", "d × n² to d × n³"]]),
+        records(["model", "work"], [["nearest", "keeps the rows"], ["linear SVM", "almost linear in n"], ["kernel SVM", "d × n² to d × n³"]]),
         title="Training",
         note="The kernel SVM of scikit-learn's SVC.",
     ),

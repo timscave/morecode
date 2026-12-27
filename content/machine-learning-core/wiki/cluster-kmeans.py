@@ -50,7 +50,7 @@ rng = random.Random(25)
 start = rng.sample(range(48), 3)  # 3 subscribers picked at random as the first centers
 centers = [rows[i] for i in start]
 assert start == [24, 0, 13] and [i // 16 for i in start] == [1, 0, 0]  # two of the 3 are the same kind of cook
-step("48 subscribers who cook, each column scaled. Three of them picked at random are the first centers: the large shapes. k = 3 is our choice.", draw(centers))
+step("48 subscribers, each column scaled. Three picked at random are the first centers (large shapes); k = 3 is our choice.", draw(centers))
 groups, seen, rounds = None, [], 0
 while True:
     now = [nearest(r, centers) for r in rows]

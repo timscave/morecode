@@ -6,7 +6,7 @@ order = 8
 
 ![24 subscribers by salads and bowls ordered a week, a line turned through them to find the direction along which their projections spread most, 0.64 at 37.5°, and the spread at a right angle, 0.05](visuals/pca-direction.json)
 
-**Dimensionality reduction** swaps many columns for a few that keep most of the differences. [Potlark](wiki:classical-models#the-company-in-these-lessons) has 50 numbers per subscriber: how often they ordered each of 50 dishes. **PCA** finds the directions of most spread.
+**Dimensionality reduction** swaps many columns for a few, keeping the differences. In a second table [Potlark](wiki:classical-models#the-company-in-these-lessons) has 50 numbers a subscriber: how often they ordered each of 50 dishes. **PCA** finds the directions of most spread.
 
 $$
 \text{spread}(u) = \frac{1}{n} \sum_{i=1}^{n} (x_i \cdot u)^2
@@ -14,7 +14,7 @@ $$
 
 Here n is the number of subscribers, xᵢ one subscriber's row with each column's mean taken off, u a direction of length 1, and xᵢ · u the place of the subscriber along that direction.
 
-- **The first direction** is the one with the largest spread. In the picture, 0° (the salads axis) has a spread of 0.42, 90° has 0.27, and at 37.5° it is 0.64, the most of any angle.
+- **The first direction** is the one with the largest spread (in orders a week, squared). In the picture, 0° (the salads axis) has 0.42, 90° has 0.27, and at 37.5° it is 0.64, the most of any angle.
 - **The next one** is at a right angle to the first, with the most spread left: 0.05. The two add up to 0.69, as the 0.42 and 0.27 do.
 - **The sign is arbitrary**: an arrow pointing the other way gives the same spread.
 - **With many columns**, the same goes on: each direction is at a right angle to all the earlier ones, and has the most spread left.
@@ -33,7 +33,7 @@ PCA looks at spread, and spread depends on the unit. A column in larger numbers 
 - **Bowls a week**: the first direction is (0.79, 0.61), weights for salads and bowls.
 - **Bowls in 12 weeks**, the same orders counted over more time: the spreads are 0.42 and 38.6, and the first direction is (0.09, 1.00): almost the bowls axis.
 - **Each column divided by its spread**: both spreads are 1, and the first direction is (0.71, 0.71), in either unit.
-- **So**: scale columns with the training rows' mean and spread before PCA, unless they already share a unit, as these two do. scikit-learn's `PCA` centers the columns but does not scale them.
+- **So**: scale columns with the training rows' mean and spread before PCA, unless a column's spread itself means something, as these two orders a week do. In scikit-learn, `PCA` centers the columns but does not scale them, and divides by n − 1 (0.67, not 0.64, for the first spread here).
 
 > **More detail.**
 >
@@ -46,9 +46,9 @@ PCA looks at spread, and spread depends on the unit. A column in larger numbers 
 
 Each direction keeps a share of the total spread, the **variance**. They add up to 100% over all 50, in falling order. How many to keep is a choice.
 
-- **The first 5** of the 50 dish columns keep 77.27% of the variance, the 6th keeps 1.26%, and the next two 1.18% and 1.13%. This is on 400 subscribers, with every column scaled.
+- **The first 5** of the 50 directions keep 77.27% of the variance. The 6th keeps 1.26%, and none after it more. This is on 400 subscribers, with every column scaled.
 - **Why 5 here**: the data are made up with 5 hidden tastes. A real table may show no clear drop.
-- **Most variance is not most use**: the 4th direction keeps 12.31% but tells best who cancels. The chance of ranking a subscriber who cancelled above one who did not ([area under the curve](wiki:classification-metrics)) is 0.71 for it, and 0.55 for the 1st, on 1,000 other subscribers. The sign of a direction is ignored for this.
+- **Most variance is not most use**: the 4th direction keeps 12.31% but tells best who cancels. Its [area under the curve](wiki:classification-metrics) is 0.71 on 1,000 other subscribers, against 0.55 for the 1st (a direction's sign is ignored).
 - **A rule for choosing**: a share of the variance, such as 80%, or the number that gives the best result on validation data.
 
 > **More detail.**
@@ -66,11 +66,11 @@ $$
 \hat{x} = \text{mean} + s_1 u_1 + s_2 u_2 + \dots + s_k u_k
 $$
 
-Here x̂ is the rebuilt row of 50 counts, mean the average row, u₁ to uₖ the first k directions, and s₁ to sₖ the subscriber's scores on them.
+Here x̂ is the rebuilt row of 50 counts, mean the average row, u₁ to uₖ the first k directions, and s₁ to sₖ the subscriber's scores on them (with scaled columns, each rebuilt count is also multiplied by its column's spread).
 
 - **Keep nothing**: every count is the average of its column. The error, the root of the mean squared miss, is 2.31 dishes over 1,000 others.
 - **1 number** moves the counts together: 2.02, and for the subscriber shown, 1.19. **2 numbers**: 1.70.
-- **5 numbers instead of 50**: 1.00. The made-up counts carry 1 dish of noise, so about 1.0 is as close as any rebuild gets.
+- **5 numbers instead of 50**: 1.00. The made-up counts carry 1 dish of noise, so about 1.0 is near the floor.
 - **10 numbers**: 0.95. The other 5 hold little but noise.
 
 > **More detail.**
@@ -80,31 +80,31 @@ Here x̂ is the rebuilt row of 50 counts, mean the average row, u₁ to uₖ the
 
 ## Maps of many columns
 
-![60 subscribers in 3 groups of 50 columns shown by the first two directions, and by two runs of t-SNE from different starts, with the gaps between groups and their widths](visuals/pca-tsne.json)
+![60 subscribers in 3 groups of 50 columns shown by the first two directions, and by two t-SNE maps from different starts, with the gaps between groups and their widths](visuals/pca-tsne.json)
 
 To look at many columns, **t-SNE** draws each row as a point in 2 numbers, so that rows that are near in the columns end up near on the map. It trusts the nearest ones, and does not keep the rest.
 
-- **Not a fixed answer**: it starts at random and can end in a different place. Here, two starts gave gaps between the groups (veggie–quick, veggie–family and quick–family) of 1.3 : 1.9 : 1 and 1 : 1.3 : 1. In the columns they are 1.1 : 1.3 : 1.
-- **Widths mean little**: the quick cooks are 1.6 times as wide as the veggie fans in the columns, 1.4 on one map and 3.1 on the other.
-- **Read it for "which are near"**: not for how far apart groups are, or how big they are.
+- **Not a fixed answer**: t-SNE starts at random and can end in another place, and it stretches gaps. In the columns the veggie–family gap is 1.3 times the quick–family gap; on 12 maps it was 1.8 to 2.1 times.
+- **Widths shift too**: the quick cooks are 1.6 times as wide as the veggie fans in the columns, 1.4 to 1.8 times on those maps.
+- **Read it for "which are near"**, not for how far apart groups are, or how big they are.
 - **Perplexity** is roughly the number of neighbors it takes into account, and is a setting; 15 was used on these 60.
 
 > **More detail.**
 >
-> - Over 12 starts, which were checked and not drawn, the ratio of the gap veggie–family to quick–family ranged from 1.25 to 2.69, against 1.31 in the columns.
-> - Running it several times and keeping the one with the lowest cost, the KL divergence, is allowed. The two maps drawn had costs 0.37 and 0.62.
+> - Each map ran 1,000 steps. The 12 starts (two are drawn) ended at costs, the KL divergence, from 0.30 to 0.38; keeping the lowest of several is allowed.
+> - The picture's gaps run in the order veggie–quick, veggie–family, quick–family.
 > - UMAP, a similar method, makes maps for the same use, and is read with the same care.
 
 ## What it gives and takes
 
-![What 5 directions of the 50 columns give: 5 products instead of 50, less noise, and a picture, and what they take away: the dish names, the label, and the rest](visuals/pca-uses.json)
+![What 5 directions of the 50 columns give: 5 numbers instead of 50, less noise, and a picture, and what they take away: the dish names, the label, and some detail](visuals/pca-uses.json)
 
 Fewer columns are not free. On 1,000 subscribers the directions were not found on:
 
-- **Speed**: 5 products instead of 50 for a model that takes the scores, 10 times fewer.
+- **Speed**: a model on the 5 scores compares 5 numbers per stored subscriber instead of 50, 10 times fewer; scoring a new subscriber costs 5 × 50 products once.
 - **Less noise**: the rebuilt counts are 0.40 from the counts without the noise, the made-up counts being 1.05 from them.
 - **A picture**: 2 scores can be plotted.
-- **Names are lost**: each direction has a weight for all 50 dishes, the largest at most 0.25, so a direction is not one dish.
+- **Names are lost**: each direction has a weight for all 50 dishes, none above 0.34 in the first 5, so a direction is not one dish.
 - **A label can be lost**: the 4th direction keeps 12.31% of the variance and has the area under the curve 0.71. Keeping the first few by variance drops a label that sits in a later direction.
 - **Use it with a check**: compare the model on the scores to the model on all columns, on validation data.
 

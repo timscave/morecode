@@ -41,12 +41,12 @@ def contrast(d, together, sets=10, queries=20, others=150):
 
 apart = [contrast(d, False) for d in DIMS]
 moving = [contrast(d, True) for d in DIMS]
-assert [round(v, 2) for v in apart] == [0.05, 0.19, 0.33, 0.41, 0.48, 0.54, 0.59, 0.63]
+assert [round(v, 2) for v in apart] == [0.05, 0.19, 0.33, 0.41, 0.48, 0.54, 0.59, 0.63] and apart[0] < 0.05  # 0.046; 30 samples give 0.045
 assert [round(v, 2) for v in moving] == [0.04, 0.15, 0.2, 0.23, 0.25, 0.25, 0.27, 0.26]
 assert all(a < b for a, b in zip(apart, apart[1:]))  # alike more and more, with each step in columns
 
 still(
-    "With 2 independent columns the nearest subscriber is 0.05 times as far as the farthest; with 50 it is 0.63. Columns that move together stay apart: 0.04 and 0.26.",
+    "Nearest ÷ farthest distance: independent columns, under 0.05 at 2 and 0.63 at 50; moving together, 0.04 and 0.26.",
     column(
         plot(
             ("columns", 0, 50),

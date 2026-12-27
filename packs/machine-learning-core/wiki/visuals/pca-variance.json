@@ -1,5 +1,5 @@
 {
-  "caption": "The first 5 directions of 50 columns keep 77.27% of the variance, the 6th 1.26% and the rest about as little. The 4th, ringed, keeps 12.31% but tells best who cancels: 0.71, against 0.55 for the 1st (1,000 others).",
+  "caption": "The first 5 of 50 directions keep 77.27% of the variance; the highlighted 4th tells best who cancels.",
   "columns": [
     {"title": "Variance each direction keeps", "pictures": [{"kind": "bars", "bars": [{"name": "1", "value": 20.32780632474975, "text": "20.33%"}, {"name": "2", "value": 19.128946483029416, "text": "19.13%"}, {"name": "3", "value": 17.96194247094614, "text": "17.96%"}, {"name": "4", "value": 12.310572476919232, "text": "12.31%", "mark": "now"}, {"name": "5", "value": 7.535775203407963, "text": "7.54%"}, {"name": "6", "value": 1.2636403699176886, "text": "1.26%"}]}], "note": "400 subscribers; the share of 50 columns, each scaled to a variance of 1."}
   ]

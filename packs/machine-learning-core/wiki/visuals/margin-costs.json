@@ -1,7 +1,7 @@
 {
-  "caption": "n is the number of rows, d the columns. At Potlark n = 200,000 and d = 50: a nearest-neighbors prediction takes 10 million products; a linear one, 50.",
+  "caption": "n rows, d columns: at Potlark n = 200,000 and d = 50. Nearest neighbors takes 10 million products a prediction, a linear SVM 50.",
   "columns": [
-    {"title": "Training", "pictures": [{"kind": "records", "cols": ["model", "work"], "rows": [["nearest", "none: keeps the rows"], ["linear SVM", "almost linear in n"], ["kernel SVM", "d × n² to d × n³"]]}], "note": "The kernel SVM of scikit-learn's SVC."},
+    {"title": "Training", "pictures": [{"kind": "records", "cols": ["model", "work"], "rows": [["nearest", "keeps the rows"], ["linear SVM", "almost linear in n"], ["kernel SVM", "d × n² to d × n³"]]}], "note": "The kernel SVM of scikit-learn's SVC."},
     {"title": "Each prediction", "pictures": [{"kind": "records", "cols": ["model", "work"], "rows": [["nearest", "n × d = 10 million"], ["linear SVM", "d = 50"], ["kernel SVM", "s × d, s ≤ n"]]}], "note": "s support vectors: 20,000 (assumed) is 1 million."}
   ]
 }

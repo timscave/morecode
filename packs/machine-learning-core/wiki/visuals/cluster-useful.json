@@ -1,7 +1,7 @@
 {
-  "caption": "Groups made on 600 subscribers, with no labels, and named from their columns. On 600 others 599 get the same group from these centers as from centers of their own. The cancels differ: 3.5%, 10.6%, 13.7%.",
+  "caption": "Groups made on 600 subscribers, named from their columns. On 600 others the cancels differ: 3.5%, 10.6%, 13.7%.",
   "columns": [
     {"title": "What each group cooks", "pictures": [{"kind": "records", "cols": ["group", "veggie", "minutes"], "rows": [["quick", "15%", "25"], ["veggie", "78%", "38"], ["family", "40%", "54"]]}], "note": "Mean over the 600 that made the groups; silhouette 0.70."},
-    {"title": "600 others", "pictures": [{"kind": "records", "cols": ["group", "size", "cancels"], "rows": [["quick", "228", "8, 3.5%"], ["veggie", "226", "24, 10.6%"], ["family", "146", "20, 13.7%"]]}], "note": "52 of the 600 cancelled, 8.7%: this sample, not Potlark's 1 in 10."}
+    {"title": "600 others", "pictures": [{"kind": "records", "cols": ["group", "size", "cancels"], "rows": [["quick", "228", "8, 3.5%"], ["veggie", "226", "24, 10.6%"], ["family", "146", "20, 13.7%"]]}], "note": "52 cancelled, 8.7%: not Potlark's 1 in 10. Chances by kind are assumed."}
   ]
 }

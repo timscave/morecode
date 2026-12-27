@@ -27,7 +27,7 @@ part = "dimensionality-reduction#scale-first"
 question = "On Potlark's 50 dish columns the first 3 directions keep 20.33%, 19.13% and 17.96% of the variance, the 4th 12.31%. To predict who cancels, Potlark keeps the first 3. What is the risk?"
 choices = [
   { text = "None: the directions that keep the most variance keep the most about the label" },
-  { text = "It is below 80% of the variance, so the model has too few columns" },
+  { text = "Every model on the scores does worse than one on the 50 columns" },
   { text = "The 4th direction, which tells best who cancels, is dropped", right = true },
   { text = "The scores would not be at right angles to each other any more" },
 ]
@@ -37,21 +37,21 @@ part = "dimensionality-reduction#how-many-directions"
 [[questions]]
 question = "Rebuilding the 50 dish counts from 5 directions gives an error of 1.00 dishes on 1,000 subscribers, from 10 gives 0.95, and the counts carry about 1 dish of noise. What does the small drop tell?"
 choices = [
-  { text = "That 50 numbers would give an error of 0, as nothing is lost" },
-  { text = "That the 5 extra directions hold little but noise, so 5 is enough for these rows", right = true },
+  { text = "That 50 numbers would still leave an error of 0.9" },
+  { text = "That the 5 extra directions hold little but noise", right = true },
   { text = "That the error must fall by 0.05 for every 5 directions added" },
   { text = "That PCA failed on the other 40 directions, which should be dropped" },
 ]
-why = "The counts have noise of 1 dish, so about 1.0 is as close as a rebuild gets. The extra 5 directions mostly follow noise. Keeping all 50 would rebuild the counts exactly, noise included, which is not the aim."
+why = "The counts have noise of 1 dish, so about 1.0 is near the floor. The extra 5 directions mostly follow noise. Keeping all 50 would rebuild the counts exactly, noise included, which is not the aim."
 part = "dimensionality-reduction#squeezing-and-rebuilding"
 
 [[questions]]
-question = "t-SNE maps 60 subscribers in 3 groups of 50 columns. In the columns the quick cooks are 1.6 times as wide as the veggie fans; on one map they are 1.4 times and on another, from another start, 3.1 times. What is fair to say?"
+question = "t-SNE maps 60 subscribers in 3 groups of 50 columns. In the columns the veggie–family gap is 1.3 times the quick–family gap; on each of 12 maps, from 12 starts, it is 1.8 to 2.1 times. What is fair to say?"
 choices = [
-  { text = "The first map is right, as 1.4 is nearer to 1.6" },
-  { text = "The second map is wrong, as it differs most from the columns" },
-  { text = "Take the mean of the two, 2.25, as the width" },
-  { text = "A map's widths and gaps are not reliable; read it for which subscribers are near", right = true },
+  { text = "The 12 maps agree with each other, so the gap really is 1.8 to 2.1 times" },
+  { text = "The columns are wrong, as 12 maps agree against them and the maps use all 50 columns" },
+  { text = "Take the mean of the 12 maps, 1.9, as the gap" },
+  { text = "A map is read for who is near; its gaps can be stretched even when all starts agree", right = true },
 ]
-why = "t-SNE keeps nearest neighbors, not the sizes of groups or the gaps between them, and different starts end in different places. Use the lowest-cost map if one is needed, and do not measure it."
+why = "t-SNE keeps nearest neighbors, not the gaps between groups, and here it stretched them the same way from every start: agreement between starts does not make a gap true. Use a map to see who is near, and measure in the columns."
 part = "dimensionality-reduction#maps-of-many-columns"

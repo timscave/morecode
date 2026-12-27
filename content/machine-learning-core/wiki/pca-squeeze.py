@@ -93,19 +93,21 @@ def draw(k):
     scores_row = [[round(v, 1) if i < k else None for i, v in enumerate(scores_all)]]
     return matrix(
         grid([row[i : i + 10] for i in range(0, 50, 10)], "ordered", rows=KINDS, cols=[str(j) for j in range(1, 11)], scale=(0, 12), digits=0),
-        grid([scores_row[0][:5], scores_row[0][5:]], "scores", rows=["1 to 5", "6 to 10"], scale=(-reach, reach), digits=1),
+        grid([scores_row[0][:5], scores_row[0][5:]], "scores (if kept)", rows=["1 to 5", "6 to 10"], scale=(-reach, reach), digits=1),
         grid([back[i : i + 10] for i in range(0, 50, 10)], "rebuilt", rows=KINDS, cols=[str(j) for j in range(1, 11)], scale=(0, 12), digits=0),
         signs="→→",
     )
 
 
 
-def say(k, words):
-    return f"{words} Error, the root of the mean squared difference: {off[k]:.2f} dishes over 1,000 others, {error(row, k):.2f} for this one."
+def say(k, words, first=False):
+    """The words, then the error: the first step says what it is (the root of the mean squared difference, in dishes)."""
+    what = "Error is the root mean squared difference in dishes:" if first else "Error"
+    return f"{words} {what} {off[k]:.2f} over 1,000 others, {error(row, k):.2f} here."
 
 
-step(say(0, "Keep nothing: each count is rebuilt as the average of its column."), draw(0))
-step(say(1, "Keep 1 number, the score on the first direction: it moves the counts together."), draw(1))
+step(say(0, "Keep nothing: every count is its column's average.", True), draw(0))
+step(say(1, "Keep 1 number, the first score: it moves the counts together."), draw(1))
 step(say(2, "Keep 2 numbers."), draw(2))
-step(say(5, "Keep 5 numbers instead of 50. The made-up counts carry a noise of 1 dish, so about 1.0 is as close as any rebuild gets."), draw(5))
-step(say(10, f"Keep 10 numbers: the other 5 hold little but noise, and the error falls only from {off[5]:.2f} to {off[10]:.2f}."), draw(10))
+step(say(5, "Keep 5 numbers, not 50. The counts carry 1 dish of noise, so about 1.0 is near the floor."), draw(5))
+step(say(10, "Keep 10 numbers: the other 5 hold little but noise."), draw(10))

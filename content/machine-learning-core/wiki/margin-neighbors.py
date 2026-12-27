@@ -68,7 +68,7 @@ def to(i):
     return line([new, train[i]], dashed=True)
 
 
-step("48 Potlark subscribers with their columns scaled: the circles cancelled (17), the squares stayed (31). The new grey dot is 6 weeks away with 3.5 stars. Will they cancel?", draw())
-step("Its distance to a subscriber is the straight line between the dots. The 5 nearest are 0.74, 1.08, 1.23, 1.26 and 1.31 away; the next one is 1.47.", draw(near, lines=[to(i) for i in near]))
-step("The ring is the 5th distance, 1.31. Inside it are the 5 nearest: 4 circles, who cancelled, and 1 square, who stayed.", draw(marked=near, ring_line=ring))
-step("The majority says cancels. 4 of 5 is a rough chance of 0.8, and a thin one: it comes from 5 subscribers.", draw(marked=near, ring_line=ring, answer="done"))
+step("48 subscribers, columns scaled: circles cancelled (17), squares stayed (31). The new grey dot: 6 weeks away, 3.5 stars.", draw())
+step("Distance is the straight line between dots. The 5 nearest are 0.74, 1.08, 1.23, 1.26 and 1.31 away; the next, 1.47.", draw(near, lines=[to(i) for i in near]))
+step("The ring is the 5th distance, 1.31: inside are 4 who cancelled and 1 who stayed.", draw(marked=near, ring_line=ring))
+step("The majority says cancels: 4 of 5, a rough chance of 0.8, and a thin one.", draw(marked=near, ring_line=ring, answer="done"))

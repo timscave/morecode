@@ -77,8 +77,8 @@ def miss(a, b):
 raw_error = miss(others, signals)  # the counts against the same subscribers without the noise
 kept_error = miss([rebuilt(z) for z in held], signals)
 assert (round(raw_error, 2), round(kept_error, 2)) == (1.05, 0.4)
-weights = [abs(v) for v in found[0][1]]
-assert min(weights) > 0 and round(max(weights), 2) == 0.25  # the first direction gives every dish a weight, none larger than 0.25
+weights = [[abs(v) for v in direction] for _, direction in found]
+assert all(min(w) > 0 for w in weights) and [round(max(w), 2) for w in weights] == [0.25, 0.26, 0.29, 0.31, 0.34]  # every dish has a weight in each direction
 
 
 def area_under(scores, cancelled):
@@ -92,15 +92,15 @@ assert [round(by[0], 2), round(by[3], 2)] == [0.55, 0.71] and round(100 * found[
 assert 50 // 5 == 10  # 5 products for a distance instead of 50
 
 still(
-    "What 5 directions of the 50 columns give, and what they take away, on 1,000 subscribers the directions were not found on. The data are made up, so their counts without noise are known.",
+    "What 5 directions give and take away, on 1,000 subscribers they were not found on. The noise-free counts are known.",
     column(
-        records(["gain", "how much"], [["speed", "5 products, not 50"], ["less noise", "error 1.05 → 0.40"], ["a picture", "2 numbers to plot"]]),
+        records(["gain", "how much"], [["speed", "5 numbers, not 50"], ["less noise", "error 1.05 → 0.40"], ["a picture", "2 numbers to plot"]]),
         title="What it gives",
         note="Error: root mean squared miss, in dishes, against the counts without noise.",
     ),
     column(
-        records(["lost", "how much"], [["names", "50 dishes in each"], ["a label", "4th: 12.31% of variance"], ["the rest", "error stays 0.40"]]),
+        records(["lost", "how much"], [["names", "50 dishes in each"], ["a label", "4th: 12.31% of variance"], ["detail", "0.40 off the clean counts"]]),
         title="What it takes away",
-        note="Each direction has a weight, at most 0.25, for every dish.",
+        note="Each of the 5 has a weight, at most 0.34, for every dish.",
     ),
 )

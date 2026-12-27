@@ -103,7 +103,7 @@ def panel(curve, title, note):
 
 
 still(
-    "Inertia (as a share of its value at k = 1) falls less and less after k = 3 for the cooks, and the silhouette is highest, 0.75, at 3. For 48 subscribers with no groups the silhouette still reaches 0.46.",
+    "Inertia falls less after k = 3 and the silhouette peaks there, 0.75. With no groups it still reaches 0.46.",
     panel(with_groups, "3 kinds of cooks", "Silhouette: 0.59, 0.75, 0.65, 0.54 for k = 2 to 5."),
     panel(with_none, "No groups at all", "Inertia falls smoothly; silhouette stays between 0.39 and 0.46."),
 )

@@ -54,8 +54,8 @@ def nothing():
 
 assert [round(v, 2) for v in (spread(0), spread(90), first, second)] == [0.42, 0.27, 0.64, 0.05] and round(angle, 1) == 37.5
 assert round(first + second, 2) == round(sxx + syy, 2) == 0.69
-step("24 subscribers: orders a week of salads and of bowls, each minus its mean, so the middle is 0. Both are orders a week, so no scaling is needed.", nothing())
-step(f"A line along the salads axis (0°), each subscriber projected on it (squares). The spread of the projections, their mean squared distance from 0, is {spread(0):.2f}.", drawn(0))
+step("24 subscribers: salads and bowls ordered a week, each minus its mean. Same unit, so no scaling is needed.", nothing())
+step(f"A line along the salads axis (0°), each subscriber projected on it (squares). Spread, the mean squared distance from 0: {spread(0):.2f}.", drawn(0))
 step(f"Turned to 90°, along the bowls axis: the spread is {spread(90):.2f}.", drawn(90))
 step(f"At {angle:.1f}° the spread is the most of any angle, {first:.2f}: the first direction. Its arrow can point either way.", drawn(angle, arrow=True))
-step(f"At a right angle to it, the spread is {second:.2f}. The two add up to {first + second:.2f}, the salads' spread {sxx:.2f} plus the bowls' {syy:.2f}.", drawn(angle + 90, arrow=True))
+step(f"At a right angle the spread is {second:.2f}. The two add to {first + second:.2f}, as the salads' {sxx:.2f} and bowls' {syy:.2f} do.", drawn(angle + 90, arrow=True))

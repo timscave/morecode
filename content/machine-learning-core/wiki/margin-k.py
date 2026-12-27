@@ -134,6 +134,6 @@ def draw_k(k, mark=None):
     return plot(*AXES, points=dots, lines=[line(path, mark=mark) for path in votes(k)], groups=GROUPS, equal=True)
 
 
-step("k = 1: each training subscriber is its own nearest neighbor, so the line wraps every one. 0 of 48 wrong on the training rows, but 25.3% of 300 validation rows.", draw_k(1))
-step("k = 11, the lowest of the 25 values tried: 19.0% of the 300 validation rows wrong, 22.9% on the 48 (11 of them). A smooth line, with the cancels inside.", draw_k(11, "now"))
-step("k = all 48: the same 48 neighbors for everyone, so the vote is the majority, stays: no line. 35.4% wrong on the 48 (the 17 cancels) and 34.3% on validation.", draw_k(48))
+step("k = 1: every subscriber is their own nearest neighbor, so the line wraps each. 0 of 48 wrong, 25.3% on validation.", draw_k(1))
+step("k = 11, the best of 25 tried: 19.0% wrong on validation, 22.9% on the 48. A smooth line.", draw_k(11, "now"))
+step("k = all 48: the vote is the majority, stays, so there is no line. 35.4% wrong on the 48, 34.3% on validation.", draw_k(48))

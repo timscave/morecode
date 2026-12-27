@@ -116,20 +116,20 @@ def across(g, w, c):
 
 
 dots = [point(x, y, GROUPS[0] if s > 0 else GROUPS[1]) for (x, y), s in zip(spots, sign)]
-step("14 subscribers picked for the lesson, scaled: 7 cancelled (circles), 7 stayed (squares). A line can separate them, and many do.", plot(*AXES, points=dots, groups=GROUPS, equal=True))
+step("14 subscribers, scaled: 7 cancelled (circles), 7 stayed (squares). Many lines separate them.", plot(*AXES, points=dots, groups=GROUPS, equal=True))
 step(
-    "Three lines that separate them, each in the middle of its gap. Seen from its own side, each has a street, the gap between the groups: 0.87, 0.96 and 0.25 wide.",
+    "Three lines that separate them, each in the middle of its gap; their streets are 0.87, 0.96 and 0.25 wide.",
     plot(*AXES, points=dots, lines=[across(g, w0, c) for g, w0, c in others], groups=GROUPS, equal=True),
 )
 step(
-    f"The widest street, {width:.2f}, found by trying every line that 2 or 3 of the points fix, and by turning a line through 3,600 directions. No subscriber is inside it; 3 ringed ones are on its edges.",
+    f"The widest street, {width:.2f}, tried over every line that 2 or 3 points fix. None is inside it; 3 ringed are on its edges.",
     draw(spots, (width, w, b), holders),
 )
 step(
-    "The 3 on the edges, alone, give the same line. A stayed subscriber moves 0.91 toward the street, still outside it: the line and the street do not change.",
+    "The 3 on the edges alone give the same line. A stayed subscriber moves 0.91 closer, outside the street: nothing changes.",
     draw(closer, same, holders),
 )
 step(
-    "A ringed subscriber moves 0.45 toward the street: the line turns and the street narrows to 1.00. The support vectors alone set the line.",
+    "A ringed subscriber moves 0.45 closer: the line turns and the street narrows to 1.00.",
     draw(moved, turned, holders),
 )

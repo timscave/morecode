@@ -15,8 +15,8 @@ part = "neighbors-and-svms"
 [[questions]]
 question = "k = 1 is wrong on 0 of 48 training subscribers and on 25.3% of 300 validation subscribers. k = 11 is wrong on 22.9% of the 48 and on 19.0% of the 300. Which should Potlark use for new subscribers?"
 choices = [
-  { text = "k = 1, as it is wrong on none of the subscribers it has seen" },
-  { text = "k = 11, as its error is lower on the validation subscribers, which chose nothing", right = true },
+  { text = "k = 1, as it is wrong on none of the subscribers it has seen, so it knows them best" },
+  { text = "k = 11: its error is lower, and the validation rows took no part in the vote", right = true },
   { text = "k = 1, as 0% is lower than 22.9% on the rows both have seen" },
   { text = "Neither, as 22.9% wrong on the training rows is too many to use" },
 ]
@@ -50,7 +50,7 @@ question = "Two rings of 24 subscribers: the best line is wrong on 6. An SVM wit
 choices = [
   { text = "It writes out extra columns for every subscriber, so the table has more numbers" },
   { text = "It drops the 6 hardest subscribers before it fits the line" },
-  { text = "It computes the products of pairs of subscribers as if extra columns were added", right = true },
+  { text = "It gives the products of pairs of subscribers as if extra columns were added", right = true },
   { text = "It widens the street until the two rings fall in different halves" },
 ]
 why = "The SVM only needs the product of two rows. A kernel gives the product as if extra columns were written out, without writing them, so the boundary can curve in the original columns. Its reach γ is another setting for validation data."

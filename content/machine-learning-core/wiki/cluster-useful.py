@@ -96,10 +96,29 @@ cancelled = [sum(c for c, g in zip(cancels, by_first) if g == k) for k in order]
 size = [by_first.count(k) for k in order]
 assert (size, cancelled, sum(cancels)) == ([228, 226, 146], [8, 24, 20], 52)
 percent = [f"{100 * c / n:.1f}%" for c, n in zip(cancelled, size)]
+
+
+def fisher(a, n1, b, n2):
+    """The two-sided exact chance of a split of a + b cancels between groups of n1 and n2 as uneven as this one, or more."""
+    pr = lambda x: math.comb(n1, x) * math.comb(n2, a + b - x) / math.comb(n1 + n2, a + b)
+    return sum(pr(x) for x in range(max(0, a + b - n2), min(n1, a + b) + 1) if pr(x) <= pr(a) * (1 + 1e-9))
+
+
+# This draw cannot tell the veggie cooks from the family cooks (24 of 226 against 20 of 146), but the assumed chances, 8% and
+# 19%, differ: over 100 other draws of 600, the exact test separates them (below 0.05) in 82.
+assert round(fisher(cancelled[1], size[1], cancelled[2], size[2]), 2) == 0.41
+separate = 0
+for seed in range(100, 200):
+    more, more_cancels = subscribers(seed)
+    given = [nearest(r, centers) for r in scale(more)]
+    n = [given.count(k) for k in order]
+    c = [sum(x for x, g in zip(more_cancels, given) if g == k) for k in order]
+    separate += fisher(c[1], n[1], c[2], n[2]) < 0.05
+assert separate == 82
 assert percent == ["3.5%", "10.6%", "13.7%"]
 
 still(
-    f"Groups made on 600 subscribers, with no labels, and named from their columns. On 600 others {agree} get the same group from these centers as from centers of their own. The cancels differ: {', '.join(percent)}.",
+    f"Groups made on 600 subscribers, named from their columns. On 600 others the cancels differ: {', '.join(percent)}.",
     column(
         records(["group", "veggie", "minutes"], [["quick", "15%", "25"], ["veggie", "78%", "38"], ["family", "40%", "54"]]),
         title="What each group cooks",
@@ -108,6 +127,6 @@ still(
     column(
         records(["group", "size", "cancels"], [[n, str(s), f"{c}, {p}"] for n, s, c, p in zip(["quick", "veggie", "family"], size, cancelled, percent)]),
         title="600 others",
-        note="52 of the 600 cancelled, 8.7%: this sample, not Potlark's 1 in 10.",
+        note="52 cancelled, 8.7%: not Potlark's 1 in 10. Chances by kind are assumed.",
     ),
 )

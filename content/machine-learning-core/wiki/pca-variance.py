@@ -70,7 +70,7 @@ best = max(range(8), key=by.__getitem__)
 assert best == 3 and [round(by[k], 2) for k in (0, 3)] == [0.55, 0.71] and sum(cancels) == 101
 
 still(
-    "The first 5 directions of 50 columns keep 77.27% of the variance, the 6th 1.26% and the rest about as little. The 4th, ringed, keeps 12.31% but tells best who cancels: 0.71, against 0.55 for the 1st (1,000 others).",
+    "The first 5 of 50 directions keep 77.27% of the variance; the highlighted 4th tells best who cancels.",
     column(
         bars(*[(f"{k + 1}", 100 * share[k], f"{100 * share[k]:.2f}%", None, "now" if k == best else None) for k in range(6)]),
         title="Variance each direction keeps",

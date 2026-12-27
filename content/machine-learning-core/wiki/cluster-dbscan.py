@@ -72,9 +72,9 @@ def draw(lab, cores=None, only=None, ring=None, mark_noise=False):
 
 
 nothing = [None] * 54
-step(f"54 subscribers who cook: 3 kinds of cooks, 16 each, and 6 odd ones. eps = {eps}: the ring around one subscriber holds {len(near[asked])} subscribers, itself included.", draw(nothing, ring=rows[asked]))
+step(f"54 subscribers: 3 kinds of cooks, 16 each, and 6 odd ones. At eps {eps} the ring holds {len(near[asked])} subscribers, itself included.", draw(nothing, ring=rows[asked]))
 step(f"A subscriber with at least 5 within eps, itself included, is a core point (ringed): {sum(core)} of 54. The 11 others are not.", draw(nothing, cores=core))
-step("A cluster starts at a core point. Whoever is within eps of a core point joins it, and the core points among them pass it on: here the first group.", draw(label, cores=core, only=0))
-step(f"All three clusters: 17, 16 and 14 subscribers. {len(borders)} of them are border points, within eps of a core point but with fewer than 5 near. {label.count(None)} are noise (red ring).", draw(label, mark_noise=True))
-step("A smaller eps, 0.3: the clusters shrink to 15, 15 and 9, and 15 are noise, 7 of them from the third kind of cook, who are spread wider.", draw(small, mark_noise=True))
-step("A larger eps, 0.8: the quick-meat and family cooks run together into one cluster of 34 (2 odd ones with them), and only 4 are noise.", draw(large, mark_noise=True))
+step("A cluster starts at one core point and grows through the core points within eps of each other: the first group.", draw(label, cores=[c and g == 0 for c, g in zip(core, label)], only=0))
+step(f"The three clusters hold 17, 16 and 14. The {len(borders)} ringed are border points (fewer than 5 near); {label.count(None)} are noise (red).", draw(label, cores=[i in borders for i in range(54)], mark_noise=True))
+step("A smaller eps, 0.3: clusters of 15, 15 and 9, and 15 noise, 7 of them family cooks, who are spread wider.", draw(small, mark_noise=True))
+step("A larger eps, 0.8: the quick and family cooks join in one cluster of 34, and only 4 are noise.", draw(large, mark_noise=True))

@@ -15,7 +15,7 @@ part = "clustering"
 [[questions]]
 question = "Potlark runs k-means with 3 centers picked at random and it stops at inertia 38.2. Over 1,000 random starts, 784 reach 8.3 and the rest end higher. What does it do?"
 choices = [
-  { text = "Keeps it, as k-means stops only at the lowest inertia" },
+  { text = "Keeps it, as k-means is built to stop only at the lowest possible inertia" },
   { text = "Raises k until the inertia falls under 38.2" },
   { text = "Keeps it, as the inertia stopped falling" },
   { text = "Runs it again from other starts and keeps the lowest inertia", right = true },
@@ -46,12 +46,12 @@ why = "Inertia is a squared distance to a center, so it prefers round groups of 
 part = "clustering#groups-that-are-not-round"
 
 [[questions]]
-question = "k-means makes 3 groups on 600 subscribers. On 600 others, 8 of 228, 24 of 226 and 20 of 146 cancelled in the three groups. What can Potlark say?"
+question = "k-means makes 3 groups on 600 subscribers. On 600 others, 8 of 228, 24 of 226 and 20 of 146 cancelled in the quick, veggie and family groups. What can Potlark say from these counts?"
 choices = [
-  { text = "All three groups differ, with cancels rising by group: 3.5%, 10.6% and 13.7%" },
-  { text = "The first group cancels less, but the other two, 24 and 20 cancels, cannot be told apart", right = true },
+  { text = "All three groups differ, as the cancels rise by group, 3.5%, 10.6% and 13.7%, so offers can follow that order" },
+  { text = "The quick group cancels less; veggie and family, 24 of 226 against 20 of 146, are too few to say", right = true },
   { text = "Nothing, as the groups were made without the cancel column" },
   { text = "The groups cause the cancels, so offers can be aimed at them" },
 ]
-why = "The cancel column was kept out of making the groups, so it can judge them. 3.5% against about 11 to 14% is a difference; 24 of 226 against 20 of 146 is not a difference these data can show. A group is not a cause."
+why = "The cancel column was kept out of making the groups, so it can judge them. 8 of 228 against about 11 to 14% is a difference; 24 of 226 against 20 of 146 is one these counts cannot show, though other draws of 600 would often show it. A group is not a cause."
 part = "clustering#is-a-clustering-useful"

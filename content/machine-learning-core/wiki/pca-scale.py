@@ -55,8 +55,8 @@ def panel(rows, direction, across, up, reach, title, note, equal):
 
 
 still(
-    "The first direction of the same 24 subscribers, three ways. Bowls in a week: (0.79, 0.61). Bowls in 12 weeks: (0.09, 1.00), almost the bowls axis. Each column divided by its spread: (0.71, 0.71), in either unit.",
+    "First direction, three ways: (0.79, 0.61) with bowls a week; (0.09, 1.00) with bowls in 12 weeks; (0.71, 0.71) scaled.",
     panel(per_week, d_week, ("salads a week", -2, 2), ("bowls a week", -2, 2), 2, "Bowls in a week", "Spread 0.42 and 0.27.", True),
-    panel(per_12_weeks, d_12, ("salads a week", -2, 2), ("bowls in 12 weeks", -24, 24), 24, "Bowls in 12 weeks", "Spread 0.42 and 38.6: the bowls dominate.", False),
+    panel(per_12_weeks, d_12, ("salads a week", -24, 24), ("bowls in 12 weeks", -24, 24), 24, "Bowls in 12 weeks", "Spread 0.42 and 38.6: the bowls dominate.", True),
     panel(same_units, d_scaled, ("salads, scaled", -2.5, 2.5), ("bowls, scaled", -2.5, 2.5), 2.5, "Both scaled", "Spread 1 and 1, whatever the unit.", True),
 )
