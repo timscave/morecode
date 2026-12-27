@@ -6,7 +6,9 @@ order = 4
 
 ![A gradient shrinks by 0.25 for each layer of σ it goes back through: 0.0156 three layers back and 9.1 × 10⁻¹³ twenty back; a real stack of 20 sigmoid layers gives 1.9 × 10⁻¹³, and with ReLU and He weights 0.18](visuals/deep-vanish.json)
 
-Going back, a gradient is multiplied at each layer by the slope of its activation and by its weights. With many layers the product can **vanish**, so the first layers barely learn, or **explode**. σ's slope is at most 0.25, so each σ layer multiplies it by at most 0.25 from the slope alone, and then by its weights.
+Going back, a gradient is multiplied at each layer by the slope of its activation and by its weights. With many layers the product can **vanish**, so the first layers barely learn, or **explode**.
+
+σ's slope is at most 0.25, so each σ layer multiplies it by at most 0.25 from the slope alone, and then by its weights.
 
 - **The bound**: with weights of 1 and σ at its steepest, 0.25 a layer: 0.0156 after 3, 9.1 × 10⁻¹³ after 20.
 - **A real stack**: 20 layers of 16 neurons, σ, Xavier weights: 5.6 × 10⁻⁷ after 10, 1.9 × 10⁻¹³ after 20. From 50 starts, 20 back: 4 × 10⁻¹⁴ to 6 × 10⁻¹³.
