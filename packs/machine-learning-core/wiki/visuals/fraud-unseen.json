@@ -1,0 +1,6 @@
+{
+  "caption": "Day 7 refuses 88. Each let through with a chance of 0.05: 4.4 a day, €405 of fraud, €7 of sales.",
+  "columns": [
+    {"title": "A chance of 0.05", "pictures": [{"kind": "records", "cols": ["refused", "a day"], "rows": [["all", "88"], ["let through", "4.4"], ["frauds paid", "€405"], ["sales kept", "−€7"], ["cost a day", "€398"], ["cost a year", "€145,270"]], "marks": {"4": "now"}}], "note": "Each one let through stands for 20 refused payments in training."}
+  ]
+}

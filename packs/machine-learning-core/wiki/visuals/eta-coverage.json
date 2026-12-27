@@ -1,0 +1,7 @@
+{
+  "caption": "Week 5: one range for all falls short at dinner and in Porto; one for each group holds about 80.",
+  "columns": [
+    {"title": "By hour", "pictures": [{"kind": "records", "cols": ["by hour", "one", "each"], "rows": [["lunch", "85.3%", "80.9%"], ["afternoon", "84.4%", "79.0%"], ["dinner", "71.5%", "79.9%"], ["late", "84.3%", "80.5%"], ["all", "78.9%", "80.1%"]], "marks": {"2": "now"}, "focus": 2}]},
+    {"title": "By city", "pictures": [{"kind": "records", "cols": ["by city", "one", "each"], "rows": [["Bristol", "81.8%", "79.9%"], ["Porto", "74.6%", "80.5%"]], "marks": {"1": "now"}, "focus": 2}]}
+  ]
+}

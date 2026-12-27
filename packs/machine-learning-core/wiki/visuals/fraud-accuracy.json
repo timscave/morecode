@@ -1,0 +1,6 @@
+{
+  "caption": "Day 7: accepting all is right 99.90% of the time, the model 99.92%. One costs twice the other.",
+  "columns": [
+    {"title": "A day of payments", "pictures": [{"kind": "records", "cols": ["day 7", "accept all", "model"], "rows": [["right", "99.90%", "99.92%"], ["frauds in", "200", "81"], ["good refused", "0", "77"], ["cost", "€20,000", "€9,640"]], "marks": {"3": "now"}, "focus": 2}], "note": "The model refuses from a chance of 1 in 6. Assumed: €100 a fraud let in, €20 a good payer refused."}
+  ]
+}

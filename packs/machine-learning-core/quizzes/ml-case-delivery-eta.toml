@@ -1,0 +1,57 @@
+title = "Design delivery time estimates"
+topic = "Case studies"
+
+[[questions]]
+question = "For a delivery app, a minute later than the time shown costs four times a minute earlier. Of the past deliveries just like this order, which time should the app show?"
+choices = [
+  { text = "Their mean, which squared error gives" },
+  { text = "Their median, the middle time" },
+  { text = "Their 75th percentile" },
+  { text = "Their 80th percentile", right = true },
+]
+why = "Showing a minute later costs 1 for each delivery already early and saves 4 for each late one. That pays until 4 in 5 are early: τ = 4 / (4 + 1) = 0.8, the 80th percentile. The 75th is right when a late minute costs three early ones."
+part = "design-delivery-eta#late-is-worse-than-early"
+
+[[questions]]
+question = "Five past deliveries took 20, 22, 25, 28 and 40 minutes. A minute later than the time shown costs 3, a minute earlier 1. Of the times 22, 25, 28 and 40, which has the lowest average loss over the five?"
+choices = [
+  { text = "22: only one delivery comes before it" },
+  { text = "25, the median" },
+  { text = "28", right = true },
+  { text = "40, as no delivery is late" },
+]
+why = "Shown 22: 2 early minutes and 3 × (3 + 6 + 18) late, 83, 16.6 on average. Shown 25: 8 and 3 × 18, 62, 12.4. Shown 28: 17 and 3 × 12, 53, 10.6. Shown 40: 65 early minutes, 13.0. 28 is the 4th of 5: with these costs, 3 in 4 should be early."
+part = "design-delivery-eta#late-is-worse-than-early"
+
+[[questions]]
+question = "For one kind of order, 9 kitchens in 10 are done within 18 minutes, 9 couriers in 10 arrive within 9, and 9 roads in 10 take at most 9. The three vary independently. What should the promise for 9 orders in 10 be built from?"
+choices = [
+  { text = "The sum, 36 minutes, since each of the three stages is within its own time 9 times in 10" },
+  { text = "The slowest stage, 18 minutes, as the others overlap it" },
+  { text = "The mean of the three, 12 minutes" },
+  { text = "The whole orders' own 90th percentile, from whole orders or the three drawn together", right = true },
+]
+why = "Percentiles of parts don't add up. The three are rarely all slow at once, so whole orders reach their 90th percentile below the 36 minutes, as on the page: 35.6 against 31.3. The stages are done one after another, so 18 minutes is too short."
+part = "design-delivery-eta#one-model-or-one-for-each-stage"
+
+[[questions]]
+question = "A range meant to hold 80 deliveries in 100 is measured on a later week: 80 in 100 overall, 70 at dinner, 88 at lunch. What do you do?"
+choices = [
+  { text = "Nothing: it holds the 80 in 100 it was meant to" },
+  { text = "Fit the range's ends for each hour on the training weeks, and check each hour again on later days", right = true },
+  { text = "Check it on the training weeks instead, where the dinner range holds about 80" },
+  { text = "Narrow the range at lunch, so that the average stays at 80 in 100" },
+]
+why = "An average over all hours hides that dinner orders fall outside the range 30 times in 100. Ends fitted for each hour, or with the hour as a feature, hold about 80 in each. The training weeks chose the ends, so they flatter them; narrowing lunch makes lunch wrong too."
+part = "design-delivery-eta#a-range-and-not-a-single-number"
+
+[[questions]]
+question = "An order is cancelled by the customer 45 minutes after paying, with the courier still on the way. What do you know about how long its delivery would have taken?"
+choices = [
+  { text = "45 minutes" },
+  { text = "Nothing: it never arrived" },
+  { text = "More than 45 minutes", right = true },
+  { text = "0 minutes" },
+]
+why = "It was still on the way at 45, so it would have taken more than 45 minutes. Leaving such orders out loses the slowest, so the model learns times that are too short."
+part = "design-delivery-eta#data-and-features"

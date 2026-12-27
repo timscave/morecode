@@ -31,3 +31,8 @@ after = ["Foundations"]
 name = "ML in production"
 group = "ML in production"
 after = ["Foundations"]
+
+[[topics]]
+name = "Case studies"
+group = "Case studies"
+after = ["Foundations", "Classical models", "Deep learning", "Language models", "LLM applications", "ML in production"]

@@ -1,0 +1,7 @@
+{
+  "caption": "Week 5: off by 4.9 minutes on average, 25.5% after the list's time, 80.1% inside the range.",
+  "columns": [
+    {"title": "Before it ships", "pictures": [{"kind": "records", "cols": ["measure", "target", "week 5"], "rows": [["off by, average", "low", "4.9 min"], ["after list time", "25%", "25.5%"], ["inside range", "80%", "80.1%"]], "focus": 2}], "note": "3,500 orders of a sample, 1 in 100."},
+    {"title": "Once it is used", "pictures": [{"kind": "records", "cols": ["once used", "watch"], "rows": [["customers", "orders, cancels"], ["late orders", "refunds"], ["couriers", "minutes waiting"]]}]}
+  ]
+}
