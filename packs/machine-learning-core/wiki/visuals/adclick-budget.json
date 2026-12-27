@@ -1,0 +1,6 @@
+{
+  "caption": "Assumed: 40 + 15 + 15 + 10 + 10 ms, and 10 to spare: 100 ms. The model scores 25 ads at once.",
+  "columns": [
+    {"title": "One ad's 100 ms", "pictures": [{"kind": "bars", "bars": [{"name": "network", "value": 40, "text": "40 ms", "icon": "phone"}, {"name": "targeting", "value": 15, "text": "15 ms", "icon": "shield"}, {"name": "features", "value": 15, "text": "15 ms", "icon": "table"}, {"name": "model", "value": 10, "text": "10 ms", "icon": "server", "mark": "now"}, {"name": "auction, log", "value": 10, "text": "10 ms", "icon": "key"}, {"name": "to spare", "value": 10, "text": "10 ms", "icon": "clock"}]}]}
+  ]
+}

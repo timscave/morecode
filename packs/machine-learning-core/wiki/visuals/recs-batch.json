@@ -1,0 +1,6 @@
+{
+  "caption": "Chances over the batch's 4 videos; the diagonal is right. Row 1: 0.82, loss 0.20.",
+  "columns": [
+    {"title": "Users (rows), the batch's videos", "pictures": [{"kind": "matrix", "grids": [{"title": "chance", "rows": ["cook", "football", "music", "science"], "cols": ["pasta", "goals", "drums", "planets"], "cells": [[{"shade": 0.82, "text": "0.82"}, {"shade": 0.07, "text": "0.07"}, {"shade": 0.03, "text": "0.03"}, {"shade": 0.09, "text": "0.09"}], [{"shade": 0.05, "text": "0.05"}, {"shade": 0.75, "text": "0.75"}, {"shade": 0.08, "text": "0.08"}, {"shade": 0.11, "text": "0.11"}], [{"shade": 0.03, "text": "0.03"}, {"shade": 0.03, "text": "0.03"}, {"shade": 0.88, "text": "0.88"}, {"shade": 0.05, "text": "0.05"}], [{"shade": 0.06, "text": "0.06"}, {"shade": 0.06, "text": "0.06"}, {"shade": 0.04, "text": "0.04"}, {"shade": 0.84, "text": "0.84"}]], "key": {"low": "0", "high": "1"}, "marks": {"0,0": "done", "1,1": "done", "2,2": "done", "3,3": "done"}}]}]}
+  ]
+}

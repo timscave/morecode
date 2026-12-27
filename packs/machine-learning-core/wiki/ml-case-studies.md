@@ -22,3 +22,5 @@ Each case study is one interview question: here is a business, design the model 
 
 - [Design fraud detection](wiki:design-fraud-detection): one payment in a thousand, 100 ms to answer, and labels that come weeks later.
 - [Design delivery time estimates](wiki:design-delivery-eta): a time that is better early than late, a range that has to hold, and a new city with no past.
+- [Design video recommendations](wiki:design-recommendations): 20 of 20 million videos in 200 ms, what to reward, and a model that learns from what it showed.
+- [Design ad click prediction](wiki:design-ad-click-prediction): a chance that is money, millions of pages, and an ad an hour old.

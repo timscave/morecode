@@ -1,0 +1,6 @@
+{
+  "caption": "Day 8: both right on 99.03%, as neither says over 1 in 2. Log loss: 0.0544 and 0.0517.",
+  "columns": [
+    {"title": "2 million views, 19,311 clicks", "pictures": [{"kind": "records", "cols": ["day 8", "accuracy", "log loss"], "rows": [["0.98 in 100", "99.03%", "0.0544"], ["the model", "99.03%", "0.0517"]], "marks": {"1": "now"}, "focus": 2}]}
+  ]
+}

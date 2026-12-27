@@ -1,0 +1,7 @@
+{
+  "caption": "At minute zero, what came with them. One place in 20: 133 showings each, 2% of the minutes.",
+  "columns": [
+    {"title": "Known at minute zero", "pictures": [{"kind": "records", "cols": ["new user", "new video"], "rows": [["country, language", "channel's past"], ["device, hour", "title, picture"], ["link they came by", "length, topic"]]}]},
+    {"title": "For videos under a day old", "pictures": [{"kind": "records", "cols": ["one place in 20", "a day"], "rows": [["showings", "40 million"], ["each new video", "about 133"], ["minutes lost", "2 in 100"]], "marks": {"1": "now"}}]}
+  ]
+}

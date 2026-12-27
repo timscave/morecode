@@ -1,0 +1,7 @@
+{
+  "caption": "Real: spice box wins at €0.45 a click. Cookware 20% too high: it wins at €0.73, €9.17 a 1,000.",
+  "columns": [
+    {"title": "Real chances: 22 clicks, €10.00", "pictures": [{"kind": "records", "cols": ["ad", "bid", "in 100", "€/1,000"], "rows": [["spice box", "€0.50", "2.2", "€11.00"], ["cookware", "€0.80", "1.25", "€10.00"], ["knife set", "€2.00", "0.45", "€9.00"]], "marks": {"0": "now"}, "focus": 3}]},
+    {"title": "One too high: 12.5 clicks, €9.17", "pictures": [{"kind": "records", "cols": ["ad", "bid", "in 100", "€/1,000"], "rows": [["spice box", "€0.50", "2.2", "€11.00"], ["cookware", "€0.80", "1.5", "€12.00"], ["knife set", "€2.00", "0.45", "€9.00"]], "marks": {"1": "now"}, "focus": 3}]}
+  ]
+}
