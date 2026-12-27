@@ -1,0 +1,9 @@
+{
+  "steps": [
+    {"say": "Five events of one learner. When does a visit end? After more than 30 minutes with nothing.", "picture": {"kind": "records", "cols": ["event", "pause", "starts", "session"], "rows": [["10:00", "", "", ""], ["10:05", "", "", ""], ["10:20", "", "", ""], ["11:30", "", "", ""], ["11:40", "", "", ""]]}},
+    {"say": "`lag` gives the time of the event before, and so the pause. The first has none.", "picture": {"kind": "records", "cols": ["event", "pause", "starts", "session"], "rows": [["10:00", "NULL", "", ""], ["10:05", "5 min", "", ""], ["10:20", "15 min", "", ""], ["11:30", "70 min", "", ""], ["11:40", "10 min", "", ""]], "marks": {"0": "now", "1": "now", "2": "now", "3": "now", "4": "now"}, "focus": 1}},
+    {"say": "A 1 where a session starts: at the first event, and after the pause of 70 minutes.", "picture": {"kind": "records", "cols": ["event", "pause", "starts", "session"], "rows": [["10:00", "NULL", "1", ""], ["10:05", "5 min", "0", ""], ["10:20", "15 min", "0", ""], ["11:30", "70 min", "1", ""], ["11:40", "10 min", "0", ""]], "marks": {"0": "now", "3": "now"}, "focus": 2}},
+    {"say": "The running total of the marks goes up at each start. It is the number of the session.", "picture": {"kind": "records", "cols": ["event", "pause", "starts", "session"], "rows": [["10:00", "NULL", "1", "1"], ["10:05", "5 min", "0", "1"], ["10:20", "15 min", "0", "1"], ["11:30", "70 min", "1", "2"], ["11:40", "10 min", "0", "2"]], "marks": {"0": "now", "3": "now"}, "focus": 3}},
+    {"say": "Group by it: one session of three events, and one of two.", "picture": {"kind": "records", "cols": ["event", "pause", "starts", "session"], "rows": [["10:00", "NULL", "1", "1"], ["10:05", "5 min", "0", "1"], ["10:20", "15 min", "0", "1"], ["11:30", "70 min", "1", "2"], ["11:40", "10 min", "0", "2"]], "marks": {"0": "done", "1": "done", "2": "done", "3": "open", "4": "open"}, "focus": 3}}
+  ]
+}

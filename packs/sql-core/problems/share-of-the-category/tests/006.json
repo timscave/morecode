@@ -1,0 +1,41 @@
+{
+  "args": [
+    [
+      [2, "Iced Mocha", "boxes"],
+      [5, "Oat Croissant", "boxes"],
+      [8, "Oat Notebook", "coffee"],
+      [9, "Blue Espresso", "bakery"],
+      [10, "Iced Pencil", "coffee"],
+      [12, "Blue Pencil", "boxes"]
+    ],
+    [
+      [2, 8, 5, "4.30"],
+      [2, 9, 5, "11.80"],
+      [2, 10, 3, "10.50"],
+      [4, 12, 3, "11.40"],
+      [4, 5, 1, "2.90"],
+      [4, 8, 2, "8.00"],
+      [7, 10, 1, "13.80"],
+      [7, 12, 3, "12.60"],
+      [8, 12, 4, "15.00"],
+      [11, 2, 1, "14.90"],
+      [11, 9, 3, "7.70"],
+      [11, 8, 5, "7.80"],
+      [13, 5, 1, "14.30"],
+      [13, 10, 5, "14.70"],
+      [14, 10, 1, "8.00"],
+      [15, 10, 2, "9.10"]
+    ]
+  ],
+  "expected": {
+    "columns": ["category", "name", "revenue", "share"],
+    "rows": [
+      ["bakery", "Blue Espresso", "82.10", "100.0"],
+      ["boxes", "Blue Pencil", "132.00", "80.4"],
+      ["boxes", "Iced Mocha", "14.90", "9.1"],
+      ["boxes", "Oat Croissant", "17.20", "10.5"],
+      ["coffee", "Iced Pencil", "145.00", "65.5"],
+      ["coffee", "Oat Notebook", "76.50", "34.5"]
+    ]
+  }
+}

@@ -9,7 +9,7 @@ use std::collections::HashSet;
 
 use crate::cards::{self, DeckSummary};
 use crate::catalog::{Catalog, CatalogError, ProblemSummary, SearchQuery};
-use crate::progress::{EditorCode, LANGUAGE, load_draft};
+use crate::progress::{EditorCode, load_draft};
 use crate::store::{Date, DateChoice, Happened, NotRun, Store, StoreError, fold};
 
 pub use rule::{IfPassed, Review, Solve, Standing, Struggle};
@@ -237,10 +237,15 @@ pub fn start(store: &Store, catalog: &Catalog, slug: &str) -> Result<Started> {
     let unknown = || ReviewError::UnknownProblem(slug.to_owned());
     let problem = catalog.summary(store, slug)?.ok_or_else(unknown)?;
     let starter = catalog.problem(slug)?.ok_or_else(unknown)?.starter;
-    let started = store.start_review(slug, LANGUAGE, &starter, |history, today| {
-        let review = rule::review(history, problem.difficulty, today);
-        review.standing == Standing::Due && review.started_at.is_none()
-    })?;
+    let started = store.start_review(
+        slug,
+        catalog.language(slug).as_str(),
+        &starter,
+        |history, today| {
+            let review = rule::review(history, problem.difficulty, today);
+            review.standing == Standing::Due && review.started_at.is_none()
+        },
+    )?;
     Ok(Started {
         started: started.is_some(),
         kept: started.and_then(|started| started.kept),
@@ -302,7 +307,8 @@ pub fn replace_draft(
     let problem = catalog
         .problem(slug)?
         .ok_or_else(|| ReviewError::UnknownProblem(slug.to_owned()))?;
-    Ok(store.save_draft_keeping(slug, LANGUAGE, code, &problem.starter)?)
+    let language = catalog.language(slug).as_str();
+    Ok(store.save_draft_keeping(slug, language, code, &problem.starter)?)
 }
 
 /// The code of `slug`, or of every problem, that was never run, newest first; at most `limit`.

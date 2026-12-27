@@ -1,0 +1,51 @@
+{
+  "args": [
+    [
+      [3, 4, "time limit", null],
+      [6, 9, "time limit", null],
+      [9, 3, null, null],
+      [12, 4, "accepted", 5600],
+      [13, 3, "accepted", 380],
+      [15, 9, "wrong answer", 330],
+      [16, 8, "time limit", null],
+      [19, 4, "accepted", 210],
+      [20, 3, null, null],
+      [21, 5, "accepted", 220],
+      [23, 4, "wrong answer", 160],
+      [24, 3, "accepted", 4200],
+      [27, 4, "accepted", 140],
+      [29, 8, "accepted", 90],
+      [31, 5, "wrong answer", 50],
+      [33, 9, "time limit", null],
+      [35, 5, "wrong answer", 390],
+      [36, 4, "wrong answer", 90],
+      [38, 5, "accepted", 320],
+      [41, 5, "accepted", 380],
+      [43, 9, "time limit", null],
+      [46, 4, "accepted", 390],
+      [48, 3, "wrong answer", 270],
+      [51, 8, null, null],
+      [54, 8, "accepted", 390],
+      [57, 8, "accepted", 240],
+      [60, 3, "accepted", 140],
+      [63, 5, "time limit", null],
+      [65, 3, "time limit", null],
+      [67, 4, "time limit", null],
+      [68, 5, "time limit", null],
+      [71, 3, "accepted", 330],
+      [74, 5, "accepted", 140],
+      [77, 9, "time limit", null],
+      [78, 9, "accepted", 30]
+    ]
+  ],
+  "expected": {
+    "columns": ["problem_id", "median_ms"],
+    "rows": [
+      [3, 355.0],
+      [4, 300.0],
+      [5, 270.0],
+      [8, 240.0],
+      [9, 30.0]
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "args": [
+    [
+      [1, "River Keys"],
+      [2, "Tiny Ladder"],
+      [5, "Tiny Maze"],
+      [6, "River Yard"]
+    ],
+    [
+      [1, 9, 6, "time limit"],
+      [2, 9, 1, "wrong answer"],
+      [5, 6, 1, "wrong answer"],
+      [6, 6, 5, "accepted"],
+      [7, 6, 6, "time limit"],
+      [8, 9, 5, "accepted"],
+      [10, 9, 2, "time limit"],
+      [13, 4, 1, "time limit"],
+      [15, 6, 5, "accepted"],
+      [17, 6, 6, "wrong answer"],
+      [18, 6, 2, "accepted"],
+      [19, 9, 1, "accepted"],
+      [20, 3, 1, "accepted"],
+      [21, 3, 2, "accepted"],
+      [23, 6, 5, "time limit"],
+      [25, 9, 2, "accepted"],
+      [28, 4, 6, "accepted"],
+      [31, 9, 6, "accepted"],
+      [32, 6, 6, "accepted"],
+      [35, 3, 5, "accepted"],
+      [38, 4, 5, "accepted"],
+      [39, 3, 1, "wrong answer"],
+      [42, 6, 1, "wrong answer"],
+      [45, 6, 2, "wrong answer"],
+      [48, 3, 2, "wrong answer"],
+      [50, 9, 2, "wrong answer"],
+      [52, 4, 5, "wrong answer"],
+      [55, 9, 2, null],
+      [58, 4, 5, "time limit"],
+      [61, 9, 5, "accepted"],
+      [62, 3, 1, "accepted"],
+      [63, 3, 2, "accepted"],
+      [64, 3, 5, "accepted"],
+      [65, 3, 6, "accepted"]
+    ]
+  ],
+  "expected": {
+    "columns": ["learner_id"],
+    "rows": [
+      [3],
+      [9]
+    ]
+  }
+}

@@ -14,13 +14,14 @@ import {
   LEARN,
   learnPath,
   PROBLEMS,
+  problemsPath,
   SD_LEARN,
   type SubjectId,
   SYSTEM_DESIGN,
 } from "../addresses";
 import type { Api } from "../api/client";
 import { onPlaceChange, placeChanged } from "../screens/placeChange";
-import { useListAddress } from "../screens/practice/place";
+import { useListAddresses } from "../screens/practice/place";
 
 export type PlaceId = "learn" | "problems" | "cards";
 
@@ -33,12 +34,12 @@ export interface SubjectPlace {
 
 /**
  * The places of `subject`, in the order of its tabs: Learn, then what it is practised with. That is
- * Problems for Algorithms, whose list is every problem there is, and Cards & quizzes for the others.
+ * Problems for Algorithms and SQL, each with a list of its own, and Cards & quizzes for the others.
  */
 export const placesOf = (subject: SubjectId): readonly [SubjectPlace, SubjectPlace] => [
   { id: "learn", name: "Learn", to: learnPath(subject) },
   hasProblems(subject)
-    ? { id: "problems", name: "Problems", to: PROBLEMS }
+    ? { id: "problems", name: "Problems", to: problemsPath(subject) }
     : { id: "cards", name: "Cards & quizzes", to: cardsPath(subject) },
 ];
 
@@ -111,8 +112,8 @@ export function forgetTabs(api: Api): void {
 
 /** Where a link to a place goes: Problems opens as it was left (B1), the others at their address. */
 export function usePlaceAddress(api: Api): (place: SubjectPlace) => To {
-  const list = useListAddress(api);
-  return useCallback((place) => (place.id === "problems" ? list : place.to), [list]);
+  const list = useListAddresses(api);
+  return useCallback((place) => (place.id === "problems" ? list(place.to) : place.to), [list]);
 }
 
 /** Where a subject's row goes: the tab last open in it, and Learn the first time. */

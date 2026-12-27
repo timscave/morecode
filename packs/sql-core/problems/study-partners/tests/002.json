@@ -1,0 +1,19 @@
+{
+  "args": [
+    [
+      [2, "Rosa", "Ghent"],
+      [5, "Rosa", "Ghent"],
+      [6, "Abel", "Ghent"],
+      [8, "Uma", null],
+      [9, "Vera", null]
+    ]
+  ],
+  "expected": {
+    "columns": ["first", "second", "city"],
+    "rows": [
+      ["Rosa", "Rosa", "Ghent"],
+      ["Rosa", "Abel", "Ghent"],
+      ["Rosa", "Abel", "Ghent"]
+    ]
+  }
+}

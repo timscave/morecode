@@ -1,0 +1,23 @@
+title = "Bought Together"
+difficulty = "Medium"
+topics = ["Joins"]
+examples = [1, 2]
+
+[sql]
+ordered = true
+
+[[sql.tables]]
+name = "products"
+key = ["id"]
+columns = [
+  { name = "id", type = "integer" },
+  { name = "name", type = "text" },
+]
+
+[[sql.tables]]
+name = "order_items"
+key = ["order_id", "product_id"]
+columns = [
+  { name = "order_id", type = "integer" },
+  { name = "product_id", type = "integer" },
+]

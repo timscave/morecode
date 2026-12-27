@@ -1,0 +1,39 @@
+{
+  "args": [
+    [
+      [2, "online", "refunded", "28.80"],
+      [4, "phone", "paid", "56.50"],
+      [6, "counter", "cancelled", "29.20"],
+      [7, "phone", "refunded", "15.20"],
+      [9, "online", "paid", "11.10"],
+      [11, "phone", "paid", "22.40"],
+      [12, "phone", "paid", "29.60"],
+      [14, "counter", "paid", "55.50"],
+      [16, "counter", "paid", "36.70"],
+      [17, "phone", "cancelled", "46.80"],
+      [19, "phone", "paid", "20.90"],
+      [20, "phone", "paid", "55.90"],
+      [21, "online", "paid", "6.40"],
+      [24, "counter", "paid", "10.20"],
+      [27, "phone", "cancelled", "30.30"],
+      [30, "online", "paid", "24.00"],
+      [32, "phone", "refunded", "28.50"],
+      [33, "phone", "cancelled", "10.30"],
+      [35, "counter", "paid", "22.50"],
+      [36, "counter", "cancelled", "50.70"],
+      [39, "counter", "paid", "41.50"],
+      [42, "online", "paid", "14.10"],
+      [44, "online", "cancelled", "13.20"],
+      [47, "online", "paid", "8.10"],
+      [50, "online", "paid", "54.90"]
+    ]
+  ],
+  "expected": {
+    "columns": ["channel", "paid", "refunded", "cancelled"],
+    "rows": [
+      ["counter", "166.40", "0", "79.90"],
+      ["online", "118.60", "28.80", "13.20"],
+      ["phone", "185.30", "43.70", "87.40"]
+    ]
+  }
+}

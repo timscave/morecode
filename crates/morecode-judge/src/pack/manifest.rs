@@ -2,6 +2,8 @@
 
 use serde::{Deserialize, Serialize};
 
+use super::meta::Language;
+
 /// The pack format this build reads and writes.
 pub const FORMAT: u32 = 1;
 
@@ -22,34 +24,49 @@ pub enum Subject {
     DataEngineering,
     /// Learning from data: lessons, cards and quizzes.
     MachineLearning,
+    /// Querying a database: problems, and the lessons on their patterns.
+    Sql,
 }
 
 impl Subject {
     /// Every subject, in the order the app lists them.
-    pub const ALL: [Subject; 4] = [
+    pub const ALL: [Subject; 5] = [
         Subject::Algorithms,
         Subject::SystemDesign,
         Subject::DataEngineering,
         Subject::MachineLearning,
+        Subject::Sql,
     ];
 
-    /// The slug `pack.toml` writes: `algorithms`, `system-design`, `data-engineering`, `machine-learning`.
+    /// The slug `pack.toml` writes: `algorithms`, `system-design`, `data-engineering`, `machine-learning`,
+    /// `sql`.
     pub fn as_str(self) -> &'static str {
         match self {
             Self::Algorithms => "algorithms",
             Self::SystemDesign => "system-design",
             Self::DataEngineering => "data-engineering",
             Self::MachineLearning => "machine-learning",
+            Self::Sql => "sql",
         }
     }
 
-    /// Its name as the app shows it: "Algorithms", "System design", "Data engineering", "Machine learning".
+    /// Its name as the app shows it: "Algorithms", "System design", "Data engineering", "Machine
+    /// learning", "SQL".
     pub fn name(self) -> &'static str {
         match self {
             Self::Algorithms => "Algorithms",
             Self::SystemDesign => "System design",
             Self::DataEngineering => "Data engineering",
             Self::MachineLearning => "Machine learning",
+            Self::Sql => "SQL",
+        }
+    }
+
+    /// What its problems are solved in. A pack holds problems of its subject's language only.
+    pub fn language(self) -> Language {
+        match self {
+            Self::Sql => Language::Sql,
+            _ => Language::Python,
         }
     }
 

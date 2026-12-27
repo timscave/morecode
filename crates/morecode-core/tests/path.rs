@@ -738,9 +738,12 @@ fn the_shipped_path_has_20_topics_in_seven_groups_in_order() {
         assert!(!topic.problems.is_empty(), "{}", topic.name);
         every += topic.problems.len();
     }
-    let problems = catalog
-        .search(&world.store, &SearchQuery::default())
-        .unwrap();
+    // Of Algorithms, whose path this is: SQL's problems are on its own.
+    let of_algorithms = SearchQuery {
+        subject: Some(Subject::Algorithms),
+        ..SearchQuery::default()
+    };
+    let problems = catalog.search(&world.store, &of_algorithms).unwrap();
     assert_eq!(every, problems.len());
 
     // A fresh store: nothing is started, and the first topic is current.
@@ -756,7 +759,7 @@ fn the_shipped_path_has_20_topics_in_seven_groups_in_order() {
         &catalog,
         &SearchQuery {
             sort: Sort::Path,
-            ..SearchQuery::default()
+            ..of_algorithms
         },
     );
     let on_the_path: Vec<&str> = path

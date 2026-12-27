@@ -1,0 +1,19 @@
+{
+  "args": [
+    [
+      [1, "Milo", "Turin"],
+      [4, "Goran", "Turin"],
+      [5, "Emil", "Turin"],
+      [7, "Dario", "Lisbon"],
+      [9, "Vera", "Porto"]
+    ]
+  ],
+  "expected": {
+    "columns": ["first", "second", "city"],
+    "rows": [
+      ["Milo", "Goran", "Turin"],
+      ["Milo", "Emil", "Turin"],
+      ["Goran", "Emil", "Turin"]
+    ]
+  }
+}

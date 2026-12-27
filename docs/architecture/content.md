@@ -2,7 +2,7 @@
 
 The pack format (`morecode-judge::pack`), the starter pack (`packs/starter/`), the System design pack
 (`packs/system-design-core/`), the Data engineering pack (`packs/data-engineering-core/`), the Machine
-learning pack (`packs/machine-learning-core/`) and the sample System design pack
+learning pack (`packs/machine-learning-core/`), the SQL pack (`packs/sql-core/`) and the sample System design pack
 (`testdata/dev-packs/system-design/`).
 
 ## Decisions
@@ -890,6 +890,70 @@ also fails when another shipped pack has a page of the plan.
 Machine learning links to them for what they teach already, such as caching, queues,
 [the feature store](#the-data-engineering-pack) (`design-feature-store`) and data quality checks.
 
+## The SQL pack
+
+`packs/sql-core/` is the shipped SQL pack (`subject = "sql"`): 24 lessons, 7 overviews and 50 problems, each
+solved with one query on the bundled PostgreSQL ([`docs/design/sql.md`](../design/sql.md)). It has no cards and no
+quizzes. Its learning path, `roadmaps/sql.toml`, has the seven topics below in this order.
+
+| Topic | Overview | Lessons | Problems |
+|---|---|---|---|
+| Basics | `sql-basics` | `sql-how-a-query-runs` · `sql-filters-and-null` · `sql-sorting-distinct-limit` · `sql-case` | `big-orders` · `not-invited-by-learner-one` · `cheapest-in-stock` · `where-learners-live` · `price-bands` · `money-kept` · `second-highest-wage` |
+| Aggregation | `sql-aggregation` | `sql-group-by-and-having` · `sql-counting` · `sql-conditional-totals` | `submissions-per-learner` · `often-solved-problems` · `revenue-by-status` · `solvers-per-problem` · `average-basket` · `solved-them-all` · `acceptance-rate` |
+| Joins | `sql-joins` | `sql-inner-and-outer-joins` · `sql-rows-with-no-match` · `sql-self-joins` · `sql-double-counting` | `orders-with-names` · `customers-who-never-ordered` · `paid-more-than-the-manager` · `unsold-in-march` · `revenue-per-category` · `the-doubled-total` · `study-partners` · `bought-together` |
+| Subqueries and CTEs | `sql-subqueries-and-ctes` | `sql-subqueries` · `sql-ctes` · `sql-recursive-ctes` | `longer-than-its-topic` · `latest-order` · `share-of-the-category` · `above-average-spenders` · `invitation-chain` · `what-is-in-the-box` |
+| Window functions | `sql-window-functions` | `sql-ranking` · `sql-running-totals` · `sql-lag-and-lead` · `sql-top-n-per-group` | `leaderboard` · `top-three-wages` · `gift-card-balance` · `seven-day-average` · `day-over-day` · `first-and-last-order` · `share-of-the-total` · `practice-quartiles` · `median-runtime` |
+| Dates and text | `sql-dates-and-text` | `sql-dates-and-buckets` · `sql-text` | `monthly-revenue` · `days-with-no-sales` · `signups-by-weekday` · `email-domains` · `account-ages` |
+| Interview patterns | `sql-interview-patterns` | `sql-gaps-and-islands` · `sql-sessions-and-funnels` · `sql-retention` · `sql-duplicates-and-latest-rows` | `longest-streak` · `missing-receipt-numbers` · `sessions-from-events` · `signup-funnel` · `day-seven-retention` · `duplicate-customers` · `overlapping-bookings` · `peak-learners-online` |
+
+**One world.** Every table comes from `content/sql-core/world.py`, which has two sets of them: a community that practises coding
+(`learners`, `problems`, `submissions`, `study_sessions`, `events`) and a café with a shop (`customers`, `products`,
+`orders`, `bookings`, `staff` and others). A problem takes the tables and the columns it needs, with the same names, types and
+keys. All names and addresses are invented; addresses end in `.test`.
+
+**Its source.** PostgreSQL Exercises gave the skills and their order. Its story, tables, data and wording are not used. `NOTICE` has its
+licence.
+
+### Writing an SQL problem
+
+The pack holds what the app shows, and `content/sql-core/<slug>/` what it is built from:
+
+| File | What it holds |
+|---|---|
+| `packs/sql-core/problems/<slug>/` | `meta.toml`, `problem.md`, `hints.md`, `solution.md`, `reference.sql`, `starter.sql`, and the built `tests/` |
+| `content/sql-core/<slug>/cases.py` | `EXAMPLES` (small, by hand, shown to the learner), `CASES` (by hand) and `generate(rng)`, with a fixed seed |
+| `content/sql-core/<slug>/wrong/*.sql` | at least three queries somebody could well write, each named after its mistake |
+
+`runtime/python/bin/python3 -I -B scripts/content/build_sql.py [slug…]` writes the cases. It runs `reference.sql` in the judge's own
+harness, so `expected` is never written by hand. It needs the PostgreSQL of `runtime/`. `--show <slug>` prints the statement with its first
+cases, to be read as a learner would. `--check` writes nothing and fails on a difference. It refuses a problem when:
+
+- a table, a column, a type or a key is not that of `world.py`, a value is NULL where it may not be, or an id points to no row;
+- it has fewer than 10 cases or more than 15, two equal ones, or no case with an empty table;
+- an example has more than 8 rows in a table, or an empty answer;
+- the reference answers differently when the rows are stored in another order, or depends on today;
+- a wrong query passes every case, or does not run at all;
+- a query in `solution.md` is not accepted;
+- `problem.md` leaves out a table or a column of the answer, or its order and `ordered` differ. An order is asked for with "Order the
+  rows by".
+
+The app draws the tables and the example cases itself, so `problem.md` does not repeat them. It says what to return, the name of each
+column, the order when it counts, and what NULL, ties and duplicates mean here.
+
+### Writing an SQL lesson
+
+A lesson is a wiki page like those of Algorithms: plain words, paragraphs of at most 280 characters, a visual (its source is in
+`content/sql-core/wiki/`), `> **More detail.**` for what can wait, and `## Common mistakes` at the end. An overview has `overview` and a list under
+`## What does your problem ask?`. `build_sql.py` takes the slug of a lesson too, and treats its code by the words after the fence:
+
+| Fence | What happens |
+|---|---|
+| ` ```sql example ` | runs on the sample rows of `world.py`; the result is written under it as a table, and must have one order |
+| ` ```sql ` | runs, and nothing is written |
+| ` ```sql fragment ` | does not run: a piece of a query |
+
+Change `SAMPLE` in `world.py`, and the results in the lessons change: build them all, then read the text around them again.
+
 ## The sample pack
 
 `testdata/dev-packs/system-design/` is the sample System design pack (S2, S16). Only a debug build
@@ -1228,6 +1292,7 @@ and a test keeps it valid.
     solution.md                the solution article
     reference.py               the reference solution
     starter.py                 what the editor starts with
+    reference.sql, starter.sql in place of the two in an SQL problem (see SQL problems)
     check.py                   only with the `custom` checker
     tests/001.json, 002.json…  one case per file
     tree.png, images/walk.svg  optional: the images the Markdown shows (see Images)
@@ -1255,7 +1320,7 @@ format = 1                     # the pack format; this build reads 1
 name = "example"               # a slug, equal to the directory name
 version = "0.1.0"              # MAJOR.MINOR.PATCH
 licence = "AGPL-3.0-only"      # SPDX, for the pack's own content
-subject = "algorithms"         # optional: `algorithms`, `system-design`, `data-engineering` or `machine-learning`
+subject = "algorithms"         # optional: `algorithms`, `system-design`, `data-engineering`, `machine-learning` or `sql`
 problems = ["two-sum"]         # optional: the display order, by slug
 
 [[sources]]                    # optional, one per upstream source; feeds NOTICE
@@ -1266,7 +1331,8 @@ provides = "tests"             # optional: what the pack took from it
 ```
 
 `subject` is what the pack teaches (`pack::Subject`): `algorithms`, problems and the lessons on
-their patterns, `system-design`, `data-engineering` or `machine-learning`. A pack that names none is `algorithms`, as every pack made
+their patterns, `sql`, [SQL problems](#sql-problems) and their lessons, `system-design`,
+`data-engineering` or `machine-learning`. A pack that names none is `algorithms`, as every pack made
 before 0.7.0 is; any other value is an error. Packs of a subject are listed together, each subject
 with its own learning path ([catalog](catalog.md#subjects)), whose topics may be named as another
 subject's are; a subject shows only when an installed
@@ -1528,6 +1594,39 @@ them (`parameter `graph` of `add` is `GraphNode`, which carries node identity: �
 `TreeNode` are fine (Serialize and Deserialize Binary Tree is a round trip of a `TreeNode`).
 
 The example pack has one of each: `min-stack` and `encode-and-decode-strings`.
+
+### SQL problems
+
+A pack whose `subject` is `sql` holds SQL problems only, and no other pack may hold one. `[sql]` in
+`meta.toml` makes a problem one; it then has no `[signature]`, `[design]`, `[round_trip]` or
+`[checker]`, and `reference.sql` and `starter.sql` in place of the `.py` files.
+
+```toml
+title = "Top Salaries"
+difficulty = "Medium"
+topics = ["Window functions"]
+
+[sql]
+ordered = true              # the statement asks for an order, and it is checked; false when left out
+
+[[sql.tables]]
+name = "employees"
+key = ["id"]                # the primary key; may be left out
+columns = [{ name = "id", type = "integer" }, { name = "salary", type = "numeric(10,2)" }]
+```
+
+A name is lowercase letters, digits and `_`. A type is `smallint`, `integer`, `bigint`, `numeric`,
+`numeric(p,s)`, `double precision`, `text`, `boolean`, `date`, `timestamp`, `timestamptz`, `time` or
+`interval`.
+
+A case's `args` has the rows of each table, in the order of `[[sql.tables]]`, and `expected` is
+`{"columns": ["id"], "rows": [[1]]}`. An integer and a `double precision` are JSON numbers, a `numeric` is
+a string (`"5200.00"`), a boolean and `null` are themselves, and the rest is the text Postgres prints.
+`expected` is what the [harness](judge.md#sql) answers for the reference.
+
+`starter.sql` holds only comments, such as `-- Write your query here.`. The app draws the tables and the
+examples under the statement, so `problem.md` does not repeat them. The example is
+[`top-salaries`](../../crates/morecode-judge/tests/fixtures/sql-example/problems/top-salaries/).
 
 ### Markdown and Python files
 

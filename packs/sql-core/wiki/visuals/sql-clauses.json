@@ -1,0 +1,8 @@
+{
+  "steps": [
+    {"say": "`FROM orders` takes every row of the table, in no order you can count on.", "picture": {"kind": "records", "cols": ["id", "status", "total", "doubled"], "rows": [["1", "paid", "7", ""], ["2", "paid", "14", ""], ["6", "cancelled", "2", ""], ["9", "paid", "9", ""]], "marks": {"0": "now", "1": "now", "2": "now", "3": "now"}}},
+    {"say": "`WHERE status = 'paid'` looks at each row by itself. The cancelled one is dropped.", "picture": {"kind": "records", "cols": ["id", "status", "total", "doubled"], "rows": [["1", "paid", "7", ""], ["2", "paid", "14", ""], ["6", "cancelled", "2", ""], ["9", "paid", "9", ""]], "marks": {"0": "now", "1": "now", "2": "bad", "3": "now"}, "notes": {"2": "dropped"}, "focus": 1}},
+    {"say": "`SELECT total * 2 AS doubled` works out the new column, for the rows that are left.", "picture": {"kind": "records", "cols": ["id", "status", "total", "doubled"], "rows": [["1", "paid", "7", "14"], ["2", "paid", "14", "28"], ["6", "cancelled", "2", ""], ["9", "paid", "9", "18"]], "marks": {"0": "now", "1": "now", "2": "bad", "3": "now"}, "notes": {"2": "dropped"}, "focus": 3}},
+    {"say": "`ORDER BY doubled DESC` sorts them. It comes last, so it knows the new name.", "picture": {"kind": "records", "cols": ["id", "status", "total", "doubled"], "rows": [["2", "paid", "14", "28"], ["9", "paid", "9", "18"], ["1", "paid", "7", "14"], ["6", "cancelled", "2", ""]], "marks": {"0": "done", "1": "done", "2": "done", "3": "bad"}, "notes": {"3": "dropped"}, "focus": 3}}
+  ]
+}

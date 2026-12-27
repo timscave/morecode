@@ -1,0 +1,27 @@
+{
+  "args": [
+    [
+      [1, "Nour"],
+      [2, "Ivo"],
+      [3, "Mei"],
+      [4, "Lena"]
+    ],
+    [
+      [1, 1, 10, "accepted"],
+      [2, 1, 20, "accepted"],
+      [3, 2, 10, "accepted"],
+      [4, 2, 10, "accepted"],
+      [5, 3, 10, "accepted"],
+      [6, 3, 20, "accepted"],
+      [7, 4, 10, "wrong answer"]
+    ]
+  ],
+  "expected": {
+    "columns": ["place", "name", "solved"],
+    "rows": [
+      [1, "Nour", 2],
+      [1, "Mei", 2],
+      [3, "Ivo", 1]
+    ]
+  }
+}

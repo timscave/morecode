@@ -1,0 +1,16 @@
+{
+  "args": [
+    [
+      [1, "Nour", "NOUR@MAIL.TEST"],
+      [3, "Wren", null],
+      [5, "Jonas", "JONAS@MAIL.TEST"],
+      [6, "Yara", "yara@mail.test"],
+      [7, "Anouk", "anouk@mail.test"],
+      [8, "Farah", "farah@mail.test"]
+    ]
+  ],
+  "expected": {
+    "columns": ["id", "keep_id"],
+    "rows": []
+  }
+}

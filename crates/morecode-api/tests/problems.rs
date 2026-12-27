@@ -38,7 +38,8 @@ async fn problems_are_listed_searched_and_filtered() {
     assert_eq!(
         all[0],
         json!({
-            "slug": "two-sum", "pack": "starter", "title": "Two Sum", "difficulty": "easy",
+            "slug": "two-sum", "pack": "starter", "subject": "algorithms", "language": "python",
+            "title": "Two Sum", "difficulty": "easy",
             "topics": ["Arrays & Hashing"], "topics_hidden": false, "status": "todo", "starred": false,
             "best_runtime_ns": null,
         })

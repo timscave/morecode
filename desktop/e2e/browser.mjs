@@ -81,6 +81,26 @@ try {
   });
   console.log("\nStep 10 passed.");
 
+  await step("An SQL problem: a wrong answer beside the right one, then Accepted", async () => {
+    await page.goto(`${origin}/#/subjects/sql/problems`);
+    await page.getByRole("link", { name: "Big Orders", exact: true }).click();
+    await page.getByRole("table", { name: "Columns of orders" }).waitFor();
+    const answer = async (query) => {
+      await page.getByRole("textbox", { name: "Code" }).click();
+      await page.keyboard.press("Control+A");
+      await page.keyboard.insertText(query);
+      await page.getByRole("button", { name: "Submit", exact: true }).click();
+    };
+    const result = page.getByRole("region", { name: "Console" });
+    const query = "SELECT id, customer_id, total FROM orders WHERE status = 'paid' AND total ";
+    await answer(`${query}> 50`);
+    await result.locator("strong", { hasText: /^Wrong answer$/ }).waitFor({ timeout: 60_000 });
+    await result.getByRole("table", { name: "Expected" }).getByText("Missing").first().waitFor();
+    await answer(`${query}>= 50`);
+    await result.locator("strong", { hasText: /^Accepted$/ }).waitFor({ timeout: 60_000 });
+    assert.deepEqual(offsite, []);
+  });
+
   // Issue #352: the data leaves the app, goes, and comes back, all from the Settings page.
   await step("11. Export, reset and import, from the Settings page of a browser", async () => {
     const draftCode = async () =>

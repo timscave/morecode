@@ -1,0 +1,17 @@
+{
+  "args": [
+    [
+      [1, "Mug"],
+      [2, "Mug"]
+    ],
+    [],
+    []
+  ],
+  "expected": {
+    "columns": ["id", "name"],
+    "rows": [
+      [1, "Mug"],
+      [2, "Mug"]
+    ]
+  }
+}

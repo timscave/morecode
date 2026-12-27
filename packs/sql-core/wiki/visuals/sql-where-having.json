@@ -1,0 +1,7 @@
+{
+  "caption": "Ask what the test is about: one row, or a whole group.",
+  "columns": [
+    {"title": "WHERE", "pictures": [{"kind": "records", "cols": ["test", "needs"], "rows": [["status = 'paid'", "one row"], ["total > 5", "one row"], ["city IS NULL", "one row"]]}], "note": "Runs before GROUP BY."},
+    {"title": "HAVING", "pictures": [{"kind": "records", "cols": ["test", "needs"], "rows": [["count(*) >= 3", "the group"], ["sum(total) > 50", "the group"], ["max(total) < 9", "the group"]]}], "note": "Runs after GROUP BY."}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "args": [
+    [
+      [1, "Uma", null],
+      [2, "Uma", null]
+    ]
+  ],
+  "expected": {
+    "columns": ["name", "started_by", "steps"],
+    "rows": [
+      ["Uma", "Uma", 0],
+      ["Uma", "Uma", 0]
+    ]
+  }
+}

@@ -39,7 +39,7 @@ impl World {
         self.clock.advance(1000);
         let new = NewSubmission {
             slug: slug.into(),
-            language: progress::LANGUAGE.into(),
+            language: "python".into(),
             mode: Mode::Submit,
             code: format!("# {slug} {verdict}"),
             verdict: verdict.into(),

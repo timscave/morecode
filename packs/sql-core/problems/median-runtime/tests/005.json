@@ -1,0 +1,23 @@
+{
+  "args": [
+    [
+      [2, 5, "accepted", 60],
+      [5, 2, "accepted", null],
+      [8, 5, "time limit", null],
+      [10, 5, "wrong answer", null],
+      [11, 2, "accepted", null],
+      [12, 2, "accepted", 6400],
+      [13, 5, "accepted", 4200],
+      [14, 2, "wrong answer", 130],
+      [17, 2, "time limit", null],
+      [20, 5, "wrong answer", 250]
+    ]
+  ],
+  "expected": {
+    "columns": ["problem_id", "median_ms"],
+    "rows": [
+      [2, 6400.0],
+      [5, 2130.0]
+    ]
+  }
+}

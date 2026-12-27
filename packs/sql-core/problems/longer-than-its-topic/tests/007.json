@@ -1,0 +1,20 @@
+{
+  "args": [
+    [
+      [3, "Night Ladder", "hashing", null],
+      [6, "Double Bowls", "trees", 10],
+      [8, "Paper Letters", "arrays", 10],
+      [9, "Night Keys", "graphs", 45],
+      [11, "Glass Harbour", "trees", null],
+      [13, "Lost Maze", "hashing", 25],
+      [14, "Double Ladder", "graphs", null],
+      [17, "Tiny Shift", "hashing", 10]
+    ]
+  ],
+  "expected": {
+    "columns": ["id", "title", "topic", "minutes"],
+    "rows": [
+      [13, "Lost Maze", "hashing", 25]
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "args": [
+    []
+  ],
+  "expected": {
+    "columns": ["first", "second", "city"],
+    "rows": []
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "args": [
+    [
+      [3, "Large Croissant", "13.20", 40],
+      [4, "Iced Mug", "2.00", 40],
+      [6, "Mug", "10.00", 3],
+      [7, "Oat Flat White", "1.50", 40],
+      [10, "Oat Scone", "6.50", 3]
+    ]
+  ],
+  "expected": {
+    "columns": ["name", "price"],
+    "rows": [
+      ["Oat Flat White", "1.50"],
+      ["Iced Mug", "2.00"],
+      ["Oat Scone", "6.50"]
+    ]
+  }
+}

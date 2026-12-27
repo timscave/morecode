@@ -1,0 +1,22 @@
+{
+  "args": [
+    [
+      [3, "Ines", "baker", null],
+      [5, "Hana", "clerk", "16.50"],
+      [7, "Petra", "baker", "20.00"],
+      [9, "Bram", "baker", "17.00"],
+      [11, "Suki", "barista", "12.50"],
+      [14, "Edda", "baker", "18.50"]
+    ]
+  ],
+  "expected": {
+    "columns": ["role", "name", "hourly_wage"],
+    "rows": [
+      ["baker", "Bram", "17.00"],
+      ["baker", "Edda", "18.50"],
+      ["baker", "Petra", "20.00"],
+      ["barista", "Suki", "12.50"],
+      ["clerk", "Hana", "16.50"]
+    ]
+  }
+}

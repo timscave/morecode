@@ -1,0 +1,1 @@
+{"args": [[], [[1, "Sales"]]], "expected": {"columns": ["department", "employee", "salary"], "rows": []}}

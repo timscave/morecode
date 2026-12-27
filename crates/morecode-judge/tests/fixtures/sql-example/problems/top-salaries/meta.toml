@@ -1,0 +1,21 @@
+title = "Top Salaries"
+difficulty = "Medium"
+topics = ["Window functions"]
+
+[sql]
+ordered = true
+
+[[sql.tables]]
+name = "employees"
+key = ["id"]
+columns = [
+  { name = "id", type = "integer" },
+  { name = "name", type = "text" },
+  { name = "department_id", type = "integer" },
+  { name = "salary", type = "numeric(10,2)" },
+]
+
+[[sql.tables]]
+name = "departments"
+key = ["id"]
+columns = [{ name = "id", type = "integer" }, { name = "name", type = "text" }]

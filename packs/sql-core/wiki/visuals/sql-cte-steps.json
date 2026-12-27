@@ -1,0 +1,8 @@
+{
+  "caption": "Each step has a name, and reads the steps before it.",
+  "columns": [
+    {"title": "product_revenue", "pictures": [{"kind": "records", "cols": ["name", "revenue"], "rows": [["Espresso", "6.60"], ["Flat White", "7.60"], ["Croissant", "7.50"], ["Rye Loaf", "5.50"]]}]},
+    {"title": "category_revenue", "pictures": [{"kind": "records", "cols": ["category", "revenue"], "rows": [["coffee", "14.20"], ["bakery", "13.00"]]}], "note": "Made from the first step."},
+    {"title": "The last query", "pictures": [{"kind": "records", "cols": ["name", "share"], "rows": [["Espresso", "46.5"], ["Flat White", "53.5"], ["Croissant", "57.7"], ["Rye Loaf", "42.3"]], "marks": {"0": "done", "1": "done", "2": "done", "3": "done"}}], "note": "Uses both."}
+  ]
+}

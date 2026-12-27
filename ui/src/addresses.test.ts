@@ -7,6 +7,7 @@ import {
   isSessionPath,
   learnPath,
   lessonPath,
+  problemsPath,
   quizAddress,
   readSubjectAddress,
   type SubjectId,
@@ -92,8 +93,19 @@ test("an address that is no subject's place or lesson names none", () => {
   }
 });
 
-test("only Algorithms has problems", () => {
+test("each subject with problems has a list of its own, and its address is read back", () => {
+  expect(problemsPath()).toBe("/problems");
+  expect(problemsPath("algorithms")).toBe("/problems");
+  expect(problemsPath("sql")).toBe("/subjects/sql/problems");
+  expect(readSubjectAddress("/subjects/sql/problems")).toEqual({
+    subject: "sql",
+    place: "problems",
+  });
+});
+
+test("Algorithms and SQL have problems, and the others do not", () => {
   expect(hasProblems("algorithms")).toBe(true);
+  expect(hasProblems("sql")).toBe(true);
   expect(hasProblems("system-design")).toBe(false);
   expect(hasProblems("data-engineering")).toBe(false);
 });

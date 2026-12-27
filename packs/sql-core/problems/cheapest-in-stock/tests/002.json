@@ -1,0 +1,16 @@
+{
+  "args": [
+    [
+      [3, "Rye Loaf", "5.50", 2],
+      [5, "Breakfast Box", null, 4],
+      [8, "Flat White", "3.80", 60]
+    ]
+  ],
+  "expected": {
+    "columns": ["name", "price"],
+    "rows": [
+      ["Flat White", "3.80"],
+      ["Rye Loaf", "5.50"]
+    ]
+  }
+}

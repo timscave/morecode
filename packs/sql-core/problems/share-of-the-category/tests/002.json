@@ -1,0 +1,22 @@
+{
+  "args": [
+    [
+      [1, "Mug", "shop"],
+      [2, "Mug", "shop"],
+      [3, "Pencil", "shop"]
+    ],
+    [
+      [1, 1, 1, "8.00"],
+      [1, 2, 1, "8.00"],
+      [2, 3, 8, "1.00"]
+    ]
+  ],
+  "expected": {
+    "columns": ["category", "name", "revenue", "share"],
+    "rows": [
+      ["shop", "Mug", "8.00", "33.3"],
+      ["shop", "Mug", "8.00", "33.3"],
+      ["shop", "Pencil", "8.00", "33.3"]
+    ]
+  }
+}

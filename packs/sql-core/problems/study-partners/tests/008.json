@@ -1,0 +1,31 @@
+{
+  "args": [
+    [
+      [2, "Nour", "Graz"],
+      [4, "Goran", "Lisbon"],
+      [5, "Rosa", "Porto"],
+      [6, "Dario", "Porto"],
+      [8, "Suki", "Oslo"],
+      [11, "Celia", "Ghent"],
+      [14, "Vera", "Ghent"],
+      [16, "Yara", "Lisbon"],
+      [19, "Nadia", null],
+      [21, "Dario", "Graz"],
+      [23, "Tomas", "Graz"],
+      [25, "Kaia", "Porto"]
+    ]
+  ],
+  "expected": {
+    "columns": ["first", "second", "city"],
+    "rows": [
+      ["Celia", "Vera", "Ghent"],
+      ["Nour", "Dario", "Graz"],
+      ["Nour", "Tomas", "Graz"],
+      ["Dario", "Tomas", "Graz"],
+      ["Goran", "Yara", "Lisbon"],
+      ["Rosa", "Dario", "Porto"],
+      ["Rosa", "Kaia", "Porto"],
+      ["Dario", "Kaia", "Porto"]
+    ]
+  }
+}

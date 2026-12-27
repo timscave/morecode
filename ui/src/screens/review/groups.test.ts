@@ -3,7 +3,8 @@ import { expect, test } from "vitest";
 import { countOf, dueGroups, subjectOf } from "./groups";
 import type { QueueRow } from "./queue";
 
-const problem = (slug: string) => ({ kind: "problem", problem: { slug } }) as QueueRow;
+const problem = (slug: string, subject = "algorithms") =>
+  ({ kind: "problem", problem: { slug, subject } }) as QueueRow;
 const deck = (topic: string, subject = "system-design") =>
   ({ kind: "deck", subject, topic }) as QueueRow;
 
@@ -45,6 +46,14 @@ test("a third subject has its own group, also for a topic another subject has", 
   );
 });
 
+test("a problem is in the group of its own subject", () => {
+  const rows = [problem("big-orders", "sql"), problem("two-sum")];
+  expect(dueGroups(rows, [ALGORITHMS])).toEqual([
+    { subject: "algorithms", name: "Algorithms", rows: [rows[1]] },
+    { subject: "sql", name: "SQL", rows: [rows[0]] },
+  ]);
+});
+
 test("the count names what is due, both kinds when a subject has both", () => {
   expect(countOf([problem("a")])).toBe("1 problem");
   expect(countOf([problem("a"), problem("b")])).toBe("2 problems");
@@ -56,7 +65,9 @@ test("the count names what is due, both kinds when a subject has both", () => {
 
 test("whatever the queue and the subjects known, every row is in one group, in the queue's order", () => {
   const row = fc.oneof(
-    fc.string().map(problem),
+    fc
+      .tuple(fc.string(), fc.constantFrom("algorithms", "sql"))
+      .map(([slug, subject]) => problem(slug, subject)),
     fc
       .tuple(fc.string(), fc.constantFrom("algorithms", "system-design", "data-engineering"))
       .map(([topic, subject]) => deck(topic, subject)),

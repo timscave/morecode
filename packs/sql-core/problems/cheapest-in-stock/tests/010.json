@@ -1,0 +1,54 @@
+{
+  "args": [
+    [
+      [3, "Iced Scone", "8.10", 0],
+      [5, "Blue Scone", "11.30", 12],
+      [7, "Iced Scone", "2.00", 12],
+      [9, "Blue Croissant", "1.50", 0],
+      [11, "Espresso", "4.70", 3],
+      [12, "Small Flat White", "2.00", 3],
+      [15, "Blue Espresso", "1.50", 0],
+      [18, "Small Pencil", "1.50", 0],
+      [19, "Small Mug", "1.50", 3],
+      [21, "Iced Espresso", "12.90", 3],
+      [23, "Mocha", "10.70", 3],
+      [25, "Large Rye Loaf", "2.00", 12],
+      [28, "Iced Pencil", "5.70", 3],
+      [30, "Iced Rye Loaf", "3.60", 0],
+      [33, "Iced Scone", "2.00", 3],
+      [35, "Mug", "1.50", 0],
+      [36, "Iced Notebook", "14.00", 0],
+      [38, "Iced Rye Loaf", "1.50", 40],
+      [39, "Blue Scone", "2.00", 12],
+      [42, "Large Mocha", "6.60", 40],
+      [44, "Large Pencil", "3.20", 3],
+      [47, "Small Espresso", "1.50", 12],
+      [50, "Blue Mug", "2.10", 12],
+      [51, "Oat Scone", "1.30", 40],
+      [52, "Iced Notebook", "2.00", 3],
+      [55, "Oat Flat White", "1.50", 40],
+      [56, "Iced Mocha", "5.70", 40],
+      [58, "Oat Flat White", "1.50", 0],
+      [59, "Blue Pencil", "14.90", 12],
+      [62, "Small Flat White", "5.00", 0],
+      [63, "Pencil", "2.30", 3],
+      [64, "Oat Mug", "2.00", 0],
+      [66, "Blue Mocha", "1.80", 40],
+      [69, "Blue Espresso", "2.00", 40],
+      [72, "Mocha", "2.00", 3],
+      [73, "Oat Espresso", "8.70", 12],
+      [74, "Oat Espresso", "1.50", 40],
+      [75, "Iced Mocha", "11.30", 3],
+      [77, "Blue Mug", "2.00", 12],
+      [80, "Iced Scone", "12.40", 12]
+    ]
+  ],
+  "expected": {
+    "columns": ["name", "price"],
+    "rows": [
+      ["Oat Scone", "1.30"],
+      ["Small Mug", "1.50"],
+      ["Iced Rye Loaf", "1.50"]
+    ]
+  }
+}

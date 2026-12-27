@@ -1,0 +1,17 @@
+{
+  "args": [
+    [
+      [1, "Greta", null, "24.00"],
+      [2, "Pavel", 1, "15.00"],
+      [3, "Tomas", 1, "17.50"],
+      [4, "Wren", 3, "18.00"],
+      [5, "Zeno", 2, "15.00"]
+    ]
+  ],
+  "expected": {
+    "columns": ["name", "manager"],
+    "rows": [
+      ["Wren", "Tomas"]
+    ]
+  }
+}

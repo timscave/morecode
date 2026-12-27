@@ -1,0 +1,6 @@
+{
+  "caption": "`WHERE` keeps what is true. Lena has no city: unknown is not true, so she is dropped too.",
+  "columns": [
+    {"pictures": [{"kind": "records", "cols": ["name", "city", "city <> 'Lisbon'"], "rows": [["Nour", "Lisbon", "false"], ["Ivo", "Oslo", "true"], ["Mei", "Lisbon", "false"], ["Lena", "NULL", "unknown"], ["Otis", "Turin", "true"], ["Ines", "Oslo", "true"]], "marks": {"1": "done", "3": "bad", "4": "done", "5": "done"}}]}
+  ]
+}

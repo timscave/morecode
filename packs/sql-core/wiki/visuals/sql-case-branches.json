@@ -1,0 +1,8 @@
+{
+  "steps": [
+    {"say": "**2.20** is not NULL, so it goes on. It is below 3: `small treat`, and the rest is not looked at.", "picture": {"kind": "records", "cols": ["branch", "gives"], "rows": [["price IS NULL", "ask us"], ["price < 3", "small treat"], ["price < 10", "regular"], ["ELSE", "splurge"]], "marks": {"0": "open", "1": "done"}, "notes": {"0": "not true"}}},
+    {"say": "**3.80** is not below 3. It is below 10: `regular`. That branch need not say \"from 3\".", "picture": {"kind": "records", "cols": ["branch", "gives"], "rows": [["price IS NULL", "ask us"], ["price < 3", "small treat"], ["price < 10", "regular"], ["ELSE", "splurge"]], "marks": {"0": "open", "1": "open", "2": "done"}, "notes": {"0": "not true", "1": "not true"}}},
+    {"say": "**21.00** passes all the tests without a true one. `ELSE` takes what is left: `splurge`.", "picture": {"kind": "records", "cols": ["branch", "gives"], "rows": [["price IS NULL", "ask us"], ["price < 3", "small treat"], ["price < 10", "regular"], ["ELSE", "splurge"]], "marks": {"0": "open", "1": "open", "2": "open", "3": "done"}, "notes": {"0": "not true", "1": "not true", "2": "not true"}}},
+    {"say": "**NULL** is caught at the top. Without that branch it would fall down to `ELSE`.", "picture": {"kind": "records", "cols": ["branch", "gives"], "rows": [["price IS NULL", "ask us"], ["price < 3", "small treat"], ["price < 10", "regular"], ["ELSE", "splurge"]], "marks": {"0": "done"}}}
+  ]
+}

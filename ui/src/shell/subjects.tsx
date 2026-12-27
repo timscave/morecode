@@ -4,7 +4,15 @@
  * says which there are and in what order. Read when the shell opens and again each time the whole
  * data changed (Reset, Import).
  */
-import { BookOpen, ChartLine, Code, Database, type LucideIcon, Network } from "lucide-react";
+import {
+  BookOpen,
+  ChartLine,
+  Code,
+  Database,
+  type LucideIcon,
+  Network,
+  Table2,
+} from "lucide-react";
 import { createContext, type ReactNode, useContext, useEffect, useState } from "react";
 import { ALGORITHMS, type SubjectId } from "../addresses";
 import { type Schemas, unwrap } from "../api/client";
@@ -56,6 +64,7 @@ const LOOKS: Readonly<Record<string, Look>> = {
   "system-design": { name: "System design", icon: Network },
   "data-engineering": { name: "Data engineering", icon: Database },
   "machine-learning": { name: "Machine learning", icon: ChartLine },
+  sql: { name: "SQL", icon: Table2 },
 };
 
 /** A subject's icon, or the one of every subject the UI does not know. */

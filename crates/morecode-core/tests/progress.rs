@@ -10,7 +10,7 @@ use std::sync::{Arc, Barrier};
 use std::thread;
 
 use catalog_common::{spec, write, write_pack};
-use morecode_core::catalog::{Catalog, PackDirs};
+use morecode_core::catalog::{Catalog, Language, PackDirs};
 use morecode_core::progress::{self, CaseError, CaseSource, EditorCode, RunCases};
 use morecode_core::store::{
     CaseOrigin, CaseResult, Clock, DataDir, ManualClock, Mode, NewSubmission, Progress, Status,
@@ -87,7 +87,7 @@ fn starter(slug: &str) -> Problem {
 fn submission(slug: &str, mode: Mode, verdict: &str, runtime_ns: Option<u64>) -> NewSubmission {
     NewSubmission {
         slug: slug.into(),
-        language: progress::LANGUAGE.into(),
+        language: "python".into(),
         mode,
         code: format!("# {slug} {verdict}"),
         verdict: verdict.into(),
@@ -220,7 +220,7 @@ fn starring_while_another_connection_records_loses_neither_change() {
                 let slug = slug(round);
                 ready.wait();
                 progress::set_star(&starring, &slug, true).unwrap();
-                progress::save_draft(&starring, &slug, "x = 1").unwrap();
+                progress::save_draft(&starring, &slug, Language::Python, "x = 1").unwrap();
             }
         })
     };
@@ -341,7 +341,7 @@ fn drafts_fall_back_to_the_starter_and_reset_to_it() {
     let load = || progress::load_draft(store, catalog, "double").unwrap();
     assert_eq!(load(), Some(starter.clone()));
 
-    progress::save_draft(store, "double", "mine").unwrap();
+    progress::save_draft(store, "double", Language::Python, "mine").unwrap();
     assert_eq!(
         load(),
         Some(EditorCode {
@@ -360,7 +360,7 @@ fn drafts_fall_back_to_the_starter_and_reset_to_it() {
     assert_eq!(load(), Some(starter));
 
     assert_eq!(progress::load_draft(store, catalog, "gone").unwrap(), None);
-    progress::save_draft(store, "gone", "kept").unwrap();
+    progress::save_draft(store, "gone", Language::Python, "kept").unwrap();
     assert_eq!(progress::reset_draft(store, catalog, "gone").unwrap(), None);
     let gone = progress::load_draft(store, catalog, "gone")
         .unwrap()
@@ -840,7 +840,7 @@ fn apply(world: &mut World, models: &mut [Model], op: Op) {
             models[slug].starred = on;
         }
         Op::SaveDraft(slug, code) => {
-            progress::save_draft(&world.store, SLUGS[slug], &code).unwrap();
+            progress::save_draft(&world.store, SLUGS[slug], Language::Python, &code).unwrap();
             models[slug].draft = Some(code);
         }
         Op::ResetDraft(slug) => {

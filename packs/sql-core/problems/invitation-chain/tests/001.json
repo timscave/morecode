@@ -1,0 +1,23 @@
+{
+  "args": [
+    [
+      [1, "Nour", null],
+      [2, "Ivo", 1],
+      [3, "Mei", 1],
+      [4, "Lena", 2],
+      [5, "Otis", null],
+      [6, "Ines", 4]
+    ]
+  ],
+  "expected": {
+    "columns": ["name", "started_by", "steps"],
+    "rows": [
+      ["Nour", "Nour", 0],
+      ["Ivo", "Nour", 1],
+      ["Mei", "Nour", 1],
+      ["Lena", "Nour", 2],
+      ["Otis", "Otis", 0],
+      ["Ines", "Nour", 3]
+    ]
+  }
+}

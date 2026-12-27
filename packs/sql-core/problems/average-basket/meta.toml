@@ -1,0 +1,16 @@
+title = "Average Basket"
+difficulty = "Medium"
+topics = ["Aggregation"]
+examples = [1, 2]
+
+[sql]
+
+[[sql.tables]]
+name = "order_items"
+key = ["order_id", "product_id"]
+columns = [
+  { name = "order_id", type = "integer" },
+  { name = "product_id", type = "integer" },
+  { name = "quantity", type = "integer" },
+  { name = "unit_price", type = "numeric(8,2)" },
+]

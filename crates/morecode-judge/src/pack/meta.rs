@@ -3,6 +3,7 @@
 use serde::{Deserialize, Serialize};
 
 use super::design::{CONSTRUCTOR, Design, RoundTrip};
+use super::sql::Sql;
 use super::types::{ReturnType, ValueType};
 
 /// The contents of a problem's `meta.toml`.
@@ -24,8 +25,15 @@ pub struct Meta {
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub examples: Vec<u32>,
     /// The method the user writes. For a design problem, the class's constructor (`__init__`);
-    /// for a round trip, the encoding method.
+    /// for a round trip, the encoding method. An SQL problem has none: it is [empty](Signature::none).
+    #[serde(
+        default = "Signature::none",
+        skip_serializing_if = "Signature::is_none"
+    )]
     pub signature: Signature,
+    /// An SQL problem: the tables its query reads. Its presence is what makes a problem one.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sql: Option<Sql>,
     /// How an output is compared with the expected one. Defaults to `exact`.
     #[serde(default)]
     pub checker: Checker,
@@ -58,7 +66,7 @@ impl Meta {
     /// `expected` is a list with each call's result ([`Design::decode_results`]), and when the type
     /// is missing because the meta is invalid.
     pub fn expected_type(&self) -> Option<&ValueType> {
-        if self.design.is_some() {
+        if self.design.is_some() || self.sql.is_some() {
             return None;
         }
         if self.round_trip.is_some() {
@@ -95,6 +103,26 @@ impl Meta {
             && !(url.starts_with("https://") || url.starts_with("http://"))
         {
             errors.push(format!("video `{url}` is not an http(s) URL"));
+        }
+        if let Some(sql) = &self.sql {
+            errors.extend(sql.errors());
+            if !sig.is_none() || self.design.is_some() || self.round_trip.is_some() {
+                errors.push(
+                    "an SQL problem has no `[signature]`, `[design]` or `[round_trip]`".to_owned(),
+                );
+            }
+            if self.checker != Checker::Exact {
+                errors.push(format!(
+                    "an SQL problem compares rows and takes no checker, not `{}`",
+                    self.checker.kind()
+                ));
+            }
+            self.limits_errors(&mut errors);
+            return errors;
+        }
+        if sig.is_none() {
+            errors.push("needs a `[signature]`, or `[sql]` for an SQL problem".to_owned());
+            return errors;
         }
         for (what, name) in [("class", &sig.class), ("method", &sig.method)] {
             if !is_identifier(name) {
@@ -179,6 +207,11 @@ impl Meta {
                 self.checker.kind()
             ));
         }
+        self.limits_errors(&mut errors);
+        errors
+    }
+
+    fn limits_errors(&self, errors: &mut Vec<String>) {
         let limits = &self.limits;
         if !(limits.time_factor.is_finite() && limits.time_factor > 0.0) {
             errors.push(format!(
@@ -189,7 +222,14 @@ impl Meta {
         if limits.memory_mb == 0 {
             errors.push("memory_mb is 0".to_owned());
         }
-        errors
+    }
+
+    /// The language a solution is written in.
+    pub fn language(&self) -> Language {
+        match self.sql {
+            Some(_) => Language::Sql,
+            None => Language::Python,
+        }
     }
 
     /// The rules of a design problem (`[design]`) and of a round trip (`[round_trip]`).
@@ -325,6 +365,26 @@ fn params_errors(params: &[Param], errors: &mut Vec<String>) {
     }
 }
 
+/// The language a problem is solved in.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Language {
+    /// A method of a class, in Python.
+    Python,
+    /// A query, in PostgreSQL's SQL.
+    Sql,
+}
+
+impl Language {
+    /// `python` or `sql`: what drafts and submissions are recorded under.
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Language::Python => "python",
+            Language::Sql => "sql",
+        }
+    }
+}
+
 /// How hard a problem is.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
 pub enum Difficulty {
@@ -352,6 +412,21 @@ pub struct Signature {
 }
 
 impl Signature {
+    /// The signature of a problem that has none, an SQL problem.
+    pub fn none() -> Self {
+        Signature {
+            class: default_class(),
+            method: String::new(),
+            params: Vec::new(),
+            returns: ReturnType::None,
+        }
+    }
+
+    /// Whether this is [`Signature::none`].
+    pub fn is_none(&self) -> bool {
+        self.method.is_empty() && self.params.is_empty()
+    }
+
     /// The parameter with this name.
     pub fn param(&self, name: &str) -> Option<&Param> {
         self.params.iter().find(|p| p.name == name)

@@ -16,8 +16,8 @@ use crate::state::AppState;
 /// What to do today in every area.
 #[derive(Serialize, ToSchema)]
 pub(crate) struct Today {
-    /// One per subject an installed pack teaches, Algorithms first and always there. Every
-    /// problem is Algorithms': another subject's area has its decks and no problems.
+    /// One per subject an installed pack teaches, Algorithms first and always there. Each has its
+    /// own problems: a subject whose packs have none has its decks alone.
     areas: Vec<Area>,
 }
 
@@ -52,7 +52,7 @@ pub(crate) enum Step {
 /// with a card due.
 #[derive(Serialize, ToSchema)]
 pub(crate) struct ReviewStep {
-    /// In the review queue's order; only Algorithms' area has problems. Never empty together with
+    /// The area's problems, in the review queue's order. Never empty together with
     /// `decks`.
     problems: Vec<Review>,
     /// The area's decks with a card due, in the review queue's order: the most overdue first.

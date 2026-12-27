@@ -1,5 +1,5 @@
 import { BookmarkCheck, BookmarkPlus } from "lucide-react";
-import { useState, useSyncExternalStore } from "react";
+import { type ReactNode, useState, useSyncExternalStore } from "react";
 import type { Schemas } from "../../api/client";
 import { useApi } from "../../api/context";
 import { formatRuntime } from "../problems/ProblemTable";
@@ -7,6 +7,8 @@ import { customCases } from "./customCases";
 import { DiffView } from "./DiffView";
 import { valueLines } from "./diff";
 import { compact, cut } from "./format";
+import { InputTable, type Marks, RowsTable } from "./RowsTable";
+import { type Answer, type Difference, difference, readAnswer, readRows } from "./rows";
 
 type Problem = Schemas["ProblemDetail"];
 
@@ -104,10 +106,93 @@ interface Props {
   slowest?: boolean;
 }
 
+/** An answer of a query, with the rows that differ marked. */
+function AnswerTable({
+  label,
+  answer,
+  of,
+}: {
+  label: string;
+  answer: Answer;
+  /** What to mark in it: the rows the other one does not have, or the first one out of place. */
+  of: Marks | undefined;
+}) {
+  return (
+    <figure className="mc-rows-figure mc-rows-judged">
+      <figcaption>{label}</figcaption>
+      <RowsTable label={label} columns={answer.columns} rows={answer.rows} marks={of} />
+    </figure>
+  );
+}
+
+/** The rows of `side` that the judge would not match with the other one's. */
+function marksOf(
+  found: Difference | null,
+  ordered: boolean,
+  side: "missing" | "unexpected",
+): Marks | undefined {
+  if (!found) return undefined;
+  if (found[side].size > 0) return { rows: found[side], as: side };
+  if (!ordered || found.misplaced === null) return undefined;
+  return { rows: new Set([found.misplaced]), as: "misplaced" };
+}
+
+/** One case of an SQL problem: why it failed, the answer beside the expected one, and the tables. */
+function SqlCase({
+  sql,
+  judged,
+  children,
+}: {
+  judged: JudgedCase;
+  sql: NonNullable<Problem["sql"]>;
+  /** What can be done with the case. */
+  children: ReactNode;
+}) {
+  const input = Array.isArray(judged.input) ? judged.input : [];
+  const expected = readAnswer(judged.expected);
+  const output = readAnswer(judged.output);
+  const wrong = judged.verdict === "wrong_answer";
+  const found = wrong && expected && output ? difference(expected, output) : null;
+  const marks = (side: "missing" | "unexpected") => marksOf(found, sql.ordered, side);
+  return (
+    <div className="mc-case mc-case-sql">
+      {judged.message && (
+        <pre className={wrong ? "mc-case-why" : "mc-run-error"}>{judged.message}</pre>
+      )}
+      <div className="mc-rows-row">
+        {output && <AnswerTable label="Your answer" answer={output} of={marks("unexpected")} />}
+        {!output && judged.output_truncated && (
+          <p className="mc-ws-empty">Your answer is too large to show.</p>
+        )}
+        {expected && <AnswerTable label="Expected" answer={expected} of={marks("missing")} />}
+      </div>
+      <h3 className="mc-case-tables">Tables</h3>
+      <div className="mc-rows-row">
+        {sql.tables.map((table, at) => (
+          <InputTable key={table.name} table={table} rows={readRows(input[at])} />
+        ))}
+      </div>
+      {judged.time_ns != null && (
+        <p className="mc-ws-empty">Query time: {formatRuntime(judged.time_ns)}</p>
+      )}
+      {judged.verdict !== "accepted" && children && (
+        <div className="mc-case-actions">{children}</div>
+      )}
+    </div>
+  );
+}
+
 /** One case: what went in, what came out, what was expected, and what explains it. */
 export function CaseView({ problem, judged, submission, recorded = true, slowest }: Props) {
   const [diff, setDiff] = useState(false);
   const failed = judged.verdict !== "accepted";
+  if (problem.sql) {
+    return (
+      <SqlCase sql={problem.sql} judged={judged}>
+        {recorded && <Keep problem={problem} judged={judged} submission={submission} />}
+      </SqlCase>
+    );
+  }
   const input = Array.isArray(judged.input) ? judged.input : [];
   const names = problem.signature.params.map(({ name }) => name);
   const hasOutput = judged.output !== undefined && judged.output !== null;

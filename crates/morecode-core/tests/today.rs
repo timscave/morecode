@@ -7,7 +7,7 @@ use std::sync::Arc;
 
 use catalog_common::{Spec, write, write_pack};
 use morecode_core::cards;
-use morecode_core::catalog::{Catalog, Difficulty, PackDirs, Subject};
+use morecode_core::catalog::{Catalog, Difficulty, Language, PackDirs, Subject};
 use morecode_core::progress;
 use morecode_core::reviews;
 use morecode_core::store::{DataDir, ManualClock, Mode, NewSubmission, Store};
@@ -102,7 +102,7 @@ impl World {
         self.clock.advance(1000);
         let new = NewSubmission {
             slug: slug.into(),
-            language: progress::LANGUAGE.into(),
+            language: "python".into(),
             mode,
             code: format!("# {slug} {verdict}"),
             verdict: verdict.into(),
@@ -131,7 +131,7 @@ impl World {
 
     fn draft(&self, slug: &str) {
         self.clock.advance(1000);
-        progress::save_draft(&self.store, slug, "def draft(): ...").unwrap();
+        progress::save_draft(&self.store, slug, Language::Python, "def draft(): ...").unwrap();
     }
 
     fn area(&self) -> Area {

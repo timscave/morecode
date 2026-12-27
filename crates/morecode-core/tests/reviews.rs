@@ -9,7 +9,7 @@ use std::sync::{Arc, Barrier};
 use std::thread;
 
 use catalog_common::{Spec, write_pack};
-use morecode_core::catalog::{Catalog, Difficulty, PackDirs, SearchQuery};
+use morecode_core::catalog::{Catalog, Difficulty, Language, PackDirs, SearchQuery};
 use morecode_core::progress;
 use morecode_core::reviews::rule::{A_DAY, STEPS, queue, review};
 use morecode_core::reviews::{
@@ -84,7 +84,7 @@ impl World {
         self.clock.advance(1000);
         let new = NewSubmission {
             slug: slug.into(),
-            language: progress::LANGUAGE.into(),
+            language: "python".into(),
             mode,
             code: format!("# {slug} {verdict}"),
             verdict: verdict.into(),
@@ -401,7 +401,7 @@ fn older_code_is_a_struggle_in_a_review_and_code_of_the_same_review_is_not() {
 fn code_kept_by_starting_a_review_is_older_than_it() {
     let world = World::new();
     world.solve_and_wait("easy");
-    progress::save_draft(&world.store, "easy", "half an idea").unwrap();
+    progress::save_draft(&world.store, "easy", Language::Python, "half an idea").unwrap();
     let kept = world.start("easy").kept.unwrap();
     world.open("easy", Opened::NotRun(kept));
     assert_eq!(struggles(&world.solve("easy")), [Struggle::OlderCode]);
@@ -812,7 +812,7 @@ fn starting_a_review_empties_the_draft_once_and_keeps_code_that_was_never_run() 
     let world = World::new();
     let starter = draft(&world, "easy");
     let typed = "class Solution:\n\t# ünrun 🐍  \r\n";
-    progress::save_draft(&world.store, "easy", typed).unwrap();
+    progress::save_draft(&world.store, "easy", Language::Python, typed).unwrap();
     assert!(!world.start("easy").started, "not solved");
     world.solve("easy");
     let early = world.start("easy");
@@ -828,7 +828,7 @@ fn starting_a_review_empties_the_draft_once_and_keeps_code_that_was_never_run() 
     assert!(started.kept.is_some());
 
     // New code, and the problem opened again: today, tomorrow, and with another date.
-    progress::save_draft(&world.store, "easy", "new").unwrap();
+    progress::save_draft(&world.store, "easy", Language::Python, "new").unwrap();
     for _ in 0..3 {
         let again = world.start("easy");
         assert!(!again.started);
@@ -863,7 +863,7 @@ fn only_code_that_would_be_lost_is_kept() {
     ] {
         world.clock.advance_days(200);
         world.set("easy", "0d");
-        progress::save_draft(&world.store, "easy", code).unwrap();
+        progress::save_draft(&world.store, "easy", Language::Python, code).unwrap();
         assert!(world.start("easy").started, "{code:?}");
         assert_eq!(not_run(&world, "easy"), kept, "{code:?}");
         assert_eq!(draft(&world, "easy"), starter);
@@ -887,7 +887,7 @@ fn only_code_that_would_be_lost_is_kept() {
 fn accepted(slug: &str) -> NewSubmission {
     NewSubmission {
         slug: slug.into(),
-        language: progress::LANGUAGE.into(),
+        language: "python".into(),
         mode: Mode::Submit,
         code: "pass".into(),
         verdict: progress::ACCEPTED.into(),
@@ -935,7 +935,7 @@ fn of_two_clients_that_start_a_review_at_once_one_does_and_one_copy_is_kept() {
     for round in 0..8 {
         let world = World::new();
         world.solve_and_wait("easy");
-        progress::save_draft(&world.store, "easy", "typed").unwrap();
+        progress::save_draft(&world.store, "easy", Language::Python, "typed").unwrap();
         let together = Barrier::new(4);
         let started: Vec<Started> = thread::scope(|scope| {
             let clients: Vec<_> = (0..4)

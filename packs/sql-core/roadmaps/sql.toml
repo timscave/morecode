@@ -1,0 +1,39 @@
+title = "SQL"
+description = "From a first query to the patterns interviews ask for, on PostgreSQL."
+
+# The order of the topics here is the learning path's order, and none comes before a topic it is
+# `after`. A topic's `group` is the heading it has on the path.
+
+[[topics]]
+name = "Basics"
+group = "First queries"
+
+[[topics]]
+name = "Aggregation"
+after = ["Basics"]
+group = "First queries"
+
+[[topics]]
+name = "Joins"
+after = ["Basics"]
+group = "First queries"
+
+[[topics]]
+name = "Subqueries and CTEs"
+after = ["Aggregation", "Joins"]
+group = "Going further"
+
+[[topics]]
+name = "Window functions"
+after = ["Subqueries and CTEs"]
+group = "Going further"
+
+[[topics]]
+name = "Dates and text"
+after = ["Subqueries and CTEs"]
+group = "Going further"
+
+[[topics]]
+name = "Interview patterns"
+after = ["Window functions", "Dates and text"]
+group = "In the interview"

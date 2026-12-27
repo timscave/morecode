@@ -17,6 +17,8 @@ const review = (days: number, more: Parameters<typeof mockReview>[1] = {}): Revi
     topics: ["Stack"],
     topics_hidden: false,
     pack: "starter",
+    subject: "algorithms",
+    language: "python",
     status: "solved",
     starred: false,
     best_runtime_ns: null,

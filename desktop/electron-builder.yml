@@ -43,8 +43,8 @@ linux:
   category: Development
   synopsis: Practise coding interview problems offline
   description: >-
-    An offline desktop app for practising coding interview problems in Python, with a sandboxed
-    judge, history and progress.
+    An offline desktop app for practising coding interview problems in Python and SQL, with a
+    sandboxed judge, history and progress.
   maintainer: AnyDag <noreply@github.com>
 deb:
   # electron-builder's own list, and the two libraries of Electron's that it leaves out.

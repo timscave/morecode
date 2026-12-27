@@ -1,0 +1,20 @@
+{
+  "args": [
+    [
+      [1, 1, "accepted", 40],
+      [2, 1, "accepted", 900],
+      [3, 1, "accepted", 61],
+      [4, 2, "accepted", 52],
+      [5, 2, "accepted", 75],
+      [6, 2, "wrong answer", 10],
+      [7, 3, "wrong answer", 90]
+    ]
+  ],
+  "expected": {
+    "columns": ["problem_id", "median_ms"],
+    "rows": [
+      [1, 61.0],
+      [2, 63.5]
+    ]
+  }
+}

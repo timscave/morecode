@@ -1,0 +1,16 @@
+{
+  "args": [
+    [
+      [4, 1, "visited", "2026-03-02 09:00:00"],
+      [3, 1, "signed_up", "2026-03-02 09:01:00"],
+      [2, 1, "first_run", "2026-03-02 09:02:00"],
+      [1, 1, "first_solve", "2026-03-02 09:03:00"]
+    ]
+  ],
+  "expected": {
+    "columns": ["visited", "signed_up", "first_run", "first_solve"],
+    "rows": [
+      [1, 1, 1, 1]
+    ]
+  }
+}

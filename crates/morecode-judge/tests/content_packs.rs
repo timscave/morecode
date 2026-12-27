@@ -91,7 +91,12 @@ fn run_reference(runtime: &Runtime, problem: &Problem) -> Vec<String> {
         timeout: Some(Duration::from_secs(300)),
         ..RunOptions::default()
     };
-    let output = run(Harness::command(runtime, dir.path()), options).expect("the harness runs");
+    let mut command = Harness::command(runtime, dir.path());
+    if problem.meta.sql.is_some() {
+        let postgres = runtime.postgres();
+        command.arg(postgres.expect("the bundled PostgreSQL: run scripts/fetch-runtime.sh"));
+    }
+    let output = run(command, options).expect("the harness runs");
     let report = match output.report() {
         Ok(report) => report,
         Err(error) => return vec![format!("{slug}: {error}: {}", output.stderr.text)],

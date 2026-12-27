@@ -14,7 +14,11 @@
 //! results; a round trip's ([`Harness::for_round_trip`]) encodes the argument with one instance,
 //! decodes it with another, and its output is what decoding returned.
 //!
-//! In the sandbox, [`Harness::files`] gives those files by name and [`Harness::ARGS`] the bundled
+//! An SQL problem's harness (`harness_sql.py`) is another program with the same protocol: it starts
+//! a Postgres of its own and runs `solution.sql` on each case's tables, which `tables.json`
+//! describes.
+//!
+//! In the sandbox, [`Harness::files`] gives those files by name and [`Harness::args`] the bundled
 //! Python's arguments, relative to the box. Without one, [`Harness::prepare`] writes them to a
 //! directory and [`Harness::command`] runs them there. The harness writes one JSON line per case
 //! to file descriptor 3, never to stdout, so the user's `print`s cannot forge a result: [`run`]
@@ -25,6 +29,7 @@
 mod protocol;
 mod run;
 
+use std::ffi::OsString;
 use std::fs;
 use std::io;
 use std::path::Path;
@@ -32,7 +37,7 @@ use std::process::{Command, Stdio};
 
 use serde_json::{Value as Json, json};
 
-use crate::pack::{Checker, Design, Meta, ReturnType, RoundTrip, Signature, ValueType};
+use crate::pack::{Checker, Design, Meta, ReturnType, RoundTrip, Signature, Sql, ValueType};
 use crate::runtime::Runtime;
 
 pub use protocol::{
@@ -45,12 +50,17 @@ pub use run::{CAPTURE_LIMIT, Captured, RESULTS_LIMIT, RunOptions, RunOutput, run
 pub const HARNESS_FILE: &str = "harness.py";
 /// The user's code, in the working directory.
 pub const SOLUTION_FILE: &str = "solution.py";
+/// The user's query, in the working directory of an SQL problem's run.
+pub const QUERY_FILE: &str = "solution.sql";
+/// An SQL problem's tables, in the working directory.
+pub const TABLES_FILE: &str = "tables.json";
 /// The cases' arguments, in the working directory.
 pub const CASES_FILE: &str = "cases.json";
 /// The file descriptor the harness writes its results to.
 pub const RESULT_FD: i32 = 3;
 
 const TEMPLATE: &str = include_str!("harness.py");
+const SQL_HARNESS: &str = include_str!("harness_sql.py");
 const PLACEHOLDER: &str = "__MORECODE_SPEC__";
 
 /// What the harness needs to know about a problem: the signature, and whether to report the
@@ -62,6 +72,7 @@ pub struct Harness {
     report_after: bool,
     design: Option<Design>,
     round_trip: Option<RoundTrip>,
+    sql: Option<Sql>,
 }
 
 impl Harness {
@@ -72,6 +83,7 @@ impl Harness {
         let mut harness = Self::new(meta.signature.clone(), report_after);
         harness.design = meta.design.clone();
         harness.round_trip = meta.round_trip.clone();
+        harness.sql = meta.sql.clone();
         harness
     }
 
@@ -102,11 +114,15 @@ impl Harness {
             report_after,
             design: None,
             round_trip: None,
+            sql: None,
         }
     }
 
     /// The text of `harness.py`.
     pub fn script(&self) -> String {
+        if self.sql.is_some() {
+            return SQL_HARNESS.to_owned();
+        }
         let sig = &self.signature;
         let spec = json!({
             "class": sig.class,
@@ -140,7 +156,18 @@ impl Harness {
     /// [`files`]: Self::files
     pub const ARGS: [&'static str; 5] = ["-I", "-B", "-X", "utf8=1", HARNESS_FILE];
 
-    /// The run's files, by name: `harness.py`, `solution.py` and `cases.json`. They go side by
+    /// [`Self::ARGS`], and for an SQL problem where the bundled Postgres is. One that needs a
+    /// Postgres `runtime` does not have fails when it runs: ask [`Runtime::postgres`] first.
+    pub fn args(&self, runtime: &Runtime) -> Vec<OsString> {
+        let mut args: Vec<OsString> = Self::ARGS.map(OsString::from).to_vec();
+        if self.sql.is_some() {
+            args.extend(runtime.postgres().map(OsString::from));
+        }
+        args
+    }
+
+    /// The run's files, by name: `harness.py`, `solution.py` and `cases.json`; for an SQL problem
+    /// `solution.sql`, and `tables.json` as well. They go side by
     /// side in the working directory (the sandbox's box), where [`Self::ARGS`] finds them.
     ///
     /// Each case is its arguments, one per parameter, already checked against the signature and
@@ -152,14 +179,23 @@ impl Harness {
         cases: impl IntoIterator<Item = &'a [Json]>,
     ) -> Vec<(&'static str, Vec<u8>)> {
         let cases: Vec<&[Json]> = cases.into_iter().collect();
-        vec![
+        let solution_file = if self.sql.is_some() {
+            QUERY_FILE
+        } else {
+            SOLUTION_FILE
+        };
+        let mut files = vec![
             (HARNESS_FILE, self.script().into_bytes()),
-            (SOLUTION_FILE, solution.as_bytes().to_vec()),
+            (solution_file, solution.as_bytes().to_vec()),
             (
                 CASES_FILE,
                 serde_json::to_vec(&cases).expect("JSON values always serialize"),
             ),
-        ]
+        ];
+        if let Some(sql) = &self.sql {
+            files.push((TABLES_FILE, sql.tables_json().to_string().into_bytes()));
+        }
+        files
     }
 
     /// Writes [`Self::files`] into `dir`, which must exist, for a run outside the sandbox.

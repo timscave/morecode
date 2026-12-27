@@ -31,14 +31,14 @@ const stopped = new WeakSet<Solve>();
 
 const reason = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
-/** Ruff on the code. Without an answer there is nothing to mark, and the next edit asks again. */
-function useLint() {
+/** Ruff on the code, or Postgres on an SQL problem's. Without an answer there is nothing to mark, and the next edit asks again. */
+function useLint(slug: string) {
   const api = useApi();
   const [error, setError] = useState<string>();
   const lint = useCallback(
     async (code: string, doc: Text) => {
       try {
-        const result = unwrap(await api.client.POST("/api/lint", { body: { code } }));
+        const result = unwrap(await api.client.POST("/api/lint", { body: { code, slug } }));
         setError(undefined);
         return toDiagnostics(result.diagnostics, doc);
       } catch (failure) {
@@ -46,7 +46,7 @@ function useLint() {
         return [];
       }
     },
-    [api],
+    [api, slug],
   );
   return { lint, error };
 }
@@ -83,7 +83,7 @@ export function CodePane({
   const place = placeOf(api, problem.slug);
   const saver = draftSaver(api, problem.slug);
   const save = useSyncExternalStore(saver.subscribe, saver.snapshot);
-  const { lint, error: lintError } = useLint();
+  const { lint, error: lintError } = useLint(problem.slug);
   const [formatError, setFormatError] = useState<string>();
   const [confirming, setConfirming] = useState(false);
   /** The restored code's bar: the code before the restore and when the restored code is from. */
@@ -119,9 +119,15 @@ export function CodePane({
     [api, saver, timer, problem.slug],
   );
 
+  // Only Python has a formatter: for a query the save shortcut just saves.
+  const formats = problem.language === "python";
   const format = useCallback(async () => {
     const before = editor.current?.code();
     if (before === undefined) return;
+    if (!formats) {
+      await saver.flush();
+      return;
+    }
     setFormatError(undefined);
     try {
       const formatted = unwrap(await api.client.POST("/api/format", { body: { code: before } }));
@@ -133,7 +139,7 @@ export function CodePane({
       setFormatError(`Could not format: ${reason(failure)}`);
     }
     await saver.flush();
-  }, [api, saver, putInEditor]);
+  }, [api, saver, putInEditor, formats]);
 
   const reset = () => {
     setConfirming(false);
@@ -314,6 +320,7 @@ export function CodePane({
         onChange={onChange}
         lint={lint}
         globals={nodeClassesFor(problem)}
+        tables={problem.sql?.tables}
         place={place.editor}
         onPlace={(next) => {
           place.editor = next;
@@ -334,16 +341,18 @@ export function CodePane({
                 Retry now
               </button>
             )}
-            <button
-              type="button"
-              className="mc-ws-status-button"
-              aria-keyshortcuts="Control+S Meta+S"
-              title="Format (Ctrl+S)"
-              onClick={() => void format()}
-            >
-              <WandSparkles aria-hidden="true" />
-              Format
-            </button>
+            {formats && (
+              <button
+                type="button"
+                className="mc-ws-status-button"
+                aria-keyshortcuts="Control+S Meta+S"
+                title="Format (Ctrl+S)"
+                onClick={() => void format()}
+              >
+                <WandSparkles aria-hidden="true" />
+                Format
+              </button>
+            )}
           </>
         }
       />

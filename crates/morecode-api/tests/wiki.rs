@@ -111,7 +111,8 @@ async fn a_page_is_read_with_its_problems_and_backlinks() {
     assert_eq!(
         page["problems"],
         json!([{
-            "slug": "two-sum", "pack": "starter", "title": "Two Sum", "difficulty": "easy",
+            "slug": "two-sum", "pack": "starter", "subject": "algorithms", "language": "python",
+            "title": "Two Sum", "difficulty": "easy",
             "topics": ["Arrays & Hashing"], "topics_hidden": false, "status": "todo", "starred": true,
             "best_runtime_ns": null,
         }])

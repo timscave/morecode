@@ -1,0 +1,7 @@
+{
+  "caption": "Nour and Mei both live in Lisbon. The same city alone gives four pairs.",
+  "columns": [
+    {"title": "a.id <> b.id", "pictures": [{"kind": "records", "cols": ["a", "b"], "rows": [["1 Nour", "1 Nour"], ["1 Nour", "3 Mei"], ["3 Mei", "1 Nour"], ["3 Mei", "3 Mei"]], "marks": {"0": "bad", "1": "done", "2": "done", "3": "bad"}}], "note": "The pair is there twice."},
+    {"title": "a.id < b.id", "pictures": [{"kind": "records", "cols": ["a", "b"], "rows": [["1 Nour", "1 Nour"], ["1 Nour", "3 Mei"], ["3 Mei", "1 Nour"], ["3 Mei", "3 Mei"]], "marks": {"0": "bad", "1": "done", "2": "bad", "3": "bad"}}], "note": "Once."}
+  ]
+}

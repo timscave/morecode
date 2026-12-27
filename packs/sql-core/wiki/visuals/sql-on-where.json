@@ -1,0 +1,7 @@
+{
+  "caption": "All customers with their paid orders. Ilse's order was cancelled, and Dario has none.",
+  "columns": [
+    {"title": "ON … AND paid", "pictures": [{"kind": "records", "cols": ["name", "order", "status"], "rows": [["Rosa", "1", "paid"], ["Bram", "2", "paid"], ["Ilse", "NULL", "NULL"], ["Dario", "NULL", "NULL"]]}], "note": "No paid order: the customer stays, with NULL."},
+    {"title": "WHERE paid", "pictures": [{"kind": "records", "cols": ["name", "order", "status"], "rows": [["Rosa", "1", "paid"], ["Bram", "2", "paid"], ["Ilse", "6", "cancelled"], ["Dario", "NULL", "NULL"]], "marks": {"2": "bad", "3": "bad"}, "notes": {"2": "dropped", "3": "dropped"}}], "note": "NULL is not 'paid', so it drops what the LEFT JOIN kept."}
+  ]
+}

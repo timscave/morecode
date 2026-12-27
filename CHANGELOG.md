@@ -2,6 +2,12 @@
 
 Generated from the commit subjects by `scripts/release.py` (see `docs/RELEASING.md`).
 
+## 0.12.0
+
+### Features
+
+- SQL as a subject, judged by a bundled PostgreSQL, with 24 lessons and 50 problems (#747)
+
 ## 0.11.0
 
 ### Features

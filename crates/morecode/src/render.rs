@@ -166,6 +166,8 @@ fn failing(case: &Value, problem: &Value) -> String {
     let explains = verdict_code != "wrong_answer"
         || case["expected"].is_null()
         || problem["checker"]["kind"] == "custom"
+        // The reason names the rows; two whole tables on a line would not.
+        || !problem["sql"].is_null()
         || !problem["design"].is_null();
     if explains && let Some(message) = case["message"].as_str() {
         shown.push_str(&indented(message));
@@ -940,6 +942,14 @@ fn parameters(params: &Value) -> Vec<String> {
 /// What the user writes: `Solution.twoSum(nums: list[int], target: int) -> list[int]`; a design
 /// problem's constructor and the methods its calls name; a round trip's two methods.
 fn interface(problem: &Value) -> String {
+    if let Some(tables) = problem["sql"]["tables"].as_array() {
+        let mut shown = "One PostgreSQL query on:".to_owned();
+        for table in tables {
+            let columns = parameters(&table["columns"]).join(", ");
+            let _ = write!(shown, "\n  {}({columns})", text(&table["name"]));
+        }
+        return shown;
+    }
     let signature = &problem["signature"];
     let class = text(&signature["class"]);
     let mut params = parameters(&signature["params"]);
@@ -1669,7 +1679,7 @@ pub fn today(found: &Value, now: i64) -> String {
     let areas: Vec<String> = items(&found["areas"])
         .map(|area| {
             let count = |key: &str| area[key].as_u64().unwrap_or(0);
-            // An area with no problems of its own (any but Algorithms') says only its cards.
+            // An area with no problems of its own says only its cards.
             let problems = area["id"].as_str().is_none_or(|id| id == "algorithms");
             let mut shown = if problems || count("total") > 0 {
                 format!(

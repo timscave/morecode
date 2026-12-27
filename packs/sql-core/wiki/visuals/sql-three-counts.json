@@ -1,0 +1,7 @@
+{
+  "caption": "Five submissions by two learners. One is still being judged, so its status is NULL.",
+  "columns": [
+    {"title": "submissions", "pictures": [{"kind": "records", "cols": ["learner_id", "status"], "rows": [["1", "accepted"], ["1", "wrong answer"], ["2", "accepted"], ["2", "NULL"], ["1", "accepted"]], "marks": {"3": "open"}}]},
+    {"title": "Three counts", "pictures": [{"kind": "records", "cols": ["count", "gives"], "rows": [["*", "5"], ["status", "4"], ["DISTINCT learner_id", "2"]]}], "note": "Rows, values that are there, and different values."}
+  ]
+}

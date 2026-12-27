@@ -13,6 +13,7 @@
 //!     solution.md              the solution article
 //!     reference.py             the reference solution
 //!     starter.py               what the editor starts with
+//!     reference.sql, starter.sql   instead of the two above, in an SQL problem
 //!     check.py                 only with the `custom` checker
 //!     tests/001.json, …        Case: {"args": [...], "expected": ...}
 //!     *.png, *.svg, …          optional images the Markdown shows, by relative path
@@ -25,7 +26,8 @@
 //! ```
 //!
 //! A problem is one method called once per case, a design problem (a class driven by a sequence
-//! of calls) or a round trip (a method and the one that undoes it): see [`Design`].
+//! of calls) or a round trip (a method and the one that undoes it): see [`Design`]. An SQL problem
+//! has tables instead of a method, and is answered with a query: see [`Sql`].
 //!
 //! [`load`] reads a pack and [`validate`] lists everything wrong with one; [`load_partial`] reads
 //! what is valid of one, [`load_index`] only what a list of its problems needs, and
@@ -47,6 +49,7 @@ mod ring;
 mod roadmap;
 mod scene;
 mod set;
+mod sql;
 mod statement;
 mod types;
 mod value;
@@ -67,7 +70,7 @@ pub use load::{
 };
 pub use manifest::{FORMAT, Manifest, Source, Subject, is_slug};
 pub use matrix::{MatrixCell, MatrixGrid, MatrixKey, MatrixPicture, MatrixWindow};
-pub use meta::{Checker, DEFAULT_TOLERANCE, Difficulty, Limits, Meta, Param, Signature};
+pub use meta::{Checker, DEFAULT_TOLERANCE, Difficulty, Language, Limits, Meta, Param, Signature};
 pub use plot::{PlotArea, PlotAxis, PlotLine, PlotPicture, PlotPoint};
 pub use quiz::{Choice, MAX_CHOICES, MIN_CHOICES, Question, Quiz, QuizFile};
 pub use ring::{RingArc, RingKey, RingNode, RingPicture};
@@ -77,6 +80,8 @@ pub use scene::{
     ScenePicture, SceneWire, Spot, Tag,
 };
 pub use set::{ProblemSet, SetSection};
+pub use sql::{Sql, SqlColumn, SqlTable, SqlType};
+pub(crate) use sql::{is_date, is_decimal};
 pub use statement::{defines_expected, defines_method, parse_hints, statement_errors};
 pub use types::{ReturnType, UnknownType, ValueType};
 pub use value::{DecodeError, Value};
@@ -105,6 +110,10 @@ pub const SOLUTION_FILE: &str = "solution.md";
 pub const REFERENCE_FILE: &str = "reference.py";
 /// What the editor starts with.
 pub const STARTER_FILE: &str = "starter.py";
+/// An SQL problem's reference solution.
+pub const SQL_REFERENCE_FILE: &str = "reference.sql";
+/// What the editor starts with on an SQL problem.
+pub const SQL_STARTER_FILE: &str = "starter.sql";
 /// The custom checker, when the checker is `custom`.
 pub const CHECK_FILE: &str = "check.py";
 /// The directory of case files.

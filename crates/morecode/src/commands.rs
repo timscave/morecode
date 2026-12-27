@@ -174,7 +174,9 @@ pub fn execute(command: Command, json: bool) -> Result<ExitCode, Failure> {
             }
         }
         Command::Draft(command) => draft(&session, command, prepared)?,
-        Command::Lint { file } => lint(&session, &file, &prepared.code())?,
+        Command::Lint { file, problem } => {
+            lint(&session, &file, problem.as_deref(), &prepared.code())?
+        }
         Command::Fmt { file, write } => format(&session, &file, write, prepared.code())?,
         Command::Run { slug, .. } => {
             return judge(&session, Judging::Run, &slug, &prepared.code(), None);
@@ -431,7 +433,7 @@ impl Prepared {
     fn of(command: &Command) -> Result<Self, Failure> {
         let mut prepared = Self::default();
         match command {
-            Command::Lint { file }
+            Command::Lint { file, .. }
             | Command::Fmt { file, .. }
             | Command::Run { file, .. }
             | Command::Submit { file, .. }
@@ -587,6 +589,9 @@ fn query<'a>(filters: &'a Filters, topics: &'a [String]) -> Vec<(&'a str, &'a st
     if let Some(text) = &filters.text {
         query.push(("text", text));
     }
+    if let Some(subject) = filters.subject {
+        query.push(("subject", subject.as_str()));
+    }
     query.extend(
         filters
             .difficulty
@@ -665,10 +670,10 @@ fn solve_times(session: &Session, slug: &str) -> Result<(), Failure> {
     Ok(())
 }
 
-fn lint(session: &Session, file: &Path, code: &str) -> Result<(), Failure> {
+fn lint(session: &Session, file: &Path, problem: Option<&str>, code: &str) -> Result<(), Failure> {
     let answer = session
         .client
-        .post(&path(&["lint"]), &json!({"code": code}))?;
+        .post(&path(&["lint"]), &json!({"code": code, "slug": problem}))?;
     let name = if file == Path::new("-") {
         "<stdin>".to_owned()
     } else {

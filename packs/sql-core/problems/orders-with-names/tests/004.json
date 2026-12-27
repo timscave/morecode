@@ -1,0 +1,16 @@
+{
+  "args": [
+    [],
+    [
+      [1, null, "2.00"],
+      [2, null, "2.00"]
+    ]
+  ],
+  "expected": {
+    "columns": ["id", "customer", "total"],
+    "rows": [
+      [1, "Walk-in", "2.00"],
+      [2, "Walk-in", "2.00"]
+    ]
+  }
+}

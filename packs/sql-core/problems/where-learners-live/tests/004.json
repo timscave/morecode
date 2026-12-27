@@ -1,0 +1,12 @@
+{
+  "args": [
+    [
+      [1, "Uma", null],
+      [2, "Zeno", null]
+    ]
+  ],
+  "expected": {
+    "columns": ["city"],
+    "rows": []
+  }
+}

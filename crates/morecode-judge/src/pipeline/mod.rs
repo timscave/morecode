@@ -513,8 +513,8 @@ impl Judge {
         }
         let report = Report::parse(&outcome.results.bytes)
             .map_err(|error| Untimed::Failed(format!("unreadable results: {error}")))?;
-        if let Some(error) = &report.error {
-            return Err(Untimed::Failed(run_error_message(error)));
+        if let Some(error) = report.error {
+            return Err(Untimed::Wrong(error));
         }
         if report.cut_off || report.cases.len() != cases {
             return Err(Untimed::Failed(format!(
@@ -723,7 +723,12 @@ impl Judge {
         events(Event::Started {
             total: request.cases.len(),
         });
-        let prepared = self.prepare(request, control);
+        let is_sql = request.problem.meta.sql.is_some();
+        let unable = (is_sql && self.runtime.postgres().is_none()).then(|| NO_POSTGRES.to_owned());
+        let prepared = match unable {
+            None => self.prepare(request, control),
+            Some(_) => request.cases.iter().map(Prepared::from).collect(),
+        };
         let mut machine = Machine::started(request.mode, &prepared);
         let mut send = |sent: Vec<Event>, summary: &mut Option<Summary>| {
             for event in sent {
@@ -738,9 +743,16 @@ impl Judge {
             return Ok(summary.expect("a cancelled run is finished"));
         }
 
+        if let Some(why) = unable {
+            let ended = Ended::new(End::Broken(why));
+            send(machine.feed(Input::End(ended)), &mut summary);
+            return Ok(summary.expect("an ended run is finished"));
+        }
+
         // The reference goes first: how long it takes says how long the solution may.
         let mut not_compared = None;
-        let compare = request.compare && request.mode == Mode::Submit;
+        // A query is judged on its rows alone: Postgres's plans depend on far more than the query.
+        let compare = request.compare && request.mode == Mode::Submit && !is_sql;
         let step = |step| vec![Event::Step { step }];
         let beside = if compare {
             send(step(Step::Reference), &mut summary);
@@ -753,7 +765,12 @@ impl Judge {
                     send(machine.feed(Input::Cancel), &mut summary);
                     return Ok(summary.expect("a cancelled run is finished"));
                 }
-                Err(Untimed::Failed(why)) => {
+                Err(untimed) => {
+                    let why = match untimed {
+                        Untimed::Wrong(error) => run_error_message(&error),
+                        Untimed::Failed(why) => why,
+                        Untimed::Cancelled => unreachable!("handled above"),
+                    };
                     not_compared = Some(format!("the reference solution failed: {why}"));
                     None
                 }
@@ -870,6 +887,14 @@ impl Judge {
             // The user's code can exit with any code (`os._exit`) or crash, and so can a broken
             // installation (a missing module, a library that will not load, bubblewrap unable to
             // start Python): the empty harness, run afresh, tells them apart.
+            // A query cannot choose the exit code: the harness says what failed on stderr.
+            Ending::Exited(code) if code != 0 && is_sql && !machine.decided() => {
+                let stderr = String::from_utf8_lossy(&outcome.stderr.bytes);
+                End::Broken(format!(
+                    "the SQL harness failed (exit code {code}): {}",
+                    machine::tail(&stderr)
+                ))
+            }
             Ending::Exited(code) if code != 0 && !machine.decided() => {
                 self.ask_installation(&limits, control, End::Exited(code))
             }
@@ -888,7 +913,8 @@ impl Judge {
         if !machine.is_finished() {
             let ended = Ended {
                 how,
-                memory: self.memory_used(&outcome),
+                // For SQL it would be Postgres's own.
+                memory: (!is_sql).then(|| self.memory_used(&outcome)).flatten(),
                 cpu_time: outcome.usage.cpu_time,
                 wall_time: Some(outcome.usage.wall_time),
                 truncated: outcome.results.truncated,
@@ -903,7 +929,7 @@ impl Judge {
                 if let Some(Event::Finished(mut done)) = finished {
                     let beside = beside.as_ref();
                     match (done.verdict, beside) {
-                        (Verdict::Accepted, _) => {
+                        (Verdict::Accepted, _) if !is_sql => {
                             if beside.is_some() {
                                 send(step(Step::Comparing), &mut summary);
                             }
@@ -927,6 +953,30 @@ impl Judge {
         Ok(summary.expect("every run ends with a summary"))
     }
 
+    /// What Postgres finds wrong with an SQL problem's query without running it: it prepares the
+    /// query against the problem's tables, in the sandbox. `None` when it finds nothing; `Err` when
+    /// it could not be asked.
+    pub fn check_query(
+        &self,
+        problem: &Problem,
+        query: &str,
+        control: &Control<'_>,
+    ) -> Result<Option<SyntaxError>, String> {
+        if self.runtime.postgres().is_none() {
+            return Err(NO_POSTGRES.to_owned());
+        }
+        let harness = Harness::for_problem(&problem.meta);
+        let limits = sandbox_limits(&comparison::run_limits(problem), 0);
+        let job = self.job(&harness, query, std::iter::empty(), limits, control.cores);
+        match self.timed(&job, 0, control.cancel) {
+            Ok(_) => Ok(None),
+            Err(Untimed::Wrong(harness::RunError::SyntaxError(error))) => Ok(Some(error)),
+            Err(Untimed::Wrong(error)) => Err(run_error_message(&error)),
+            Err(Untimed::Cancelled) => Err("the check was cancelled".to_owned()),
+            Err(Untimed::Failed(why)) => Err(why),
+        }
+    }
+
     /// How a run that ended `how` (an exit code but 0, or a signal) is to be read: as it is when
     /// the installation works, as broken when it does not, as stopped when the caller cancelled
     /// while it was being asked.
@@ -940,17 +990,7 @@ impl Judge {
 
     /// The cases with their expected values, those missing taken from the reference solution.
     fn prepare(&self, request: &Request<'_>, control: &Control<'_>) -> Vec<Prepared> {
-        let mut prepared: Vec<Prepared> = request
-            .cases
-            .iter()
-            .map(|case| Prepared {
-                case: pack::Case {
-                    args: case.args.clone(),
-                    expected: case.expected.clone().unwrap_or(Json::Null),
-                },
-                missing: case.expected.is_none().then(String::new),
-            })
-            .collect();
+        let mut prepared: Vec<Prepared> = request.cases.iter().map(Prepared::from).collect();
         let wanting: Vec<usize> = (0..prepared.len())
             .filter(|&i| prepared[i].missing.is_some())
             .collect();
@@ -1076,7 +1116,7 @@ impl Judge {
     ) -> Job {
         let mut job = Job::new(self.runtime.python())
             .read_only(self.runtime.root())
-            .args(Harness::ARGS)
+            .args(harness.args(&self.runtime))
             .limits(limits)
             .cores(cores.to_vec());
         for (name, contents) in harness.files(code, cases) {
@@ -1085,6 +1125,22 @@ impl Judge {
         job
     }
 }
+
+impl From<&TestCase> for Prepared {
+    fn from(case: &TestCase) -> Self {
+        Prepared {
+            case: pack::Case {
+                args: case.args.clone(),
+                expected: case.expected.clone().unwrap_or(Json::Null),
+            },
+            missing: case.expected.is_none().then(String::new),
+        }
+    }
+}
+
+/// Why an SQL problem cannot be judged on this machine.
+const NO_POSTGRES: &str = "SQL problems need the bundled PostgreSQL, which this installation does \
+                           not have";
 
 /// The expected value of a case, from the reference solution's call on its `args`: what it
 /// returned, under `in-place` the named argument after the call, under `custom` what `check.py`'s
@@ -1140,10 +1196,12 @@ struct Beside<'a> {
 }
 
 /// Why an execution gave no [`Timing`].
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq)]
 pub(crate) enum Untimed {
     Cancelled,
     Failed(String),
+    /// The solution did not compile or load.
+    Wrong(harness::RunError),
 }
 
 /// The sandbox's limits for a run of `cases` cases.

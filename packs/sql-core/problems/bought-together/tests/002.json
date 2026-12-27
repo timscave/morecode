@@ -1,0 +1,23 @@
+{
+  "args": [
+    [
+      [4, "Mug"],
+      [5, "Mug"],
+      [6, "Pencil"]
+    ],
+    [
+      [1, 4],
+      [1, 6],
+      [2, 5],
+      [2, 6],
+      [3, 4],
+      [3, 6]
+    ]
+  ],
+  "expected": {
+    "columns": ["product", "with_product", "orders"],
+    "rows": [
+      ["Mug", "Pencil", 2]
+    ]
+  }
+}

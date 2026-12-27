@@ -62,6 +62,8 @@ test("the bar says when it was solved, and in how long when that is known", () =
       title: "Two Sum",
       difficulty: "easy",
       pack: "starter",
+      subject: "algorithms",
+      language: "python",
       status: "solved",
       starred: false,
       topics: [],

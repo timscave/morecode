@@ -14,6 +14,7 @@ import { type AskedPart, LessonTab } from "./LessonTab";
 import { Markdown } from "./Markdown";
 import { type ProblemPlace, placeOf } from "./place";
 import { restoreScroll } from "./restoreScroll";
+import { SqlTables } from "./SqlTables";
 import { Submissions } from "./Submissions";
 import type { ProblemSetNav, SetSteps } from "./setNavigation";
 
@@ -99,6 +100,7 @@ function Question({
     <>
       <h1 className="mc-ws-title">{problem.title}</h1>
       <Markdown text={problem.statement} images={problem.images} wikiHidden={topicsHidden} />
+      <SqlTables problem={problem} />
       {problem.video && <VideoLink url={problem.video} title={problem.title} />}
       {!topicsHidden && <Stuck pages={problem.wiki} onReread={onReread} />}
     </>

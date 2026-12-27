@@ -1,0 +1,7 @@
+{
+  "caption": "Two rows are the same when **every** selected column is the same.",
+  "columns": [
+    {"title": "DISTINCT city", "pictures": [{"kind": "array", "cells": ["Lisbon", "Oslo"], "marks": {"0": "done", "1": "done"}}], "note": "Four rows become two: each city once."},
+    {"title": "DISTINCT name, city", "pictures": [{"kind": "records", "cols": ["name", "city"], "rows": [["Mei", "Lisbon"], ["Nour", "Lisbon"], ["Ines", "Oslo"], ["Ivo", "Oslo"]]}], "note": "No two rows are equal, so none is dropped."}
+  ]
+}

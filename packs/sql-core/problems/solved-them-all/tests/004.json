@@ -1,0 +1,12 @@
+{
+  "args": [
+    [
+      [1, "Two Bowls"]
+    ],
+    []
+  ],
+  "expected": {
+    "columns": ["learner_id"],
+    "rows": []
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "args": [
+    [
+      [1, "a.b@x.mail.test"],
+      [2, "a.b@mail.test"],
+      [3, "mail.test@a.test"]
+    ]
+  ],
+  "expected": {
+    "columns": ["domain", "people"],
+    "rows": [
+      ["a.test", 1],
+      ["mail.test", 1],
+      ["x.mail.test", 1]
+    ]
+  }
+}

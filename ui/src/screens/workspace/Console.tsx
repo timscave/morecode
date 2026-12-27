@@ -287,6 +287,7 @@ function Result({
           <ReviewDate slug={problem.slug} solve={run.finished?.submission ?? null} />
           <AfterSubmit
             slug={problem.slug}
+            subject={problem.subject}
             solve={run.finished?.submission ?? null}
             inReview={inReview}
             setProgress={setProgress}

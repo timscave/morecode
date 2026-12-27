@@ -1,0 +1,32 @@
+{
+  "args": [
+    [
+      [1, "Celia", "celia@mail.test"],
+      [2, "Bram", "bram@mail.test"],
+      [5, "Quinn", "quinn@mail.test"],
+      [8, "Hana", "hana@mail.test"],
+      [9, "Ilse", "ilse@mail.test"],
+      [12, "Quinn", "quinn@mail.test"],
+      [15, "Bram", "bram@mail.test"],
+      [16, "Farah", "farah@mail.test"]
+    ],
+    [
+      [3, 8],
+      [4, 15],
+      [7, 15],
+      [9, 8],
+      [11, null],
+      [12, 1],
+      [15, 12],
+      [17, 5]
+    ]
+  ],
+  "expected": {
+    "columns": ["id", "name", "email"],
+    "rows": [
+      [2, "Bram", "bram@mail.test"],
+      [9, "Ilse", "ilse@mail.test"],
+      [16, "Farah", "farah@mail.test"]
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "args": [
+    [
+      [1, "Water", "0.00"]
+    ]
+  ],
+  "expected": {
+    "columns": ["name", "band"],
+    "rows": [
+      ["Water", "small treat"]
+    ]
+  }
+}

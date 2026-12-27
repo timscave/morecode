@@ -1,0 +1,46 @@
+{
+  "args": [
+    [
+      [3, "Letters 3"],
+      [5, "Keys 5"],
+      [6, "Keys 6"],
+      [7, "Bowls 7"],
+      [9, "Harbour 9"],
+      [11, "Ladder 11"],
+      [13, "Bridge 13"],
+      [16, "Yard 16"],
+      [19, "Letters 19"]
+    ],
+    [
+      [7, 3, 3],
+      [9, 3, 2],
+      [9, 5, 3],
+      [9, 7, 2],
+      [11, 7, 3],
+      [13, 7, 3],
+      [13, 9, 3],
+      [13, 11, 3],
+      [16, 5, 3],
+      [16, 11, 1],
+      [16, 13, 2],
+      [19, 5, 2],
+      [19, 9, 1],
+      [19, 13, 2]
+    ]
+  ],
+  "expected": {
+    "columns": ["product", "ingredient", "quantity"],
+    "rows": [
+      ["Bowls 7", "Letters 3", 3],
+      ["Bridge 13", "Keys 5", 9],
+      ["Bridge 13", "Letters 3", 60],
+      ["Harbour 9", "Keys 5", 3],
+      ["Harbour 9", "Letters 3", 8],
+      ["Ladder 11", "Letters 3", 9],
+      ["Letters 19", "Keys 5", 23],
+      ["Letters 19", "Letters 3", 128],
+      ["Yard 16", "Keys 5", 21],
+      ["Yard 16", "Letters 3", 129]
+    ]
+  }
+}

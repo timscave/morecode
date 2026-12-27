@@ -1,0 +1,9 @@
+{
+  "steps": [
+    {"say": "Two of these are the same address. `␣` is a space. For the database they are three texts.", "picture": {"kind": "records", "cols": ["email", "domain"], "rows": [["rosa@mail.test", ""], ["␣ROSA@mail.test␣", ""], ["bram@post.test", ""]], "marks": {"1": "bad"}}},
+    {"say": "`trim` takes the spaces off both ends.", "picture": {"kind": "records", "cols": ["email", "domain"], "rows": [["rosa@mail.test", ""], ["ROSA@mail.test", ""], ["bram@post.test", ""]], "marks": {"1": "now"}, "focus": 0}},
+    {"say": "`lower` makes all letters small. Now the first two are equal.", "picture": {"kind": "records", "cols": ["email", "domain"], "rows": [["rosa@mail.test", ""], ["rosa@mail.test", ""], ["bram@post.test", ""]], "marks": {"0": "now", "1": "now"}, "focus": 0}},
+    {"say": "`split_part(…, '@', 2)` gives the part after the `@`.", "picture": {"kind": "records", "cols": ["email", "domain"], "rows": [["rosa@mail.test", "mail.test"], ["rosa@mail.test", "mail.test"], ["bram@post.test", "post.test"]], "marks": {"0": "now", "1": "now", "2": "now"}, "focus": 1}},
+    {"say": "Group by it: 2 for mail.test and 1 for post.test.", "picture": {"kind": "records", "cols": ["email", "domain"], "rows": [["rosa@mail.test", "mail.test"], ["rosa@mail.test", "mail.test"], ["bram@post.test", "post.test"]], "marks": {"0": "done", "1": "done", "2": "done"}, "focus": 1}}
+  ]
+}

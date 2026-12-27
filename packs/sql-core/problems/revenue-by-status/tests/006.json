@@ -1,0 +1,22 @@
+{
+  "args": [
+    [
+      [3, "online", "paid", "11.60"],
+      [4, "phone", "refunded", "49.90"],
+      [5, "phone", "paid", "19.90"],
+      [8, "online", "paid", "10.80"],
+      [11, "counter", "paid", "15.80"],
+      [13, "phone", "paid", "27.30"],
+      [16, "online", "paid", "21.80"],
+      [18, "counter", "paid", "28.80"]
+    ]
+  ],
+  "expected": {
+    "columns": ["channel", "paid", "refunded", "cancelled"],
+    "rows": [
+      ["counter", "44.60", "0", "0"],
+      ["online", "44.20", "0", "0"],
+      ["phone", "47.20", "49.90", "0"]
+    ]
+  }
+}

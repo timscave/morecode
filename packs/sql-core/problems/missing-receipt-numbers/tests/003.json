@@ -1,0 +1,9 @@
+{
+  "args": [
+    []
+  ],
+  "expected": {
+    "columns": ["first_missing", "last_missing"],
+    "rows": []
+  }
+}

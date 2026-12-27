@@ -1,0 +1,14 @@
+{
+  "args": [
+    [
+      [1, "Hana"]
+    ],
+    [
+      [1, null, "9.00", "2026-03-02 09:00:00"]
+    ]
+  ],
+  "expected": {
+    "columns": ["customer_id", "name", "order_id", "total"],
+    "rows": []
+  }
+}

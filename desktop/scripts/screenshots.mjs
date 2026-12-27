@@ -383,6 +383,21 @@ async function pictures(context, origin) {
     await page.close();
   }
 
+  if (wanted("sql")) {
+    const page = await open("/problems/big-orders?set=");
+    const editor = page.getByRole("textbox", { name: "Code" });
+    await editor.click();
+    await page.keyboard.press("Control+A");
+    // It forgets the status, and `50.00 or more`.
+    await page.keyboard.insertText("SELECT id, customer_id, total\nFROM orders\nWHERE total > 50");
+    await page.getByRole("button", { name: "Run", exact: true }).click();
+    const result = page.getByRole("region", { name: "Console" });
+    await result.locator("strong", { hasText: /^Wrong answer$/ }).waitFor({ timeout: 60_000 });
+    await page.getByRole("table", { name: "Rows of orders" }).first().waitFor();
+    await shoot(page, "sql-problem");
+    await page.close();
+  }
+
   if (wanted("wiki")) {
     const page = await open("/wiki/variable-window");
     const player = page

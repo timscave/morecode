@@ -1,0 +1,14 @@
+{
+  "args": [
+    [
+      [1, "2026-03-02"]
+    ],
+    []
+  ],
+  "expected": {
+    "columns": ["joined_on", "learners", "returned", "retention"],
+    "rows": [
+      ["2026-03-02", 1, 0, "0.0"]
+    ]
+  }
+}

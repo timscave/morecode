@@ -1,0 +1,8 @@
+{
+  "steps": [
+    {"say": "Order 9 has two items, for 8.80 together. Two people paid for it, 8.80 together.", "picture": {"kind": "records", "cols": ["item", "price", "payment", "amount"], "rows": [["flat white", "3.80", "", ""], ["croissants", "5.00", "", ""], ["", "", "card", "5.00"], ["", "", "cash", "3.80"]]}},
+    {"say": "Joined by the order, each item meets each payment. 2 × 2 makes four rows.", "picture": {"kind": "records", "cols": ["item", "price", "payment", "amount"], "rows": [["flat white", "3.80", "card", "5.00"], ["flat white", "3.80", "cash", "3.80"], ["croissants", "5.00", "card", "5.00"], ["croissants", "5.00", "cash", "3.80"]], "marks": {"0": "now", "1": "now", "2": "now", "3": "now"}}},
+    {"say": "The flat white is there twice, and so is every other amount.", "picture": {"kind": "records", "cols": ["item", "price", "payment", "amount"], "rows": [["flat white", "3.80", "card", "5.00"], ["flat white", "3.80", "cash", "3.80"], ["croissants", "5.00", "card", "5.00"], ["croissants", "5.00", "cash", "3.80"]], "marks": {"0": "bad", "1": "bad"}, "notes": {"0": "3.80", "1": "3.80 again"}, "focus": 1}},
+    {"say": "`sum(price)` and `sum(amount)` are both 17.60. Add up each side **before** the join.", "picture": {"kind": "records", "cols": ["item", "price", "payment", "amount"], "rows": [["flat white", "3.80", "card", "5.00"], ["flat white", "3.80", "cash", "3.80"], ["croissants", "5.00", "card", "5.00"], ["croissants", "5.00", "cash", "3.80"]], "marks": {"0": "bad", "1": "bad", "2": "bad", "3": "bad"}, "notes": {"3": "sum: 17.60"}}}
+  ]
+}

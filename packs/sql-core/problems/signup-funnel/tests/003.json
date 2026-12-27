@@ -1,0 +1,11 @@
+{
+  "args": [
+    []
+  ],
+  "expected": {
+    "columns": ["visited", "signed_up", "first_run", "first_solve"],
+    "rows": [
+      [0, 0, 0, 0]
+    ]
+  }
+}

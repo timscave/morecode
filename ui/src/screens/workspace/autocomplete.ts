@@ -660,11 +660,19 @@ const acceptOrPass: Command = (view) => {
   return acceptCompletion(view);
 };
 
-/** Completion, its keys, and the lists it offers; `globals` are the problem's node classes. */
-export function completions(globals: readonly string[] = []): Extension {
+/** What completes in Python; `globals` are the problem's node classes. */
+export const pythonSources = (globals: readonly string[] = []): CompletionSource[] => [
+  local,
+  builtins,
+  namesSource(globals),
+  dotSource,
+];
+
+/** Completion from `sources`, and its keys. */
+export function completions(sources: readonly CompletionSource[]): Extension {
   return [
     autocompletion({
-      override: [local, builtins, namesSource(globals), dotSource],
+      override: [...sources],
       defaultKeymap: false,
       icons: false,
     }),
