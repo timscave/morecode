@@ -33,6 +33,7 @@ Five measures show how a night went at Quillby. A team that watches only failed 
 > - Keep each night's values in a table. What is usual, and what is slowly changing, can only be seen from many of them.
 > - The checks of the data belong here too: how many warned, and how many failed.
 > - Watch few tables well: first those that a decision is made from.
+> - A model is watched for more than freshness: [monitoring and drift](wiki:monitoring-and-drift).
 
 ## Fresh by which clock?
 

@@ -24,6 +24,7 @@ A request can be answered in four places before the database. In an interview, s
 > - An external cache grows with the application and handles eviction and expiry for you.
 > - In-process memory suits configuration, feature flags, small reference data, rate-limit counters and precomputed values. Put it in front of a shared cache.
 > - An update on one server is invisible to the others, which hurts horizontal scaling.
+> - A language model's provider keeps the start of a prompt too: [the cached start](wiki:prompts-and-context#the-cached-start).
 > - An image from an origin in Virginia takes 250 to 300 ms to reach India. A nearby edge answers in 20 to 40.
 > - Modern CDNs also cache HTML and public API responses, and run logic at the edge such as personalization or security checks. They cut [network](wiki:networking) distance, and work as a read-through cache in front of the origin.
 > - Client caches are the browser's HTTP cache (`Cache-Control`, `ETag`), `localStorage`, or a mobile app's memory. What they hold goes stale and is hard to invalidate.

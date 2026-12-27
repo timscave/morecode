@@ -115,6 +115,7 @@ An **inverted index** goes from a word to the documents that contain it. Full-te
 
 - **What it stores**: for each word or term, its documents and its positions in them.
 - **`LIKE '%term%'`** cannot use a normal B-tree, since the start of the text is unknown.
+- **Words and meaning**: a search often merges it with a [vector search](wiki:vector-search#words-and-vectors-together).
 
 ## Composite indexes
 
