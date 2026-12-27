@@ -17,6 +17,7 @@ Ask first what "similar" means: each meaning needs its own pairs.
 - **The same product** first: the chair in the photo, if sold.
 - **The same style** if not: other oak chairs.
 - **Bought after looking**: left to the recommendations.
+
 > **More detail.**
 >
 > - **Out of scope**: text search and whole-room photos, unless asked.

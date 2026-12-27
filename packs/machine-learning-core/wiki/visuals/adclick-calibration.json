@@ -1,0 +1,6 @@
+{
+  "caption": "Day 7: q expects 8.82 times the clicks there were; p, corrected back, 1.006 times overall.",
+  "columns": [
+    {"title": "Expected and real clicks, day 7", "pictures": [{"kind": "records", "cols": ["p, in 100", "q says", "p says", "clicks"], "rows": [["under 0.5", "19,855", "2,048", "2,067"], ["0.5 to 1", "43,069", "4,600", "4,574"], ["1 to 2", "61,978", "7,002", "6,910"], ["2 to 4", "39,986", "4,991", "4,955"], ["4 and up", "6,618", "932", "946"], ["all", "171,506", "19,573", "19,452"]], "marks": {"5": "now"}, "focus": 2}]}
+  ]
+}

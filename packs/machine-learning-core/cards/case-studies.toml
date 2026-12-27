@@ -62,6 +62,84 @@ question = "What is the label of a delivery time model, and what do you do with 
 answer = "The minutes from paying, when the promise is made, to the door, from the courier's tap checked against the GPS. An order cancelled for being slow would have taken more than 42 minutes: with the pinball loss, count it as late for any time shown under 42, as dropping it leaves out the slowest orders. Drop a cancel that has nothing to do with the wait, such as a wrong address. An order the kitchen refused never started, and belongs to another model."
 
 [[cards]]
+id = "ml-recs-funnel"
+part = "design-recommendations"
+question = "A home page shows 20 of 20 million videos, and has 200 ms. Why is it built in stages, and what does each do?"
+answer = "No model with every feature can score 20 million videos in 200 ms. Cheap sources find a few hundred first: a two-tower model through a vector index, followed channels, trending and new videos, 800 in the page's example. A ranking model with all the features then predicts a click, the minutes and regret for each of the 800 and keeps the best 100. A last step applies variety and rules, such as at most 2 from a channel, and leaves 20."
+
+[[cards]]
+id = "ml-recs-towers"
+part = "design-recommendations"
+question = '''How is a two-tower model trained with the other videos of a batch as its wrong answers, and why does a popular video need a correction?'''
+answer = '''For each watch of a batch, a softmax over the batch's videos should put the watched one first:
+
+$$
+\text{loss}_i = -\log \frac{e^{u_i \cdot v_i}}{\sum_{j} e^{u_i \cdot v_j}}
+$$
+
+Here u is the user tower's vector and v the video tower's. A hit is in nearly every batch, so it is a wrong answer far more often than it should be, and gets pushed down. In training only, subtract from each video's score the log of how many times it is expected in a batch: log 50 = 3.9 for a video in 5 watches in 100 and a batch of 1,000. At serving, the index uses the plain dot product.'''
+
+[[cards]]
+id = "ml-recs-objectives"
+part = "design-recommendations"
+question = "Should a video home page rank by clicks, by minutes watched, or by something else?"
+answer = "Clicks reward a title that promises much, and minutes reward long videos as much as good ones. Asking people whether a video was worth their time measures regret, but only a few answer, so a model learns it from them. Predict each outcome, then join them in one score with weights, such as click + 0.03 × minutes − 2 × regret. The weights are a product decision tried in A/B tests, not learned."
+
+[[cards]]
+id = "ml-recs-new"
+part = "design-recommendations"
+question = "A video uploaded a minute ago, or a user who just signed up, has no history. How do they get on a home page?"
+answer = "The towers take more than ids: a new user has a country, a language, a device, an hour and the link they came from; a new video has its channel's past, its title and picture as vectors, its length. Those give a vector at once. To learn how a new video really does, give such videos a small share of the places, such as 1 in 20, and say what it costs: if they get 6 in 10 of the usual minutes, 2 in 100 of the page's minutes."
+
+[[cards]]
+id = "ml-recs-loop"
+part = "design-recommendations"
+question = "A recommender learns from logs of what it showed. What do the logs miss, and how do you get a fair sample?"
+answer = "A video never shown has no clicks, so the next model doesn't show it either, and the videos lucky early keep the page: the popular gets more popular. The first place is also clicked more for being first. Show a small share of pages at random, from one pool such as the day's new videos, each video with the same known chance, and mark them in the log: their click rates are a fair sample. Over all 20 million videos it couldn't work: 0.2 showings a day each. Give the model the place as a feature in training, and the first place for every video when scoring, which assumes the place changes every video's odds by one factor."
+
+[[cards]]
+id = "ml-adclick-money"
+part = "design-ad-click-prediction"
+question = "In a second-price ad auction ranked by bid × chance of a click, when does a chance that is off cost money, and when does its true size matter?"
+answer = "The winner pays for each click the least bid that still wins. With bids of €0.50 and €0.80 a click and real chances of 2.2 and 1.25 in 100, the first is worth €11.00 for 1,000 views, wins and pays €0.45 a click: €10.00 for 1,000 views. If the model says 1.5 for the second, 20% too high, the second wins: readers click 12.5 times for 1,000 views instead of 22, and the network earns €9.17. The winner 20% too high still wins but pays less, €8.33; all chances 20% too high change nothing, as only their sizes against each other count. The true size matters for a floor price or a forecast of what a budget buys, so check expected over real clicks overall and by ad, page and position."
+
+[[cards]]
+id = "ml-adclick-log-loss"
+part = "design-ad-click-prediction"
+question = "1 ad view in 100 is clicked. Why is accuracy no measure of a click model, and what do you report?"
+answer = "A model whose chances never reach 1 in 2 says no click for every view, so it is right 99% of the time, as is a constant guess. Report the log loss on a day the model never trained on, and divide it by the log loss of a constant guess at the training rate: 0.0517 ÷ 0.0544 = 0.950 in the page's example. Lower is better, and the ratio compares days with different click rates."
+
+[[cards]]
+id = "ml-adclick-sampling"
+part = "design-ad-click-prediction"
+question = '''A click model is trained on every click and 1 view without a click in 10. What do you do with what it says?'''
+answer = '''Correct it back before the auction reads it, as the sample makes the odds of a click 10 times too high. With q what the model says, the chance for a real view is:
+
+$$
+p = \frac{q}{q + 10(1 - q)}
+$$
+
+So 0.0917 becomes 0.0100. Then check on a day it never trained on that the clicks it expects are close to those there were, overall and by band.'''
+
+[[cards]]
+id = "ml-adclick-new-ad"
+part = "design-ad-click-prediction"
+question = '''An ad is an hour old and has a few hundred views. What click chance does the auction use?'''
+answer = '''Start from what a model of its words, campaign and advertiser says, p₀, and count that start as n views:
+
+$$
+\text{estimate} = \frac{c + n \, p_0}{v + n}
+$$
+
+Here c is its clicks and v its views. With p₀ = 1.2 in 100 and n = 2,000, 3 clicks in 500 views give 27 ÷ 2,500 = 1.08 in 100. As views come, the estimate moves to the ad's own rate, and it jumps about less than that rate does on a few views. Choose n on past new ads, not on the ad being scored. Only ads that win get views, so give ads with few views a small share of the places, marked in the log.'''
+
+[[cards]]
+id = "ml-adclick-position"
+part = "design-ad-click-prediction"
+question = "Ads at the top of a page are clicked more. How does a click model handle the position, and what does each way assume?"
+answer = "With one place on a page, every ad of an auction is scored at the position being sold. Top places sell for more and better ads win them, so the logs mix the two: in the page's example the top gets 1.84 times the middle's clicks, and the position itself is worth 1.65. Either give the model the position as a feature, in training and when scoring, which assumes it multiplies every ad's odds by one factor and that the features hold why an ad won the top; or multiply a model of being seen by a model of a click once seen, which assumes being seen depends on the position and the device, not on the ad. Both need the same ads seen in several places."
+
+[[cards]]
 id = "ml-visual-similar"
 part = "design-visual-search"
 question = "A shop wants a search by photo that shows similar products. What do you ask first, and why?"

@@ -1,0 +1,6 @@
+{
+  "caption": "8 million pages in 67 million rows: 11.2% share their row, and the table weighs 4.29 GB.",
+  "columns": [
+    {"title": "8 million pages, hashed", "pictures": [{"kind": "records", "cols": ["table rows", "shared", "16 numbers"], "rows": [["4,194,304", "85.2%", "0.27 GB"], ["16,777,216", "37.9%", "1.07 GB"], ["67,108,864", "11.2%", "4.29 GB"], ["268,435,456", "2.9%", "17.18 GB"]], "marks": {"2": "now"}, "focus": 1}]}
+  ]
+}

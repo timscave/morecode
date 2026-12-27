@@ -1,0 +1,7 @@
+{
+  "caption": "Clicks pick 10 hacks, minutes the cup final; click + 0.03 × minutes − 2 × regret, sourdough.",
+  "columns": [
+    {"title": "Predicted for one showing", "pictures": [{"kind": "records", "cols": ["video", "click", "min"], "rows": [["10 hacks", "0.30", "0.9"], ["cup final", "0.06", "4.8"], ["sourdough", "0.18", "2.0"]], "marks": {"2": "now"}}]},
+    {"title": "Regret, and the score", "pictures": [{"kind": "records", "cols": ["video", "regret", "score"], "rows": [["10 hacks", "0.120", "0.09"], ["cup final", "0.006", "0.19"], ["sourdough", "0.004", "0.23"]], "marks": {"2": "now"}, "focus": 2}]}
+  ]
+}

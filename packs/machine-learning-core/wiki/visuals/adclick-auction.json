@@ -1,0 +1,6 @@
+{
+  "caption": "Spice box wins at €0.45 a click. Which ad is 20% too high decides: €9.17, €8.33 or no change.",
+  "columns": [
+    {"title": "Three ads for one place", "pictures": [{"kind": "records", "cols": ["ad", "bid", "in 100", "€/1,000"], "rows": [["spice box", "€0.50", "2.2", "€11.00"], ["cookware", "€0.80", "1.25", "€10.00"], ["knife set", "€2.00", "0.45", "€9.00"]], "marks": {"0": "now"}, "focus": 3}, {"kind": "records", "cols": ["20% high", "wins", "earns"], "rows": [["none", "spice box", "€10.00"], ["cookware", "cookware", "€9.17"], ["spice box", "spice box", "€8.33"], ["all three", "spice box", "€10.00"]], "marks": {"1": "now"}, "focus": 2}], "note": "Earns: € for 1,000 views"}
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "caption": "Settle what is paid for, which auction, how fast and how often; then say what is left out.",
+  "columns": [
+    {"title": "Ask first", "pictures": [{"kind": "records", "cols": ["ask", "Bidnook"], "rows": [["paid for?", "a click"], ["auction?", "2nd price, 1 place"], ["how fast?", "100 ms a page"], ["how often?", "100,000 chances/s"]]}]},
+    {"title": "Say these are out", "pictures": [{"kind": "records", "cols": ["left out", "why"], "rows": [["counting clicks", "its own design"], ["setting bids", "the advertiser's"], ["ad review", "rules and people"]]}]}
+  ]
+}

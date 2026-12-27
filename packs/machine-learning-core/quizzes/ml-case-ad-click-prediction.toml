@@ -1,0 +1,57 @@
+title = "Design ad click prediction"
+topic = "Case studies"
+
+[[questions]]
+question = "One ad place, ranked by bid × chance of a click × 1,000, and the winner pays for each click the least it would have needed to bid to win. Ad A bids €1.00 a click, with a chance of 1 in 100; ad B bids €0.40, with a chance of 3 in 100. Who wins, and what is paid for each click?"
+choices = [
+  { text = "B, at €0.33 a click, the least that still beats A", right = true },
+  { text = "A, which bids the most, and pays €0.40 a click, the second bid" },
+  { text = "B, at its bid of €0.40 a click" },
+  { text = "B, at €1.00 a click, A's bid" },
+]
+why = "A is worth €1.00 × 0.01 × 1,000 = €10 for 1,000 views, B €0.40 × 0.03 × 1,000 = €12, so B wins. To stay above €10 with a chance of 3 in 100, B needed €10 ÷ 30 = €0.33 a click. A's bid of €1.00 is a price for A's chance, not B's."
+part = "design-ad-click-prediction#a-chance-that-is-money"
+
+[[questions]]
+question = "A click model is trained on every click and 1 view without a click in 10, picked at random. For a view it says 0.4. What is the chance of a click for a real view, where all views count?"
+choices = [
+  { text = "0.04, 0.4 ÷ 10" },
+  { text = "0.4, as the model was trained to give chances" },
+  { text = "About 0.0625", right = true },
+  { text = "About 0.0385, 0.4 ÷ (0.4 + 10)" },
+]
+why = "Keeping 1 view without a click in 10 makes the odds of a click 10 times too high: p = q / (q + 10(1 − q)) = 0.4 / (0.4 + 6) = 0.0625. Dividing by 10, or leaving out the 1 − q, is close only when q is small."
+part = "design-ad-click-prediction#a-chance-that-is-money"
+
+[[questions]]
+question = "On a day neither trained on, 1 view in 100 is clicked, and a constant guess at the training rate has a log loss of 0.0560. Models A and B are both right on 99.0% of views; A's log loss is 0.0532, B's 0.0571. Which is the better click model?"
+choices = [
+  { text = "Either, as both are right on 99.0% of views" },
+  { text = "A: its log loss is 0.95 of the constant guess's, and B's is above it", right = true },
+  { text = "Neither, as at 1 click in 100 both are no better than the constant guess" },
+  { text = "B, as a larger log loss means bolder chances" },
+]
+why = "The chances are what the auction uses, and the log loss scores them: A's 0.0532 ÷ 0.0560 = 0.95 is better than a constant, B's 0.0571 is worse. Accuracy counts answers at 1 in 2, which a click model almost never reaches, so both are right as often as always saying no click."
+part = "design-ad-click-prediction#metrics"
+
+[[questions]]
+question = "1 million different pages are hashed into a table of 4 million rows, each page to a row picked as if at random. About what share of the pages share their row with at least one other page?"
+choices = [
+  { text = "25 in 100, as 1 million ÷ 4 million" },
+  { text = "About 6 in 100" },
+  { text = "None, as the table has more rows than there are pages" },
+  { text = "About 22 in 100", right = true },
+]
+why = "A page's row is free of each other page with a chance of 1 − 1/4,000,000, so of all 999,999 others with about e^−0.25 = 0.78: 22 in 100 share it. 25 in 100 is the number of other pages a row holds on average, 0.25, taken for a chance."
+part = "design-ad-click-prediction#values-in-the-millions"
+
+[[questions]]
+question = "A new ad starts from p₀ = 2 in 100, from its words, campaign and advertiser, counted as n = 1,000 views. After 200 views it has 2 clicks. What is its estimate, (c + n p₀) ÷ (v + n)?"
+choices = [
+  { text = "1 in 100, its own 2 clicks in 200 views" },
+  { text = "2 in 100, the start, until it has 1,000 views" },
+  { text = "About 1.83 in 100, nearer the start, which weighs as 1,000 views", right = true },
+  { text = "1.5 in 100, the mean of its own rate and the start" },
+]
+why = "(2 + 1,000 × 0.02) ÷ (200 + 1,000) = 22 ÷ 1,200 = 0.0183. The start weighs as 1,000 views against the ad's 200, so the estimate stays nearer 2 than 1."
+part = "design-ad-click-prediction#an-ad-an-hour-old"
