@@ -59,9 +59,10 @@ def text(v):
 
 
 def picture(upto):
+    # The bars take the rounded numbers: the last digits of tanh differ from one machine to another.
     return bars(
         *(
-            (f"after {T}", values[T] if T <= upto else 0, text(values[T]) if T <= upto else "not read yet", None, "now" if T == upto else None)
+            (f"after {T}", float(text(values[T])) if T <= upto else 0, text(values[T]) if T <= upto else "not read yet", None, "now" if T == upto else None)
             for T in CHECKS
         )
     )

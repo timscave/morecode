@@ -137,7 +137,7 @@ assert round(median, 2) == 0.21 and round(min(nets), 2) == 0.18 and round(max(ne
 
 
 def bar(name, value, mark=None):
-    return (name, value, f"{value:.2f}", None, mark)
+    return (name, round(value, 3), f"{value:.2f}", None, mark)
 
 
 still(
