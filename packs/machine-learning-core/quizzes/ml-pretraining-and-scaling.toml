@@ -1,0 +1,57 @@
+title = "Pretraining and scaling"
+topic = "Language models"
+
+[[questions]]
+question = "A model gives the token that really came next the shares 0.5, 0.25 and 0.125 at three places of a text. What is its perplexity on the text?"
+choices = [
+  { text = "4, as the mean loss is ln 4", right = true },
+  { text = "0.29, the mean of the three shares" },
+  { text = "1.39, the mean loss" },
+  { text = "8, the least likely token's share turned upside down" },
+]
+why = "The losses are −ln 0.5 = 0.693, −ln 0.25 = 1.386 and −ln 0.125 = 2.079, a mean of 1.386 = ln 4, so the perplexity is e^1.386 = 4. 1.39 is the loss, not its exponential, and the mean of the shares is not what the loss averages."
+part = "pretraining-and-scaling"
+
+[[questions]]
+question = "Leafline keeps 100 questions apart to test a model, and trains on web pages. A search finds that 20 of the 100 questions, with their answers, are on a forum page in the training text, and the model answers 90 of the 100 right. What is the right reading?"
+choices = [
+  { text = "The 90 is flattered: the model may have read the answers to 20, so read it again on the other 80 and keep the 20 out of the text", right = true },
+  { text = "The 90 stands, as the model gives answers in its own words, not the forum's" },
+  { text = "The 90 is too low, as a test with copies in training can only help the model" },
+  { text = "The 90 is right for the 80 and wrong for the 20, so the model gets 72 of 100" },
+]
+why = "A model can answer a question it has read with its answer, so those 20 say little about new questions. The score on the other 80 is the one that can be trusted, and the 20 must come out of the training text. Nothing says it is 72: the model may have got any of the 20 right or wrong."
+part = "pretraining-and-scaling#raw-pages-to-training-text"
+
+[[questions]]
+question = "A team gets 100 times the compute and follows the exponents of the 2022 paper's first method, 0.50 for the size and 0.50 for the tokens. By how much do the model and the tokens each grow?"
+choices = [
+  { text = "10 times each, as 100^0.50 = 10", right = true },
+  { text = "100 times each, as the compute does" },
+  { text = "50 times each, half of 100" },
+  { text = "29 times the model and 3.5 times the tokens, as 100^0.73 and 100^0.27" },
+]
+why = "Size and tokens each grow by 100^0.50 = 10, and 10 × 10 = 100 matches the compute, as the operations are 6 N D. 29 and 3.5 are what the exponents 0.73 and 0.27 of the 2020 paper give: the papers differ here."
+part = "pretraining-and-scaling#sharing-compute-between-size-and-data"
+
+[[questions]]
+question = "A model of 2 billion parameters is trained on 40 billion tokens. One GPU does 50 trillion operations a second in use, the operations are 6 × parameters × tokens, and no time is lost. About how many days does it take on one GPU?"
+choices = [
+  { text = "37 days, as the forward pass alone is 2 × parameters × tokens" },
+  { text = "111 days", right = true },
+  { text = "9.6 million days, the seconds" },
+  { text = "222 days, as the backward pass costs as much again" },
+]
+why = "6 × 2 × 10⁹ × 40 × 10⁹ = 4.8 × 10²⁰ operations. Divided by 5 × 10¹³ a second that is 9.6 million seconds, and divided by 86,400 seconds in a day, 111 days. 37 days leaves out the backward pass, and the backward pass is already counted in the 6."
+part = "pretraining-and-scaling#what-leaflines-run-would-need"
+
+[[questions]]
+question = "Leafline trains on 4 GPUs, each with a copy of the model and 1 of 4 sequences, and each sends 3.82 GB a step to add up the gradients. The batch becomes 8 sequences of the same length, 2 on each GPU. What does each GPU send now?"
+choices = [
+  { text = "7.64 GB, twice as much, as there are twice as many sequences" },
+  { text = "1.91 GB, half as much, as each GPU's share of the work is the same" },
+  { text = "3.82 GB, as the gradients keep the model's size", right = true },
+  { text = "9.66 GB, as every sequence must be passed on" },
+]
+why = "The sum is over the gradients, one for each parameter: 2.55 GB at 16 bits, of which a ring sends 1.5 times. A bigger batch gives each GPU more to compute, not more to send. 9.66 GB is what splitting the matrices sends for 4 sequences."
+part = "pretraining-and-scaling#several-gpus"

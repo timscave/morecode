@@ -1,0 +1,57 @@
+title = "Fine-tuning and alignment"
+topic = "Language models"
+
+[[questions]]
+question = "LoRA with rank 8 is added to one 2,048 × 2,048 matrix. How many numbers does it train, and how many does the matrix itself have?"
+choices = [
+  { text = "32,768, against the matrix's 4,194,304", right = true },
+  { text = "16,384, as only B is trained, against the matrix's 4,194,304" },
+  { text = "4,194,304 for B and A together" },
+  { text = "8, one for each unit of rank" },
+]
+why = "B has 2,048 × 8 = 16,384 numbers and A has 8 × 2,048 = 16,384, 32,768 in all, 0.78% of the matrix's 4,194,304. Both are trained: B starts at zero and A at random numbers."
+part = "fine-tuning#lora-train-a-small-change"
+
+[[questions]]
+question = "Leafline's training state is 20.38 GB with full tuning. With LoRA on the 4 attention matrices of its 24 layers it is 2.60 GB. Which of these does LoRA not make smaller?"
+choices = [
+  { text = "The activations kept for the backward pass", right = true },
+  { text = "The gradients kept for the weights it trains" },
+  { text = "Adam's two averages for the weights it trains" },
+  { text = "The file saved after tuning, a few megabytes" },
+]
+why = "Gradients and Adam's averages are kept only for the adapter's 3,145,728 numbers, and the saved file holds only them. The forward and backward passes still go through every layer of the model, so its activations (6.74 GB for 1 sequence of 4,096 tokens) stay."
+part = "fine-tuning#what-lora-saves-and-what-it-does-not"
+
+[[questions]]
+question = "In the DPO loss, the model's share for the preferred answer is 0.60 and its reference's is 0.30; for the rejected answer they are 0.20 and 0.20. With β = 1, what is the margin inside σ, to 2 decimals?"
+choices = [
+  { text = "0.69, as ln(0.60 ÷ 0.30) − ln(0.20 ÷ 0.20)", right = true },
+  { text = "0.40, the model's share of the preferred answer less the rejected" },
+  { text = "0.30, the model's share less the reference's for the preferred answer" },
+  { text = "1.10, as ln(0.60 ÷ 0.20)" },
+]
+why = "The margin is β[ln(π(y⁺) ÷ π_ref(y⁺)) − ln(π(y⁻) ÷ π_ref(y⁻))] = 1 × [ln 2 − ln 1] = 0.69. It measures change from the reference, not the shares alone. ln(0.60 ÷ 0.20) = 1.10 forgets the reference."
+part = "fine-tuning#learning-from-preferences-dpo"
+
+[[questions]]
+question = "Leafline has 600 gardeners' answers and wants its app to know this year's prices of seeds, which change each month. What should it do first?"
+choices = [
+  { text = "Keep the prices in notes looked up at each question", right = true },
+  { text = "Tune the model on the 600 answers, which would teach it the prices" },
+  { text = "Pretrain a new model on the prices" },
+  { text = "Ask the model for the prices and trust a confident answer" },
+]
+why = "Prices change, and retrieval reads them when asked, so editing the notes changes the answers. Studies of 7-billion-parameter models found fine-tuning a poor way to add facts: they are learned slowly and then raise the rate of invented answers."
+part = "fine-tuning#prompt-retrieval-or-fine-tuning"
+
+[[questions]]
+question = "Leafline scores 4 variants on the same 100 kept-apart questions. One gets 72 right and another 68. A score near 70 on 100 questions has a spread of about 4.6 points. What can it say?"
+choices = [
+  { text = "It may be luck: a 4-point gap is within the spread", right = true },
+  { text = "The first is better, as 72 is more than 68 on the same questions" },
+  { text = "Both are equal, as 72 and 68 round to 70" },
+  { text = "The test is wrong, as 100 questions cannot tell variants apart" },
+]
+why = "With a spread of 4.6 points on each score, a 4-point gap may come from which questions were drawn. A larger kept-apart set, or the same questions scored for each variant and compared one by one, is needed."
+part = "fine-tuning#prompt-retrieval-or-fine-tuning"

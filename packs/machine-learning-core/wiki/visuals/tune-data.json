@@ -1,0 +1,7 @@
+{
+  "caption": "First: what one example holds at each stage. Second: how many Leafline would have; all but the 600 answers are assumed.",
+  "columns": [
+    {"title": "What an example holds", "pictures": [{"kind": "records", "cols": ["stage", "one example holds"], "rows": [["pretraining", "a text"], ["instruction", "question + answer"], ["preference", "question + 2 answers"], ["checkable", "question + a check"]], "focus": 1}]},
+    {"title": "How many, for Leafline", "pictures": [{"kind": "records", "cols": ["stage", "Leafline's"], "rows": [["pretraining", "25.47B tokens"], ["instruction", "600 answers"], ["preference", "2,000 pairs"], ["checkable", "600 questions"]], "focus": 1}]}
+  ]
+}

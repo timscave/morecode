@@ -37,3 +37,5 @@ A language model reads text as tokens and writes text one token at a time. These
 
 - [Tokens and embeddings](wiki:tokens-and-embeddings): how text becomes tokens, ids and vectors, and how the vectors come to mean something.
 - [Attention](wiki:attention): how each token takes what it needs from the others, and what that costs on long texts.
+- [Pretraining and scaling](wiki:pretraining-and-scaling): how a model learns from the next token, what scaling laws say, and what a run needs in tokens, operations, GPUs and memory.
+- [Fine-tuning and alignment](wiki:fine-tuning): how a base model is made to answer, with LoRA, preferences and checkable rewards, and what can go wrong.

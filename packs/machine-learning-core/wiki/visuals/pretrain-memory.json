@@ -1,0 +1,7 @@
+{
+  "caption": "First: 16 bytes for each parameter. Second: 20.38 GB of weights, gradients and optimizer, and activations that grow with the batch: 6.74 GB for 1 sequence, 53.9 for 8.",
+  "columns": [
+    {"title": "Bytes for each parameter", "pictures": [{"kind": "bars", "bars": [{"name": "weights", "value": 2, "text": "2"}, {"name": "gradients", "value": 2, "text": "2"}, {"name": "32-bit weights", "value": 4, "text": "4"}, {"name": "first average", "value": 4, "text": "4"}, {"name": "second average", "value": 4, "text": "4"}]}], "note": "its own scale"},
+    {"title": "Gigabytes on one GPU", "pictures": [{"kind": "bars", "bars": [{"name": "weights", "value": 2.547191808, "text": "2.55"}, {"name": "gradients", "value": 2.547191808, "text": "2.55"}, {"name": "optimizer", "value": 15.283150848, "text": "15.28"}, {"name": "1 × 4,096 tokens", "value": 6.738149376, "text": "6.74"}, {"name": "8 × 4,096 tokens", "value": 53.905195008, "text": "53.9"}, {"name": "8 × 4,096, redone", "value": 7.734296576, "text": "7.73"}]}], "note": "the last three: activations"}
+  ]
+}

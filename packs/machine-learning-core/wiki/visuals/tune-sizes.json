@@ -1,0 +1,7 @@
+{
+  "caption": "First: for one 2,048 × 2,048 matrix, rank 8 trains 32,768 numbers, 0.78% of its 4,194,304. Second: Leafline's training state would be 2.60 GB instead of 20.38 GB.",
+  "columns": [
+    {"title": "Numbers trained, one matrix", "pictures": [{"kind": "bars", "bars": [{"name": "one matrix W, all of it", "value": 4194304, "text": "4,194,304"}, {"name": "B and A, rank 8", "value": 32768, "text": "32,768"}]}], "note": "0.78%"},
+    {"title": "Gigabytes of state on a GPU", "pictures": [{"kind": "bars", "bars": [{"name": "full fine-tuning", "value": 20.377534464, "text": "20.38"}, {"name": "LoRA, weights and state", "value": 2.597523456, "text": "2.60"}]}], "note": "activations not counted"}
+  ]
+}

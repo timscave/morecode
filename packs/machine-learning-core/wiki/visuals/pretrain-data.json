@@ -1,0 +1,7 @@
+{
+  "caption": "First: 8 made-up pages, 5 dropped and 3 kept. Second: GPT-3 saw its largest source, Common Crawl, 0.44 times and its smallest, Wikipedia, 3.4 times.",
+  "columns": [
+    {"title": "What the pipeline does to 8 pages", "pictures": [{"kind": "records", "cols": ["page", "verdict"], "rows": [["basil frost tips", "keep"], ["buy seeds now!!!", "spam"], ["basil frost tips", "copy of 1"], ["basil, frost tips.", "near copy of 1"], ["slug traps, tested", "keep"], ["ok", "too short"], ["test: why is my…", "test question"], ["courgette watering", "keep"]], "marks": {"1": "bad", "2": "bad", "3": "bad", "5": "bad", "6": "bad"}, "focus": 1}], "note": "made up, for Leafline"},
+    {"title": "How often each source was seen", "pictures": [{"kind": "bars", "bars": [{"name": "Common Crawl", "value": 0.44, "text": "0.44×"}, {"name": "WebText2", "value": 2.9, "text": "2.9×"}, {"name": "Books1", "value": 1.9, "text": "1.9×"}, {"name": "Books2", "value": 0.43, "text": "0.43×"}, {"name": "Wikipedia", "value": 3.4, "text": "3.4×"}]}], "note": "GPT-3, in training; 410, 19, 12, 55 and 3 billion tokens"}
+  ]
+}
