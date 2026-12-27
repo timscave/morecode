@@ -72,7 +72,7 @@ A model may not use every part of a long prompt equally well. One paper moved th
 
 ![Tidewell's prompt costs 3,540 input tokens; a request that reads its cached 1,500-token start costs 2,190, 62%, and one that changes the first line writes it again, 3,915](visuals/prompt-cache.json)
 
-Every Tidewell prompt starts with the same instructions and tools. A provider can keep what the model worked out for that start, as the lesson Making LLMs fast shows, and charge a fraction to read it.
+Every Tidewell prompt starts with the same instructions and tools. A provider can keep what the model worked out for that start, as [Making LLMs fast](wiki:llm-inference) shows, and charge a fraction to read it.
 
 - **The price**, on both providers' pages (December 2026): a read costs 0.1 of an input token on most models, a write 1.25 on Anthropic's and on OpenAI's newer ones.
 - **What must be the same**: every token up to the end of the start. A date in the first line, and it is written again.
