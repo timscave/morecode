@@ -1,0 +1,28 @@
+{
+  "args": [
+    [
+      [3, "Oat Scone", "boxes"],
+      [5, "Large Mug", "coffee"],
+      [8, "Large Mocha", "boxes"],
+      [10, "Notebook", "coffee"]
+    ],
+    [
+      [3, 5, 3, "13.00"],
+      [6, 10, 4, "2.50"],
+      [6, 8, 3, "9.60"],
+      [9, 5, 3, "5.20"],
+      [9, 10, 2, "12.10"],
+      [9, 8, 3, "3.50"],
+      [10, 5, 2, "13.10"],
+      [10, 10, 3, "7.70"]
+    ]
+  ],
+  "expected": {
+    "columns": ["category", "name", "revenue", "share"],
+    "rows": [
+      ["boxes", "Large Mocha", "39.30", "100.0"],
+      ["coffee", "Large Mug", "80.80", "58.5"],
+      ["coffee", "Notebook", "57.30", "41.5"]
+    ]
+  }
+}

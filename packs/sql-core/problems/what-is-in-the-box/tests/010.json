@@ -1,0 +1,65 @@
+{
+  "args": [
+    [
+      [2, "Letters 2"],
+      [5, "Letters 5"],
+      [6, "Yard 6"],
+      [8, "Maze 8"],
+      [9, "Bowls 9"],
+      [12, "Bowls 12"],
+      [14, "Harbour 14"],
+      [17, "Letters 17"],
+      [18, "Yard 18"],
+      [19, "Shift 19"],
+      [20, "Bridge 20"],
+      [23, "Maze 23"],
+      [24, "Clock 24"],
+      [26, "Yard 26"],
+      [28, "Bowls 28"],
+      [30, "Keys 30"]
+    ],
+    [
+      [12, 6, 3],
+      [12, 8, 2],
+      [14, 6, 1],
+      [17, 8, 2],
+      [18, 8, 3],
+      [19, 12, 2],
+      [20, 8, 2],
+      [23, 9, 2],
+      [23, 12, 2],
+      [24, 6, 3],
+      [24, 23, 2],
+      [26, 12, 1],
+      [26, 19, 1],
+      [28, 18, 1],
+      [28, 24, 3],
+      [30, 9, 1]
+    ]
+  ],
+  "expected": {
+    "columns": ["product", "ingredient", "quantity"],
+    "rows": [
+      ["Bowls 12", "Maze 8", 2],
+      ["Bowls 12", "Yard 6", 3],
+      ["Bowls 28", "Bowls 9", 12],
+      ["Bowls 28", "Maze 8", 27],
+      ["Bowls 28", "Yard 6", 45],
+      ["Bridge 20", "Maze 8", 2],
+      ["Clock 24", "Bowls 9", 4],
+      ["Clock 24", "Maze 8", 8],
+      ["Clock 24", "Yard 6", 15],
+      ["Harbour 14", "Yard 6", 1],
+      ["Keys 30", "Bowls 9", 1],
+      ["Letters 17", "Maze 8", 2],
+      ["Maze 23", "Bowls 9", 2],
+      ["Maze 23", "Maze 8", 4],
+      ["Maze 23", "Yard 6", 6],
+      ["Shift 19", "Maze 8", 4],
+      ["Shift 19", "Yard 6", 6],
+      ["Yard 18", "Maze 8", 3],
+      ["Yard 26", "Maze 8", 6],
+      ["Yard 26", "Yard 6", 9]
+    ]
+  }
+}

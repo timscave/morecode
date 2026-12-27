@@ -1,0 +1,14 @@
+{
+  "args": [
+    [
+      [1, "Hana"]
+    ],
+    [
+      [1, 1, "paid", "9.00"]
+    ]
+  ],
+  "expected": {
+    "columns": ["id", "name", "spent"],
+    "rows": []
+  }
+}

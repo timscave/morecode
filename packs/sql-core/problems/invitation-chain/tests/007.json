@@ -1,0 +1,31 @@
+{
+  "args": [
+    [
+      [9, "Uma", null],
+      [13, "Jonas", null],
+      [14, "Wren", null],
+      [16, "Emil", 23],
+      [17, "Lena", null],
+      [20, "Jonas", null],
+      [21, "Petra", null],
+      [23, "Nour", 9],
+      [24, "Dario", null],
+      [26, "Ines", 24]
+    ]
+  ],
+  "expected": {
+    "columns": ["name", "started_by", "steps"],
+    "rows": [
+      ["Uma", "Uma", 0],
+      ["Jonas", "Jonas", 0],
+      ["Wren", "Wren", 0],
+      ["Emil", "Uma", 2],
+      ["Lena", "Lena", 0],
+      ["Jonas", "Jonas", 0],
+      ["Petra", "Petra", 0],
+      ["Nour", "Uma", 1],
+      ["Dario", "Dario", 0],
+      ["Ines", "Dario", 1]
+    ]
+  }
+}

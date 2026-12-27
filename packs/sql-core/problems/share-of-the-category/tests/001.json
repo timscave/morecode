@@ -1,0 +1,24 @@
+{
+  "args": [
+    [
+      [1, "Espresso", "coffee"],
+      [2, "Flat White", "coffee"],
+      [3, "Croissant", "bakery"],
+      [4, "Mug", "shop"]
+    ],
+    [
+      [1, 1, 2, "2.00"],
+      [1, 3, 1, "2.50"],
+      [2, 2, 3, "4.00"],
+      [3, 3, 2, "2.50"]
+    ]
+  ],
+  "expected": {
+    "columns": ["category", "name", "revenue", "share"],
+    "rows": [
+      ["bakery", "Croissant", "7.50", "100.0"],
+      ["coffee", "Espresso", "4.00", "25.0"],
+      ["coffee", "Flat White", "12.00", "75.0"]
+    ]
+  }
+}

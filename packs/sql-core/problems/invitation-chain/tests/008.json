@@ -1,0 +1,51 @@
+{
+  "args": [
+    [
+      [1, "Bram", null],
+      [2, "Farah", null],
+      [3, "Jonas", 23],
+      [7, "Goran", 24],
+      [10, "Ines", 41],
+      [13, "Abel", null],
+      [16, "Abel", 38],
+      [17, "Emil", null],
+      [18, "Uma", 24],
+      [23, "Nour", 18],
+      [24, "Bram", null],
+      [26, "Yara", null],
+      [34, "Uma", null],
+      [35, "Rosa", null],
+      [38, "Ilse", null],
+      [41, "Nour", 7],
+      [45, "Farah", null],
+      [50, "Quinn", 10],
+      [53, "Zeno", null],
+      [54, "Vera", null]
+    ]
+  ],
+  "expected": {
+    "columns": ["name", "started_by", "steps"],
+    "rows": [
+      ["Bram", "Bram", 0],
+      ["Farah", "Farah", 0],
+      ["Jonas", "Bram", 3],
+      ["Goran", "Bram", 1],
+      ["Ines", "Bram", 3],
+      ["Abel", "Abel", 0],
+      ["Abel", "Ilse", 1],
+      ["Emil", "Emil", 0],
+      ["Uma", "Bram", 1],
+      ["Nour", "Bram", 2],
+      ["Bram", "Bram", 0],
+      ["Yara", "Yara", 0],
+      ["Uma", "Uma", 0],
+      ["Rosa", "Rosa", 0],
+      ["Ilse", "Ilse", 0],
+      ["Nour", "Bram", 2],
+      ["Farah", "Farah", 0],
+      ["Quinn", "Bram", 4],
+      ["Zeno", "Zeno", 0],
+      ["Vera", "Vera", 0]
+    ]
+  }
+}

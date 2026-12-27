@@ -27,6 +27,12 @@ problems = [
   "the-doubled-total",
   "study-partners",
   "bought-together",
+  "longer-than-its-topic",
+  "latest-order",
+  "share-of-the-category",
+  "above-average-spenders",
+  "invitation-chain",
+  "what-is-in-the-box",
 ]
 
 [[sources]]
