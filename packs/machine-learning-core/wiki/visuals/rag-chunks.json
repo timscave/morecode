@@ -1,0 +1,8 @@
+{
+  "steps": [
+    {"say": "The leave policy: 4 sections, 74 words. Asked: “How many days of annual leave carry over?”", "picture": {"kind": "records", "cols": ["#", "chunk", "BM25"], "rows": [["…", "Booking leave (2)", "…"], ["…", "Annual leave (3)", "…"], ["…", "Sick leave (2)", "…"], ["…", "Time off in lieu (3)", "…"]], "focus": 2}},
+    {"say": "By sentence: “Up to 3 days” comes first. It is from Time off in lieu, and no longer says so.", "picture": {"kind": "records", "cols": ["#", "chunk", "BM25"], "rows": [["1", "Up to 3 days carry over", "3.54"], ["2", "Unused days carry… 8", "3.37"], ["3", "Book leave 2 weeks ahead", "1.93"], ["4", "Manager answers in 3 days", "0.97"]], "marks": {"0": "now"}, "focus": 2}},
+    {"say": "By section, each with its heading: Annual leave comes first, and holds the answer, 8 days.", "picture": {"kind": "records", "cols": ["#", "chunk", "BM25"], "rows": [["1", "Annual leave (3)", "3.26"], ["2", "Time off in lieu (3)", "1.59"], ["3", "Booking leave (2)", "0.92"], ["4", "Sick leave (2)", "0.38"]], "marks": {"0": "done"}, "focus": 2}},
+    {"say": "Kept whole, it is one chunk: found for any question on leave, with the answer 1 line of 10.", "picture": {"kind": "records", "cols": ["#", "chunk", "BM25"], "rows": [["1", "whole policy (10)", "2.05"], ["–", "no other chunk", "–"], ["–", "no other chunk", "–"], ["–", "no other chunk", "–"]], "marks": {"0": "now"}, "focus": 2}}
+  ]
+}

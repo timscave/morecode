@@ -1,0 +1,7 @@
+{
+  "caption": "Two trees of two questions each: the 40 subscribers, and the same with 4 of them swapped for 4 others.",
+  "columns": [
+    {"title": "the 40 subscribers", "pictures": [{"kind": "graph", "nodes": [{"id": "n0", "text": "weeks≤2", "x": 1.25, "y": 0}, {"id": "n1", "text": "stars≤2.1", "x": 0.5, "y": 1}, {"id": "n2", "text": "cancels", "x": 2, "y": 1}, {"id": "n3", "text": "stays", "x": 0, "y": 2}, {"id": "n4", "text": "stays", "x": 1, "y": 2}], "edges": [{"from": "n0", "to": "n1"}, {"from": "n0", "to": "n2"}, {"from": "n1", "to": "n3"}, {"from": "n1", "to": "n4"}], "labels": {"n0-n1": "yes", "n0-n2": "no", "n1-n3": "yes", "n1-n4": "no", "n2": "9 of 9", "n3": "6 of 13", "n4": "0 of 18"}}]},
+    {"title": "4 swapped", "pictures": [{"kind": "graph", "nodes": [{"id": "n0", "text": "weeks≤4", "x": 1.25, "y": 0}, {"id": "n1", "text": "stars≤2.2", "x": 0.5, "y": 1}, {"id": "n2", "text": "cancels", "x": 2, "y": 1}, {"id": "n3", "text": "stays", "x": 0, "y": 2}, {"id": "n4", "text": "stays", "x": 1, "y": 2}], "edges": [{"from": "n0", "to": "n1"}, {"from": "n0", "to": "n2"}, {"from": "n1", "to": "n3"}, {"from": "n1", "to": "n4"}], "labels": {"n0-n1": "yes", "n0-n2": "no", "n1-n3": "yes", "n1-n4": "no", "n2": "5 of 5", "n3": "6 of 14", "n4": "1 of 21"}}]}
+  ]
+}

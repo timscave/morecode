@@ -1,0 +1,8 @@
+{
+  "steps": [
+    {"say": "Sam's last 5 rentals. The table keeps the days late, and leaves a tool that came back on time **empty**.", "picture": {"kind": "array", "cells": ["empty", "empty", "3", "empty", "2"]}},
+    {"say": "The training job counts an empty one as 0: (0 + 0 + 3 + 0 + 2) ÷ 5 = **1.0** days late.", "picture": {"kind": "array", "cells": ["0", "0", "3", "0", "2"], "marks": {"0": "now", "1": "now", "2": "now", "3": "now", "4": "now"}}},
+    {"say": "The server asks its database for `AVG(days_late)`, which skips the empty ones: (3 + 2) ÷ 2 = **2.5**.", "picture": {"kind": "array", "cells": ["empty", "empty", "3", "empty", "2"], "marks": {"2": "now", "4": "now"}}},
+    {"say": "The check learned from 1.0s. Sam gets 2.5, with no error: **1.5 days** apart for one renter.", "picture": {"kind": "array", "cells": ["empty", "empty", "3", "empty", "2"], "marks": {"2": "bad", "4": "bad"}}}
+  ]
+}

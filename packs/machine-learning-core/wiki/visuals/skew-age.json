@@ -1,0 +1,7 @@
+{
+  "caption": "At 14:20 Lea's number is 1.0 from the nightly job and 2.0 from the others, which count her 09:10 return.",
+  "columns": [
+    {"title": "Lea's number at 14:20 on Tuesday", "pictures": [{"kind": "records", "cols": ["way", "value", "age"], "rows": [["nightly", "1.0", "11 h 50 min"], ["each minute", "2.0", "under 1 min"], ["in the request", "2.0", "as rentals"]], "marks": {"0": "now"}, "focus": 1}]},
+    {"title": "What each asks of Borrowbench", "pictures": [{"kind": "records", "cols": ["way", "what it asks"], "rows": [["nightly", "a batch job"], ["each minute", "a job always on"], ["in the request", "part of the 50 ms"]], "focus": 1}]}
+  ]
+}

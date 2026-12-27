@@ -1,0 +1,7 @@
+{
+  "caption": "Subscriber 6 weeks away, 2.0 stars, 1 late box: boxes expected in four weeks. A forest averages; boosting adds.",
+  "columns": [
+    {"title": "side by side", "pictures": [{"kind": "records", "cols": ["forest", "says"], "rows": [["tree 1", "1.16"], ["tree 2", "1.11"], ["tree 3", "1.34"], ["mean of 100", "1.31"]], "marks": {"3": "now"}, "focus": 1}]},
+    {"title": "one after the other", "pictures": [{"kind": "records", "cols": ["boosting", "adds"], "rows": [["start, mean", "2.53"], ["tree 1 × 0.5", "−0.49"], ["tree 2 × 0.5", "−0.49"], ["tree 3 × 0.5", "−0.38"], ["sum", "1.17"]], "marks": {"4": "now"}, "focus": 1}]}
+  ]
+}
