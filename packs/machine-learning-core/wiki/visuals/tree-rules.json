@@ -1,0 +1,7 @@
+{
+  "caption": "A tree is a list of rules, one for each leaf. Counting weeks in days and stars in hundredths asks the same questions.",
+  "columns": [
+    {"title": "the rules of the tree of 40", "pictures": [{"kind": "records", "cols": ["rule", "cancelled"], "rows": [["weeks≤2, stars≤1.5", "1 of 4"], ["weeks≤2, 1.5<stars≤2.1", "5 of 9"], ["weeks≤2, stars>2.1", "0 of 18"], ["weeks>2", "9 of 9"]], "focus": 1}]},
+    {"title": "same tree, other units", "pictures": [{"kind": "records", "cols": ["question", "new units"], "rows": [["weeks ≤ 2", "days ≤ 14"], ["stars ≤ 2.1", "hundredths ≤ 210"], ["stars ≤ 1.5", "hundredths ≤ 150"]]}]}
+  ]
+}

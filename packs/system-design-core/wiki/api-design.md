@@ -50,6 +50,7 @@ Networks fail in the middle of a request, so clients send it again. A call is **
 > - `PUT` creates the resource if it doesn't exist. The same body twice ends in the same state.
 > - The first `DELETE` may return 204 and a retry 404. The server still ends in the same state.
 > - When a booking or payment `POST` times out, the client does not know whether the server processed it.
+> - An AI agent's tool calls need the same key: [before what can't be undone](wiki:ai-agents#before-what-cant-be-undone).
 > - The client makes one unique ID for each logical operation and sends it in a header. The server stores it with the result of the first request, and a retry gets that stored response. Stripe's payment API works this way.
 >
 > ```http

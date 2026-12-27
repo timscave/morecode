@@ -1,0 +1,242 @@
+# The deck of Classical models: five cards for each lesson, in the order of the table in
+# docs/architecture/content.md, "The Machine learning pack". Ids start with `ml-`.
+
+[[cards]]
+id = "ml-logreg-sigmoid"
+part = "logistic-regression"
+question = "What does logistic regression predict, and how does it turn a straight line's score into it?"
+answer = '''The chance of a yes, such as "this subscriber cancels". It computes a score z = wx + b, as linear regression does, then the sigmoid $$ŷ = 1 / (1 + e^{-z})$$ bends it into a number between 0 and 1: 0.5 when z = 0, near 1 when z is large, near 0 when it is very negative.'''
+
+[[cards]]
+id = "ml-logreg-boundary"
+part = "logistic-regression"
+question = "What is the decision boundary of a logistic regression, and what shape does it have?"
+answer = "The points where the chance is exactly the threshold. At the usual 0.5, that is where the score w₁x₁ + w₂x₂ + … + b is 0. On one side the model answers yes, on the other no. It is straight (a line, a plane) in the features the model is given; to bend it, add a feature that bends, such as a square."
+
+[[cards]]
+id = "ml-logreg-log-loss"
+part = "logistic-regression"
+question = "What is the log loss, and why does a sure wrong answer cost so much?"
+answer = "The mean, over the examples, of −log of the chance the model gave to what really happened: −log ŷ for a yes, −log(1 − ŷ) for a no. A chance of 0.9 for the truth costs 0.11, 0.5 costs 0.69, and 0.01 costs 4.61; as the chance given to the truth goes to 0, the cost grows without limit. Training makes it small."
+
+[[cards]]
+id = "ml-logreg-odds"
+part = "logistic-regression"
+question = "In a logistic regression, what does a weight w say about its feature?"
+answer = "When the feature goes up by 1 and the others stay the same, the score goes up by w, and the odds of a yes, ŷ / (1 − ŷ), are multiplied by e to the power w: a weight of 0.71 multiplies them by about 2, a negative weight divides them. The chance itself grows by different amounts at different places."
+
+[[cards]]
+id = "ml-logreg-softmax"
+part = "logistic-regression"
+question = "How does softmax turn scores for several classes into chances?"
+answer = "It takes e to the power of each score, which makes all of them positive, and divides each by their sum, so the chances add up to 1. Scores 1.2, 2.0 and 0.4 become 0.27, 0.61 and 0.12. The order stays: the largest score gets the largest chance, and adding one number to every score changes nothing."
+
+[[cards]]
+id = "ml-regular-penalty"
+part = "regularization"
+question = "What does regularization add to a model's loss, and what does its strength λ do?"
+answer = "A penalty on the weights, times λ: the sum of their squares (L2) or of their sizes (L1). Training then makes the loss plus that penalty small, so large weights must earn their place. λ = 0 is no penalty; the larger λ, the smaller the weights, and too large a λ leaves a model that is nearly flat. The bias is not penalized."
+
+[[cards]]
+id = "ml-regular-l1-l2"
+part = "regularization"
+question = "Why does an L1 penalty set some weights to exactly 0, and an L2 penalty not?"
+answer = "L2 charges a weight its square, whose slope fades near 0, so the push on a small weight fades too and it stays a little above 0. L1 charges its size, whose slope is the same down to 0, so a weight that helps the loss less than that push goes all the way to 0. L1 so selects features; L2 makes all of them smaller."
+
+[[cards]]
+id = "ml-regular-strength"
+part = "regularization"
+question = "How is the strength of a penalty chosen, and why not on the training data?"
+answer = "Train with each λ tried, often ten times apart, and keep the one with the lowest error on a validation set, examples the model was not trained on. On the training data a weaker penalty always fits better, so it would pick λ = 0. The test set is used once at the end, not to choose."
+
+[[cards]]
+id = "ml-regular-early-stopping"
+part = "regularization"
+question = "What is early stopping?"
+answer = "Training in steps, such as gradient descent, while watching the error on a validation set: the training error keeps falling, but the validation error falls and then rises once the model starts to fit noise. Training stops when it has not improved for a while, and the weights of its lowest point are kept. It needs no penalty term."
+
+[[cards]]
+id = "ml-regular-choose"
+part = "regularization"
+question = "When would you choose ridge, lasso or elastic net?"
+answer = "Ridge (L2) when many features each help a little, or several say the same: it keeps them all, smaller. Lasso (L1) when you want a model that uses few features, to explain it or to compute it cheaply: it sets the rest to 0. Elastic net, a mix of both, when you want that and features that say the same kept or dropped together."
+
+[[cards]]
+id = "ml-tree-question"
+part = "decision-trees"
+question = "How does a decision tree answer for a row, and what does a leaf hold?"
+answer = "It asks a question about one column, such as \"weeks since the last box, 2 or fewer?\", sends the row down the yes or the no branch, and asks again until it reaches a leaf. A leaf holds the training rows that ended there and answers with what most of them did: a leaf with 5 cancels of 9 subscribers says cancels, and can give 5/9 as its chance."
+
+[[cards]]
+id = "ml-tree-gini"
+part = "decision-trees"
+question = "What is the Gini of a set of rows, and how does a tree use it to choose a question?"
+answer = '''For a yes-or-no label, $$2p(1 - p)$$ with p the share of yes: 0 for a pure set, 0.5 for half and half. The tree tries every cut of every column, scores each by the Gini of its two sides, each counted by its size, and keeps the lowest. 40 subscribers, 15 of whom cancelled, have a Gini of 0.469; the cut "weeks ≤ 2" leaves a mean of 0.242. Entropy is the other usual measure, on another scale, and mostly picks the same cut.'''
+
+[[cards]]
+id = "ml-tree-overfit"
+part = "decision-trees"
+question = "Why does a tree grown until every leaf is pure overfit, and what holds it back?"
+answer = "Its small leaves, some with one row, fit the chance of the training rows, not a rule: it is wrong on none of them and often more wrong on new rows than a shallower tree. A limit on depth, a smallest leaf size, or pruning (cutting back branches that do not pay for their leaves) holds it back. Each is chosen on a validation set, not on the training rows, whose error always prefers the bigger tree."
+
+[[cards]]
+id = "ml-tree-unstable"
+part = "decision-trees"
+question = "Why is a single decision tree called unstable, and what is done about it?"
+answer = "Each cut is chosen from the few rows near it, so a small change in the data can move a cut and every question under it. Swapping 4 of 40 rows for others changed the first question in 82 of 1,000 tries and some cut in 684, though answers moved for 6.3% of 2,000 other subscribers on average. Averaging many trees grown on different draws of the rows, a forest, calms this."
+
+[[cards]]
+id = "ml-tree-strengths"
+part = "decision-trees"
+question = "What are decision trees good at, and what are they not?"
+answer = "Good: they read as rules, one for each leaf; they need no scaling, as a cut compares only the order of a column's values; and they take numbers and names. Not good: a boundary at an angle takes a staircase of boxes, a tree extends no trend, as beyond the values it saw it repeats its last leaf's answer, and a single tree changes much with small changes in its data."
+
+[[cards]]
+id = "ml-forest-voters"
+part = "random-forests"
+question = "Why are many weak voters right together more often than one, and when does that fail?"
+answer = "If each is right more than half the time and they err independently, a majority is right more often with more voters: at 60% each, 3 voters give 64.8%, 11 give 75.3%, 101 give 97.9%. It fails when the voters make the same mistakes (still 60%) or are right less than half the time (45% each gives 15.6% for 101). Trees grown on the same rows are not independent, so a forest works only if its trees differ."
+
+[[cards]]
+id = "ml-forest-bootstrap"
+part = "random-forests"
+question = "What is a bootstrap sample, and how does it give a forest an out-of-bag error?"
+answer = "A draw, with replacement, of as many rows as there are: a row can come twice or not at all. About 37% of the rows are left out of a draw, (1 − 1/n)ⁿ of them, 36.8% for very many rows and 36.3% for 40. A tree is grown on its own draw. Each row is then voted on only by the trees that left it out, and the share of rows these votes get wrong is the out-of-bag error, an estimate with no data held back."
+
+[[cards]]
+id = "ml-forest-columns"
+part = "random-forests"
+question = "What do the random columns at each split do in a random forest?"
+answer = "At each question a tree may choose only among a few columns drawn at random, often about the square root of their number. Without that, the same two columns start almost every tree (weeks away 65 of 100, stars 34) and the trees are alike. With it, trees start with different columns and agree less (76.0% against 72.4% on 6 training sets here), so more of their mistakes cancel in the vote. Each tree alone is a little weaker."
+
+[[cards]]
+id = "ml-forest-more-trees"
+part = "random-forests"
+question = "What does adding trees do to a random forest, and does it overfit?"
+answer = "It lowers the variance of the forest's answer, the part of the error that comes from which rows were drawn, down toward a floor above 0, because the trees share their errors. In one test the variance went from 0.137 for 1 tree to 0.027 for 11 and 0.018 for 99, and the share wrong from 28.0% to 22.1% and 20.7%. More trees do not make a forest overfit more, they only cost time; boosting differs."
+
+[[cards]]
+id = "ml-forest-importance"
+part = "random-forests"
+question = "What are impurity importance and permutation importance, and what fools the first?"
+answer = "Impurity importance adds up what each column took off the Gini as the trees grew, on the training rows. Permutation importance shuffles a column on new rows and measures how much worse the forest gets. Impurity importance favours columns with many values: a made-up column with 731 values and no effect got 19% of it, and shuffling it cost 0.8 points, noise: shuffling a column with no effect moves the share by about 0.5 points either way, up to 1.5 over 30 draws. Neither says what causes the label, and look-alike columns share the credit."
+
+[[cards]]
+id = "ml-boost-rounds"
+part = "gradient-boosting"
+question = "How does gradient boosting build a model, and why is it called gradient?"
+answer = '''It starts from one guess, such as the mean, and adds small trees one at a time: $$ŷ_k = ŷ_{k-1} + η\, t_k(x)$$ Each tree t is fitted to the negative slope of the loss at the current predictions, and only a part η of it is added. For squared error that slope is the gap y − ŷ, so each tree fits what the sum so far still gets wrong; for another loss it is not the gap. Three rounds took a squared error from 1.833 to 0.289 on the 24 subscribers fitted.'''
+
+[[cards]]
+id = "ml-boost-vs-forest"
+part = "gradient-boosting"
+question = "How does boosting differ from a random forest?"
+answer = "A forest grows its trees side by side, each on its own draw of the rows, and averages them, which cuts variance. Boosting grows small trees one after the other, each fitted to what the trees before it still get wrong, and adds them up, which lowers the error step by step. Boosting's trees cannot be grown at once, and boosting can overfit as trees are added."
+
+[[cards]]
+id = "ml-boost-rate"
+part = "gradient-boosting"
+question = "How do the learning rate and the number of trees work together, and how are they chosen?"
+answer = "The learning rate η is the part of each tree that is added. A smaller η takes more trees: validation error was lowest at 3 trees for η = 0.5, 20 for 0.1 and 101 for 0.02. Too many trees overfit, as training error keeps falling while validation error rises. The number of trees is chosen by early stopping on a validation set; a common order is then the size of a tree, its smallest leaf, random rows and columns, penalties, and last a lower η with more trees."
+
+[[cards]]
+id = "ml-boost-libraries"
+part = "gradient-boosting"
+question = "What do XGBoost, LightGBM and scikit-learn's histogram boosting add to the basic algorithm?"
+answer = "Histograms: each column is cut into at most 255 or 256 bins and cuts are tried between bins, which is much faster on many rows. Missing values: XGBoost and scikit-learn's version learn at each split which side rows with no value take; LightGBM handles them by default. A cost for the leaves: XGBoost adds γ for each leaf and a penalty λ on their values, LightGBM a minimum gain to split and λ₁ and λ₂, scikit-learn's an L2 term. Check the version: names and defaults change."
+
+[[cards]]
+id = "ml-boost-tables"
+part = "gradient-boosting"
+question = "When are boosted trees the first thing to try, and when is something else?"
+answer = "On a table of rows and columns of medium size, they are a good first try and often hard to beat: in one study of 45 tables, with about 10,000 rows, tree models stayed ahead of networks even with tuning counted. They need no scaling and take mixed columns. For images, sound and text, a network does better. With very few rows a simple model such as logistic regression may do as well, and for a very large table, compare both on validation data."
+
+[[cards]]
+id = "ml-margin-neighbors"
+part = "neighbors-and-svms"
+question = "How does nearest neighbors answer for a new row, and what must be done to the columns first?"
+answer = "It finds the k training rows nearest to the new one, by the straight-line distance, and lets them vote; the share of the votes is a rough chance. There is nothing to train, and every prediction compares the new row with all the training rows. The columns are scaled first with the training rows' mean and spread, as otherwise a column in large numbers decides the distance: for a new Potlark subscriber, only 3 of the 5 nearest were the same without scaling."
+
+[[cards]]
+id = "ml-margin-k"
+part = "neighbors-and-svms"
+question = "How is k chosen for nearest neighbors, and what do k = 1 and k = all do?"
+answer = "k is chosen on validation data, not on the rows that vote: with k = 1 each of them votes for itself. k = 1 gets none of the training rows wrong (when no two equal rows disagree), and the line wraps noise: 25.3% of 300 validation rows were wrong against 19.0% for the chosen k = 11. With k = all, everyone gets the majority answer, and there is no line: 34.3% on validation here."
+
+[[cards]]
+id = "ml-margin-street"
+part = "neighbors-and-svms"
+question = "What does a support vector machine choose, and which rows set its line?"
+answer = '''Of the lines that separate the groups, it chooses the one with the widest street, the empty band either side of it, of width $$\frac{2}{\lVert w \rVert}$$ where w is the line's weights. Only the support vectors, the rows touching the street's edges, set the line: 3 of 14 in the lesson. Take any other row away, or move it about outside the street, and the line stays; a support vector that moves turns the line and narrows the street.'''
+
+[[cards]]
+id = "ml-margin-soft"
+part = "neighbors-and-svms"
+question = "What does C do in a soft-margin SVM, and how is it chosen?"
+answer = "A soft margin lets a row stand inside the street, or across the line, if it pays a price set by C. A larger C charges more for each, so here fewer were in the street or wrong, and the street narrowed: 2.68 wide at C = 0.1 and 1.05 at C = 100 on the lesson's 48 subscribers. C is chosen on validation data: C = 1 had the lowest error, 18.0%."
+
+[[cards]]
+id = "ml-margin-kernel"
+part = "neighbors-and-svms"
+question = "What does a kernel do for an SVM, and what is the cost of an SVM or of nearest neighbors?"
+answer = "A kernel gives the product of two rows as if extra columns made from the others were written out, without writing them, so the boundary can curve in the original columns: a disk and a ring around it, which no line separates, were separated. Its γ says how short its reach is, and is another setting for validation data. Nearest neighbors does nothing at training and compares a new row with all n rows of d columns, 10 million products at Potlark; a linear SVM takes d, a kernel SVM one kernel for each support vector."
+
+[[cards]]
+id = "ml-cluster-kmeans"
+part = "clustering"
+question = "How does k-means work, and what are its limits?"
+answer = "It picks k centers, then repeats two steps: each row joins the group of the nearest center, and each center moves to the mean of its group. It stops when no row changes group; the inertia, the sum of squared distances to the centers, never rises. It reaches a place where it stops falling, not always the lowest, and it returns k groups whatever the data, assuming round groups of about the same size."
+
+[[cards]]
+id = "ml-cluster-start"
+part = "clustering"
+question = "Why does k-means need several starts, and what is k-means++?"
+answer = "Where it stops depends on the first centers: one start with two of three centers among the quick cooks (little veggie, short cooking time) ended at inertia 38.2, against 8.3. k-means++ draws the first center at random and each next one with a chance that grows with its squared distance to the nearest chosen. Over 1,000 starts, random ones ended at 8.3 in 784, and k-means++ in 968. Run several and keep the lowest inertia, compared at the same k."
+
+[[cards]]
+id = "ml-cluster-count"
+part = "clustering"
+question = "How are the elbow and the silhouette used to choose k, and how far can they be trusted?"
+answer = "The elbow is where the lowest inertia found, which falls as k grows, stops falling much. The silhouette compares a row's mean distance to its own group with that to the nearest other group, from −1 to 1, averaged. Both are hints: on 48 evenly spread subscribers with no groups the silhouette was between 0.39 and 0.46. A clustering is worth keeping when it holds up on other rows and differs in something that matters."
+
+[[cards]]
+id = "ml-cluster-dbscan"
+part = "clustering"
+question = "How does DBSCAN differ from k-means, and where does it struggle?"
+answer = "It has no k but two settings: eps, a distance, and min_samples, how many rows within eps of a row, itself included, make it a core row. A cluster grows from a core row through the core rows it reaches, and rows no cluster reaches are noise. It follows curved bands that k-means cuts across (29 and 30 against 11 in the wrong band), but eps 0.3 left 15 of 54 as noise and 0.8 joined two groups, and one eps cannot suit groups of different density."
+
+[[cards]]
+id = "ml-cluster-useful"
+part = "clustering"
+question = "How can a clustering be judged useful when it has no labels?"
+answer = "Check that the groups hold up on other rows (599 of 600 got the same group from the first centers as from centers of their own), name them from their columns, and see whether they differ in something that matters that was kept out of making them: here cancels, 3.5%, 10.6% and 13.7% on 600 others. The quick group cancels least; the other two are close in this draw, though their assumed chances (8% and 19%) differ, and 600 others usually separate them. A group is not a cause."
+
+[[cards]]
+id = "ml-pca-direction"
+part = "dimensionality-reduction"
+question = "What does PCA find, and which of its properties are arbitrary?"
+answer = "The directions along which the rows, with each column's mean taken off, spread most; the first has the largest spread, and each next is at a right angle to the earlier ones with the most spread left. The sign of a direction is arbitrary, as an arrow either way gives the same spread. The spreads along the directions add up to the total, so none is lost: 0.64 + 0.05 = 0.42 + 0.27 for two columns."
+
+[[cards]]
+id = "ml-pca-scale"
+part = "dimensionality-reduction"
+question = "Why scale columns before PCA, and what does it change?"
+answer = "PCA follows spread, and spread depends on the unit: counting bowls in 12 weeks instead of a week turned the first direction from (0.79, 0.61) to (0.09, 1.00), almost the bowls alone. Dividing each column by its spread, taken from the training rows, gave (0.71, 0.71) in either unit. Skip it only when a column's spread itself means something, as orders a week do."
+
+[[cards]]
+id = "ml-pca-variance"
+part = "dimensionality-reduction"
+question = "How many directions should PCA keep, and is the one with most variance the most useful?"
+answer = "It is a choice: keep a share of the variance, such as 80%, look for a drop, or take the number that does best on validation data. On Potlark's 50 dish columns the first 5 directions kept 77.27% and then none kept more than 1.26%, which is by construction of the made-up data. Most variance is not most use: the 4th direction kept 12.31% but separated who cancels best, an area under the curve of 0.71 against 0.55 for the 1st."
+
+[[cards]]
+id = "ml-pca-squeeze"
+part = "dimensionality-reduction"
+question = "How is a row reduced to a few scores and rebuilt, and how is the error read?"
+answer = "Its scores are its places along the first k directions, and it is rebuilt as the mean row plus each score times its direction (and times each column's spread, when the columns were scaled). The error of the rebuilt counts fell from 2.31 dishes with nothing kept to 1.00 with 5 numbers and 0.95 with 10, where the counts carry about 1 dish of noise: the last 5 directions held little but noise. Keeping all 50 would give the counts back exactly, noise included."
+
+[[cards]]
+id = "ml-pca-tsne"
+part = "dimensionality-reduction"
+question = "How is a t-SNE map read, and what does it not show?"
+answer = "t-SNE draws each row as a point so that rows near in the columns are near on the map. It starts at random, and it stretches gaps: the veggie–family gap was 1.3 times the quick–family gap in the columns and 1.8 to 2.1 times on 12 maps, and one group was 1.6 times as wide as another in the columns and 1.4 to 1.8 times on the maps. Read it for which rows are near, not for how big or how far apart groups are; perplexity, roughly the number of neighbors considered, is a setting."

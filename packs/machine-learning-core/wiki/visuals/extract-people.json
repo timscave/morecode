@@ -1,0 +1,6 @@
+{
+  "caption": "Assumed: 20,000 hours by hand; 2,450 with the reader if 94 fields in 100 are filled, 15 people.",
+  "columns": [
+    {"title": "People's hours a month", "pictures": [{"kind": "bars", "bars": [{"name": "today, by hand", "value": 20000, "text": "20,000 h", "icon": "person"}, {"name": "fields under 0.995", "value": 2000, "text": "2,000 h", "icon": "shield", "mark": "now"}, {"name": "new suppliers", "value": 400, "text": "400 h", "icon": "file"}, {"name": "bank account calls", "value": 50, "text": "50 h", "icon": "phone"}]}]}
+  ]
+}

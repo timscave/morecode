@@ -1,0 +1,6 @@
+{
+  "caption": "“My tomato leaves are yellow” and “Who waters my basil when my neighbour leaves?”: one row of the table for leaves, two vectors in the sentences.",
+  "columns": [
+    {"title": "leaves, made-up vectors", "pictures": [{"kind": "plot", "across": {"name": "1st number", "from": -5, "to": 5}, "up": {"name": "2nd number", "from": -1, "to": 6}, "equal": true, "groups": ["the table", "in a sentence"], "points": [{"x": -4.5, "y": 4, "label": "stem"}, {"x": -2.5, "y": 5, "label": "petal"}, {"x": 1.5, "y": 5, "label": "goes"}, {"x": 3, "y": 4, "label": "away"}, {"x": 0, "y": 0, "group": "the table", "label": "leaves", "mark": "now"}, {"x": -2.5, "y": 2, "group": "in a sentence", "label": "leaves ①"}, {"x": 2.5, "y": 2, "group": "in a sentence", "label": "leaves ②"}], "lines": [{"points": [{"x": 0, "y": 0}, {"x": -2.5, "y": 2}], "arrow": true}, {"points": [{"x": 0, "y": 0}, {"x": 2.5, "y": 2}], "arrow": true}]}], "note": "① is the tomato's leaves, ② the neighbour who leaves."}
+  ]
+}

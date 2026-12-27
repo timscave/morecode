@@ -1,0 +1,6 @@
+{
+  "caption": "Assumed: of 300 test chats, 192 answered right, 18 wrong, 90 handed over: €566, €1.89 a chat.",
+  "columns": [
+    {"title": "The first version", "pictures": [{"kind": "records", "cols": ["300 test chats", "count"], "rows": [["answered, right", "192"], ["answered, wrong", "12 + 6"], ["handed over, right", "74"], ["handed over, not needed", "16"], ["cost", "€566"]], "marks": {"1": "now"}}], "note": "12 wrong answers, and 6 answers where a person was due."}
+  ]
+}

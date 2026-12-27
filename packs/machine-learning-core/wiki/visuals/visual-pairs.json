@@ -1,0 +1,7 @@
+{
+  "caption": "Studio pairs are many but clean, review photos few but real, and clicks follow what was shown.",
+  "columns": [
+    {"title": "Where pairs come from", "pictures": [{"kind": "records", "cols": ["pairs", "how many"], "rows": [["studio pair", "5M products"], ["review photo", "1.2M"], ["search, click", "60,000 a day"]]}]},
+    {"title": "What each teaches", "pictures": [{"kind": "records", "cols": ["pairs", "but"], "rows": [["studio pair", "no room, no mess"], ["review photo", "real rooms"], ["search, click", "what it showed"]], "marks": {"1": "now"}}]}
+  ]
+}

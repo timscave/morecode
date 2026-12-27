@@ -1,0 +1,7 @@
+{
+  "caption": "A model is the wrong tool when a rule is exact, no examples exist, or nobody would act on it.",
+  "columns": [
+    {"title": "The question", "pictures": [{"kind": "records", "cols": ["why", "Cranklet asks"], "rows": [["A rule is exact", "price a typo?"], ["No examples", "e-cargo price?"], ["Nobody acts", "tomorrow's views"]]}]},
+    {"title": "What to do", "pictures": [{"kind": "records", "cols": ["why", "instead"], "rows": [["A rule is exact", "a rule"], ["No examples", "collect sales"], ["Nobody acts", "nothing"]]}]}
+  ]
+}

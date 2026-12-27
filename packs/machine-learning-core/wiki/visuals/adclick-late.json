@@ -1,0 +1,6 @@
+{
+  "caption": "Assumed: clicks are known in minutes; purchases 40 in 100 in a day, 75 in 7, 95 in 30.",
+  "columns": [
+    {"title": "Labels of one day's views", "pictures": [{"kind": "plot", "across": {"name": "days after the view", "from": 0, "to": 30}, "up": {"name": "known (%)", "from": 0, "to": 100}, "points": [{"x": 0, "y": 100, "label": "clicks"}, {"x": 7, "y": 75, "label": "7 days", "mark": "now"}], "lines": [{"points": [{"x": 0, "y": 0}, {"x": 1, "y": 40}, {"x": 3, "y": 60}, {"x": 7, "y": 75}, {"x": 14, "y": 88}, {"x": 30, "y": 95}], "name": "purchases"}]}]}
+  ]
+}

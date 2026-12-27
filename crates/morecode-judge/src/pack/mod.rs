@@ -39,7 +39,9 @@ mod design;
 mod image;
 mod load;
 mod manifest;
+mod matrix;
 mod meta;
+mod plot;
 mod quiz;
 mod ring;
 mod roadmap;
@@ -64,7 +66,9 @@ pub use load::{
     load_partial, load_problem, validate,
 };
 pub use manifest::{FORMAT, Manifest, Source, Subject, is_slug};
+pub use matrix::{MatrixCell, MatrixGrid, MatrixKey, MatrixPicture, MatrixWindow};
 pub use meta::{Checker, DEFAULT_TOLERANCE, Difficulty, Limits, Meta, Param, Signature};
+pub use plot::{PlotArea, PlotAxis, PlotLine, PlotPicture, PlotPoint};
 pub use quiz::{Choice, MAX_CHOICES, MIN_CHOICES, Question, Quiz, QuizFile};
 pub use ring::{RingArc, RingKey, RingNode, RingPicture};
 pub use roadmap::{Roadmap, RoadmapFile, RoadmapTopic};

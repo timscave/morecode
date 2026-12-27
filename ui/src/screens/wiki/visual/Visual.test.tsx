@@ -4,10 +4,13 @@ import { StrictMode } from "react";
 import { afterEach, beforeEach, expect, onTestFinished, test, vi } from "vitest";
 import type { Schemas } from "../../../api/client";
 import { visuals } from "../../../api/mockVisuals";
+import { themes } from "../../../theme/themes";
 import { Markdown } from "../../workspace/Markdown";
 import { graphPlayer, plainPlayer, player, still } from "./arbitrary";
 import { namesAt } from "./Curves";
+import { HIGHEST, layout, misfits, needs, toneOf } from "./Matrix";
 import { PictureView } from "./Picture";
+import { besideAt, besideLine, overlapping, sideOf, written } from "./Plot";
 import { readMs, STEP_MS } from "./player";
 import { wayOf } from "./Ring";
 import { Visual } from "./Visual";
@@ -384,6 +387,347 @@ test("curves are named where they end, and no name is over another", () => {
       }
     }),
   );
+});
+
+test("two groups differ in shape and fill, their areas too, and the legend shows both", () => {
+  show(fixture("two-sides"));
+  const [straight] = document.querySelectorAll(".mc-plot");
+  if (!straight) throw new Error("no plot");
+  const shape = (group: string) =>
+    [...straight.querySelectorAll(`.mc-plot-drawing .mc-plot-point[data-group="${group}"]`)].map(
+      (point) => point.querySelector(".mc-plot-shape")?.tagName,
+    );
+  expect(new Set(shape("0"))).toEqual(new Set(["circle"]));
+  expect(new Set(shape("1"))).toEqual(new Set(["rect"]));
+  const areas = [...straight.querySelectorAll<SVGPathElement>(".mc-plot-area")];
+  expect(areas.map((area) => area.dataset.group)).toEqual(["0", "1"]);
+  // The second group's area is hatched, so that it differs from the first in grey.
+  expect(areas[0]?.style.fill).toBe("");
+  expect(areas[1]?.style.fill).toMatch(/-hatch/);
+  const legend = [...straight.querySelectorAll(".mc-plot-legend li")];
+  expect(legend.map((item) => item.textContent)).toEqual(["passed", "failed"]);
+  expect(legend.map((item) => item.querySelector(".mc-plot-shape")?.tagName)).toEqual([
+    "circle",
+    "rect",
+  ]);
+  // A reader that does not see it gets the axes and the groups, and the caption says the rest.
+  expect(document.querySelector(".mc-sr-only")?.textContent).toContain(
+    "hours of sleep against hours of study; passed (circles); failed (squares)",
+  );
+  // A point on the wrong side is marked, with a ring around it.
+  expect(straight.querySelectorAll('.mc-plot-point[data-mark="bad"] .mc-plot-halo')).toHaveLength(
+    1,
+  );
+  expect(consoleError).not.toHaveBeenCalled();
+});
+
+test("from one step to the next a point slides, and is not drawn again", () => {
+  show(fixture("k-means"));
+  const centers = () => [...document.querySelectorAll<SVGGElement>(".mc-plot-point[data-big]")];
+  const [first] = centers();
+  const before = first?.style.transform;
+  expect(before).toMatch(/^translate\(/);
+  click("Next");
+  click("Next");
+  expect(centers()[0]).toBe(first);
+  expect(first?.style.transform).not.toBe(before);
+  // The points take the shape of their center.
+  const groups = () =>
+    new Set(
+      [...document.querySelectorAll<SVGGElement>(".mc-plot-point")].map((p) => p.dataset.group),
+    );
+  expect(groups()).toEqual(new Set(["0", "1", "2"]));
+});
+
+test("a label is written on the left where the right has no room", () => {
+  expect(besideAt("king", 100, 4.5, 320)).toEqual({ left: 108.5, anchor: "start", at: 8.5 });
+  expect(besideAt("queen", 300, 4.5, 320)).toEqual({ left: 256.5, anchor: "end", at: -8.5 });
+});
+
+test("the name of a line that ends on the right is clear of it", () => {
+  // Beside its end where there is room; else over a line that rises or is flat, under one that falls.
+  expect(besideLine("start", 200, 100, 280)).toBe(0);
+  expect(besideLine("end", 200, 100, 280)).toBe(-13);
+  expect(besideLine("end", 100, 100, 280)).toBe(-13);
+  expect(besideLine("end", 50, 100, 280)).toBe(13);
+  // The axis is under it.
+  expect(besideLine("end", 50, 275, 280)).toBe(-13);
+});
+
+test("the label of a point is clear of the lines through it", () => {
+  const axis = { name: "x", from: 0, to: 10 };
+  const point = { x: 5, y: 5, label: "100", big: false, group: null, mark: null };
+  const side = (lines: [number, number][][], of = point) =>
+    sideOf(
+      {
+        across: axis,
+        up: axis,
+        equal: false,
+        groups: [],
+        areas: [],
+        points: [of],
+        lines: lines.map((points) => ({
+          points: points.map(([x, y]) => ({ x, y })),
+          name: null,
+          dashed: false,
+          closed: false,
+          arrow: false,
+          mark: null,
+        })),
+      },
+      of,
+    );
+  const flat: [number, number][] = [
+    [0, 5],
+    [10, 5],
+  ];
+  const upright: [number, number][] = [
+    [5, 5],
+    [5, 10],
+  ];
+  const down: [number, number][] = [
+    [5, 0],
+    [5, 5],
+  ];
+  expect(side([])).toBe("right");
+  expect(side([], { ...point, x: 10 })).toBe("left");
+  expect(side([flat])).toBe("over");
+  expect(side([flat, upright])).toBe("under");
+  // The right half of a line leaves the left free; with a line through all four it stays beside.
+  expect(
+    side([
+      [
+        [5, 5],
+        [10, 5],
+      ],
+      upright,
+      down,
+    ]),
+  ).toBe("left");
+  expect(side([flat, upright, down])).toBe("right");
+});
+
+test("the end of an axis has commas from 10,000 and a true minus", () => {
+  expect([0.25, 2026, 24_000, -0.5, -90].map(written)).toEqual([
+    "0.25",
+    "2026",
+    "24,000",
+    "−0.5",
+    "−90",
+  ]);
+});
+
+test("a name on the left ends at its line, whatever scene.css says of the texts of a scene", () => {
+  show(fixture("fit-gaps"));
+  const name = [...document.querySelectorAll<SVGTextElement>(".mc-plot-line .mc-plot-label")][0];
+  expect(name?.textContent).toBe("ŷ");
+  expect(name?.style.textAnchor).toBe("end");
+});
+
+test("no text of a plot of the fixtures is over another, as pack check says", () => {
+  const plots = [...Object.values(visuals)].flatMap(({ visual }) => {
+    const all = visual && "steps" in visual ? visual.steps.map((one) => one.picture) : [];
+    const drawn =
+      visual && "columns" in visual ? visual.columns.flatMap((one) => one.pictures) : [];
+    return [...all, ...drawn].filter((one) => one.kind === "plot");
+  });
+  expect(plots.length).toBeGreaterThan(10);
+  for (const plot of plots) expect(overlapping(plot)).toEqual([]);
+  const [one] = plots;
+  if (!one) throw new Error("no plot");
+  const near = { x: one.across.from, y: one.up.from, big: false, group: null, mark: null };
+  expect(
+    overlapping({
+      ...one,
+      points: [
+        { ...near, label: "king" },
+        { ...near, label: "queen" },
+      ],
+      lines: [],
+    }),
+  ).toEqual([["king", "queen"]]);
+});
+
+type Matrix = Schemas["MatrixPicture"];
+/** The matrices of a fixture: one in each step of an animation, one in each column of a still. */
+const matricesOf = (name: string): Matrix[] => {
+  const { visual } = fixture(name);
+  const pictures =
+    visual && "steps" in visual
+      ? visual.steps.map((one) => one.picture)
+      : visual
+        ? visual.columns.flatMap((one) => one.pictures)
+        : [];
+  return pictures.filter((one): one is Matrix & { kind: "matrix" } => one.kind === "matrix");
+};
+const shadeOf = (cell: Element) => Number((cell as SVGElement).style.getPropertyValue("--share"));
+
+test("a cell is shaded by its number, which is written in it, and a mask hides cells", () => {
+  show(fixture("attention"));
+  const [every, masked] = [...document.querySelectorAll(".mc-matrix")];
+  if (!every || !masked) throw new Error("no matrices");
+  const fills = (of: Element) => [...of.querySelectorAll(".mc-matrix-fill")];
+  expect(fills(every)).toHaveLength(36);
+  expect(fills(masked)).toHaveLength(36);
+  expect(masked.querySelectorAll(".mc-matrix-cell[data-hidden]")).toHaveLength(15);
+  expect(every.querySelectorAll(".mc-matrix-cell[data-hidden]")).toHaveLength(0);
+  // What is written is the number the shade stands for: weights are shaded as they are.
+  const numbers = [...every.querySelectorAll(".mc-matrix-number")];
+  expect(numbers).toHaveLength(36);
+  numbers.forEach((number, i) => {
+    const share = shadeOf(fills(every)[i] as Element);
+    expect(Math.abs(Number(number.textContent) - share)).toBeLessThan(0.006);
+  });
+  // Each row of the weights adds up to 1, with and without the mask.
+  for (const picture of matricesOf("attention")) {
+    for (const row of picture.grids[0]?.cells ?? []) {
+      const total = row.reduce((sum, cell) => sum + Number(cell?.text ?? 0), 0);
+      expect(Math.abs(total - 1)).toBeLessThan(0.04);
+    }
+  }
+  // The names of the rows and the columns are the words.
+  expect([...every.querySelectorAll(".mc-matrix-name")].map((one) => one.textContent)).toEqual([
+    ...["the", "cat", "sat", "on", "the", "mat"],
+    ...["the", "cat", "sat", "on", "the", "mat"],
+  ]);
+  expect(consoleError).not.toHaveBeenCalled();
+});
+
+test("a reader that does not see the shades gets the numbers and the names", () => {
+  show(fixture("attention"));
+  const words = [...document.querySelectorAll(".mc-sr-only")].map((one) => one.textContent).join();
+  expect(words).toContain(
+    "weights (6 × 6), rows and columns the, cat, sat, on, the, mat: the: 0.49 0.11 0.07 0.07 0.18 0.08 | cat:",
+  );
+  expect(words).toContain("the: 1 hidden hidden hidden hidden hidden | cat: 0.21 0.79 hidden");
+  const matrix = {
+    kind: "matrix",
+    signs: ["="],
+    grids: [
+      {
+        title: "weights",
+        rows: ["a", "b"],
+        cols: ["a", "b"],
+        cells: [
+          [{ shade: 1, text: "1" }, null],
+          [
+            { shade: 0.4, text: "0.4" },
+            { shade: 0.6, text: "0.6" },
+          ],
+        ],
+      },
+      { rows: [], cols: ["x", "y"], cells: [[{ shade: 0 }, { shade: 1 }]] },
+    ],
+  } as unknown as Schemas["Picture"];
+  // As `crates/morecode/src/visuals.rs` says it in a terminal.
+  expect(pictureWords(matrix)).toBe(
+    "weights (2 × 2), rows and columns a, b: a: 1 hidden | b: 0.4 0.6 = grid (1 × 2), columns x, y",
+  );
+});
+
+test("a window slides from one place to the next, and the cell being written is marked", () => {
+  show(fixture("slide-filter"));
+  const window = () => document.querySelector<SVGRectElement>(".mc-matrix-window");
+  const hidden = () => document.querySelectorAll(".mc-matrix-cell[data-hidden]").length;
+  // Nothing is written yet, and there is nothing to slide.
+  expect([window(), hidden()]).toEqual([null, 16]);
+  click("Next");
+  const start = window();
+  const before = start?.style.transform;
+  expect(before).toMatch(/^translate\(/);
+  expect(start?.getAttribute("data-mark")).toBe("now");
+  expect(document.querySelectorAll(".mc-matrix-cell[data-mark='now']")).toHaveLength(1);
+  expect(hidden()).toBe(15);
+  click("Next");
+  // The same window, moved: it is not drawn again.
+  expect(window()).toBe(start);
+  expect(window()?.style.transform).not.toBe(before);
+  expect(hidden()).toBe(14);
+  expect(consoleError).not.toHaveBeenCalled();
+});
+
+test("a mark that is done has a tick in a cell, as the cells of a table have", () => {
+  const picture = {
+    kind: "matrix",
+    signs: [],
+    grids: [
+      {
+        rows: [],
+        cols: [],
+        marks: { "0,1": "done", "0,0": "bad" },
+        cells: [[{ shade: 0 }, { shade: 1 }]],
+      },
+    ],
+  } as unknown as Schemas["Picture"];
+  const { container } = render(<PictureView picture={picture} all={[picture]} />);
+  expect(container.querySelectorAll(".mc-pic-tick")).toHaveLength(1);
+  expect(container.querySelectorAll(".mc-matrix-frame")).toHaveLength(2);
+});
+
+test("grids are side by side where the cells have room for what is in them, and stacked if not", () => {
+  const [filter] = matricesOf("slide-filter");
+  if (!filter) throw new Error("no matrix");
+  const stacked = layout(filter, 320);
+  const side = layout(filter, 600);
+  expect([stacked.side, side.side]).toEqual([false, true]);
+  // The filter is smaller than the image, as it is: one size of cell.
+  expect(new Set(side.grids.map((one) => one.cell)).size).toBe(1);
+  expect(side.height).toBeLessThan(stacked.height);
+  expect(side.signs).toHaveLength(2);
+  // With names that fill their cells, side by side the cells would be too small.
+  const crowded = structuredClone(filter);
+  for (const grid of crowded.grids) grid.cols = grid.cells[0]?.map(() => "abcdefgh") ?? [];
+  expect(layout(crowded, 600).side).toBe(false);
+});
+
+test("what pack check lets through fits a narrow page, and what it does not does not", () => {
+  const all = Object.keys(visuals).flatMap((path) => matricesOf(path.slice(8, -5)));
+  expect(all.length).toBeGreaterThan(10);
+  for (const matrix of all) expect(misfits(matrix)).toEqual([]);
+  const [filter] = matricesOf("slide-filter");
+  if (!filter) throw new Error("no matrix");
+  const long = structuredClone(filter);
+  const [image] = long.grids;
+  if (!image) throw new Error("no grid");
+  // Six columns of six characters, with room for 40 px.
+  for (const row of image.cells) for (const cell of row) if (cell) cell.text = "-12.345";
+  expect(needs(image)).toBeGreaterThan(40);
+  expect(misfits(long)).toContain("grid 1");
+  // Twelve rows of three grids are higher than the page lets them be.
+  const tall = structuredClone(filter);
+  for (const grid of tall.grids) {
+    grid.cells = Array.from({ length: 12 }, () => grid.cells[0] ?? []);
+  }
+  expect(misfits(tall)).toContain("height");
+  expect(HIGHEST).toBe(720);
+});
+
+const luminance = (hex: string) => {
+  const [r, g, b] = [1, 3, 5].map((i) => {
+    const value = Number.parseInt(hex.slice(i, i + 2), 16) / 255;
+    return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * (r ?? 0) + 0.7152 * (g ?? 0) + 0.0722 * (b ?? 0);
+};
+const contrast = (a: string, b: string) => {
+  const [high, low] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return ((high ?? 0) + 0.05) / ((low ?? 0) + 0.05);
+};
+
+test("a number is ink on the light half and paper on the dark half, with a halo of the other", () => {
+  expect(themes.map((theme) => theme.color.scheme).sort()).toEqual(["dark", "light"]);
+  for (const { name, color } of themes) {
+    const { ink, card } = color as unknown as Record<string, string>;
+    if (!(ink && card)) throw new Error(`${name} has no ink or card`);
+    for (let shade = 0; shade <= 1.0001; shade += 0.05) {
+      const [text, halo] = toneOf(shade) === "ink" ? [ink, card] : [card, ink];
+      // Whatever the cell behind it is, the digits have the contrast of ink and paper on their halo.
+      expect(contrast(text, halo), `${name} at ${shade}`).toBeGreaterThanOrEqual(7);
+    }
+    // At the ends, where the halo is the cell itself, it is the whole of it.
+    expect(toneOf(0)).toBe("ink");
+    expect(toneOf(1)).toBe("paper");
+  }
 });
 
 test("a drawing of a system says in words what it shows", () => {

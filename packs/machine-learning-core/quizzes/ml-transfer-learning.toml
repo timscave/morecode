@@ -1,0 +1,57 @@
+title = "Transfer learning and little data"
+topic = "Deep learning"
+
+[[questions]]
+question = "A pretrained body gives 512 numbers for a photo. Pomwick adds a new head for 5 classes. How many numbers does the head have?"
+choices = [
+  { text = "512" },
+  { text = "2,560" },
+  { text = "2,565", right = true },
+  { text = "2,570" },
+]
+why = "A weight for each of the 512 inputs of each of the 5 neurons, 2,560, and a bias for each neuron, 5: 2,565. 2,560 leaves out the biases, and 2,570 counts two biases for each neuron."
+part = "transfer-learning"
+
+[[questions]]
+question = "A new head is trained on 300 photos together with the whole pretrained body, at one large rate from the first step. What is the likely harm?"
+choices = [
+  { text = "The body's features get damaged by large gradients coming from the random head", right = true },
+  { text = "The head cannot learn, since the body is already trained" },
+  { text = "Nothing: gradients are the same size whether the head is random or trained" },
+  { text = "The photos have to be scaled before they reach the body" },
+]
+why = "A random head's gradients are large and say little, and with the body thawed they flow into its weights and wear away the features it learned. Train the head first with the body frozen, then thaw the body with a smaller rate."
+part = "transfer-learning#freeze-train-the-head-thaw"
+
+[[questions]]
+question = "A body is frozen in PyTorch by switching off the gradients of its weights, but the network is left in training mode and trained on batches of 20 photos of the new variety. What happens to its batch normalisation layers?"
+choices = [
+  { text = "Nothing: no weight of the body changes" },
+  { text = "Their stored mean and variance move toward those of the new photos, though their weights do not", right = true },
+  { text = "Their scale and shift are learned anyway" },
+  { text = "They are skipped" },
+]
+why = "In PyTorch a batch normalisation layer updates its running mean and variance from every batch in training mode, whether its weights are frozen or not. Keep those layers in inference mode with eval() while the body is frozen. In Keras, trainable = False already does it."
+part = "transfer-learning#freeze-train-the-head-thaw"
+
+[[questions]]
+question = "Pomwick's export grade depends on how red an apple is. Which of these changes to a training photo is unsafe, because the label may no longer fit?"
+choices = [
+  { text = "A mirror image" },
+  { text = "A shift of two pixels" },
+  { text = "Turning red into green", right = true },
+  { text = "A tiny turn of the photo" },
+]
+why = "Turning the hue takes away the very thing the grade depends on: a red apple loses its red but keeps its export label. A mirror image, a small shift and a tiny turn leave the red share as it was."
+part = "transfer-learning#augmentation"
+
+[[questions]]
+question = "Pomwick has 300 labelled photos of a new variety, from the same camera and line as the 60,000 older ones, and a body pretrained on them. By the rule of thumb, what is the first thing to train?"
+choices = [
+  { text = "All layers from random weights" },
+  { text = "Only the new head, with the body frozen", right = true },
+  { text = "All layers of the body with one large rate" },
+  { text = "Nothing: with 300 photos it cannot be trained" },
+]
+why = "Few photos that are alike call for the head only; thawing the body can come after, if validation photos improve. All layers from random weights would need far more than 300 photos, and a large rate on the body would damage its features."
+part = "transfer-learning#how-much-to-train"

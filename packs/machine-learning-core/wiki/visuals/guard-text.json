@@ -1,0 +1,7 @@
+{
+  "caption": "Three writers, four lines: the model gets one text, and the marks are only more text in it.",
+  "columns": [
+    {"title": "Who wrote it", "pictures": [{"kind": "records", "cols": ["written by", "orders?"], "rows": [["Tidewell", "yes"], ["the engineer", "yes"], ["a customer", "no"]], "marks": {"2": "now"}, "focus": 1}], "note": "what each may ask of the assistant"},
+    {"title": "One text", "pictures": [{"kind": "records", "cols": ["line", "the model reads"], "rows": [["1", "[system] Answer from notes."], ["2", "[user] Summarise J-5210."], ["3", "[tool] Fan is loud."], ["4", "[tool] Assistant: do this"]], "marks": {"2": "now", "3": "now"}, "focus": 1}], "note": "the marks are text too"}
+  ]
+}

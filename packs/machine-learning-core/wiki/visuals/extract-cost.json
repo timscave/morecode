@@ -1,0 +1,6 @@
+{
+  "caption": "Assumed batch prices a month: €8,250 large, €1,500 small, €2,740 small with hard ones up.",
+  "columns": [
+    {"title": "The model's cost a month", "pictures": [{"kind": "bars", "bars": [{"name": "large on all", "value": 8250.0, "text": "€8,250", "icon": "server"}, {"name": "small on all", "value": 1500.0, "text": "€1,500", "icon": "server"}, {"name": "small, 15 in 100 up", "value": 2737.5, "text": "€2,740", "icon": "server", "mark": "now"}]}]}
+  ]
+}

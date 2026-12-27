@@ -1,0 +1,6 @@
+{
+  "caption": "Week 5, minutes off on average: one time a city 6.9, the map's rule 5.9, a linear model 4.9.",
+  "columns": [
+    {"title": "Off by, on week 5", "pictures": [{"kind": "bars", "bars": [{"name": "one time a city", "value": 6.9, "text": "6.9 min", "icon": "clock"}, {"name": "map + 15 min", "value": 5.9, "text": "5.9 min", "icon": "file"}, {"name": "linear model", "value": 4.9, "text": "4.9 min", "icon": "server", "mark": "now"}]}]}
+  ]
+}

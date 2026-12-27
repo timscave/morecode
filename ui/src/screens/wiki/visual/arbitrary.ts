@@ -289,9 +289,143 @@ const curves = fc.uniqueArray(word(12), { minLength: 1, maxLength: 6 }).map((nam
   }),
 );
 
-const system = fc.oneof(scenes, bars, records, rings, curves) as unknown as fc.Arbitrary<
-  fc.Arbitrary<Picture>
->;
+/** Everything inside its axes, which may begin below 0, and the same axes and groups in every step;
+ * no labels, which `pack check` keeps apart. */
+const plots = fc
+  .record({
+    from: fc.tuple(fc.integer({ min: -20, max: 0 }), fc.integer({ min: -20, max: 0 })),
+    span: fc.tuple(fc.integer({ min: 1, max: 40 }), fc.integer({ min: 1, max: 40 })),
+    equal: fc.boolean(),
+    groups: fc.uniqueArray(word(16), { maxLength: 3 }),
+  })
+  .map(({ from: [x0, y0], span: [sx, sy], equal, groups }) => {
+    const across = { name: "x", from: x0, to: x0 + sx };
+    const up = { name: "y", from: y0, to: y0 + (equal ? sx : sy) };
+    const spot = fc.record({
+      x: fc.double({ min: across.from, max: across.to, noNaN: true }),
+      y: fc.double({ min: up.from, max: up.to, noNaN: true }),
+    });
+    const group = groups.length ? fc.option(fc.constantFrom(...groups)) : fc.constant(null);
+    return fc.record({
+      kind: fc.constant("plot"),
+      across: fc.record({
+        name: word(20),
+        from: fc.constant(across.from),
+        to: fc.constant(across.to),
+      }),
+      up: fc.record({ name: word(20), from: fc.constant(up.from), to: fc.constant(up.to) }),
+      equal: fc.constant(equal),
+      groups: fc.constant(groups),
+      points: fc.array(
+        fc
+          .tuple(spot, group, fc.boolean(), fc.option(mark))
+          .map(([{ x, y }, group, big, mark]) => ({ x, y, group, label: null, big, mark })),
+        { maxLength: 24 },
+      ),
+      lines: fc.array(
+        fc
+          .tuple(fc.array(spot, { minLength: 3, maxLength: 12 }), fc.boolean(), fc.boolean())
+          .chain(([points, dashed, closed]) =>
+            fc.record({
+              points: fc.constant(points),
+              name: fc.constant(null),
+              dashed: fc.constant(dashed),
+              closed: fc.constant(closed),
+              arrow: closed ? fc.constant(false) : fc.boolean(),
+              mark: fc.option(mark),
+            }),
+          ),
+        { minLength: 1, maxLength: 6 },
+      ),
+      areas: fc.array(
+        fc.record({ points: fc.array(spot, { minLength: 3, maxLength: 8 }), group }),
+        { maxLength: 4 },
+      ),
+    });
+  });
+
+const names = (shape: { rows: number; cols: number; names: [boolean, boolean] }) =>
+  fc.record({
+    rows: shape.names[0] ? exactly(word(8), shape.rows) : fc.constant([] as string[]),
+    cols: shape.names[1] ? exactly(word(8), shape.cols) : fc.constant([] as string[]),
+  });
+
+/** The grids, their titles, names and keys stay from step to step; the numbers, the window and the
+ * marks do not. A mark is on a cell that is there. */
+const matrices = fc
+  .array(
+    fc.record({
+      rows: fc.integer({ min: 1, max: 8 }),
+      cols: fc.integer({ min: 1, max: 8 }),
+      title: fc.option(word(16)),
+      names: fc.tuple(fc.boolean(), fc.boolean()),
+      key: fc.option(fc.record({ low: word(6), high: word(6) })),
+    }),
+    { minLength: 1, maxLength: 3 },
+  )
+  .chain((shapes) =>
+    fc.tuple(...shapes.map((shape) => fc.tuple(fc.constant(shape), names(shape)))).map((fixed) => {
+      const grids = fixed.map(([shape, named]) => {
+        const keys = indices(shape.rows).flatMap((i) =>
+          indices(shape.cols).map((j) => `${i},${j}`),
+        );
+        const spot = fc.record({
+          row: fc.nat({ max: shape.rows - 1 }),
+          col: fc.nat({ max: shape.cols - 1 }),
+        });
+        return exactly(
+          exactly(
+            fc.option(
+              fc.record({
+                shade: fc.double({ min: 0, max: 1, noNaN: true }),
+                text: fc.option(word(6)),
+              }),
+            ),
+            shape.cols,
+          ),
+          shape.rows,
+        ).chain((cells) => {
+          const shown = keys.filter(
+            (key) => cells[Number(key.split(",")[0])]?.[Number(key.split(",")[1])],
+          );
+          return fc.record({
+            title: fc.constant(shape.title),
+            rows: fc.constant(named.rows),
+            cols: fc.constant(named.cols),
+            cells: fc.constant(cells),
+            window: fc.option(
+              fc.tuple(spot, spot, fc.boolean()).map(([a, b, broken]) => ({
+                row: Math.min(a.row, b.row),
+                col: Math.min(a.col, b.col),
+                rows: Math.abs(a.row - b.row) + 1,
+                cols: Math.abs(a.col - b.col) + 1,
+                broken,
+              })),
+            ),
+            marks: shown.length ? marksOf(shown) : fc.constant({}),
+            key: fc.constant(shape.key),
+          });
+        });
+      });
+      return fc.record({
+        kind: fc.constant("matrix"),
+        grids: fc.tuple(...grids),
+        signs: fc.constant(
+          fixed.slice(1).map((_, i) => ["×", "∗", "=", "→", "+"][i % 5] as string),
+        ),
+      });
+    }),
+  );
+
+const system = fc.oneof(
+  scenes,
+  bars,
+  records,
+  rings,
+  curves,
+  plots,
+  matrices,
+) as unknown as fc.Arbitrary<fc.Arbitrary<Picture>>;
 const pictures = fc.oneof(
   arrays,
   rows,

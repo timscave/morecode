@@ -1,0 +1,8 @@
+{
+  "steps": [
+    {"say": "104 late requests a day: 100 ordinary and 4 of the kind the check declines. Three answers to try.", "picture": {"kind": "records", "cols": ["if late", "claims", "fees", "a day"], "rows": [["approve", "", "", ""], ["decline", "", "", ""], ["the rule", "", "", ""]]}},
+    {"say": "Approve all: 100 × 1 in 1,000 × €150 + 4 × 10 in 1,000 × €650 = **€41** in claims. The rule declines the 4: **€15**.", "picture": {"kind": "records", "cols": ["if late", "claims", "fees", "a day"], "rows": [["approve", "€41", "", ""], ["decline", "€0", "", ""], ["the rule", "€15", "", ""]], "marks": {"0": "now", "2": "now"}}},
+    {"say": "A declined request loses its €3 fee. Decline all: 104 × €3 = **€312**. The rule: 4 × €3 = **€12**.", "picture": {"kind": "records", "cols": ["if late", "claims", "fees", "a day"], "rows": [["approve", "€41", "€0", ""], ["decline", "€0", "€312", ""], ["the rule", "€15", "€12", ""]], "marks": {"1": "now", "2": "now"}}},
+    {"say": "A day's total: the rule is the lowest of these three, at €27.", "picture": {"kind": "records", "cols": ["if late", "claims", "fees", "a day"], "rows": [["approve", "€41", "€0", "€41"], ["decline", "€0", "€312", "€312"], ["the rule", "€15", "€12", "€27"]], "marks": {"2": "done"}}}
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "caption": "A benchmark is read before it is trusted. One 2024 paper wrote new questions of the style of a public maths benchmark: some models scored up to 8% lower on them.",
+  "columns": [
+    {"title": "Looking at a benchmark", "pictures": [{"kind": "records", "cols": ["ask", "check"], "rows": [["asks", "read 20 questions"], ["scored by", "a key, or a model"], ["public?", "maybe in training"], ["like ours?", "same texts and form"], ["then", "your 120 decide"]], "focus": 1}]},
+    {"title": "A published check", "pictures": [{"kind": "records", "cols": ["questions", "accuracy"], "rows": [["GSM8k", "as published"], ["GSM1k, new", "up to 8% lower"]], "focus": 1}]}
+  ]
+}

@@ -1,8 +1,9 @@
 # Content
 
 The pack format (`morecode-judge::pack`), the starter pack (`packs/starter/`), the System design pack
-(`packs/system-design-core/`), the Data engineering pack (`packs/data-engineering-core/`) and the
-sample System design pack (`testdata/dev-packs/system-design/`).
+(`packs/system-design-core/`), the Data engineering pack (`packs/data-engineering-core/`), the Machine
+learning pack (`packs/machine-learning-core/`) and the sample System design pack
+(`testdata/dev-packs/system-design/`).
 
 ## Decisions
 
@@ -515,6 +516,380 @@ back where a page leads on. Both packs are shipped together. In a home with only
 link stays in the text, opens a page that says there is no such page, and is a
 [diagnostic](catalog.md#the-wiki) of the catalog.
 
+## The Machine learning pack
+
+`packs/machine-learning-core/` is the shipped Machine learning pack (`subject = "machine-learning"`,
+no `problems/`): 49 lessons and 7 overviews, 245 cards and 49 quizzes. Its learning path,
+`roadmaps/machine-learning.toml`, has the seven topics below in this order, each its own group.
+Language models comes `after` Deep learning, and LLM applications `after` Language models;
+Classical models, Deep learning and ML in production come `after` Foundations only, and Case studies
+`after` all the others.
+
+**Foundations**, with the overview `ml-foundations`:
+
+| Order | Page | Title |
+|---|---|---|
+| 1 | `learning-from-data` | Learning from data |
+| 2 | `linear-regression` | Linear regression |
+| 3 | `gradient-descent` | Gradient descent |
+| 4 | `features` | Features |
+| 5 | `data-splits-and-leakage` | Data splits and leakage |
+| 6 | `overfitting` | Overfitting, bias and variance |
+| 7 | `classification-metrics` | Precision, recall and thresholds |
+
+**Classical models**, with the overview `classical-models`:
+
+| Order | Page | Title |
+|---|---|---|
+| 1 | `logistic-regression` | Logistic regression |
+| 2 | `regularization` | Regularization |
+| 3 | `decision-trees` | Decision trees |
+| 4 | `random-forests` | Bagging and random forests |
+| 5 | `gradient-boosting` | Gradient boosting |
+| 6 | `neighbors-and-svms` | Nearest neighbors and SVMs |
+| 7 | `clustering` | Clustering |
+| 8 | `dimensionality-reduction` | PCA and dimensionality reduction |
+
+**Deep learning**, with the overview `deep-learning`:
+
+| Order | Page | Title |
+|---|---|---|
+| 1 | `neural-networks` | Neural networks |
+| 2 | `backpropagation` | Backpropagation |
+| 3 | `optimizers` | Optimizers and learning rates |
+| 4 | `training-deep-networks` | Training deep networks |
+| 5 | `convolutional-networks` | Convolutional networks |
+| 6 | `transfer-learning` | Transfer learning and little data |
+| 7 | `recurrent-networks` | Sequences and recurrent networks |
+
+**Language models**, with the overview `language-models`:
+
+| Order | Page | Title |
+|---|---|---|
+| 1 | `tokens-and-embeddings` | Tokens and embeddings |
+| 2 | `attention` | Attention |
+| 3 | `transformer-block` | The transformer |
+| 4 | `generating-text` | Generating text |
+| 5 | `llm-inference` | Making LLMs fast |
+| 6 | `pretraining-and-scaling` | Pretraining and scaling |
+| 7 | `fine-tuning` | Fine-tuning and alignment |
+
+**LLM applications**, with the overview `llm-applications`:
+
+| Order | Page | Title |
+|---|---|---|
+| 1 | `prompts-and-context` | Prompts and context |
+| 2 | `vector-search` | Vector search |
+| 3 | `retrieval-augmented-generation` | Retrieval-augmented generation |
+| 4 | `llm-evaluation` | Evaluating LLM systems |
+| 5 | `ai-agents` | Tools and agents |
+| 6 | `prompt-injection-and-guardrails` | Prompt injection and guardrails |
+
+**ML in production**, with the overview `ml-in-production`:
+
+| Order | Page | Title |
+|---|---|---|
+| 1 | `training-data-and-labels` | Training data and labels |
+| 2 | `offline-and-online-evaluation` | Offline tests and A/B tests |
+| 3 | `training-serving-skew` | Training-serving skew |
+| 4 | `model-serving` | Serving models |
+| 5 | `monitoring-and-drift` | Monitoring and drift |
+| 6 | `retraining-and-rollout` | Retraining and rollout |
+
+**Case studies**, with the overview `ml-case-studies`:
+
+| Order | Page | Title |
+|---|---|---|
+| 1 | `design-fraud-detection` | Design fraud detection |
+| 2 | `design-delivery-eta` | Design delivery time estimates |
+| 3 | `design-recommendations` | Design video recommendations |
+| 4 | `design-ad-click-prediction` | Design ad click prediction |
+| 5 | `design-visual-search` | Design visual search |
+| 6 | `design-content-moderation` | Design content moderation |
+| 7 | `design-support-assistant` | Design a support assistant |
+| 8 | `design-document-extraction` | Design document extraction |
+
+**To write a lesson**, follow [Writing a System design lesson](#writing-a-system-design-lesson),
+with the differences below, and read `linear-regression` first, in the app and as files. It brings,
+all at once:
+
+- its page, with 5 to 8 pictures: one opens it, and one is right under each `##` heading;
+- the pictures' sources in `content/machine-learning-core/wiki/`, under the prefix its issue gives;
+- five cards in the topic's deck (`cards/<topic>.toml`, such as `cards/foundations.toml`), their ids
+  starting with `ml-`, in the order of the table;
+- a quiz of five questions, `quizzes/ml-<page>.toml` (`quizzes/ml-case-<name>.toml` for a case
+  study, `design-` left out);
+- its line in the topic's overview, `- [Title](wiki:<page>): what it is about.`, in the table's order;
+- links both ways with the lessons that teach what it uses or uses what it teaches, in this subject
+  and in System design and Data engineering where they teach the same idea.
+
+A new lesson also goes into the table above and into the test's `PLAN` and counts.
+
+**What differs from a System design lesson:**
+
+- **The primary colour is what the step is about**: the line being fitted, the point looked at, the
+  ring of the step. There is no cache. In a plot, `mark="now"` gives a line or a point that colour.
+- **In a plot nothing travels: it slides.** A line tilts, a point walks down a curve, a center moves.
+  Keep the points, lines and areas in one order from step to step so that they slide, and keep the
+  number of lines the same where one should move rather than be drawn again.
+- **A picture of an algorithm runs it**, with a fixed seed, and the numbers in a caption are those of
+  what is drawn: the loss under a line is that line's loss on those points. `assert` them, and
+  don't show as the rule what only one seed gives.
+- **Formulas** follow [Formulas](#formulas): the picture first, then the formula on a line of its
+  own, then a paragraph of one line that says each letter, which counts as a paragraph (280
+  characters). At most two outside "More detail". In the text a single letter is written plainly
+  (the weight w), not as a formula.
+- **Say on which data a number was measured**: training, validation or test. An error (one gap), a
+  loss (what training makes small) and a measure (what is reported, such as MAE or accuracy) are
+  three things, even when one formula serves for two.
+- **Libraries are examples.** scikit-learn and PyTorch may be named, with a line of Python where it
+  shows an idea. No lesson teaches a framework's API.
+- **A picture has one example of Cranklet with its numbers**, never "the data". The usual textbook
+  examples (houses and their prices, iris flowers, digits, the Titanic) are not used.
+
+A case study follows [Writing a case study](#writing-a-case-study) with six headings of its own, in
+this order (#652), which the pack's test holds (its `STEPS`):
+
+| Heading | What it answers |
+|---|---|
+| Problem framing | what the business wants, what the model predicts, for whom, when, and what is left out |
+| Metrics | how a model is measured before it ships and once it is used, and what each kind of mistake costs |
+| Data and features | where the examples and their labels come from, how many there are, and what the model sees |
+| Model | the simplest thing that works first, then the model, and why |
+| Serving and monitoring | how fast an answer must be, how often the model is trained again, and what is watched |
+| Deep dives | the question's hard parts, one `###` heading each; the last one is "The whole design" |
+
+**The example of Foundations is Cranklet**, a made-up marketplace for second-hand bikes, which the
+rest of Foundations goes on using: a number to predict (a suggested price), a yes or no with few
+yeses (a scam listing), and later its features and its events in time. `ml-foundations.md`
+introduces it, and its numbers are assumptions. A lesson adds the rows of its own below:
+
+| What | How much |
+|---|---|
+| Listings | 20,000 new ones a day |
+| Sales | 3 listings in 10 sell: 6,000 a day |
+| History | 1,000 days of sales: 6 million sold bikes |
+| Scams | 1 listing in 200: 100 a day |
+| Its models | a price model, which suggests a price when a seller lists a bike, and a scam check, which decides whether a listing waits for a person |
+| The bike of the overview | a city bike, 4 years old: €460 suggested, sold for €450 |
+| Ten city bikes, for `linear-regression` | ages 1, 2, 2, 3, 4, 5, 6, 7, 9 and 11 years, sold for €570, €530, €475, €570, €515, €405, €430, €325, €215 and €115; on average 5 years and €415 |
+| Their line | ŷ = 640 − 45x (x the age, ŷ the price): mean squared error 1,890, MAE €36, RMSE €43, R² 0.91 on these ten. The flat line at €415: 21,330, MAE €120, RMSE €146. ŷ = 590 − 35x and ŷ = 690 − 55x: 2,850 each |
+| A bike far off | 10 years old, sold for €760: least squares gives ŷ = 573 − 23x, least absolute error ŷ = 612 − 41x |
+| Model year | 2026 minus the age. Weights of age and model year, and bias: (−45, 0, 640), (0, 45, −90,530) and (55, 100, −201,960) all give the line above |
+| Scam checks, for `learning-from-data` | People can check 500 listings a day (assumed), 2.5% of 20,000: the 500 highest scores wait for a person, 19,500 go live. A hand rule on `wire transfer`; a month later scams say `gift card`. Always saying `not a scam` is right on 19,900 of 20,000, 99.5%, and finds 0 of 100 scams |
+| Descent on the ten bikes, for `gradient-descent` | With b kept at 640 the loss of w is a curve with its bottom at −45, 1,890; at w = 0 it is 71,955 with slope +3,114. Rates 0.001, 0.01 and 0.03 (above about 0.029 it diverges). Two weights: from (0, 0) the loss is 193,555; ages as they are, η = 0.025: 9,101 after 100 steps; ages standardised (mean 5, spread 3.10), η = 0.4: 1,890 after 10 |
+| A day's sample, for `gradient-descent` | 60 sold city bikes (assumed): 30 ages from the ten's, each twice, as far above the line ŷ = 640 − 45x as below it, so the best line is again −45 and 640, with mean squared error 1,431. An epoch: 2 steps at 32 (32 and 28 bikes); a day's 6,000 sales at 32: 188 steps, the last with 16 |
+| For `features` | 50,000 bike models; a seller's earlier sales (6 sellers: 0, 2, 5, 12, 40, 4,000, assumed); eight of the bikes with two listed without an age (3.5 is the mean of the other six); the ten ages have mean 5 and spread 3.10, and an 8-year-old bike becomes 0.97 |
+| Sets, for `data-splits-and-leakage` | days 1 to 800 train (4,800,000 sales), 801 to 900 validate (600,000), 901 to 1,000 test (600,000). A test of 100 listings and 50 versions of the scam check that guess at random (seed 3): the best of 1, 10 and 50 gets 51%, 62% and 66% (a lucky draw: over 2,000 runs the best of 10 and of 50 average 58% and 61%), and the one chosen, version 38, 50% on 10,000 new listings. The folds of the ten city bikes (seed 3): MAE €20.31, €47.22, €56.24, €48.64 and €50.40, mean €44.56, against €36 for the line on all ten |
+| Splits by date and by seller | one 5-year-old bike's price on 40 days (seed 9): random split MAE €13.6, by date €29.4, which is a model used for 10 days without retraining: over 300 months €14 against €25, and the first day ahead €18, the tenth €33. 12 sellers with 4 listings each (seed 1): the nearest-neighbour check is right on 10 of 12 at random and 5 of 12 by seller; over 300 samples 90% against 45%. 50 bikes kept aside (seed 4): MAE €33 from the age alone, €10 with the days to sell. 300 sellers with 3 bikes, 60 kept aside (seed 1): the seller's average over all rows RMSE €38, over the training rows only €58, for bikes of sellers already in training |
+| The road bike, for `overfitting` | price = 100 + 520 × 0.7^age euros (age 1 to 12) and a miss of about €30, rounded to €5. Twelve bikes (seed 1262) and curves of degree 1, 3 and 9: RMSE on the twelve €48, €26 and €10, on twelve new bikes, all inside the ages of the twelve, €51, €33 and €50; each number is within the middle half of the draws of the first 3,000 seeds whose new bikes are inside. Medians over 100 sets, on 2,000 new bikes of 1 to 12 years, some outside the ages of a set: line €52, degree 3 €35, degree 9 €125 (€51 and €31 with 100 bikes); on new bikes of 2 to 11 years only, €44, €33 and €44 |
+| Bias and variance | 200 sets of 12 bikes: at age 2 the rule says €355, the line's fits average €309 and differ by €17, those of degree 9 average €350 and differ by €116 |
+| Double descent | 20 listings, 200 numbers of which the j-th matters 1/(j + 1), a miss of 0.5 (€50), 30 repeats, least squares of the smallest weights through the first p numbers: €72 at 6 weights, €372 at 20, €120 at 30 to 50, €131 at 200 |
+| Ten days of listings, for `classification-metrics` | 200,000 listings of which 1,000 scams; the score of a scam is Beta(4, 2), of a harmless listing Beta(1, 7), to 3 decimals (seed 11). At 0.5: 808 scams sent, 192 approved, 1,575 harmless sent, 197,425 approved: precision 33.9%, recall 80.8%, F1 0.478, AUC 0.989, AP 0.720. At 0.3 and 0.7: 17,532 and 502 sent. With ten times the harmless listings: accuracy 99.2%, false positive rate and AUC unchanged, precision 4.9%, AP 0.499 |
+| Ten more days | the same kind of listings, seed 12: where a threshold chosen on the first ten days and the scores' bins are tried |
+| Its costs | €100 for a scam that gets through, €2 for each listing sent, a scam or not: €24.0k at 0.5 (192 × €100 + 2,383 × €2), €20.3k at 0.42 (the lowest on the first ten days), €100k for sending nothing, €400k for everything; 0.42 costs €20.2k on the next ten days. At €500 the first days choose 0.34: €51.0k there, and on the next ten days €48.6k against €57.4k at 0.42 |
+| Its calibration | bins of 0.1 learned on the first ten days: 0.4 to 0.5 is 109 scams of 4,197 (2.6 in 100), 0.8 to 0.9 is 170 of 171; on the next ten days 107 of 4,216 (2.5 in 100) and 166 of 169 |
+
+**The example of Classical models is Potlark**, a made-up meal-kit subscription, with no link to
+Cranklet: a yes or no to predict (a subscriber who cancels), columns of numbers and of names (the
+box, the people, weeks, stars), groups of subscribers who cook alike, and 50 columns to reduce.
+`classical-models.md` introduces it, and its numbers are assumptions. The section's lessons go on
+using it, stay away from lending, fraud and moderated posts (ML in production and Case studies have
+those), and add their rows below:
+
+| What | How much |
+|---|---|
+| Subscribers | 200,000; 3 in 4 take a box in a week, the others skip it: 150,000 boxes a week |
+| Boxes | Classic, Veggie and Quick, for 1, 2 or 4 people; each recipe gets 1 to 5 stars |
+| Cancels | 1 subscriber in 10 cancels within four weeks: 20,000 |
+| A subscriber's row | 50 columns: 10 about the account and its boxes, and the stars given to 40 recipes of the menu |
+| The cancel model | gives every subscriber a chance to cancel each week; those above a threshold get an offer |
+| Ten subscribers, for `logistic-regression` | weeks since the last box 0, 1, 2, 3, 4, 6 (stayed) and 3, 5, 6, 8 (cancelled). Least squares: ŷ = 0.12x − 0.06, 1.40 at 12 weeks. Logistic: ŷ = σ(0.71x − 3.3), 50% at 4.7 weeks, 0.72 at 6, log loss 0.47 on the ten; e^0.706 = 2.03; the odds table uses σ(0.706x − 3.298) |
+| Two features | 24 subscribers (seed 5), weeks since the last box and average stars: w₁ = 1.57, w₂ = −2.54, b = 1.3, 2 on the wrong side. 30 subscribers by weeks subscribed and stars (seed 4): 11 wrong with a straight line, 2 with (weeks − 6)², as the first boxes' discount ends after week 6 |
+| Three boxes for softmax | scores 1.2, 2.0, 0.4 for Classic, Veggie, Quick: chances 0.27, 0.61, 0.12 |
+| Twelve recipes, for `regularization` | stars by cooking time (seed 66), twelve more for validation; a curve of degree 9: MSE 0.001 with no penalty, λ = 0.1 kept (validation 0.079), flat at 3.86 stars with λ = 10; gradient descent with η = 0.1 is lowest on validation at step 45 (0.078) |
+| The cancel model's five features | weeks away, stars, late boxes, weeks subscribed, recipes in a box (no effect), on 600 subscribers (seed 7, 86 cancelled). At λ = 0.03 ridge keeps 5, elastic net (half of each) 3, lasso 2 |
+| Forty subscribers, for `decision-trees` | picked for the lesson (seed 172): 15 cancelled, not 1 in 10, to give the tree cancels to learn from. A made-up rule: 5 or more weeks away cancels at 0.85 (stars under 3.5) or 0.45; 3 or 4 weeks at 0.7 (stars under 3) or 0.1; less at 0.45 (stars under 2) or 0.04; +0.15 with 2 or 3 late boxes, +0.1 for 7 to 12 weeks subscribed. The tree: `weeks ≤ 2`, then `stars ≤ 2.1`, then `stars ≤ 1.5`; a new subscriber (1 week, 2.0 stars, not one of the 40) reaches a leaf of 5 cancels in 9. Gini 0.469 for the 40, mean 0.242 at `weeks ≤ 2` (the best of 32 cuts; entropy 0.954 and the same cut in 865 of 1,000 samples). Wrong on the 40 at depth 0 to 3: 15, 6, 6, 5; a full tree of 10 leaves, 0. On 2,000 others (677 cancel): 533 against 546 wrong, and over 301 samples of 40 the full tree is the worse in 233. Swapping 4 of the 40, 1,000 times, moves the first question in 82 and some cut in 684, changes some answer in 475, and 6.3% of the answers on 2,000 others on average |
+| 3 × 3,000 subscribers, for the depth of a tree | training, validation and test (seeds 21, 22, 23): validation lowest at depth 3, 18.7%; training 5.6% at depth 14; test at depth 3 20.4%; always stays about 33%. Over 100 other draws: depth 3 in 20, 4 in 52, 5 in 23, 6 or 7 in 5; the test error is 0.3 points above the validation error on average, 0.9 points either way |
+| Forests, for `random-forests` | all these samples cancel about 1 in 3, not 1 in 10. 8 subscribers (3 cancelled) drawn 8 times for 3 trees; 300 subscribers (seed 31, 108 cancelled), 100 trees: first question over all 5 columns 65, 34, 1, 0, 0, with 2 of 5 at random 46, 30, 13, 11, 0, and the pair agreement 76.0% against 72.4% over 6 sets. 400 subscribers (seed 51): 91 wrong out of bag (22.8%) against 253 of 1,000 new (25.3%); a subscriber is left out by 36.7% of 100 trees; over 40 other sets the two shares are 2.2 points apart on average, up to 5.2. Variance of the chance over 24 sets of 300: 0.137, 0.056, 0.027, 0.020, 0.018 for 1, 3, 11, 31, 99 trees, and 28.0%, 24.4%, 22.1%, 21.4%, 20.7% wrong on 500 new. A sixth column, signup minute (no effect, 731 values among 1,000): 19% of the impurity and +0.8 points shuffled; over 30 draws 16% to 20%, and a shuffle moves the share wrong by about 0.5 points, up to 1.5 |
+| Boxes in four weeks, for `gradient-boosting` | a regression on the same subscribers: 24 of them by average stars (seed 8), mean 2.5, squared error 1.833, 0.842, 0.530, 0.289 over three rounds at η = 0.5 with trees of 4 leaves. 150 subscribers to train, 300 to validate (seed 2) and 300 to test (seed 3), trees of depth 3: lowest validation 0.840 at 3 trees (η = 0.5), 0.805 at 20 (0.1), 0.808 at 101 (0.02); test 0.809, 0.814, 0.820. A subscriber 6 weeks away, 2.0 stars, 1 late box: forest 1.31, boosting 1.17, the rule's mean 1.05; over 30 other training sets boosting after 3 rounds is 0.40 off on average and the forest 0.27. Test error at each rate's lowest validation point, over 30 draws: 0.812, 0.802, 0.803 |
+| Nearest neighbors and SVMs, for `neighbors-and-svms` | all these samples cancel about 1 in 3, not 1 in 10, by an assumed rule of the trees' form. 48 subscribers (seed 35, 17 cancelled, no two rows equal), columns scaled by their mean and spread (weeks away 1.83 and 1.85, stars 2.76 and 1.01); a new subscriber 6 weeks away with 3.5 stars has its 5 nearest at 0.74, 1.08, 1.23, 1.26 and 1.31 (4 cancelled; the 6th at 1.47), and 3 of the same 5 without scaling. k on 300 validation rows (seed 1035) among the odd numbers to 47 and 48: k = 1 is wrong on 0 of 48 and 25.3% of validation; k = 11, chosen, 22.9% and 19.0%, and 21.0% of 300 test rows (seed 2035, 26.3% cancel); k = 48 35.4%, 34.3% and 26.3%. Over 100 other draws (seeds 100 to 199) the chosen k is 1 to 39, k = 1 and k = 48 are worse on test in 88 and 100, with means 28.2%, 22.6% and 33.1%. Nearest ÷ farthest of 150 others, mean of 200 subscribers (10 samples of 20), 2 to 50 columns: independent 0.046 to 0.63; 5 hidden tastes with noise 0.7, 0.04 to 0.26. 14 subscribers (seed 70, 7 and 7): widest street 1.27 with 3 support vectors, other lines 0.87, 0.96, 0.25; a subscriber 0.91 closer changes nothing, a support vector 0.45 closer narrows it to 1.00. Soft margin on the 48, C = 0.01, 0.03, 0.1, 0.3, 1, 3, 10, 100: validation 34.3%, 31.3%, 19.3%, 19.3%, 18.0%, 19.0%, 19.7%, 19.3%; C = 1 kept, 21.0% on test; streets 17.02 to 1.05. 24 rings subscribers (seed 14) and 200 new (seed 15): the best line wrong on 6 and 67, a third column t = weeks² + stars² (stayed under 1.24, cancelled over 2.26) 0 and 12, an RBF kernel (γ = 0.40, C = 1, 18 support vectors) 0 and 14; over 100 other draws of the 24 (seeds 200 to 299) the plane averages 13.3 wrong of 200 and the kernel 17.0 (the plane is better in 69, worse in 21). Costs: n = 200,000, d = 50, and s = 20,000 support vectors (assumed) |
+| Cooks, for `clustering` | made-up columns, the veggie share of the dishes cooked and the minutes spent cooking, in 3 kinds: quick (0.15, 25 min, spreads 0.08 and 4), veggie (0.8, 38, 0.08 and 4) and family (0.4, 55, 0.12 and 7). 48 subscribers, 16 of each (seed 11), scaled by their own mean and spread: 3 random centers (seed 25) take 4 moves from inertia 86.1 to 8.3; a random start (seed 18) ends at 38.2 and k-means++ (seed 2) at 8.3, and over 1,000 starts 784 and 968 end at 8.3. Best of 20 k-means++ starts for k = 1 to 8: inertia ÷ its value at k = 1 is 1, 0.41, 0.09, 0.06, 0.05, 0.04, 0.04, 0.03 and the silhouette for k = 2 to 8 is 0.59, 0.75, 0.65, 0.54, 0.52, 0.40, 0.42; 48 evenly spread points (seed 9): 1, 0.56, 0.29, 0.22, 0.16, 0.12, 0.09, 0.07, and silhouettes 0.39 to 0.46. 60 subscribers in two curved bands (seed 1, gap 0.5, noise 0.05): k-means (k = 2, best of 20 random starts) has inertia 51.1 against the bands' 68.0, 11 in the wrong band; DBSCAN with eps 0.51 (the 5th-nearest distance, itself included, that 4 in 5 have or less) and min_samples 5 finds 29 and 30 and 1 noise point, eps 0.35 finds 5, 10, 15 and 30 noise. 54 subscribers (the 48 and 6 odd ones), eps 0.57 by the same rule: 43 core points, clusters of 17, 16 and 14, 7 noise; eps 0.3: 15, 15, 9 and 15 noise; eps 0.8: 34 and 16, and 4 noise. 600 subscribers (seed 1; 40%, 35%, 25% of the kinds) make groups of 254, 196 and 150, silhouette 0.70; of 600 others (seed 2) 599 get the same group from the first centers, the groups have 228, 226 and 146, and with assumed cancel chances of 5%, 8% and 19% by kind 8, 24 and 20 cancel: 52 of 600, 8.7%, not 1 in 10; the veggie and family groups (24 of 226 against 20 of 146) differ at p = 0.41 by the exact two-sided test, and over 100 other draws of 600 others (seeds 100 to 199) it separates them (below 0.05) in 82 |
+| Fifty dishes, for `dimensionality-reduction` | the 50 columns of this lesson are how often a subscriber ordered each of 50 dishes, not the cancel model's 50. 5 hidden tastes of strengths 2.4, 2.0, 1.7, 1.4 and 1.1 (veggie, quick, family, spicy, fish, for dishes 1 to 10, 11 to 20, and so on); a dish's weight on a taste is 1 + 0.3·gauss in its own block and 0.25·gauss elsewhere (seed 5); a count is max(0, round(5 + signal + gauss(0, 1))). The chance to cancel is sigmoid(−2.6 + 1.2 × the spicy taste): 101 of 1,000 (seed 2), about 1 in 10. PCA on 400 subscribers (seed 1) with scaled columns keeps 20.33, 19.13, 17.96, 12.31, 7.54, 1.26, 1.18 and 1.13% for its first 8 directions, 77.27% in 5; the area under the curve for who cancels is 0.71 for the 4th and 0.55 for the 1st; rebuilding the 1,000 from 0, 1, 2, 5 and 10 numbers is off by 2.31, 2.02, 1.70, 1.00 and 0.95 dishes (subscriber 23 of them shown) and against the counts without noise the raw counts are off by 1.05 and the 5-direction rebuild by 0.40. 24 subscribers (seed 8) with salads and bowls a week: spreads 0.42 and 0.27 along the axes, 0.64 at 37.5° and 0.05 at a right angle; the first direction is (0.79, 0.61), with bowls in 12 weeks (spreads 0.42 and 38.6) (0.09, 1.00), scaled (0.71, 0.71). t-SNE, written for the lesson with perplexity 15 and 1,000 steps, on 60 subscribers in 3 groups of 20 of these columns (seed 3): the two maps drawn are seeds 0 and 2, kept in the source rounded to 2 decimals, at KL 0.356 and 0.331, gaps 1.3 : 2.0 : 1 and 1.1 : 1.8 : 1 against 1.1 : 1.3 : 1 in the columns; over seeds 0 to 11 KL is 0.30 to 0.38, the veggie–family over quick–family gap 1.78 to 2.15 against 1.31, and the quick cooks 1.38 to 1.79 times as wide as the veggie fans against 1.64 |
+
+**The example of Deep learning is Pomwick**, a made-up packhouse that washes, sorts and packs
+apples, with no link to Cranklet: photos to grade (and a new variety with few labelled ones), a few
+measures of each apple, and cold rooms whose temperature is a sequence in time. `deep-learning.md`
+introduces it, and its numbers are assumptions. The section's seven lessons go on using it, stay
+away from finding products by their photo (a later case study), and add their rows below:
+
+| What | How much |
+|---|---|
+| Apples | 1 million a day in season, each with one photo of 64 × 64 pixels in 3 colours (12,288 numbers) |
+| Grades | export, shop and juice: 6, 3 and 1 apple in 10, so 600,000 export a day |
+| Labelled photos | 60,000 graded by people; a new variety comes with 300 |
+| Measures | 8 of each apple: weight, width, height, red share, spots, bruised area, sugar and firmness. Buyers' target for long storage: 13 °Brix and 7 kg |
+| Cold rooms | 12, kept near 1 °C, each reading its temperature every 10 minutes: 144 readings a day |
+| One neuron, for `neural-networks` | weights 0.5 and −1, bias −1, ReLU. Apple 118 (15 °Brix, 6 kg: x = 2, −1) gives z = 1, h = 1; apple 205 (12 °Brix, 8 kg: −1, 1) gives z = −2.5, h = 0 |
+| 40 apples in store | seed 3: 20 kept well within 0.95 units of the target (1.5 °Brix and 1 kg a unit), 20 went bad 1.45 to 2.3 units away. Logistic regression: 13 wrong. Three ReLU neurons, 4,000 steps, η = 0.5, start 0: 0 wrong; starts 0 to 9: 0, 0, 3, 2, 2, 0, 0, 13, 3, 0 wrong |
+| No activation | h₁ = 2x − 2, h₂ = −x − 1, ŷ = h₁ + h₂ + 2 = x − 1; with ReLU, 2 from x = −1 to 1, 4 at −3 and 6 at 3 |
+| The grading network | 8 → 16 → 16 → 3: 144 + 272 + 51 = 467 parameters (432 weights, 35 biases) |
+| The network of `backpropagation` | apple 118, y = 0 (went soft). Into h₁: 0.5, −1, b −1; into h₂: 1, 1, b 1; into ŷ: 1, −1, b 1. Forward: h = 1, 2; z = 0, ŷ = 0.5, log loss 0.693. Gradients: z 0.5; output weights 0.5, 1, bias 0.5; h₁ 0.5, h₂ −0.5; into h₁ 1, −0.5, 0.5; into h₂ −1, 0.5, −0.5; x₁ −0.25. One step, η = 0.1: h = 0.7, 2.3, ŷ = 0.286, loss 0.337 |
+| A weight used twice | cold room 3 read 2 °C and 4 °C, then 4 °C; ŷ = 0.5 × 2 + 0.5 × 4 = 3, squared error 1; gradients −4 and −8, sum −12 |
+| Memory, a batch of 1,000 apples | the grading network: 467 weights and 467 gradients; activations 43,000 in training, 32,000 when predicting; with 20 hidden layers of 16, 331,000 against 32,000 |
+| A made-up loss, for `optimizers` | two weights on two measures of an apple that move together (correlation 0.99), the second with half the spread: ½ (Δ₁² + 0.99 Δ₁Δ₂ + 0.25 Δ₂²) with Δ = w − (1, 1). Start (−1, 3): 0.52, gradient (−1.01, −0.49). Plain η = 1.5, plain η = 0.2 and momentum (0.9, η = 0.5, PyTorch's form, no 1 − β): 0.0298, 0.0146 and 0.0708 after 12 steps, 0.0043, 0.0122 and 0.0002 after 100. First step with η = 0.5: plain and momentum (0.505, 0.245), RMSProp (decay 0.9) 1.581 each, Adam 0.5 each. Best η of 0.001, 0.002, 0.005, … 5, 10 after 100 steps: plain 1 (0.0064), momentum 2 (0.0000042), RMSProp 0.05 (0.0034), Adam 1 (0.000055) |
+| Weight decay | two weights from 1, η = 0.01, Adam with betas 0.9 and 0.999: a gets no gradient, b −5 and +5 in turn (made up). After 100 steps with L2: a 0.224 for λ = 0.1 and 0.01, b 0.998 (1.018 with no decay); AdamW: a 0.905 and 0.990, b 0.921 |
+| A schedule | assumed: 48,000 of the 60,000 labelled photos train, a batch of 64: 750 steps an epoch, 20 epochs, 15,000 steps; warm-up 500 steps to η = 0.001, then a cosine to 0: 0.0005 on steps 250 and 7,750, 0.000266 on step 10,000 |
+| Learning rates | the 40 apples of `neural-networks` and a network of 8 hidden ReLU neurons, all 40 at each of 2,000 steps, start 0 (loss 2.26): η = 0.005 ends at 0.201, 0.5 at 0.001, 20 jumps to 2.471 and stays. Starts 0 to 19: 0.14 to 0.36, 0.001 to 0.002, 0.42 to 2.75; the loss rose in 16 of 20 with η = 20 |
+| Batch size | 48,000 apples: batches 16, 64, 256, 1,024 take 3,000, 750, 188 and 47 steps an epoch and keep 43 numbers an apple (8 measures): 688, 2,752, 11,008, 44,032. The output bias's gradient of 48,000 made-up apples at a random start, over 1,000 batches: spread 0.148, 0.078, 0.037, 0.019 |
+| Gradient by depth, for `training-deep-networks` | 20 layers of 16, one apple of 8 made-up numbers: with σ and Xavier weights the gradient 10 and 20 layers back is 5.6 × 10⁻⁷ and 1.9 × 10⁻¹³ of the last layer's (50 starts: 4 × 10⁻¹⁴ to 6 × 10⁻¹³ at 20), with ReLU and He weights 0.30 and 0.18 (0.002 to 3.4); a residual stack 0.97 and 1.40 against 1.4 × 10⁻⁷ and 3.9 × 10⁻¹⁴ plain |
+| Starting weights | 10 layers of 32, a batch of 20: spread 0.05, 0.25 (He) and 0.6 for ReLU give sizes 7 × 10⁻⁸, 0.72 and 4,500; 0.02, 0.177 (Xavier) and 1 for tanh give 3 × 10⁻¹⁰, 0.22 and 0.92 (slopes 1.0, 0.95, 0.15); Xavier's size is 0.10 after 30 layers (0.06 to 0.18 over 100 starts); `nn.Linear`'s default start (uniform in ±1/√32, spread 0.102) gives ReLU 1 × 10⁻⁴ with weights alone and 0.07 with its biases |
+| Normalising | a layer of 3 neurons for apples 118, 205, 311 and 427: 2, 5, 5 / 4, 3, 1 / 4, 3, 3 / 6, 1, 3; h₁'s column has mean 4 and variance 2, apple 118's row mean 4 and variance 2; stored (made up) means 4.2, 2.9, 3.1 and variances 2.1, 2.3, 1.8 |
+| Dropout | 6 neurons passing on 2, 1, 3, 1, 2, 3, the next neuron adding them times 0.5: 6; p = 0.5 gives 5 and 8 in two steps, 5.99 over 10,000. 30 training apples a start, label noise (kept well with chance 0.9 within 1.2 units of the target, 0.1 beyond), 300 validation and 3,000 test apples, 32 ReLU neurons: validation errors 21.5%, 20.5%, 21.2% for p = 0, 0.2, 0.5 (median of 20 starts), test 22.3% against 21.0%, lower in 15 of 20 and higher in 5 (gain −2.8 to +5.5 points) |
+| Clipping | gradient (3, 4), norm 5, by norm to limit 1: (0.6, 0.8); by value ±1: (1, 1). For 3 grades the first loss is 1.10 for a third each, 0.90 for 6, 3 and 1 in 10 |
+| A patch, for `convolutional-networks` | 5 × 5 values of how brown each pixel is (0 clean skin, 9 bruise), the bruise on the right; the filter −1, 0, 1 in each row (the right minus the left) writes 3 × 3: 1, 16, 17 / 2, 17, 16 / 1, 17, 17. A 6 × 6 map pooled 2 × 2 to 3 × 3: 9, 1, 2 / 2, 6, 7 / 3, 2, 5 |
+| Weights of a convolution | on a 64 × 64 × 3 photo (12,288 numbers): 16 dense neurons 196,608 weights (196,624 with biases); 16 filters of 3 × 3 432 (448); padding 1 gives 16 maps of 64 × 64 = 4,096 each, 65,536 in all; a dense layer with those 65,536 outputs has 805,306,368 weights, against 1,769,472 multiplications for the filters. Output width ⌊(n + 2p − k) / s⌋ + 1: 62, 64, 31, 32 with a 3 × 3 filter. Receptive fields 3, 8 and 18 pixels (4 and 10 after the poolings). Patches of 16 × 16: 16 of 768 numbers |
+| New variety, for `transfer-learning` | 300 labelled photos (assumed split: 200 training, 50 validation, 50 test); a body of a ResNet-50's size, 23,508,032 numbers, and a head of 2,048 × 1,000 + 1,000 = 2,049,000; a new head for 3 grades 2,048 × 3 + 3 = 6,147. Rates 0.01 for the head and 0.001 for the body (assumed). Curves of error are assumed numbers. A 6 × 6 patch with an apple of 24 pixels, 18 red (0.75): export needs a red share of 0.6 (assumed); mirrored, 18 stay red; with the hue turned, 0. Changed numbers 6,147 of 23,514,179 = 0.026% |
+| Cold room 3, for `recurrent-networks` | readings 0.4, 0.9, 1.5, 0.6 °C above 1; w_x = 1.2, w_h = 0.9: states 0.45, 0.90, 0.99, 0.92. A first reading of 0.8 changes the state by 0.54 after 1 reading, 0.062 after 5, 0.0013 after 10, 0.00000000013 after 30. One LSTM step (made-up gates): f 0.90, i 0.20, g 0.50, o 0.80, memory 2.0 becomes 1.90, state h = o · tanh(c) = 0.77. 0.9²⁹ = 0.047 and, with 0s after the first reading, 0.0059 instead of 10⁻¹⁰. A made-up series of 140 days (seed 5), the highest reading of each: the network's size (4 units) and steps (100) chosen on days 99 to 119 (5 starts each of 3 sizes × 3 step counts, windows to day 98 fitted), fitted again on days 1 to 119, scored once on 120 to 140: the average 0.27, yesterday's 0.26, last week's 0.21, four weeks' mean 0.19, the network a median of 0.21 over 40 starts (0.18 to 0.26; start 0 gives 0.208) |
+
+**The example of Language models is Leafline**, a made-up app where gardeners ask about their plants
+and a language model writes the answer, with no link to Cranklet. It has short questions sent with
+long notes, answers written one token at a time, a second language, many requests a day and a few
+hundred answers of its own, so the seven lessons of the section go on using it. `language-models.md`
+introduces it, and its numbers are assumptions. A lesson adds its rows below:
+
+| What | How much |
+|---|---|
+| Questions | 50,000 a day, 6,000 in the busiest hour (spring weekend mornings); 1 in 5 in German, the rest in English |
+| A question | about 30 words, 40 tokens; sent with the gardener's notes (their plants, recent messages): about 1,000 tokens |
+| An answer | about 150 words, 200 tokens: 10 million answer tokens a day |
+| Its model | assumed: a vocabulary of 32,000 tokens, vectors of 2,048 numbers, 24 layers, 16 heads of 128 numbers, room for 4,096 tokens; causal attention |
+| Its own answers | 600, written by Leafline's gardeners in the voice the app wants: the likely cause first, then one thing to do today |
+| The tokenizer of `tokens-and-embeddings` | byte-level BPE trained in the pictures' sources on 40 of Leafline's questions, 244 merges: 500 tokens. “Why are my courgettes wilting?” is 8 tokens (Why, ␣are, ␣my, ␣courgett, es, ␣wilt, ing, ?), ids 266, 298, 271, 447, 273, 408, 289, 63; ␣seedlings is one id, 322; “When should I plant the peas?” 7 tokens, its German 25 |
+| Five words for BPE | sowing 6, sow 4, mowing 3, weeding 3, mow 2, and growing never seen: merges o·w (15), i·n (12, a tie with n·g), in·g (12), s·ow (10), sow·ing (6); growing becomes g·r·ow·ing |
+| Made-up word vectors | tomato (4, 3), pepper (3, 4), courgette (4.5, 1), basil (−3, 4), mint (−4.5, 2), parsley (−1.5, 5.5), frost (1, −4.5), rain (−1, −3.5), sun (2, −2.5). tomato and pepper: dot product 24, cosine 0.96; with pepper doubled 48 and 0.96; tomato and basil 0 |
+| Word2vec in 2 numbers | 24 sentences, 42 words, window 2, 3 random words, η = 0.05, seed 0: after 300 passes cosine 0.99 or more inside crops and herbs, −0.17 at most across; 7 other seeds part them too |
+| “it” in `attention` | frost hit basil so cover it: made-up scores 1, 0, 3, −1, 0, 0, weights 0.10, 0.04, 0.77, 0.01, 0.04, 0.04 |
+| Query, key and value | frost, kills, basil, dₖ = 4, made up: Q (1, −1, 1, 0), (−1, 1, −1, 1), (0, 0, 1, −1); K (−1, 1, 2, 2), (1, 0, 2, 2), (0, 2, 1, −1); V (1, 0), (1, 0), (2, 1). Scores 0, 3, −1 / 2, −1, 0 / 0, 0, 2; ÷ 2; weights 0.16, 0.74, 0.10 / 0.63, 0.14, 0.23 / 0.21, 0.21, 0.58; outputs (1.10, 0.10), (1.23, 0.23), (1.58, 0.58) |
+| √dₖ | on random vectors, seed 128: spread of q·k 2.0 at dₖ = 4 and 11.3 at 128; the largest of 8 weights 0.91 on average at 128, 0.36 once divided (0.35 at dₖ = 4) |
+| The mask | the 6 tokens of “it”, made-up scores; basil's row: 0.16, 0.16, 0.44 before the mask (0.76 left), 0.21, 0.21, 0.58 after |
+| Longer texts, one layer | 16 n² attention weights: 16 million at 1,000 tokens, 64 million at 2,000; keys and values 2 × 2,048 n: 4.1 and 8.2 million; attention parameters 4 × 2,048²: 16.8 million |
+| Rotary positions | one pair turned 25° a place, q (0.8, −0.14), k (1, 0): q at 3 and k at 1 score 0.62, as do q at 6 and k at 4 |
+| Its model's block, for `transformer-block` | assumed: pre-norm with RMSNorm, a feed-forward layer 2,048 → 8,192 → 2,048 with GELU and no biases, rotary positions (no table), the embedding table also scoring the next token, 16 key and value heads (one for each query head). 1,273,595,904 parameters: attention 16,777,216 a layer (402.7 million), feed-forward 33,554,432 (805.3 million, 63%), the table 65,536,000, norms 100,352; 2.55 GB at 16 bits |
+| A small block | d = 4, one head, feed-forward 4 → 16 → 4 with ReLU, weights drawn at random (seed 2), frost, kills and basil made up: basil (0.5, 0.3, −1.1, 0.7), attention 0.26, 0.24, 0.50, a = (0.73, 0.58, 0.57, −0.69), m = (1.23, 0.88, −0.53, 0.01), out = (1.44, 1.17, −0.32, 0.18); m and out are the letters, as h is the state of `recurrent-networks` and y a label |
+| Experts | 8 experts the size of the feed-forward layer in each of the 24 layers, 2 for each token: 6.91 billion parameters, 2.08 billion active (30%), 13.8 GB at 16 bits. “Do slugs eat basil?” routed with random weights (seed 7) |
+| For `generating-text` | made-up shares: “Cut off the black leaves.” written greedily (Cut 38%, ␣off 46%, ␣the 71%, ␣black 52%, end 64%); “Cover the basil with” scores 2.4, 1.4, 0.8, 0.4, −1 for ␣fleece, ␣cloth, ␣straw, ␣plastic, ␣snow: 57.5% … 1.9% at T = 1, 99.3% at 0.2, 38.4% … 7.0% at 2; “Water the basil in the” scores 3, 2, 1.2, 0.6, 0.2, −0.3: 58.1, 21.4, 9.6, 5.3, 3.5, 2.1%, top-k keeping 3 and top-p at 0.8 keep 3 (65.2, 24.0, 10.8), top-k then top-p keeps 2 (73.1, 26.9); Yes 0.5 × comma 0.4 = 0.20 against Only 0.3 × if 0.9 = 0.27; JSON {"plant", "frost"}: true 80%, false 20%; Leafline Gold, a made-up tomato: July 31% |
+| For `llm-inference` | the cache: 2 × 24 × 16 × 128 × 2 = 196,608 bytes a token, 236 MB for 1,200 tokens, 805 MB for 4,096, 23.6 GB for 100 answers; with 4 key and value heads (an assumed variant) 49,152 bytes, 5.9 GB. Without a cache 219,900 tokens worked through for 1,000 + 200, with it 1,199. An assumed GPU: 100 TFLOP/s at 16 bits, 1 TB/s, so the first token about 25 ms of computing (25.47 counted as 2 operations a parameter and token; 2.74 of reading and writing the cache), each next 2.74 ms of reading (0.03 of computing), 200 tokens at least 0.55 s; 100 answers at once read 22.21 ms a step and compute 2.55 ms. Six made-up requests, room for 3: fixed batch done at step 10, 5.3 steps on average, continuous at step 7, 4. Weights 2.55, 1.27, 0.64 GB at 16, 8, 4 bits; OPT-1.3B's perplexity from the GPTQ paper. Speculative decoding: 5 guesses, each kept with a chance of 0.8, a small model 10 times as fast: 3.69 tokens a pass, 2.46 times as fast; at a chance of 0.3: 0.95 |
+| For `pretraining-and-scaling` | “Cover the basil with fleece now.” (7 tokens, 6 places) with made-up shares 0.30, 0.10, 0.50, 0.58 (␣fleece after “Cover the basil with”, as `generating-text` has it), 0.40, 0.70: losses 1.20, 2.30, 0.69, 0.54, 0.92, 0.36, mean 1.00, perplexity 2.7; knowing nothing: ln 32,000 = 10.37, perplexity 32,000. 8 made-up web pages (3 kept); GPT-3's mix as published (410, 19, 12, 55, 3 billion tokens; 0.44, 2.9, 1.9, 0.43, 3.4 passes). The fit of Kaplan 2020, L = (3.1 × 10⁸ ÷ C)^0.050 with C in PF-days: 2.98 at 0.1, 2.66 at 1; Leafline's run is 2.25 PF-days. The fit of Chinchilla 2022 (Appendix D.2, with the unrounded constants of Table 3 of the 2024 replication: E = 1.693, A = 406.4, B = 410.7, α = 0.339, β = 0.285) at 1.946 × 10²⁰: lowest loss 2.469 at 1.06 billion parameters and 30.6 billion tokens (29 a parameter), 2.470 at Leafline's size and 20 a parameter, 2.579 at 0.2 billion and 2.559 at 5 billion (the printed, rounded constants 1.69, 0.34, 0.28 would give 43 a parameter); 10× compute: ×5.4 and ×1.9 (2020), ×3.2 and ×3.2 (method 1), ×2.9 and ×3.5 (method 3). Its run, assumed 20 tokens a parameter: 25.47 billion tokens, 6 N D = 1.946 × 10²⁰ operations, 40% of 100 TFLOP/s = 40 TFLOP/s, 56.3 GPU-days (7.0 days on 8, 0.88 on 64). Memory: 16 bytes a parameter, 2.55 + 2.55 + 15.28 = 20.38 GB; activations assumed, 16 × 2,048 numbers a token and layer plus 36,096 at the end, at 16 bits: 6.74 GB for 4,096 tokens, 53.9 for 8, 7.73 with recomputation (8 N D); an assumed 80 GB GPU. On 4 GPUs, 4 sequences of 4,096: data 20.38 GB each, 3.82 GB sent; layers 4.83 GB (5.88 at the ends), 16.8 MB a hand-over, 3 slots in 7 idle; matrices 5.10 GB, 96 sums of 67.1 MB, 9.66 GB sent. A base model's continuations are made-up shares (52, 20, 18, 10% and 55, 35, 10%) |
+| For `fine-tuning` | made-up answers to “Why are my courgettes wilting?” from a base, an instructed and a preferred model; made-up counts: 600 answers (500 to tune on, 100 kept apart), 2,000 preference pairs, 600 checkable questions. LoRA on a made-up 6 × 6 layer, rank 1, seed 3 (the 13th best of seeds 0 to 99), rate 0.3, 50 + 50 inputs: loss 0.442 to 0.0004 in 40 steps (0.0008 on the new inputs); over 100 seeds the middle run ends at 0.0045 (0.0067 on new inputs) and 15 are above 0.05. Rank 8 on a 2,048 × 2,048 matrix: 32,768 of 4,194,304 (0.78%); the four attention matrices of 24 layers 3,145,728 (0.25% of 1,273,595,904), query and value only 1,572,864 (0.12%), all six matrices 7,077,888 (0.56%); state 2.55 + 0.05 = 2.60 GB against 20.38; file 6.3 MB. DPO on 4 made-up answers with reference shares 30, 40, 20, 10% and pairs 1 over 2, 1 over 3, 2 over 4, learning rate 1: β = 1 stops (mean loss under 0.1) after 19 steps at 83, 14, 2.2, 0.5%; β = 2 after 4 steps (answer 1 at 61%), β = 0.5 after 78 (98%); at step 10 answers 1 and 2 are at 74 and 21%, margin 1.54, σ 0.82, loss 0.19. Four variants on the same 100 kept-apart questions; spread √(0.7 × 0.3 ÷ 100) = 4.6 points for one score, 6.5 for a gap between scores on different questions; the quiz's pair has 72 and 68 right, with 8 and 4 answers that changed |
+
+**The example of LLM applications is Tidewell**, a made-up company that fits and services heat pumps
+in homes, with no link to Cranklet. Its staff ask an assistant that answers from the company's own
+texts: documents that change and that not everyone may read, codes that only a word search finds,
+a few actions through tools (some waiting for a person's yes), and a set of questions with known
+answers. `llm-applications.md` introduces it, and its numbers are assumptions. The section's lessons
+go on using it, stay away from a customer support assistant and from extracting fields of documents
+(later case studies), and add their rows below:
+
+| What | How much |
+|---|---|
+| Staff and questions | 2,000 staff, 1,400 of them engineers who visit homes; 6,000 questions a day |
+| Its texts | 20,000 documents (manuals of the Aurora 5, 7 and 9 and the Breeze 12 and 16, service bulletins, HR policies, safety rules) in 400,000 chunks; a job note for each visit, one chunk each: 4,000 visits a day, 300 days a year, 8 years, 9.6 million. 10 million chunks in all, vectors of 768 numbers: 30.7 GB |
+| Changes | about 30 documents a day: bulletins, new versions of manuals and policies |
+| Who may read | everyone: manuals, bulletins, policies, job notes; managers only: the managers' guide (pay bands, cases) |
+| Codes | fault codes such as E-417 (Aurora 9: defrost sensor; Aurora 7: fan motor too hot), part numbers such as TW-30418 (the Aurora 9's defrost sensor) |
+| Its tools | look up a job, check and order a part (over €250 a manager says yes), book leave (a manager says yes) |
+| Its test set | 120 questions with known answers, written by the engineering leads and HR; most come with the chunks that hold their answers, and for the few that no document answers the right reply is “not known” |
+| The leave policy | 4 sections, 74 words: §1 Booking leave, §2 Annual leave (25 days a year; up to 8 unused days carry over, used by 31 March), §3 Sick leave, §4 Time off in lieu (up to 3 days carry over). Version 7 of Monday 14 December 2026 raised the carry-over from 5 days to 8 |
+| For `vector-search` | 12 job notes and “outdoor unit ices up and stops” (made-up vectors of 2 numbers): defrost 2.0, frost stop 2.5, iced coil 3.1. HNSW on 59 notes (seed 6, M = 3, 6 links on the bottom layer, layers of 59, 21 and 9): the walk to (2, 2) computes 24 distances; on 1,000 questions ef = 1 finds the nearest 74% of the time (18 distances), ef = 8 97% (26); on 200 other graphs (seeds 10 to 209) ef = 8 finds it 95% or more on 63%, 96.5% on the middle one, 43.5% on the worst. IVF on 40 notes (seed 4): lists of 13, 17 and 10; 1 probe 16 distances, 2 probes 33; on 1,000 questions 93% and 100%. Recall@10 against exact on 4,000 made-up vectors of 8 numbers in 40 lists: 1 probe 161 distances and 0.68, 4 probes 487 and 0.94, 12 probes 1,335 and 0.999, exact 4,000. “E-417, frozen solid”, E-417 kept as one word: BM25 (k1 1.2, b 0.75) 1.29 bulletin 31, 1.25 manual A9 §7 (cut at the hyphen: manual 2.58, bulletin 2.16); made-up cosines 0.99, 0.98, 0.97, 0.93, 0.64; RRF (c = 60) bulletin 31 1/61 + 1/63 = 0.0323. Grades 1, 0, 2, 0, 1 (relevant: 1 or 2): recall@3 0.67, recall@5 1, reciprocal rank 1, DCG 2.39, ideal 3.13, NDCG@5 0.76; MRR with two other questions (first relevant 2nd and 4th) 0.58. A pay question among 45 chunks all may read and 14 for managers: seed 928: after the search 1 of 5 left (21 distances), before 5 (45), during 5 (29); over 1,000 draws (seeds 0 to 999), after the search leaves 0 or 1 in 81% |
+| For `retrieval-augmented-generation` | “How many days of annual leave carry over?”: alone, the model writes 10 days (made up); with §2, Annual leave, 8 days. The job note “iced coil” and the others are made-up vectors. BM25, words only lower-cased: by sentence “Up to 3 days carry over” 3.54 against 3.37; by section Annual leave 3.26, Time off in lieu 1.59. Reranking “E-417 on an Aurora 7, fan stops”: BM25 finds 50 of 200 chunks, bulletin 44 4th; made-up reranker scores put it first (0.94). Index job at 02:00 adds only new documents. 18 of the 120 test questions wrong (assumed): 4 not there, 9 not found, 5 not used. Search as a tool: “E-417 Aurora 9”, then “TW-30418 fitting”, manual A9 §9 |
+| For `prompts-and-context` | a prompt of 3,540 tokens: instructions 500, three tools 1,000, five chunks of 400, the question 40; a turn of the chat 300 (a question of 40, an answer of 260); an assumed window of 8,000 that the answer shares, an answer up to 1,000. The fourth question: 3 turns of history (900), 4,440 read, 3,560 left. Question 13: 12 turns (3,600), 7,140 read, 860 left (question 6: 2,960; question 12: 1,160). Cut keeps the last 6 turns (2,660 left), summarising makes the 6 oldest 300 tokens (2,360), looking up again keeps the last 2 and 2 found (3,260). Made-up replies on E-417 on an Aurora 7 (fan motor too hot, bulletin 44). A made-up 10-chunk curve with a dip in the middle and a flat one. Caching, ratios of the two providers' pages in December 2026: a read 0.1 of an input token (0.05 or 0.025 on some newer models), a 5-minute write 1.25 (Anthropic's default, 1 hour at 2), 30 minutes at 1.25 (OpenAI's newer models, 12 hours at 2.5), minimum 512 to 4,096 tokens (Anthropic, by model) or 1,024 (OpenAI): start 1,500 and rest 2,040, with only the start marked (the providers' automatic modes also write the rest at 1.25); a time stamp in the first line writes the start with every request, a date once a day (375 more tokens); no cache 3,540, first request 3,915, a read 2,190 (62%); written once and read once 1.35 against 2; 6,000 questions a day 21.24 million against 13.14 million, if each comes within the cache's life of the one before |
+| For `llm-evaluation` | the 120 questions: 6 with no document (right reply “not known”: 2 got it, 4 made one up), 114 with one, of which the chunk was found for 105 (9 not found) and used for 100 (5 not used): 102 right, 18 wrong. Assumed also: format 117 of 120, 3,800 tokens a question (3,540 in, 260 out), p95 6.8 s. Wilson 95% intervals: 5 of 5, 57% to 100% (exact lower bound 47.8%), 102 of 120, 78% to 90%, 51 of 60, 74% to 92%; a system right 85 times in 100 gets 5 of 5 in 44 of 100. A grader on a random 60 (people right and grader right 49, right and wrong 2, wrong and right 4, both wrong 5): agreement 90%, chance 76.8%, kappa 0.57, it keeps 96% of the right and passes 44% of the wrong answers, so 102 right and 18 wrong give 98 + 8 = 106 marked right, 88.3% against 85.0%; 4 of 9 is 19% to 73%. A 2023 paper's numbers: 91.3%, 91.3% and 8.7% of 23 padded answers won, 23.8%, 46.2% and 65.0% of 80 pairs consistent after a swap. A new prompt: 108 of 120 right against 102: 98 right in both, 8 wrong in both, 10 fixed, 4 broken; exact two-sided p 0.18 (1,471 ÷ 16,384 × 2); 13 against 4 gives 0.049 and 20 against 8 0.036, about 240 questions at 11.7% changed. 20 prompts all right 85 in 100 (independent errors, exact): the best scores 108.9 of 120, 91%, on them. A thumb down adds one to the questions prompts are tuned on, 60 becoming 61, and the 60 kept aside are not touched |
+| For `ai-agents` | tools get_job, search, check_part, order_part, book_leave; job J-5210 (Aurora 9, E-417) and J-5233 (Aurora 7, for the fan motor); TW-30418 costs €38 (assumed), the Aurora 7's fan motor TW-41007 €310 (assumed), so only the motor and every leave booking wait for a manager. A run of 5 turns (get_job, search, check_part, order_part, the answer): 2,000 tokens to start (instructions, tools, question), 500 added by each call and its result, so 2,000 to 4,000 read, 15,000 in all (4,000 new); 42,500 in 10 turns and 135,000 in 20; every earlier token at a tenth (a cache write's extra price left out): 5,100 for 5 turns, 10,100 for 10 (6,500 new), 23,850 for 20. 6,000 questions of 5 turns would read 90 million a day, 30.6 million cached. Ten steps at 95%: 0.95^10 = 59.9%; a check that catches 80% of wrong results and flags no right one, then one unchecked retry at 95%: a step ends right 98.8%, ten steps 88.6%, 20.4 calls instead of 10; 99.5% a step for 95% over ten. Caps (assumed): 12 turns, 40,000 tokens read, 60 seconds: a run that repeats one failing search has read 36,000 after 9 turns and 42,500 after 10, 57,000 after 12. Monday's digest (list new bulletins, summarise, post) is the workflow |
+| For `prompt-injection-and-guardrails` | job notes hold customers' names, phones and key safe codes (assumed), and a customer's message from a web form can end up in a note; Ana and Tom, E-2007; a made-up note and answer. Tasks: summary of a job's notes (cuts the way out), leave (cuts the untrusted text), manuals and bulletins (cuts the private data). A filter that catches 99 attacks in 100 and stops 1 real question in 100, with 10 of the 6,000 questions a day reaching a text with an attack (assumed): 9.9 caught, 0.1 through (36.5 a year), 59.9 of 5,990 real questions stopped, 69.8 stopped of which 14% are attacks; independent tries 1 − 0.99^n: 1%, 9.6%, 50%, 63%, 99% at 1, 10, 69, 100, 459 tries. Logs kept 30 days and read by 3 people on call (assumed) |
+
+**The example of ML in production is Borrowbench**, a made-up platform where people rent tools from
+their neighbours, with no link to Cranklet. It has late labels, labels people disagree on, outcomes
+seen only for what was approved, a rare bad class, live requests with a time limit and a world that
+changes, so the six lessons of the section go on using it. `ml-in-production.md` introduces it, and
+its numbers are assumptions:
+
+| What | How much |
+|---|---|
+| Requests and rentals | 10,400 booking requests a day; the rental check declines 400: 10,000 rentals a day, 70,000 a week |
+| Bad rentals | the tool kept, or broken by misuse, as the claims team rules: 1 in 1,000, 10 a day, 70 a week |
+| Claims | owners claim up to 28 days after a return: 50 a day, 10 upheld; assumed 4 in 10 of a week's bad rentals claimed in the first week, 7 in 10 by the second, 9 by the third, all by the fourth |
+| Its models | the rental check, which approves or declines a request in 50 ms when a renter taps Book; the search ranking, which orders the tools near a renter; a photo model, which says how likely a return photo shows damage |
+| Search | 500,000 different renters search in a week; 1 in 10 books (the booking rate, 10%), about 1.4 times each; new renters are 1 in 5 and book at 6%, returning ones at 11% |
+| A rule | a tool not back 14 days after its end date is a bad rental |
+| For `training-data-and-labels` | Ana and Ben on 200 claims: 30 both upheld, 140 both rejected, 20 and 10 split (85%, chance 65%, κ 0.57); with the rule "scratched is wear" 36, 154, 6 and 4 (95%, κ 0.85). New renters by tool value: the check declines over €400; risk 0.5 + v²/80,000 in 1,000; the line through the approved says 4.9 at €950, the explored 1 in 10 say 12. A renter of risk 1 in 100: 0.09 with a weight of 10 or 1 good kept in 10. 10,000 return photos a day, 500 labelled: 29, 0 and 243 damaged (wear included) at random, surest and least sure |
+| For `offline-and-online-evaluation` | the ranking "popular first": top-5 hit rate 42% against 38% on last month's searches, booking rate 9.6% against 10.0% (−0.4 ± 0.16). The ranking "free tools first": a week, 250,000 renters a group, +0.47 ± 0.17 points (returning +0.79 ± 0.20, new −0.79 ± 0.29). Renters a group for 80% power: 14,700 for +1 point, 57,800 for +0.5, 228,600 for +0.25, 1.4 million for +0.1. A/A tests with 25 looks: 27% wrong against 5% at the end. A test of the rental check, 1.0 to 0.8 bad in 1,000: 353,000 rentals a group, 14 weeks |
+| For `training-serving-skew` | the feature "average days late" over a renter's rentals, an on-time return empty in the table: the training job counts empty as 0, the server's `AVG` skips it (and turns an average of nothing, NULL in SQL, into 0). Sam, 0, 0, 3, 0, 2: 1.0 and 2.5. Omar, nights 0.0, 1.0, 2.0 (rentals of Mar 4 and Mar 20, back 4 and 6 days late; the Mar 20 tool came back broken, so it is a bad rental; as today 2.0 and 2.0, as then 0.0 and 1.0). Lea, 0, 0, 0, 4 then a fifth 6 days late at 09:10: nightly (counted 02:00, readable from 02:30, 11 h 50 min old at 14:20) 1.0, by the minute 2.0. Eight logged requests, three differ (six without the 0 for NULL). A check on this one feature (logistic regression, fitted on 5,200 renters, limit chosen on 5,200 more to decline 1 in 26, measured on 5,200 more, seed 11; about 1 rental in 20 bad, a sample, not 1 in 1,000): the limit is 3.25 days; with the training job's numbers 3.7% declined, 25% of them bad, 19% of bad ones declined; with the server's 17.1% (4.6 times as many), 11% and 36%; 13% of the test renters are declined only on the server's numbers, 35% are never late, the picture shows every 130th from the 92nd; over 60 other seeds 3.9% against 17.7%, precision 20.5% against 10.8%, recall 16.3% against 38.1% |
+| For `model-serving` | 60,000 tools listed, 5,000 near a renter (assumed); the photo model of 25 million weights, 100 MB at 32 bits, on the owner's phone (limit 30 MB). A rental check's request: features 8, model 14, rules 3 and other 4 ms (medians; lognormal, independent, spreads 0.30, 0.24, 0.20, 0.40; seed 5; 100,000 requests): a deadline of 40 ms from the arrival for the other, the features and the model, 0.97% reach it, then a rule of 1 ms and the rules; mean 30.1, p99 43.2, none over 50 ms (56 without the deadline); p99 of the parts 16.1, 24.5, 4.8, 10.2; a model twice as slow, 54% reach the deadline. A call of 6 ms plus 1 ms for each request: 143 a second alone, 571 in batches of 8. Cheap model 0.002 ms and big model 0.04 ms a tool: 200 ms, 30 ms; in 1,000 simulated searches with assumed scores 80% kept, 79% in the top 5 of both, 97% for the big one alone, 11% for the cheap one; the student of 25 MB has a quarter of the weights. The check waits for the model until 40 ms and a rule takes 1 ms; 104 late requests a day (1 in 100), 4 of the kind it declines, assumed like all requests: claims €150 (1 in 1,000) and €650 (10 in 1,000), a fee of €3 on every declined request; approve all €41, decline all €312, the rule €27 (€15 and €12) |
+| For `monitoring-and-drift` | a sample, not Borrowbench's rate: 4,000 rentals a week, about 1 in 20 bad (5.1 to 5.3), so that a week has enough bad ones to count; features days late (40% zero, else exponential with mean 1.8, at most 12) and the tool's value (lognormal, median €70, spread 0.55; 10% garden tools, median €300, spread 0.3). Bad: logit −4.1 + 0.55 × late + 0.12 × value ÷ 100; from week 15 the relation changes to −3.907 + 0.20 × late + 0.55 × value ÷ 100 (same bad rate), in a ramp over 16 weeks. The check is a logistic regression on the two features, fitted on weeks 1 to 8, its limit set with no label on weeks 9 and 10 to decline 1 request in 26, and scored on later weeks only (seed 3: 33, 31, 22, 13 of 100 caught in weeks 11, 14, 20, 28; weeks 11 to 14 31, weeks 25 to 28 15; over 40 samples 31 (26 to 35) and 15 (13 to 18)). Four cases for 4 weeks (seed 1; PSI, declined, caught, said, bad): none 0.00, 3.8, 31, 5.3, 5.3; inputs (spring, garden tools 23 in 100 of requests at €250 up, from 8) 0.21, 4.1, 32, 5.5, 5.7; label rate 0.00, 3.8, 29, 5.3, 6.9; relation 0.00, 3.6, 11, 5.3, 5.2. PSI on 9 bins of €50 (the last 400 and over, drawn at 425) with a bin of no rentals as half a rental: last month 280,000 rentals, a week 70,000 (binomial draws, seed 7), 0.0001 quiet and 0.21 in spring (terms 0.041, 0.041, 0.027, 0.035 for the 4 dearest). Quiet weeks (4,000 pairs a size; middle and level 999 in 1,000, the 4th largest, good to about a fifth, shown with two digits): 100 rentals 0.085 and 0.33, 1,000 0.0093 and 0.036, 10,000 0.00093 and 0.0035, 70,000 0.00013 and 0.00047 (about 33 ÷ n; the middle about a quarter of the level); the median week with garden tools 12 in 100 has 0.095, 0.012, 0.004 and 0.0032; spring (30 in 100) is about the level at 100 rentals and about 0.2 at 1,000; 0.1 fires on 38 of 100 quiet weeks of 100 rentals and on none at 1,000 or more; garden tools 12 in 100 (not 10): 0.0032 at 70,000 (7 times its level, 31 under 0.1). A two-sample Kolmogorov–Smirnov test: 70,000 rentals, 12 in 100: p under 1e-6 (D 0.0173), declined 3.85 then 3.88; 1,000, 12 in 100: p 0.49; 1,000, 30 in 100: p under 1e-6, declined 4.13. Labels (seed 2, today week 24): final claims to week 20, first-week claims (4 in 10 of the bad ones, assumed) to week 23; weeks 11 to 14 30.7 of 100, floor p − 3 standard errors = 24.2, weeks 19 and 20 together (447 bad) 23.7; these draw every request's outcome as known (2.2 points of standard error), and with 1 in 10 of the declined approved at random and weighted 10 times it would be 5.6; PSI levels 0.0064 and 0.0047, declined 3.5 to 4.2; over 40 samples the alarm is known in week 24 on first-week claims and 25 on final ones, a PSI alarm fires in 12 of 40 drift runs and 10 of 30 runs with none. Units: hours, PSI 2.81, 53.3 declined, deciles 23.0 to 23.8 times; spring 1.1 to 2.0. 30 features, levels 99 in 100 and 999 in 1,000 quiet days: 26 and 3 in 100 days of any alarm; pages at 312 fallbacks a day against 104 (3 in 100 of 10,400). Evidently's data drift page (Dec 2026): a Kolmogorov–Smirnov test up to 1,000 rows in the reference, above that Wasserstein distance with a threshold of 0.1 |
+| For `retraining-and-rollout` | the sample world of `monitoring-and-drift` (seed 15 for the versions): v6 fitted on weeks 1 to 8 (code a41f9c2, limit −1.4 on weeks 9 and 10), v7 on weeks 23 to 28 (e03b7d1, limit −1.7 on weeks 33 and 34), compared on weeks 29 and 30 (425 bad): 11 and 16 of 100 caught, over 20 samples 11 (8 to 15) and 15.5 (12 to 21). Slices: garden tools of €250 up 12 and 40 (107 bad), other tools 10 and 7 (318 bad; 12 only v6, 2 only v7: −3.1 ± 2.3); declined on weeks 35 and 36, on which neither limit was set (the world is drawn to week 36; weeks 1 to 34 are the same draws), 4.2 and 3.9; the rules (at least as many caught, a slice loses under 5, within 1 point of 1 in 26, under 50 ms) are set before the run; the p99 on a copy 43 and 41 ms and the 0 of 1,000 features replayed are assumed. Shadow on week 34: v7 differs on 134 of 4,000 requests (3.0 of 100 over 20 samples, 2.0 to 3.8): 59 only v7 declines, 75 only v6 declined. Canary days (5% risk, 80% power, 10,400 requests and 10,000 rentals a day, unequal groups: days = 7.85 × (p₁(1 − p₁) ÷ (1 − s) + p₂(1 − p₂) ÷ s) ÷ (R × δ²)) at 1%, 10% and 50%: fallbacks 5 against 1 in 100 2.2, 0.23, 0.05; declines 4.6 against 3.8 52, 5.7, 1.9; bad rentals 0.8 against 1.0 in 1,000 1,588 (4.4 years), 179, 71, and 28 days of claims. Going back: a 10% canary is 1,040 requests a day, 43 an hour; v7 twice as slow with 54 in 100 falling back (assumed, as in `model-serving`), the alarm after 100 requests, 2.3 hours; v6 with the limit of v7 declines 6.1 in 100 requests, with its own 4.3 (over 20 samples 5.3 to 6.9 and 3.1 to 4.2). Retraining (30 samples of 40 weeks, in the same worlds for every way, the per-sample results are kept in `rollout-when.py`; a new model fitted on the 8 newest weeks with final claims, its limit on the latest 2 weeks; the middle of caught in weeks 31 to 40): never 10.7, every 8 weeks (3 trainings) 14.5, on a signal (the first-week claims of the latest 2 weeks since the last training under 22 in 100, the trigger, assumed, and at least 4 weeks after it; 4 to 6 trainings, 5 in the middle) 15.7, every week (29) 16.3; weeks 15 to 40 16.5, 18.5, 18.9 and 19.3. Paired gaps in weeks 31 to 40 (samples won of 30, middle gap in points): every 8 weeks over never 30, 4.1; the signal over every 8 weeks 30, 0.8; every week over every 8 weeks 30, 1.5; every week over the signal 29, 0.6; the signal over never 30, 4.9; every week over never 30, 5.4. The best for these two features 18.1 (12 samples, 16.3 to 20.0); with no drift the signal trained once in 2 of 30 samples. The loop (seed 9): 12 drills with chances of being booked when shown 0.07, 0.05, 0.04, 0.06, 0.09, 0.03, 0.08, 0.12, 0.05, 0.07, 0.04, 0.06, 1,000 searches a day, 3 shown, a week of the old ranking showing the first 6 (3,500 shows each); greedy 220 bookings of 1,000 searches against 290 for the best 3 (drills 7 and 8 never shown); with 5 in 100 searches at random drill 8 is shown on day 3 and day 40 gives 286; the cost of the random answers is 5 in 100 × (290 − 190, what 3 drills at random give) = 5 bookings of 1,000; over 100 samples (seeds 100 to 199) greedy never shows drill 8, with random answers by day 2 to 10 (day 2 in the middle), 285 on average against 220. KServe's canary rollout page is read: in Standard deployment mode (0.20 on) a canary is an entry of `spec.canary` with a `trafficPercent`, and removing the entry before promotion rolls back; in Knative mode `canaryTrafficPercent` is set instead. The lesson names the Standard mode only. MLflow's Model Registry page is read too, and not used |
+
+**Case studies make up a company for each design**, with no link to the others, and its numbers are
+assumptions. Fraud is Paywren's and stays away from Borrowbench's rental check (its lesson words are
+used for the same ideas: a rare class, late labels, outcomes only for what was approved); the later
+designs keep to their own subjects (recommendations, ads, visual search, moderation, support,
+documents):
+
+| What | How much |
+|---|---|
+| Paywren, for `design-fraud-detection` | a payment service: online shops send 200,000 card payments a day, 1 in 1,000 a fraud (200 a day). 100 ms to accept, refuse or question (the card's bank checks the payer in its app): network 30, features 20, model 15, rules 10, log 5, 20 to spare |
+| Its costs | a fraud accepted €100 (paid back and the bank's fee); a good payer refused €20; a question €2 for a good payer (gives up with a chance of 0.1) and €10 for a fraudster (assumed: the part Paywren still pays on average, as a payment the payer confirmed usually moves a fraud dispute to the card's bank; with a cost F refusing pays from 18/(18 + F)). Question from p = 2/92 (2.2 in 100), refuse from 18/28 (64 in 100; q 0.9945 sampled); with two answers refuse from 20/120 (1 in 6) |
+| Its features and labels | the amount in doublings of the card's usual (a nightly job, 90 days), the card's payments in the ten minutes before (a stream job), a new device, a card from another country; fraud when the payer's bank opens a dispute: assumed 15 in 100 within 7 days, 65 within 30, 90 within 60, 99 within 120; early warnings 60 in 100 within 7 days |
+| Its model | made-up payments (seed 32): a fraud's doublings Gauss(2.2, 1.2), a good one's Gauss(0, 1); recent payments added with a chance of 0.6 and 0.05 each, up to 9; a new device 0.7 and 0.08; another country 0.45 and 0.04. Logistic regression (Newton, 30 steps) on days 1 to 5 sampled, their labels taken as known: 1,000 frauds and 9,990 good payments (1 in 100, 91 times smaller), corrected back with p = q / (q + 100(1 − q)). Day 6 (seed 1,032) checks it: frauds expected and found, accept 48 and 52, question 67 and 70, refuse 79 and 78. Day 7 (seed 2,032) scores it |
+| Day 7 | accept all €20,000 (99.90% right); the rule "a new device, another country and at least 1 doubling" €16,780; the model with two answers €9,640 (99.92% right, 196 refused, 119 frauds: precision 61%, recall 60%; 81 frauds in, 77 good refused); with three €7,036: accept 199,148 (48 frauds, €4,800), question 764 (71 frauds, €2,096), refuse 88 (81 frauds, €140). Over seeds 0 to 99 (median, middle half): rule €16,810 (€16,460 to €17,300), two answers €9,930 (€9,420 to €10,420), three €7,001 (€6,526 to €7,490) |
+| P-58213 | €84, card …7302, 1 doubling, 1 payment in the ten minutes before (13:58 and 14:07; it is 14:12), a new device, the card's own country: q 0.724, p 0.026, questioned |
+| Let through | each refused payment with a chance of 0.05: 4.4 a day, €405 of fraud less €7 of sales, €398 a day, €145,270 a year; 69 good payers a day give up at a question |
+| Spoonrun, for `design-delivery-eta` | a food delivery app: Bristol 30,000 orders a day, Porto 20,000; a time on the list, a range (10th to 90th percentile) at checkout, an update after each event. A late minute costs three early ones: the promise is the 75th percentile |
+| Its orders | a sample of 1 in 100 (500 a day, 3 in 5 in Bristol), seed 26: weeks 1 to 4 train (14,000 orders, match nights in Porto on days 6, 13 and 20), week 5 measures (3,500, seed 1,026, rain on days 30 and 33, a match on day 34). Hours lunch 0.3, afternoon 0.15, dinner 0.45, late 0.1. Kitchen (8 + queue) × spread, the courier's wait exponential with mean 2 (+2 at dinner, +1 in Porto, × 2.5 in rain, × 1.8 on a match night), road 2 + km × 2.6 (Bristol), 3.0 (Porto) or 4.0 (Bologna) minutes, × 1.4 in rain |
+| Week 5 | the list's time is the middle plus the 75th percentile of the middle's misses on weeks 1 to 4, by city, hour, weather and match night; the range the 10th and 90th. Pinball loss (late 3, early 1): 8.8 minutes a delivery for the list's time, 9.9 for the middle. MAE: one time a city 6.9, the map and 15 minutes 5.9, a linear model 4.9 (over 100 seeds 6.84, 5.87, 4.95); 25.5% after the list's time, 80.1% inside the range. One range for all against one for each group: lunch 85.3 and 80.9, afternoon 84.4 and 79.0, dinner 71.5 and 79.9, late 84.3 and 80.5, all 78.9 and 80.1; Bristol 81.8 and 79.9, Porto 74.6 and 80.5. Rain (1,000 orders) 68.3 without the feature, 80.8 with; a match night (110) 67.3 and 80.9; over 100 seeds medians 68.8 and 79.5, 67.9 and 79.1 |
+| Bologna | new, 100 orders a day (seed 2,026), kitchens 11 + queue: on Bristol's model 6.6 minutes late on average, 55.6% in the range, 93.3% in a 2nd to 98th percentile range (meant for 96%); over 100 seeds 56.6% and 92.4% |
+| Nora's order | Lido Pizza, Friday, paid 19:02: 27 min on the list (26.9), 17 to 31 at checkout (17.3 to 31.3); ready at 19:17, 3 minutes later than usual: 19:30 (13.0 left); picked up at 19:19 with 2 km: 19:27 (8.0 left); delivered 19:27, 24.6 minutes, a label of 25. Omar 36 minutes (GPS), Ines cancelled after 42 (over 42), Tom refused by the kitchen |
+| Ten deliveries like Nora's | 17, 19, 20, 21, 22, 23, 25, 27, 30 and 36 minutes, mean 24, median 22.5; average loss with a late minute 3 and an early one 1: 9.9 at 22.5, 8.8 at 24, 7.8 at 27 (the eighth, the lowest), 8.4 at 30 |
+| Stages | Bristol, dinner, 2.0 km, a queue of 4, dry, 20,000 draws (seed 5): 90th percentiles kitchen 17.6, courier 9.3, road 8.7, together 35.6, the whole order 31.3; 75th percentiles 14.6, 5.5, 8.0, together 28.1, the whole order 26.9; medians 12.0, 2.8, 7.2, together 22.0, the whole order 22.9; the stages are drawn independently |
+| Clipmere, for `design-recommendations` | a video app: 40 million people open the home page a day, 20 million videos, 300,000 new a day; the page shows 20 in 200 ms (network 40, four sources side by side 40, features 30, ranking 60, last step 10, 20 to spare). Sources: two towers 400, followed channels 200, trending 100, new 100: 800; the ranking keeps 100; the last step (at most 2 a channel, nothing watched this month) leaves 20. 800 million shown rows a day. Vectors of 64 numbers: 20 million × 64 × 4 bytes = 5.12 GB. Personal data (assumed): watches kept while the account lives; history can be paused or deleted |
+| Dalia | 20:14, phone, taps the 3rd of 20: sourdough, 11 minutes, 2 days old, 9 minutes watched. Three videos for one showing (made up; click, minutes, regret): 10 hacks 0.30, 0.9, 0.120; cup final 0.06, 4.8, 0.006; sourdough 0.18, 2.0, 0.004. Score = click + 0.03 × minutes − 2 × regret: 0.09, 0.19, 0.23 |
+| The tiny two-tower model | trained in `recs-popular.py` and `recs-batch.py`: 40 videos in 4 topics (cooking, football, music, science), the r-th of a topic watched in proportion to 1/r, users of 4 kinds watching their topic 8 times in 10; vectors of 6 numbers, batches of 16, 800 steps, η = 0.5; 4,000 watches to train, 2,000 of the next day to score (seed 5). recall@5: most watched 0.39, no correction 0.42, corrected 0.62, the truth 0.63; a cooking fan's chance of the cooking hit 0.09, 0.26 and 0.27. Over seeds 0 to 29: 0.37 to 0.40, 0.42 in the middle (0.28 to 0.54), 0.62 (0.60 to 0.64). A batch of four (pasta, goals, drums, planets): the first row's own chance 0.82, loss 0.20. A batch of 1,000: a video in 5 watches in 100 is there 50 times, minus log 50 = 3.9; 1 in 10,000, 0.1 times, plus 2.3 |
+| New videos | 1 place in 20 for videos under a day old: 40 million showings, about 133 for each new video; at 6 in 10 of the usual minutes (assumed) 2 in 100 of the page's minutes |
+| The loop | 20 new cooking videos, real chances 0.02 to 0.10 (seed 12), 2,000 pages a day for 30 days with 3 shown, 20 views a day from elsewhere: by clicks so far the 3 shown most hold 1 of the best 3, 223 clicks per 1,000 pages; with 1 page in 10 at random from this pool (a chance of 3/20 each; over all 20 million videos, 4 million random pages a day would be 0.2 showings each), ranked by the random pages' click rates, 2 and 237; the best 3 always 263. Over seeds 0 to 99: 0.83 and 1.96 of the best 3, 227 and 254 clicks, 282 |
+| Bidnook, for `design-ad-click-prediction` | an ad network: 200 million ads shown a day on 30,000 sites and apps, paid per click, 1 view in 100 clicked (2 million). One place, second price (assumed). 100 ms (network 40, targeting 15, features 15, model 10, auction and log 10, 10 to spare); at the busiest 4,000 pages a second with 25 ads each after targeting: 100,000 chances a second, 5 machines at 20,000 a second (assumed), 10 at half load. 50,000 live ads. Labels: a click within 10 minutes; purchases known (assumed) 40 in 100 within a day, 75 within 7, 95 within 30, 56 for last week's views. Personal data (assumed): a reader's topics of 30 days, personal ads can be switched off |
+| Its auction | spice box €0.50 a click, 2.2 in 100: €11.00 for 1,000 views; cookware €0.80, 1.25: €10.00; knife set €2.00, 0.45: €9.00. The spice box wins at €10.00 ÷ 22 = €0.45 a click. Cookware 20% too high, 1.5: €12.00, wins at €11.00 ÷ 15 = €0.73: 12.5 clicks and €9.17 for 1,000 views, not 22 and €10.00. The spice box 20% too high: it still wins, at €10.00 ÷ 26.4 = €0.379 a click, €8.33 for 1,000 views. All three 20% too high: the same winner and price, €10.00 |
+| Its views | a sample of 1 in 100, 2 million a day: 100 ads (5 for each of 20 advertisers), 8 kinds of page, phone or desktop, top, middle or bottom (log-odds +0.5, 0, −0.6), +0.8 for an ad on the kind of page it fits; a page sells one place, and better ads win more of the top places (20 in 100 of the worst ad's views, 60 of the best's). Logistic regression on days 1 to 6 with every click and 1 view without a click in 10 (q), corrected by p = q / (q + 10(1 − q)), 0.0917 to 0.0100. Day 8: a constant 0.98 in 100 0.0544, one weight for each value 0.0524 (0.963), with ad × page 0.0517 (0.950); both right on 99.03%; over 20 other draws 0.961 to 0.963 and 0.947 to 0.951. Day 7: q expects 171,506 clicks, p 19,573, there were 19,452 (8.82 and 1.006). By position on day 7: 1.47, 0.80 and 0.31 in 100, the top 1.84 times the middle in the logs and 1.65 to the model, as in the rule |
+| Pages and new ads | 8 million pages hashed: 2²² rows 85.2% share a row (0.27 GB with 16 numbers of 4 bytes), 2²⁴ 37.9% (1.07 GB), 2²⁶ 11.2% (4.29 GB), 2²⁸ 2.9% (17.18 GB). A new ad: real 1.5 in 100, p₀ = 1.2, n = 2,000, 1,000 views an hour (seed 2): an hour 10 clicks, 1.00 and 1.13; 10,000 views 1.53 and 1.475; 3 clicks in 500 views 1.08. Over 1,000 runs, after an hour off by 0.31 and 0.21 on average, at 10,000 views 0.10 and 0.09. Exploring: 1 view in 100 for ads under 2,000 views, earning 8 in 10 of the usual (assumed), costs 2 in 1,000 |
+| Settlewood, for `design-visual-search` | an online furniture shop: 5 million products from 20,000 sellers, 50 million studio photos (10 a product); shoppers send 300,000 photos a day; 200 ms to answer: network 40, find and crop 30, embedding 40 (one photo at a time, 3.5 searches a second), the index of what is in stock 40, ranking again and the page 30, 20 to spare. Similar means the same product first, then the same style; bought after looking is left to the recommendations |
+| Its pairs and vectors | two studio photos of one product; 1.2 million review photos with the product bought; 60,000 clicks a day (1 in 5 photo searches). Vectors of 256 numbers: 1,024 bytes as 4-byte numbers, 51.2 GB for 50 million, 25.6 GB as 2-byte ones, 3.6 GB as 64-byte codes with an 8-byte id. Exact search reads 51.2 GB a photo: about 0.2 s on one CPU server at an assumed 250 GB/s (about 13 ms for 25.6 GB on a GPU at 2 TB/s). The index searches only what is in stock and returns the 200 nearest images; ranked again with their full vectors (2-byte numbers beside the codes) and grouped, 20 products |
+| Priya's photo | a chair in a friend's kitchen; the Arlo oak chair comes first at a cosine of 0.91 (made up). S-88310 is the Arlo chair from a second seller. Five labelled shoppers' photos with their product at ranks 1, 4, 12, 2 and over 50: recall@1 0.2, recall@10 0.6 |
+| The contrastive loss | a batch of Arlo, a lamp, a rug and the Bram oak chair, made-up cosines (diagonal 0.82, 0.76, 0.68, 0.79; Arlo and Bram 0.71 and 0.69): at τ = 1 0.35 on Arlo's own photo and a mean loss of 1.01, at τ = 0.1 0.75 and 0.15 (Bram 0.25 of Arlo's row); once trained apart, Arlo and Bram 0.45 and 0.43: 0.97 and 0.02. Arlo's row at τ = 0.1 with negatives 0.10, 0.05, 0.02: 0.002; 0.71, 0.66, 0.62 (Bram, Oslo, Wren): 0.51; 0.86 (S-88310), 0.10, 0.05: 0.91 |
+| Kitchen and studio | made-up vectors of 12 numbers, 1,000 products, 200 photos (seed 35): a photo is its product's direction plus its background (studio white 0.3, noise 0.08; a shopper's room 1.1, noise 0.22; a crop keeps 0.4 of the room, changed training photos 0.2, assumed). Recall@10 by exact search: studio 1.00, kitchen 0.38, cropped 0.78, cropped with changed photos 0.86; over seeds 0 to 99 medians 1.00, 0.39, 0.78, 0.85, kitchen 0.27 to 0.47 |
+| A new model, and nothing close | assumed: 4 GPUs at 1,000 images a second, 3.5 hours for 50 million, 1 hour to build the index, 50,000 new images a day (about 9,400 meanwhile, from 3.5 + 1 hours), two indexes of 3.6 GB, 5% of searches in an A/B test, the old index kept 7 days. Best cosines assumed normal: sold 0.80 (spread 0.07), other things 0.55 (0.09), 400 of each to choose and 400 to measure (seed 9): the threshold 0.69 keeps results for 95.0% of validation photos; on test photos 94.5% of sold things and 5.5% of the others get results; over seeds 0 to 999, 4 to 11 in 100 others (95 runs in 100), 7 in the middle |
+| Pebblepost, for `design-content-moderation` | a social network: 20 million posts a day in text and photos, 2 billion views. Five harms: spam (1 post in 100), scam, harassment (1 in 1,000, 20,000 a day), threat (1 in 20,000), violence. Views of harmful posts: 10 in 10,000. Labels a day: reviewers 50,000, user reports 120,000, appeals 3,000, random views 14,000 |
+| Post 7746 | posted 14:02 by an account 3 days old: concert tickets at half price, paid outside the app; no list or rule matches; scam 0.62, spam 0.20 (a person from 0.1, the model alone from 0.95); kept out of feeds while it waits; 2,000 views to come if left up × 0.62 × 10 (a missed scam's cost) = 12,400, 2nd in the queue; removed at 14:20 after 140 views |
+| Who decides | harassment scores made up, worked out exactly: Beta(6, 2) for harassment, Beta(1, 12) for the others with 1 in 1,000 of them on Beta(2, 3). The model alone from a chance of 0.90 (precision 95.0%): 7,445 a day, 7,073 harassment; a person from 0.20: 17,396 (63 in 100 harassment); 1,900 harassment posts missed. 30 s a post and 5 hours of review a person a day (assumed): 145 hours, 29 people; 87 on a day with three times the posts. The staffing is for harassment alone; the other harms add to it. The queue, by views to come × chance × the cost of a miss in reviews: harassment 5,000 × 0.6 × 5 = 15,000, post 7746 12,400, a threat 200 × 0.3 × 100 = 6,000, spam 800 × 0.9 × 2 = 1,440 |
+| Thresholds and groups | a model that finds 9 in 10 and flags 1 harmless post in 1,000: precision 90.1% for spam, 47.4% for harassment, 4.3% for threats. A miss costs, in reviews of 30 s (assumed): spam 2, scam 10, harassment 5, violence 20, threat 100, so a person looks from 0.5, 0.1, 0.2, 0.05 and 0.01. Harmless posts flagged per 1,000 (assumed): standard English 0.8 (70% of posts), a regional dialect 4.0 (10%), Spanish 1.0 (20%), 1.16 on average |
+| Its policies and its sample | a rule or a list in minutes; a language model that reads the policy in hours, €0.001 a post (€20,000 a day on every post), checked on 500 posts the policy team labelled, enough threats among them; a trained model in days or weeks, €0.00002 a post. Random views to measure about 1 in 1,000, Wilson 95% intervals: 10,000 views 0.54 to 1.84, 100,000 0.82 to 1.22, 400,000 0.91 to 1.10 in 1,000; 15 s a view: 42, 417 and 1,667 hours. Threats at 1 view in 20,000: about 5 in 100,000 views, 0.21 to 1.17 in 10,000, none in 7 weeks of 1,000; more views drawn where the model's chance is high, each weighted by 1 ÷ its chance of being drawn |
+| Kettlebay, for `design-support-assistant` | an online shop for pans, knives and kettles: 8,000 chats a day on the site and the app; 6 in 10 about an order, 3 in 10 answered by the help pages (400 pages); a person costs €4 a chat (8 minutes at €30 an hour), a wrong answer €10 (assumed): answer only when 10(1 − p) < 4, p above 0.6, and never without a source. Hana: kettle K-40917, €39, delivered 3 days ago, dented, Returns §2, refunded; Dario: K-51288, two failed turns, handed to Selin |
+| Its prompt and model | turn 1 reads 3,650 tokens: instructions 1,500, tools 500, orders 400, 4 help chunks 1,200, the message 50; 300 test chats, 220 to answer and 80 to hand over: answered 192 right, 12 wrong, 16 handed over for nothing; handed over 74, answered 6; 18 wrong and 90 handed over cost €566, €1.89 a chat, against €1,200 all to people (a best case, as the version is chosen on those chats); the search alone sends the 6 in 10 about an order to people, 4,800 a day, €19,200. The first words after 1.2 s (0.3 search, 0.9 first token), the whole answer 5.4 s (250 tokens at 60 a second) |
+| Its refunds | 5 rules in code (own order, delivered less than 30 days ago, not refunded, at most €60, €100 a customer a month), a key per refund (K-40917-1), €80 pans wait for a team lead, a refund the rules refuse goes to a person; 300 refunds a day, 9,000 a month at €28 on average, €252,000; 2 in 100 not due, 180, €5,040; a ring of 100 accounts at the caps at most €10,000 (167 refunds or more); checking each pays only under €0.56 a check, 67 seconds at €30 an hour (€36,000 a month at a whole chat's €4) |
+| Its signals | 200 chats read a week: 172 good, 86% (Wilson 80.5 to 90.1); two weeks compared need a gap of about 7 points (1.96 × √(2 × 0.86 × 0.14 / 200) = 6.8; 172 against 180, Fisher p 0.28); a model as grader checked on them; solved when no new chat in 7 days; thumbs from 4 chats in 100; an A/B test for a new prompt |
+| Its tokens | prices assumed: €3 a million read, €15 written, a cached read €0.30, a cache write €3.75. A chat of 4 turns reads 3,650, 5,150, 6,650 and 8,150 (23,600) and writes 1,000: 1.47, 1.92, 2.37 and 2.82 cents, 8.58 in all; a day 188.8 million read, 8 million written, €686.40. The cached start (288 writes a day, €2.16), the shorter history and the tracking step answered without a model save 25.2, 25.2 and 25.0% alone, 62% together (€686.40, €515.76, €342.96, €257.76); caching each turn's end too €346.38 a day (€348.54 with the start's writes). With the test's mix a day costs €15,086, the tokens 4.5% of it. 1 chat in 100 moved from a person to a right answer saves €320 a day, to a wrong one costs €480 more. A small model on the 1,200 simple chats a day at a tenth of the price saves €46 a day; on 120 simple test chats it breaks 6 and fixes 2 (exact McNemar p 0.29), and 4 worse in 120 at €10 is €400 a day |
+| Tallyford, for `design-document-extraction` | an accounting firm for 3,000 small businesses: 1 million supplier invoices a month, 72 seconds each by hand, 20,000 hours, 125 people at 160 hours; 12 fields (the due date one of them) and the lines, filled when their sum closes with the net. A wrong field booked €20, a person's look €0.10 (10 seconds): fill when 20(1 − p) < 0.10, p from 0.995, if a person is always right. A random set of invoices checked whole each month. Files: text PDF 60 in 100, scan 25, photo 10, e-invoice 5; 1 invoice in 5 of several pages, 1 file in 50 of several invoices; 24 million typed invoices over two years; 40,000 a working day, 80,000 in the last five, read in a batch within a day |
+| H-2291 | Halden Print to Marlow Bakery: 250 × 0.90, 2 × 60, 1 × 67.50 = net 412.50, tax 20% 82.50, total 495.00; 11 of the 12 fields read (no due date on it), the date read 31.11, not real, typed 30.11.2026 by Linnea: 10 filled, 1 typed, 1 empty; two readings agree on 11 of 12 |
+| Its model | on 2,000 checked invoices of new suppliers: templates none, the large model 98.9 fields in 100 at €8.25 a thousand invoices in a batch (half of €16.50), a small one 96.8 at €1.50 on Tallyford's machines (99.3 on a random split); 300 suppliers kept aside, 3 layouts make 40 errors in 100. A month €8,250, €1,500, €2,737.50 (€2,740) with 15 invoices in 100 sent up, saving €5,512.50 (€5,510); each more field in 100 to people €12,000, so 0.46 cancels it: the large model ships. Invoices fully right with 12 independent fields: 88.6 in 100 at 0.99, 98.8 at 0.999; with 3 lines, 21 values, 81.0 |
+| Its calibration | made up (seed 9, 24,000 fields a month; a field's chance of being wrong 10^U(−5, −1), the model says min(0.5, 0.08 × wrong^1.3 × e^N(0, 0.4)), bins by floor(2 log10 said)), learned on month 1, scored on month 2: the raw score fills 99.4 fields in 100, 1.05% wrong; calibrated 69 filled, 0.10% wrong; over seeds 0 to 39 raw 99.3 to 99.5 filled, 0.92 to 1.17% wrong; calibrated 69 to 70 (29 seeds) or 59 to 60 (11), 0.02 to 0.15% wrong. With the checks and two readings 94 in 100 reach 0.995 (assumed). The zoom shows the 5 bands under 0.5 on month 1 |
+| Its people | fields under 0.995 (94 in 100 filled) 2,000 hours, new suppliers' first three invoices 400, calls on a changed bank account 50: 2,450 hours, about 15 people (15.3); at 69 filled, 31 in 100 to people, 10,333 hours, 10,783 in all, 67 people |
+
+`crates/morecode-judge/tests/machine_learning_pack.rs` holds all of this and has the tables above as
+its `PLAN`. It shares its checks with the two other packs of lessons (`tests/lesson_pack_common/`), and
+also fails when another shipped pack has a page of the plan.
+
+**The subjects link to each other** by a page's slug, as Data engineering and System design do:
+Machine learning links to them for what they teach already, such as caching, queues,
+[the feature store](#the-data-engineering-pack) (`design-feature-store`) and data quality checks.
+
 ## The sample pack
 
 `testdata/dev-packs/system-design/` is the sample System design pack (S2, S16). Only a debug build
@@ -551,12 +926,12 @@ and the tests load it, beside the shipped pack: a pack with `subject = "system-d
 
 ### The packs of the same topics
 
-`testdata/same-topics/` holds two very small packs, `system-design-small` and
-`data-engineering-small`. Both paths have the topics Foundations and Case studies, each with an
-overview and a deck, and Foundations with a second part and a quiz of one question. The tests of every
-layer use them to hold that [two topics of the same name](catalog.md#subjects) stay apart. Nothing
+`testdata/same-topics/` holds three very small packs, `system-design-small`,
+`data-engineering-small` and `machine-learning-small`. Their paths all have the topics Foundations and Case studies, each with
+an overview and a deck, and Foundations with a second part and a quiz of one question. The tests of every
+layer use them to hold that [topics of the same name](catalog.md#subjects) stay apart. Nothing
 but the tests loads them, not even a debug build, and no package ships them. Their slugs and card ids
-start with `sd-` and `de-`, since those are unique across packs.
+start with `sd-`, `de-` and `ml-`, since those are unique across packs.
 
 ## Building packs
 
@@ -880,7 +1255,7 @@ format = 1                     # the pack format; this build reads 1
 name = "example"               # a slug, equal to the directory name
 version = "0.1.0"              # MAJOR.MINOR.PATCH
 licence = "AGPL-3.0-only"      # SPDX, for the pack's own content
-subject = "algorithms"         # optional: `algorithms`, `system-design` or `data-engineering`
+subject = "algorithms"         # optional: `algorithms`, `system-design`, `data-engineering` or `machine-learning`
 problems = ["two-sum"]         # optional: the display order, by slug
 
 [[sources]]                    # optional, one per upstream source; feeds NOTICE
@@ -891,7 +1266,7 @@ provides = "tests"             # optional: what the pack took from it
 ```
 
 `subject` is what the pack teaches (`pack::Subject`): `algorithms`, problems and the lessons on
-their patterns, `system-design` or `data-engineering`. A pack that names none is `algorithms`, as every pack made
+their patterns, `system-design`, `data-engineering` or `machine-learning`. A pack that names none is `algorithms`, as every pack made
 before 0.7.0 is; any other value is an error. Packs of a subject are listed together, each subject
 with its own learning path ([catalog](catalog.md#subjects)), whose topics may be named as another
 subject's are; a subject shows only when an installed
@@ -1263,6 +1638,62 @@ directory or in one below it; a problem cannot show another's.
 apart) and `pack::read_image(dir, path)` reads one, or says why it cannot be shown. The API
 sends them with the problem or page ([`api.md`](api.md#routes)).
 
+### Formulas
+
+A formula is TeX between **two** dollar signs, in any Markdown the app draws: a wiki page, a hint, a
+solution, a statement, a card, a quiz question, a choice and its explanation.
+
+```markdown
+The model says $$ŷ = wx + b$$ for a feature $$x$$.
+
+$$
+\frac{TP}{TP + FP}
+$$
+```
+
+- **In a line**, the pair of signs sit in the text. **On a line of its own**, a line with `$$`, the
+  TeX, and a line with `$$`; it is centred, a little larger, and scrolls sideways by itself when it is
+  wider than the pane, so the page never does. A block that is never closed takes the rest of the text.
+- **One `$` is a dollar.** `costs $5 and $10` and `node["$"]` are text, so are `$$` in code, and
+  nothing that is shipped was changed (`packs/` has 9 files with a `$`, none with two in a row). There
+  is no fence named `math`: one form only. A fence of that name is a block of code.
+- **Offline.** [Temml](https://temml.org) turns the TeX into MathML when the page is drawn, and the
+  browser draws MathML itself. The app carries STIX Two Math (about 380 KiB, loaded when a formula is
+  on screen), because a machine with no maths font draws the italic letters as empty boxes.
+  Nothing is fetched. The formula takes the colour and the size of the text it is in.
+- **Browsers.** Chromium (the desktop app, Chrome, Edge) and Firefox draw it alike, in the same font.
+  Safari draws MathML itself too, but nobody has looked at it there yet. Temml's style sheet, which the
+  app imports, carries the rules Firefox and Safari need.
+- **A formula that cannot be set** (a brace left open, a command that does not exist) is shown as it
+  was written, in code, and a test of `packs/` fails on it, so none ships. The same test fails on a
+  block never closed, on two signs that open nothing, and on a formula in a line of more than 40
+  characters of TeX: a long one goes on a line of its own, since a line cannot scroll.
+- **A link, a picture or a script cannot come in through TeX**: `\href`, `\url` and
+  `\includegraphics` are errors.
+
+**In a terminal and for an agent**, `morecode wiki`, `study`, `quiz` and the MCP tools give the text
+as it is written, so the TeX is what is read. Write it so that it can be:
+
+- Write letters as themselves: `ŷ`, `η`, `λ`, `∇`, `←`, `‖w‖`. Use a command for structure only:
+  `\frac{a}{b}`, `\sum_{i=1}^{n}`, `\sqrt{d}`, `K^T`, `\log`, and `\text{softmax}` for a name of
+  more than one letter, which would be set as letters multiplied otherwise.
+- Leave out what only changes the look: `\!` and `\,`, `\mathrm`, `\Big`. Brackets round something
+  tall, such as a fraction, are `\left(` and `\right)`; round anything else they are plain.
+- In a TOML file (a card or a quiz), write the text in `'''` strings: a backslash is a backslash
+  there, and `"\\frac"` is not needed.
+
+**The rules for a lesson:**
+
+1. **The picture comes first.** The formula says it again, and is never the only place where something
+   is said.
+2. **Under it, each letter in words**, in the order it is read: "`n` is how many examples there are".
+3. **At most two formulas outside "More detail".** The rest are folded.
+4. Letters mean the same on every page: `x` a feature, `y` a label, `ŷ` a prediction, `w` a weight,
+   `b` a bias, `η` the learning rate.
+
+`ui/src/screens/workspace/Formula.tsx` sets a formula, `Markdown.tsx` finds them, and
+`ui/scripts/pack-formulas.test.mjs` is the test over `packs/`.
+
 ### Example: the whole `two-sum` problem
 
 `problem.md`:
@@ -1443,9 +1874,11 @@ some; a drawing has a `caption` and one to three `columns` of `pictures`, each c
 | `graph` | a tree or a graph | `nodes` `{id, text, x, y}`, with `y` the row from the top; `edges` `{from, to}`; `directed`; `labels` and `marks` by node id or `"from-to"`; `calls`, those that wait, the first one first |
 | `scene` | parts of a system joined by wires | [below](#scenes) |
 | `bars` | numbers drawn to scale, which grow when they are reached: the longest in 2.5 seconds | `bars` `{name, icon, value, text, mark}` |
-| `records` | the rows of a table | `cols`; `rows`; `focus`, the index of the column looked at; `marks` and `notes` by row |
+| `records` | the rows of a table, at most 36 characters across with its gaps | `cols`; `rows`; `focus`, the index of the column looked at; `marks` and `notes` by row |
 | `ring` | servers on a hash ring, and keys that walk clockwise to them | `size`, how many places it has, from 0 at the top; `nodes` `{id, name, at}`; `keys` `{at, to}`, which walk when they have a `to`; `arcs` `{from, to, mark}`, stretches of the circle; `marks` by node id; `gone`, the nodes that failed, and `hidden`, those not there yet; `title` and `note`, written in the middle |
 | `curves` | how fast each of some costs grows, drawn once when it is reached | `across` and `up` `{name, most}`, what each axis counts from 0 and where it ends; `lines` `{name, points, mark}`, each `{x, y}` in what the axes count |
+| `plot` | points on a plane, lines through them and the side of a boundary each group has; from step to step they slide | [below](#plots) |
+| `matrix` | one to three grids of numbers, each cell shaded by its number, with a window that slides | [below](#matrices) |
 
 `scene`, `bars`, `records` and `ring` are about a system, not an algorithm.
 
@@ -1472,6 +1905,78 @@ badge appears, when what was on its way is there.
 either layout: parts, their text, badges, values, labels and wires. Those sizes are in
 `pack/scene.rs` and in `sceneGeometry.ts`, and have to be the same.
 
+#### Plots
+
+A `plot` is what a lesson of machine learning draws: data, a line fitted to it, a boundary between
+two groups, centers that move, a path down a loss.
+
+| Key | What |
+|---|---|
+| `across`, `up` | `{name, from, to}`: what the axis measures, where it begins (below 0 if need be) and where it ends |
+| `equal` | one step across is as long as one step up, as a circle, a right angle or a projection needs |
+| `groups` | up to 3 names. The first are filled circles in the primary colour, the second open squares, the third filled triangles in ink, so that they differ in grey too. A legend under the plot shows each shape, on its area's fill |
+| `points` | up to 60 `{x, y, group, label, big, mark}`. Without a `group` a point is a plain grey dot; `label` is written beside it, on the right unless the right has no room, and where a line goes through that, over it, under it or on its other side; `big` draws the center of a cluster; a marked one has a ring around it |
+| `lines` | up to 30 `{points, name, dashed, closed, arrow, mark}`: points joined in order, any way and anywhere inside the axes. `name` is written at the last point, on its right, or where there is no room over a line that rises and under one that falls; `closed` joins it to the first, thin and grey (a ring of a bowl), `arrow` puts a head there. A dashed line is thin and grey: the gap between a point and a line |
+| `areas` | up to 6 `{points, group}`: corners, drawn behind everything else in order. The first group's area is soft, the second's hatched, the third's dotted, and one without a group is light grey (a margin) |
+
+**A point, a line and an area are matched to those of the step before by their place in their
+list**, and slide to their new place in half a second: keep the points in one order from step to
+step. A line slides when it has as many points as before, and is drawn again otherwise. With reduced
+motion everything is just there.
+
+What a screen reader and a terminal get is the axes, the groups with their shapes, the names of the
+lines and the labels: `price against size; spam (circles); ham (squares); ŷ`. The caption says the
+rest, and names a group by its name or its shape, never by its colour.
+
+#### Matrices
+
+A `matrix` is a grid whose shade is the message: the pixels of an image under a filter and what the
+filter writes, the weights of attention between the words of a sentence, a product of grids, a
+confusion matrix. `table` writes numbers but has no shade, no window and room for one grid only.
+
+| Key | What |
+|---|---|
+| `grids` | 1 to 3, drawn side by side where the page has room for what is written in them, and one under the other where it has not |
+| `signs` | one fewer than the grids, between each two: `×` for a product, `∗` for a filter that slides over an image, `=`, `→` or `+` |
+
+A grid has:
+
+| Key | What |
+|---|---|
+| `title` | written over it: `image`, 16 characters |
+| `rows`, `cols` | a name for each row and each column (the words of a sentence), 8 characters; a list of the wrong length is wrong, and an empty one is none, as for an image |
+| `cells` | row by row, up to 12 × 12: `{shade, text}`, or `null` for a hidden cell |
+| `window` | `{row, col, rows, cols, broken}`: a frame over some cells, in red when `broken`. It is the same frame in the next step, moved: it slides in a third of a second, and with reduced motion it is just there |
+| `marks` | by `row,column`, from 0: `now`, `open`, `done` (with a tick) and `bad`; on a cell that is not hidden |
+| `key` | `{low, high}`: a bar under the grid from paper to ink, with what each end is |
+
+**A shade is where its number is between the two ends of the grid's scale**: paper for the least,
+ink for the most, so a weight between 0 and 1 is shaded as it is, and **a negative number is in the
+half nearer to paper**. When a filter's numbers go from -1 to 1 the scale is -1 to 1, 0 is the middle shade, and
+-1 is paper: so write the number in the cell (`text`, up to 6 characters, with a real minus sign;
+the helper does by default), and give the grid a `key` that says what the ends are. A caption
+never leans on the shade alone for a value it talks about, and never says dark, bright or pale: paper
+and ink change places in a dark theme. A hidden cell (`null`) is hatched with a dashed edge, and is neither paper nor
+a zero: a mask hides the words that come later, and an output not yet written is hidden until its
+step. A number is written in ink on the light half and in paper on the dark half, with a halo of
+the other, so that it reads on every shade in both themes. The scale of a grid stays the same from
+step to step: pass the helper the same `scale` for the grid in every step.
+
+What a screen reader and a terminal get is each grid's title and size, the names of its columns
+and, where its numbers are written, its rows with them, `hidden` for a mask, and the signs between
+the grids: `weights (6 × 6), rows and columns the, cat, …: the: 0.49 0.11 … | cat: …`. A picture
+without written numbers says only its size and names, so say in the caption what it shows.
+
+**Every step has the same grids**, with the same titles, names, sizes and keys, and the same signs;
+their numbers, shades, window and marks change. The grids fit a page 320 px wide, where they are one
+under the other: a cell is 40 px at most, or as much as its texts need, and no wider than the page
+leaves after the names of the rows; it must be wide enough for the longest number in it (7 px a character and 6 around) and the
+longest name of a column (7 and 4), the two ends of a key must fit under its bar, and the grids and
+the signs between them together are at most 720 px high. Side by side, on a page of 520 px or more,
+all the grids have one cell size, so a filter is smaller than its image; where that size would be too
+small for the texts, the grids stay one under the other. Those sizes are in `pack/matrix.rs` and
+`Matrix.tsx`, and have to be the same.
+
 #### Limits
 
 So that a visual reads well and fits a page 320 px wide: a file of 256 KiB (`MAX_VISUAL_BYTES`); 2
@@ -1481,11 +1986,17 @@ waiting calls. Texts in cells and nodes are short: the things in a row × (the l
 at most 36 for `array` and `row`, 28 for `table` and 40 for `graph`. Nodes of one row are at least 1
 apart, and an edge does not run over a node. `curves` are up to 6 lines, each to the end of the axis or to the top, where
 their names may not meet. A `ring` has up to 24 nodes, small ones past 8, with
-room for their boxes between them; 4 keys and 8 arcs. Every step has the shape of the first: the
-same number of cells, the same names, the same nodes. The `edges` of a `graph` may change from step
+room for their boxes between them; 4 keys and 8 arcs. A `plot` has 3 groups, 60 points, 30 lines of
+2 to 120 points and 800 in all, 6 areas of 3 to 120 corners, and 12 labels and names of lines, of
+12 characters, none over another at 320 px (a letter is 7 px wide and a line 14 px high); every
+point, line and area is inside the axes, whose names have up to 20 characters and whose ends up to
+6 as they are written (`-0.25`, `24,000`: a comma from 10,000); with `equal` one axis is at most twice as long as the other. Those sizes are in `pack/plot.rs` and
+`Plot.tsx`, and have to be the same. Every step has the shape of the first: the
+same number of cells, the same names, the same nodes, the same axes and groups of a plot. The `edges` of a `graph` may change from step
 to step, as the links of a list do, and the drawing keeps still. In a `directed` graph two edges may
 go opposite ways, one that skips over nodes of its row is an arc around them, and one to another row
-does not leave its row so flat that it runs into the node beside it.
+does not leave its row so flat that it runs into the node beside it. The limits of a `matrix` are
+in [its section](#matrices).
 
 #### Recording a visual
 
@@ -1544,6 +2055,26 @@ cargo run -p morecode -- pack check <the pack's directory>
   `points` is the whole way. `bars(…)` and `records(…)` are pictures too.
 - **Curves** are `curves(("items", 20), ("steps", 100), {"O(n)": lambda n: n})`: the recorder works out
   the points, and cuts a line where it leaves at the top.
+- **A plot** takes the algorithm's own numbers: `plot(("size", 0, 10), ("price", -2, 10),
+  points=[(1, 2), point(3, 4, "spam", label="a", mark="now")], lines=[line(lambda x: w * x + b,
+  name="ŷ"), line([(x, y), (x, w * x + b)], dashed=True)], areas=[side((w1, w2, b), group="spam")],
+  groups=("spam", "ham"))`. A line is a list of `(x, y)` or a function of x across the whole axis,
+  and is cut where it leaves the axes; a long path is thinned to 120 points. `level(cost, height,
+  center)` is the ring of a bowl at that height around its bottom. An area is `side((a, b, c), …)`,
+  where `a·x + b·y + c >= 0` for each, `box(left=…, top=…)` for a split of a tree, or
+  `under(f)` and `over(f)`. Numbers are kept to a thousandth of their axis. The example's
+  `fit-gaps`, `bowl`, `two-sides` and `k-means` fit a line by gradient descent, walk down its
+  cost, train a logistic regression and a tree, and run k-means.
+- **A matrix** is `matrix(grid(image, "image", window=(i, j, 3, 3)), grid(kernel, "filter", key=True),
+  grid(out, "output", now=(i, j)), signs="∗=")`. `grid` takes the rows of numbers (a `None` is a
+  hidden cell, and so is what `hide=lambda i, j: j > i` says), shades each by where it is on `scale`
+  and writes it (`numbers=False` writes none, `digits=2` rounds). Without a `scale` it is 0 to 1 when
+  all the numbers are, minus their largest to plus it when one is negative, and 0 to the largest
+  otherwise; **give a grid the same `scale` in every step**, worked out from the numbers it will have
+  at its end. `rows=` and `cols=` name them, `key=True` writes the two ends of the scale under it,
+  and `now`, `open`, `done` and `bad` mark a `(row, column)` or a list of them. `signs` is `"×="` or
+  `("×", "=")`, with `∗` for a filter. The example's `slide-filter`, `attention` and `look-up` slide a filter over an
+  image, show the weights of six words with a mask, and pick a row of a table with a one-hot row.
 - **A hash ring** is `ring((1, 0), (2, 25))`, each server with its place. `.owner(key)` is the server
   a key belongs to, so a caption need not guess it, and `.draw(keys=…, arcs=…)` is the picture.
 - The example pack's sources, [`content/example/wiki/`](../../content/example/wiki/), have one of

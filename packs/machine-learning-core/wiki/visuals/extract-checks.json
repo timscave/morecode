@@ -1,0 +1,6 @@
+{
+  "caption": "H-2291: the sums close, the account is on file; 31.11 is no real date, so it goes to a person.",
+  "columns": [
+    {"title": "Checks without a model", "pictures": [{"kind": "records", "cols": ["check", "H-2291"], "rows": [["lines = net", "€412.50 ✓"], ["net + tax = total", "€495.00 ✓"], ["date is real", "31.11 ✗"], ["VAT number digits", "✓"], ["account on file", "✓"], ["two readings agree", "11 of 12"]], "marks": {"2": "now"}, "focus": 1}]}
+  ]
+}

@@ -375,6 +375,14 @@ async function pictures(context, origin) {
     await page.close();
   }
 
+  if (wanted("ml-lesson")) {
+    const page = await open("/subjects/machine-learning/learn/foundations/linear-regression");
+    await page.getByRole("navigation", { name: "Parts" }).waitFor();
+    await page.locator(".mc-lesson-body .mc-md").waitFor();
+    await shoot(page, "machine-learning-lesson");
+    await page.close();
+  }
+
   if (wanted("wiki")) {
     const page = await open("/wiki/variable-window");
     const player = page

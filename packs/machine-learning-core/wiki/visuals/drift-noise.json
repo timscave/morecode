@@ -1,0 +1,7 @@
+{
+  "caption": "Nothing changed, 4,000 weeks: the PSI that 999 in 1,000 stay under (level), and the middle.",
+  "columns": [
+    {"title": "PSI with nothing changed", "pictures": [{"kind": "plot", "across": {"name": "log₁₀ rentals a week", "from": 2, "to": 5}, "up": {"name": "log₁₀ PSI", "from": -4.5, "to": 0}, "lines": [{"points": [{"x": 2, "y": -1.069}, {"x": 3, "y": -2.032}, {"x": 4, "y": -3.031}, {"x": 4.845, "y": -3.885}], "name": "middle"}, {"points": [{"x": 2, "y": -0.479}, {"x": 3, "y": -1.448}, {"x": 4, "y": -2.451}, {"x": 4.845, "y": -3.326}], "name": "level", "mark": "now"}]}]},
+    {"title": "The level, and a small shift", "pictures": [{"kind": "records", "cols": ["rentals", "level", "shifted"], "rows": [["100", "0.33", "0.095"], ["1,000", "0.036", "0.012"], ["10,000", "0.0035", "0.004"], ["70,000", "0.00047", "0.0032"]], "focus": 1}], "note": "shifted: 12 in 100 garden tools, not 10, the middle week"}
+  ]
+}

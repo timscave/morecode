@@ -1,0 +1,6 @@
+{
+  "caption": "Assumed €3 a million tokens read and €15 written: 8.58¢ a chat, €686.40 for a day's 8,000.",
+  "columns": [
+    {"title": "One chat, as first built", "pictures": [{"kind": "records", "cols": ["turn", "read", "written", "cost"], "rows": [["1", "3,650", "250", "1.47¢"], ["2", "5,150", "250", "1.92¢"], ["3", "6,650", "250", "2.37¢"], ["4", "8,150", "250", "2.82¢"], ["all", "23,600", "1,000", "8.58¢"], ["a day", "188.8M", "8M", "€686.40"]], "marks": {"5": "now"}, "focus": 1}]}
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "caption": "Three places hold personal data. Leave out what work doesn't need, then limit time and readers.",
+  "columns": [
+    {"title": "Leave out", "pictures": [{"kind": "records", "cols": ["place", "leave out"], "rows": [["prompt", "phone, key code"], ["log", "note text, names"], ["tuning", "all personal data"]], "focus": 1}]},
+    {"title": "Kept for, and read by", "pictures": [{"kind": "records", "cols": ["place", "kept", "read by"], "rows": [["prompt", "terms apply", "provider"], ["log", "30 days", "3 on call"], ["tuning", "hard to undo", "trainers"]], "focus": 1}], "note": "assumed: 30 days, 3 people"}
+  ]
+}

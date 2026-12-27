@@ -1,0 +1,57 @@
+title = "Nearest neighbors and SVMs"
+topic = "Classical models"
+
+[[questions]]
+question = "A new subscriber's nearest neighbors, from the nearest to the farthest, are: cancelled, stayed, cancelled, stayed, stayed. What do k = 1, k = 3 and k = 5 say?"
+choices = [
+  { text = "Stays, stays, stays" },
+  { text = "Cancels, stays, stays" },
+  { text = "Cancels, cancels, stays", right = true },
+  { text = "Cancels, cancels, cancels" },
+]
+why = "k = 1 takes the nearest alone: cancels. k = 3 takes the first three, cancelled, stayed, cancelled: 2 against 1, cancels. k = 5 adds two who stayed: 2 cancelled against 3 stayed, stays. The answer can change with k, which is why k is chosen on validation data."
+part = "neighbors-and-svms"
+
+[[questions]]
+question = "k = 1 is wrong on 0 of 48 training subscribers and on 25.3% of 300 validation subscribers. k = 11 is wrong on 22.9% of the 48 and on 19.0% of the 300. Which should Potlark use for new subscribers?"
+choices = [
+  { text = "k = 1, as it is wrong on none of the subscribers it has seen, so it knows them best" },
+  { text = "k = 11: its error is lower, and the validation rows took no part in the vote", right = true },
+  { text = "k = 1, as 0% is lower than 22.9% on the rows both have seen" },
+  { text = "Neither, as 22.9% wrong on the training rows is too many to use" },
+]
+why = "Every training subscriber is its own nearest neighbor when k = 1, so 0 wrong on the 48 says nothing about new ones. The validation rows took no part in the vote, so 19.0% against 25.3% is the fair comparison."
+part = "neighbors-and-svms#choosing-k"
+
+[[questions]]
+question = "A support vector machine separates 14 subscribers with the widest street, and 3 of them are on its edges. Which change to the data moves the line?"
+choices = [
+  { text = "Taking away one of the 11 subscribers who are not on the edges" },
+  { text = "Moving all 11 of them 0.2 closer, each still outside the street" },
+  { text = "Adding a subscriber far outside the street, on its own side" },
+  { text = "Moving one of the 3 on the edges 0.45 toward the street", right = true },
+]
+why = "Only the support vectors, the subscribers on the edges, set the line. Taking away, adding or nudging others, while they stay outside the street, leaves it alone. A support vector that moves turns the line and narrows the street."
+part = "neighbors-and-svms#the-widest-street"
+
+[[questions]]
+question = "On Potlark's 48 subscribers, raising C from 0.1 to 100 narrows the street from 2.68 to 1.05, and the subscribers inside it or wrong fall from 29 to 21. Validation error is 19.3% at both, and 18.0% at C = 1. What should Potlark do?"
+choices = [
+  { text = "Keep C = 100, as fewer training subscribers are inside the street" },
+  { text = "Keep C = 1, the value with the lowest error on validation data", right = true },
+  { text = "Keep C = 0.1, as a wide street is always the safest" },
+  { text = "Take C = 100, as it is the strictest and the error is no worse" },
+]
+why = "C is a setting, so it is chosen on validation data, not on the rows the line was fitted to. A larger C allows fewer subscribers in the street, but that does not make it better: here C = 1 was the lowest of the eight values tried."
+part = "neighbors-and-svms#a-soft-margin"
+
+[[questions]]
+question = "24 subscribers form a disk and a ring around it: the best line is wrong on 6. An SVM with an RBF kernel is wrong on none of the 24. What does the kernel do?"
+choices = [
+  { text = "It writes out extra columns for every subscriber, so the table has more numbers" },
+  { text = "It drops the 6 hardest subscribers before it fits the line" },
+  { text = "It gives the products of pairs of subscribers as if extra columns were added", right = true },
+  { text = "It widens the street until the disk and the ring fall in different halves" },
+]
+why = "The SVM only needs the product of two rows. A kernel gives the product as if extra columns were written out, without writing them, so the boundary can curve in the original columns. Its γ, how short its reach is, is another setting for validation data."
+part = "neighbors-and-svms#kernels"

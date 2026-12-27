@@ -226,6 +226,7 @@ Networks drop packets and hang, so plan for it. The answer interviewers expect i
 >
 > - Retry transient failures, those that pass by themselves, and only idempotent operations. `GET` is safe; charging a card twice is not. Writes with side effects need the idempotency key.
 > - Retrying immediately makes an outage worse. A loaded server may just need time to get back.
+> - A model that is late gets a deadline and a fallback: [when the model is late](wiki:model-serving#when-the-model-is-late).
 
 ## Cascading failures and circuit breakers
 

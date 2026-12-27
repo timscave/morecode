@@ -1,0 +1,7 @@
+{
+  "caption": "A prompt is a file in the repository with a test of its own: one change, a run of the 120 questions, a comparison, then keep or drop.",
+  "columns": [
+    {"title": "In the repository", "pictures": [{"kind": "records", "cols": ["file", "holds"], "rows": [["answer.md", "instructions"], ["tools.json", "3 tool definitions"], ["model.txt", "the model version"], ["tests.jsonl", "120 questions + keys"], ["runs/v8.json", "answers + scores"]], "focus": 1}]},
+    {"title": "A change goes in", "pictures": [{"kind": "records", "cols": ["step", "a change"], "rows": [["1", "change one thing"], ["2", "run the 120 questions"], ["3", "compare with the last run"], ["4", "read the changed answers"], ["5", "keep it, or drop it"]], "focus": 1}]}
+  ]
+}

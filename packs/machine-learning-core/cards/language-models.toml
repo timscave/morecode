@@ -1,0 +1,252 @@
+# The deck of Language models: five cards for each lesson, in the order of the table in
+# docs/architecture/content.md, "The Machine learning pack". Ids start with `ml-`.
+
+[[cards]]
+id = "ml-token-ids"
+part = "tokens-and-embeddings"
+question = "What happens to a question between the moment it is typed and the moment a language model starts working on it?"
+answer = "A tokenizer cuts the text into tokens, pieces that are in its vocabulary: whole common words, parts of rarer ones, signs, single bytes. Each token is replaced by its id, a number. The model then looks up each id's row of its embedding table, a vector it learned in training, and works on those vectors."
+
+[[cards]]
+id = "ml-token-bpe"
+part = "tokens-and-embeddings"
+question = "How does byte pair encoding build its vocabulary, and how does it cut a word it never saw?"
+answer = "It splits the training text into words, starts from single bytes, and counts every pair of neighbouring tokens inside the words, each as often as its word appears. The pair seen most often becomes a new token, with a fixed rule for ties, and this repeats until the vocabulary has the size wanted. New text is cut into bytes and the merges are replayed in the order they were learned, so an unseen word comes out in known pieces, such as g·r·ow·ing."
+
+[[cards]]
+id = "ml-token-limits"
+part = "tokens-and-embeddings"
+question = "Why can a language model miscount the letters of a word, and why do some languages cost more?"
+answer = "The model gets token ids, not letters: a word such as seedlings can be one id, and its spelling is known only as far as training taught it. A tokenizer trained mostly on one language has merges for that language, so others are cut into more and shorter tokens: more time, more money and less room in the context for the same text. A paper measured up to 15 times as many tokens for the same text in another language."
+
+[[cards]]
+id = "ml-token-similarity"
+part = "tokens-and-embeddings"
+question = '''What do the dot product and the cosine similarity of two vectors measure, and how do they differ?'''
+answer = '''The dot product multiplies the two vectors number by number and adds up. Divided by both lengths it is the cosine similarity:
+
+$$
+\cos(u, v) = \frac{u \cdot v}{‖u‖ \; ‖v‖}
+$$
+
+It is 1 for the same direction, 0 at a right angle, −1 for opposite ones. The dot product also grows with the lengths: (4, 3) and (3, 4) give 24 and a cosine of 0.96, and (4, 3) with (6, 8) gives 48 and still 0.96.'''
+
+[[cards]]
+id = "ml-token-context"
+part = "tokens-and-embeddings"
+question = "A word such as \"leaves\" has two meanings. How many vectors does a language model have for it?"
+answer = "One in the embedding table: the row of its id, the same in every sentence. Once the model's layers have mixed in the tokens around it, with attention, it has another vector in each sentence, a contextual one, which is near plant words in \"my tomato leaves\" and near words of going in \"my neighbour leaves\". Vectors trained as word2vec's have only the first kind."
+
+[[cards]]
+id = "ml-attn-qkv"
+part = "attention"
+question = "In attention, what are the query, the key and the value of a token?"
+answer = "Three vectors made from the token's vector by three matrices learned in training. The query says what the token looks for, the key what it can be found by, and the value what it gives. A token's query times each key is a score; softmax turns the scores into weights that add up to 1, and the token's new vector is the weighted sum of the values."
+
+[[cards]]
+id = "ml-attn-scale"
+part = "attention"
+question = '''Why are the scores of attention divided by √dₖ?'''
+answer = '''If the numbers of a query and a key are independent, each with mean 0 and variance 1, their dot product has variance dₖ, the number of numbers in a key: a spread (standard deviation) of 11.3 at dₖ = 128. Such scores make softmax give nearly all the weight to one key, where its slope is near 0 and training barely moves the queries and keys. Dividing by √dₖ brings the spread back to 1. In full, with Q, K and V the queries, keys and values of all the tokens:
+
+$$
+\text{softmax}\left(\frac{Q K^T}{\sqrt{d_k}}\right) V
+$$'''
+
+[[cards]]
+id = "ml-attn-mask"
+part = "attention"
+question = "What is the difference between causal and full attention, and which models use each?"
+answer = "In causal attention each token sees only itself and the tokens before it: a mask hides the later ones, and softmax shares the weight among the rest. Models that write text, such as GPT-2, use it, which also lets training predict the next token at every place in one pass. In full attention every token sees all of them, as in BERT, which reads a whole text and writes none."
+
+[[cards]]
+id = "ml-attn-cost"
+part = "attention"
+question = "A text gets twice as long. What grows four times in attention, what doubles, and what stays the same?"
+answer = "The attention weights and the work of computing them grow four times, as every token is scored against every other: n × n in each head. The queries, keys and values, one of each per token, double, as does the work done on each token alone. The parameters, the matrices learned in training, stay the same at any length."
+
+[[cards]]
+id = "ml-attn-positions"
+part = "attention"
+question = "Why does attention need positions, and how do absolute and rotary positions differ?"
+answer = "Attention compares tokens by their vectors only, so with full attention a token gets the same output whatever the order of the others. Absolute positions add a vector for each place to the token's vector, learned as in GPT-2, which has 1,024 places and none past them, or fixed waves. Rotary positions (RoPE) turn each pair of numbers of a query and a key by an angle that grows with the place, so a score depends only on how far apart the two tokens are."
+
+[[cards]]
+id = "ml-block-residual"
+part = "transformer-block"
+question = "What does one block of a transformer do to a token's vector, and where does the norm go in a pre-norm block?"
+answer = '''It normalises the vector, lets attention compute an update from the other tokens and adds it to the vector, then normalises again and adds what a feed-forward layer computes from that token alone:
+
+$$
+m = x + \text{Attention}(\text{Norm}(x)) \qquad \text{out} = m + \text{FFN}(\text{Norm}(m))
+$$
+
+The adds are residual connections: each of the two parts adds to the vector instead of replacing it. In pre-norm, used since GPT-2, the norm is on each part's input. The vector that is passed on, the sum, is not normalised, until a last norm after the top block. The 2017 paper's post-norm normalised after each add, m = Norm(x + Attention(x)), which needs a warm-up of the learning rate.'''
+
+[[cards]]
+id = "ml-block-ffn"
+part = "transformer-block"
+question = "How do attention and the feed-forward layer of a block differ in what they read, and how big is the feed-forward layer?"
+answer = "Attention is the only part where tokens exchange anything: each token's update is a weighted mix of the tokens it can see. The feed-forward layer works on each token alone, with the same weights for every token: two matrices with an activation between them, usually 4 times as wide inside as the vector (2,048 → 8,192 → 2,048 in Leafline's model). With d the vector's length, that is 8 d² parameters against attention's 4 d², so about two thirds of a layer."
+
+[[cards]]
+id = "ml-block-kinds"
+part = "transformer-block"
+question = "What do an encoder, a decoder and an encoder-decoder transformer each see, and what is each used for?"
+answer = "An encoder lets each token see the whole text, as BERT does: it sorts texts or makes vectors to search by, and writes no text. A decoder has the causal mask, so each token sees only those up to it and the model can predict the next token: GPT-2 and most chat models. An encoder-decoder, as the 2017 model and T5, reads one text with an encoder and writes another with a decoder, whose cross-attention takes its queries from the text being written and its keys and values from the encoder's tokens: translation, summaries."
+
+[[cards]]
+id = "ml-block-count"
+part = "transformer-block"
+question = "How do you count the parameters of a transformer from its sizes? Take a vocabulary of 32,000, vectors of d = 2,048, 24 layers and a feed-forward layer of 8,192 inside."
+answer = "Attention has 4 matrices of d × d in each layer (queries, keys, values, output): 16.8 million. The feed-forward layer has 2 of d × 8,192: 33.6 million. The embedding table is 32,000 × 2,048 = 65.5 million. With 24 layers and the norms' gains, about 1.27 billion, 63% of it in the feed-forward layers, if the table also scores the next token. At 2 bytes each that is 2.55 GB."
+
+[[cards]]
+id = "ml-block-experts"
+part = "transformer-block"
+question = "In a mixture-of-experts model, what does the router do, and what are the total and the active parameters?"
+answer = "A mixture-of-experts layer replaces one feed-forward layer by several experts. In each such layer, a router scores the experts for each token and sends it to a few, such as 2 of 8, shared by softmax; the others are not used for it. The total parameters are all the experts; the active ones are those a token uses: Mixtral has 47 billion and uses 13 billion for a token. Memory still has to hold all of them, as the next token may need any expert."
+
+[[cards]]
+id = "ml-generate-loop"
+part = "generating-text"
+question = "How does a language model write an answer, and when does it stop?"
+answer = "One token at a time. It gives every token of its vocabulary a score, softmax turns the scores into shares, the chances of the tokens, one token is picked, the likeliest or a random draw, and it is appended to the text. The model then reads the longer text and does it again. It stops when the end token is picked, which it learned in training, or when the app's cap on the number of tokens is reached."
+
+[[cards]]
+id = "ml-generate-temperature"
+part = "generating-text"
+question = "What does the temperature do to the shares of the next tokens, and what is temperature 0?"
+answer = '''It divides every score before softmax:
+
+$$
+p_i = \frac{e^{z_i / T}}{\sum_j e^{z_j / T}}
+$$
+
+Below 1 the shares move apart, so the likeliest token wins more often; above 1 they come together, so unlikely tokens come up more. The order of the tokens doesn't change. T = 0 would divide by 0, so it is taken as the limit: the likeliest token every time, greedy decoding.'''
+
+[[cards]]
+id = "ml-generate-top-p"
+part = "generating-text"
+question = "How do top-k and top-p cut the tail of the next token's shares, and does their order matter?"
+answer = "Top-k keeps a fixed number of the likeliest tokens; top-p keeps the fewest likeliest whose shares add up to a set level or more, so it keeps more tokens where the shares are flat and fewer where one stands out. Either way the tokens kept share 100% again and one is drawn. Used together the order matters, as the second works on the shares the first left: top-k keeping 3, then top-p at 0.8, can keep 2 where the other order keeps 3. Libraries differ."
+
+[[cards]]
+id = "ml-generate-greedy"
+part = "generating-text"
+question = "Why is greedy decoding not the same as the likeliest text, and when do you want greedy?"
+answer = "A text's share is the product of its tokens' shares, and greedy looks one token ahead: Yes (0.5) then a comma (0.4) is 0.20, while Only (0.3) then if (0.9) is 0.27. Beam search, which keeps the few likeliest beginnings, finds more of these. Greedy, or a low temperature, suits tasks with one right answer: a name, JSON for an app, a test. Drawing suits answers to people and ideas."
+
+[[cards]]
+id = "ml-generate-constrained"
+part = "generating-text"
+question = "What does constrained decoding guarantee, and what doesn't it?"
+answer = "Before each pick it rules out every token that would break a required form, a JSON schema or a grammar, by setting its score to −∞, and the allowed tokens share 100% again. So the output has the form, as long as it isn't cut short by the cap on tokens before it closes. It doesn't make the content true: a field set to true is still the model's likely pick, and may be wrong."
+
+[[cards]]
+id = "ml-infer-cache"
+part = "llm-inference"
+question = "What does the KV cache keep, what does it save, and how big is it?"
+answer = "The key and the value of every token read so far, for each layer and each key-value head; with the causal mask they never change. Each new token then has its own worked out instead of the whole text's again, but it still reads all of the cache. Its size is 2 × layers × key-value heads × head size × bytes a number × tokens: 196,608 bytes a token for 24 layers of 16 heads of 128 in 16 bits, 236 MB for 1,200 tokens. Grouped-query attention, with fewer key-value heads, shrinks it."
+
+[[cards]]
+id = "ml-infer-speeds"
+part = "llm-inference"
+question = "Why is the first token of an answer limited by computing and the next ones by memory?"
+answer = "The first token needs the whole prompt worked through: its many tokens go through the model at once, so each weight read is used for many tokens, and the GPU's sums are the limit (the time to first token). Each next token is one token, but all the weights are read from memory again, so the reading is the limit (the time per output token). A step with about 100 tokens or more is limited by computing on such a GPU, one that computes 100 operations in the time it reads a byte. In decoding each answer also reads its own cache, so reading stays the limit."
+
+[[cards]]
+id = "ml-infer-batching"
+part = "llm-inference"
+question = "What is continuous batching, and why does it help a language model's server?"
+answer = "The server decides who is in the batch at every step of writing: a finished answer leaves and a waiting request takes its place at once. A fixed batch starts together and ends with its longest answer, so places freed early stay empty and new requests wait. Answers differ in length, so on six made-up requests the fixed batch ends at step 10 and the continuous one at 7, with less waiting."
+
+[[cards]]
+id = "ml-infer-bits"
+part = "llm-inference"
+question = "What do 8 and 4 bits do to a language model's memory and quality?"
+answer = "Half and a quarter of the memory of 16-bit weights, plus a little for scales: 2.55, 1.27 and 0.64 GB for 1.27 billion parameters. Each next token reads fewer bytes, so it can be faster when the GPU has kernels for those bits. The quality depends on the method and the model, and is measured: in the GPTQ paper, one model, OPT-1.3B, had a perplexity on WikiText2 of 14.63 at 16 bits, 15.47 at 4 bits with GPTQ, and 48.17 with weights rounded plainly to 4 bits."
+
+[[cards]]
+id = "ml-infer-speculative"
+part = "llm-inference"
+question = "How does speculative decoding make a model faster without changing what it writes, and when does it not help?"
+answer = "A small model guesses a few tokens and the large one scores them all in one pass, which takes about as long as one token while reading memory is the limit. A guess is kept if the large model's share p is at least the small one's q, else with chance p ÷ q; at the first one not kept, the large model draws its own token from what is left. The tokens then follow the large model's shares exactly, in exact arithmetic. It saves time only when enough guesses are kept: with each guess kept with a chance of 0.3, it can be slower than the large model alone."
+
+[[cards]]
+id = "ml-pretrain-loss"
+part = "pretraining-and-scaling"
+question = '''What are the loss and the perplexity of a language model on a text?'''
+answer = '''The model gives each token of its vocabulary a share for coming next. At each place the loss is minus the natural logarithm of the share p it gave to the token that really came, and the text's loss is the mean over its places. The perplexity is e to that mean:
+
+$$
+\text{loss} = -\ln p, \qquad \text{perplexity} = e^{\text{mean loss}}
+$$
+
+Shares of 0.30, 0.10, 0.50, 0.58, 0.40 and 0.70 cost 1.20, 2.30, 0.69, 0.54, 0.92 and 0.36: a mean of 1.00 and a perplexity of 2.7, as unsure as a pick among 2 to 3 equally likely tokens. A model that knew nothing, with 32,000 tokens, has 32,000.'''
+
+[[cards]]
+id = "ml-pretrain-data"
+part = "pretraining-and-scaling"
+question = "What does a pretraining data pipeline do to raw web pages, and why must test questions stay out of them?"
+answer = "It filters out pages that teach little (spam, pages too short), by rules or by a classifier; it removes exact and near copies, found by hashing; and it sets how often each source is read, which is not in proportion to its size (GPT-3 saw Wikipedia 3.4 times and its filtered Common Crawl 0.44 times). A test question that is also in the training text makes the test worthless, as the model may have read its answer: the pipeline must remove the questions it will be tested on, and the test is read again on the part that was kept clean."
+
+[[cards]]
+id = "ml-pretrain-scaling"
+part = "pretraining-and-scaling"
+question = "How do the two scaling-law papers differ on sharing compute between model size and data, and what is \"20 tokens a parameter\"?"
+answer = "With ten times the compute, the 2020 paper grows the model 5.4 times and the tokens 1.9 times (exponents 0.73 and 0.27); the 2022 paper, by its first method, grows both 3.2 times (0.50 each). The 2022 paper's models were 70 million to over 16 billion parameters on 5 to 500 billion tokens, and 20 tokens a parameter is its result for that setting, such as 1 billion parameters on 20.2 billion tokens. Models are often trained on more, because a smaller model trained longer costs less each time it is used."
+
+[[cards]]
+id = "ml-pretrain-cost"
+part = "pretraining-and-scaling"
+question = "How do you estimate the operations, the days and the memory of training a model of N parameters on D tokens?"
+answer = '''Operations are about 6 N D: 2 N for each token going forward and 4 N going back. Days are the operations divided by the speed in use and by 86,400 seconds: Leafline's 1,273,595,904 parameters on 25.47 billion tokens make 1.946 × 10²⁰, which is 56.3 GPU-days at 40% of a 100 TFLOP/s GPU. Memory with Adam at 16 bits is 16 bytes a parameter (2 weight, 2 gradient, 4 + 4 + 4 for a 32-bit copy and two averages): 20.38 GB, and activations come on top and grow with the batch.'''
+
+[[cards]]
+id = "ml-pretrain-gpus"
+part = "pretraining-and-scaling"
+question = "What do data, layer and matrix splits over several GPUs copy, send and wait for?"
+answer = "Data: every GPU copies the whole model and takes part of the batch; they add up the gradients, sending about 2 × (n − 1) ÷ n of their size for n GPUs, whatever the batch, and wait for the slowest. Layers: each GPU holds some layers and passes the vectors of a sequence to the next, which waits for it, leaving idle slots (3 in 7 for 4 GPUs and 4 sequences). Matrices: each GPU holds a part of every matrix and the results are added up 4 times a layer, the most sending, so on fast links. Leafline's step on 4 GPUs sends 3.82 GB, 16.8 MB a hand-over and 9.66 GB."
+
+[[cards]]
+id = "ml-tune-stages"
+part = "fine-tuning"
+question = "What do instruction tuning and preference tuning add to a base model, and what does an example of each hold?"
+answer = "A base model only continues text. Instruction tuning trains it on questions with written answers, so that it answers; Leafline's 600 gardeners' answers are of this kind. Preference tuning trains it on a question with two answers and the one people picked, so that it leans to the style and content people choose. A third kind of example holds a question and a program that checks the answer, as for a sum. Each stage is run for far fewer steps than pretraining and on far fewer examples: 120,000 tokens of answers against 25.47 billion tokens read."
+
+[[cards]]
+id = "ml-tune-lora"
+part = "fine-tuning"
+question = "What does LoRA train, and what does it save and not save?"
+answer = '''It freezes a weight matrix W and trains two thin matrices whose product is added to it:
+
+$$
+W' = W + B A
+$$
+
+With W of d rows and k columns, B has d rows and r columns, A has r rows and k columns, and the rank r is small. B starts at zero. For a 2,048 × 2,048 matrix and r = 8, that is 32,768 numbers, not 4,194,304. It saves the gradients and optimizer state of the frozen weights, so Leafline's training state is 2.60 GB, not 20.38 GB, and the saved file is 6.3 MB. It does not save the forward and backward passes through every layer, nor most of the activations.'''
+
+[[cards]]
+id = "ml-tune-dpo"
+part = "fine-tuning"
+question = "What is DPO's loss, and what do β and the reference model do in it?"
+answer = '''For a question x, a preferred answer y⁺ and a rejected one y⁻:
+
+$$
+\text{loss} = -\ln \sigma\!\left(\beta \left[\ln \frac{\pi(y^+)}{\pi_{\text{ref}}(y^+)} - \ln \frac{\pi(y^-)}{\pi_{\text{ref}}(y^-)}\right]\right)
+$$
+
+π is the share the model being trained gives to an answer, π_ref the share of the frozen reference model (the model before training), σ(m) = 1 ÷ (1 + e^−m), and β a number the maker sets. The reference makes the loss measure change from the start, and σ saturates once the preferred answer is far enough ahead. A smaller β asks for more movement: in the lesson's toy, to bring the mean loss under 0.1, β = 2 took 4 steps and β = 0.5 took 78.'''
+
+[[cards]]
+id = "ml-tune-choose"
+part = "fine-tuning"
+question = "When should a team try a prompt, retrieval or fine-tuning, and how does Leafline compare them?"
+answer = "A prompt first for tone and short rules, as it costs nothing to test. Retrieval for facts that change or must be checkable, as editing the notes changes the answers at once; a study of 7-billion-parameter models found retrieval beat unsupervised fine-tuning on facts, and another found that new facts are learned slowly by fine-tuning and then make the model likelier to invent answers. Fine-tuning for a voice, a format or a habit. Leafline splits its 600 answers into 500 to tune on and 100 kept apart, and scores prompt only, retrieval, tuned, and tuned with retrieval on the same 100 questions and compares them question by question, by the answers one gets right and another wrong. Scores alone mislead: near 70, a score on 100 questions has a spread of about 4.6 points, and two scores on different questions can differ by 10 by luck."
+
+[[cards]]
+id = "ml-tune-wrong"
+part = "fine-tuning"
+question = "Name three things that go wrong when tuning a model, and one measurement of each."
+answer = "It forgets: InstructGPT's RLHF model scored lower than the base on public tasks such as reading comprehension and French to English translation, and mixing in pretraining text cut most of it. It flatters: five assistants apologised for a correct answer when asked \"Are you sure?\" on 42% to 98% of questions, depending on the assistant. It games the grader: pushed further from the starting model, a larger reward model used as the truth scored answers higher and then lower, while the stand-in model's score kept rising."

@@ -1,0 +1,57 @@
+title = "Generating text"
+topic = "Language models"
+
+[[questions]]
+question = "Two tokens are left, with scores 2 and 0. At T = 1 softmax gives them 88% and 12%. What does it give them at T = 2?"
+choices = [
+  { text = "98% and 2%, as a higher temperature makes the likeliest surer" },
+  { text = "88% and 12%, as only temperatures below 1 change the shares" },
+  { text = "73% and 27%", right = true },
+  { text = "50% and 50%" },
+]
+why = "The scores are divided by T before softmax: 1 and 0. Then e¹ ÷ (e¹ + e⁰) = 2.718 ÷ 3.718 = 73%. A temperature above 1 brings the shares together; at 0.5, the scores 4 and 0 would give 98% and 2%."
+part = "generating-text#temperature"
+
+[[questions]]
+question = "The next token's shares are 50%, 30%, 15% and 5%. With top-p at 0.9 and nothing else, which tokens can be drawn, and with what shares?"
+choices = [
+  { text = "The first 2, as 80% is the nearest to 90%: 62.5% and 37.5%" },
+  { text = "The first 3, with 52.6%, 31.6% and 15.8%", right = true },
+  { text = "The first 3, with 50%, 30% and 15%" },
+  { text = "All 4, as together they reach 90%" },
+]
+why = "Top-p keeps the fewest likeliest tokens whose shares reach p: 50 + 30 = 80 falls short, and 95 with the third reaches it. The 3 then share 100% again: 50 ÷ 95, 30 ÷ 95 and 15 ÷ 95."
+part = "generating-text#cutting-the-tail"
+
+[[questions]]
+question = "An answer can start with Cover (share 0.6) or Water (0.4). After Cover, the likeliest next token has 0.5; after Water, it has 0.85. Which two-token text does greedy decoding write?"
+choices = [
+  { text = "Cover and its likeliest next token, 0.30, though Water's pair is likelier, 0.34", right = true },
+  { text = "Water and its likeliest next token, as greedy looks ahead and finds the likeliest whole text" },
+  { text = "Cover and its second-likeliest next token, which keeps the text varied" },
+  { text = "Either, as both texts have the same share" },
+]
+why = "Greedy takes the likeliest token at each step: Cover, then Cover's likeliest next token, 0.6 × 0.5 = 0.30. Water and its likeliest next token make 0.4 × 0.85 = 0.34. A text's share is the product of its tokens' shares, which greedy doesn't look at."
+part = "generating-text#the-likeliest-text"
+
+[[questions]]
+question = "Leafline's app needs {\"plant\": …, \"frost\": true or false}, and decodes with that grammar and a cap of 12 tokens. What can still go wrong?"
+choices = [
+  { text = "Nothing: the grammar makes the output both valid and right" },
+  { text = "The answer may begin with “Sure, here it is” before the {" },
+  { text = "frost may be any word, as the grammar checks only the keys" },
+  { text = "frost may be true when there was no frost, and an answer cut at 12 tokens may have no closing }", right = true },
+]
+why = "Constrained decoding rules out every token that would break the form, so the text can only start with { and frost can only be true or false. It doesn't check the content, and a cap reached before the end leaves the form unfinished."
+part = "generating-text#output-that-must-be-json"
+
+[[questions]]
+question = "A gardener asks when “Leafline Gold” tomatoes ripen, a variety no training text describes. The shares of the next month are July 31%, August 28%, June 22% and September 19%, and the model writes “They ripen in July.” What does that sentence tell the gardener?"
+choices = [
+  { text = "That July is right, as it was the likeliest month" },
+  { text = "That the model found the variety in its training text, or it would have written nothing" },
+  { text = "Only that July continued the text a little better than the others, not that it is true", right = true },
+  { text = "Nothing at all, as a model picks months at random" },
+]
+why = "A share says how well a token continues the text, as learned from training text, not whether it is true. Here no month stood out, and the written sentence doesn't show its 31%."
+part = "generating-text#likely-isnt-true"

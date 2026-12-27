@@ -1,0 +1,6 @@
+{
+  "caption": "Assumed: 40 + 40 + 30 + 60 + 10 ms, and 20 to spare: 200 ms. The 4 sources run side by side.",
+  "columns": [
+    {"title": "One home page's 200 ms", "pictures": [{"kind": "bars", "bars": [{"name": "network", "value": 40, "text": "40 ms", "icon": "phone"}, {"name": "4 sources", "value": 40, "text": "40 ms", "icon": "database"}, {"name": "features", "value": 30, "text": "30 ms", "icon": "table"}, {"name": "ranking", "value": 60, "text": "60 ms", "icon": "server", "mark": "now"}, {"name": "last step", "value": 10, "text": "10 ms", "icon": "shield"}, {"name": "to spare", "value": 20, "text": "20 ms", "icon": "clock"}]}]}
+  ]
+}

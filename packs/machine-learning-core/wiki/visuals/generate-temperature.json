@@ -1,0 +1,8 @@
+{
+  "steps": [
+    {"say": "T = 1: softmax of the scores 2.4, 1.4, 0.8, 0.4 and −1 gives ␣fleece 57.5% and ␣cloth 21.2%.", "picture": {"kind": "bars", "bars": [{"name": "␣fleece", "value": 57.5, "text": "57.5%", "mark": "now"}, {"name": "␣cloth", "value": 21.2, "text": "21.2%"}, {"name": "␣straw", "value": 11.6, "text": "11.6%"}, {"name": "␣plastic", "value": 7.8, "text": "7.8%"}, {"name": "␣snow", "value": 1.9, "text": "1.9%"}]}},
+    {"say": "T = 0.2: the scores divided by 0.2 are 12, 7, 4, 2 and −5, far apart: ␣fleece gets 99.3%.", "picture": {"kind": "bars", "bars": [{"name": "␣fleece", "value": 99.3, "text": "99.3%", "mark": "now"}, {"name": "␣cloth", "value": 0.7, "text": "0.7%"}, {"name": "␣straw", "value": 0.0, "text": "0.0%"}, {"name": "␣plastic", "value": 0.0, "text": "0.0%"}, {"name": "␣snow", "value": 0.0, "text": "0.0%"}]}},
+    {"say": "T = 2: divided by 2 they are 1.2, 0.7, 0.4, 0.2 and −0.5, close: ␣fleece 38.4%, ␣snow 1.9% → 7.0%.", "picture": {"kind": "bars", "bars": [{"name": "␣fleece", "value": 38.4, "text": "38.4%", "mark": "now"}, {"name": "␣cloth", "value": 23.3, "text": "23.3%"}, {"name": "␣straw", "value": 17.2, "text": "17.2%"}, {"name": "␣plastic", "value": 14.1, "text": "14.1%"}, {"name": "␣snow", "value": 7.0, "text": "7.0%"}]}},
+    {"say": "T = 0 can't divide. It is taken as the limit: the highest score gets all, ␣fleece 100%.", "picture": {"kind": "bars", "bars": [{"name": "␣fleece", "value": 100, "text": "100%", "mark": "now"}, {"name": "␣cloth", "value": 0, "text": "0%"}, {"name": "␣straw", "value": 0, "text": "0%"}, {"name": "␣plastic", "value": 0, "text": "0%"}, {"name": "␣snow", "value": 0, "text": "0%"}]}}
+  ]
+}

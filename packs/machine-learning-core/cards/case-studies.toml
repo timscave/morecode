@@ -1,0 +1,266 @@
+# The deck of Case studies: five cards for each design, in the order of the table in docs/architecture/content.md,
+# "The Machine learning pack". Ids start with `ml-`.
+
+[[cards]]
+id = "ml-fraud-accuracy"
+part = "design-fraud-detection"
+question = "One card payment in 1,000 is fraud. Why is accuracy no measure of a fraud check, and what do you measure instead?"
+answer = "Accepting every payment is already right 99.9% of the time, and a check that finds half the frauds may be right just as often, as it turns some good payers away. Put a price on each kind of mistake, a fraud let in and a good payer refused, and compare checks by their cost on a day they didn't learn from. Report precision and recall at the thresholds used."
+
+[[cards]]
+id = "ml-fraud-three-answers"
+part = "design-fraud-detection"
+question = "A fraud check can accept, ask the payer's bank to check the payer, or refuse. How do the costs of mistakes give its two thresholds?"
+answer = "For a payment with a chance p of fraud each answer has an expected cost, such as accept 100p, question 10p + 2(1 − p) and refuse 20(1 − p) euros. A question costs €2 for a good payer who gives up with a chance of 0.1, and €10 for a fraudster, the part still paid (assumed) when a confirmed payment moves the dispute to the bank. The cheapest answer changes where two of them are equal: question from p = 2/92, about 2.2 in 100, and refuse from 18/28, about 64 in 100. It only works if p is a real chance, so the scores must be calibrated."
+
+[[cards]]
+id = "ml-fraud-sampling"
+part = "design-fraud-detection"
+question = '''A fraud model is trained on every fraud and 1 good payment in 100. What do you do with what it says before a threshold reads it?'''
+answer = '''Correct it back: the sample makes the odds of fraud 100 times too high. With q what the model says, the chance for a real payment is $$p = \frac{q}{q + 100(1 - q)}$$, so 0.724 becomes 0.026. Then check on a day it wasn't trained on that the frauds it expects in each answer are close to those there were.'''
+
+[[cards]]
+id = "ml-fraud-late-labels"
+part = "design-fraud-detection"
+question = "Fraud labels come from disputes, which usually arrive within 120 days of a payment. How do you train the model, and how do you see a new trick early?"
+answer = "Train on payments old enough that most of their disputes are in, such as 60 days, and accept that a few frauds are still marked good. The newest payments look clean only because their disputes haven't come. To see a new trick sooner, watch the early fraud warnings, which usually come before disputes, and the shares refused and questioned. Between two models, an analyst can ship a rule or a block list in minutes."
+
+[[cards]]
+id = "ml-fraud-unseen"
+part = "design-fraud-detection"
+question = "A refused payment never gets a dispute. What does that do to the next model, and how do you fix it?"
+answer = "The next model learns nothing about the payments the last one refused, and it never sees a fraudster who has changed their ways among them. Let each payment that only the model refused through with a small chance, such as 0.05, and count each one let through 20 times in training. That is fair only if the chance is the same and known for all of them. It costs money, nearly all of it frauds paid back."
+
+[[cards]]
+id = "ml-eta-two-estimates"
+part = "design-delivery-eta"
+question = "A food delivery app shows a time before the order and updates it on the way. How do the two estimates differ?"
+answer = "The promise is made before the order, from what is known then: the kitchen's queue, the distance, the hour, the weather. A wrong one costs orders when it is too long and refunds when it is too short. The update is made after each event, food ready or picked up, from the stages still to come; a wrong one costs a wait at the door."
+
+[[cards]]
+id = "ml-eta-quantile"
+part = "design-delivery-eta"
+question = '''A minute late costs three times a minute early. Which time should the app show, and why not the mean?'''
+answer = '''The time that 3 deliveries in 4 beat, the 75th percentile of similar deliveries: $$τ = \frac{3}{3 + 1}$$. Showing one minute later costs 1 for each delivery already early and saves 3 for each late one, which pays until 3 in 4 are early. Training with this weighted loss, the pinball loss, gives that percentile. The mean is what squared error gives, and is late too often.'''
+
+[[cards]]
+id = "ml-eta-stages"
+part = "design-delivery-eta"
+question = "Kitchen, courier and road each have a 90th percentile. Why can't the top of a range for 9 orders in 10 add them up?"
+answer = "When the three vary independently, they are rarely all slow at once, so the 90th percentile of the whole order is usually below the sum of the stages'. In the page's example 17.6 + 9.3 + 8.7 = 35.6 minutes, against 31.3 for whole orders. Predict the whole order's percentile directly, and use stage models for the updates, where the stages already over are known."
+
+[[cards]]
+id = "ml-eta-coverage"
+part = "design-delivery-eta"
+question = "A range of times should hold 80 deliveries in 100. How do you check it, and what does an average hide?"
+answer = "Count the share of deliveries inside their range on later days the model didn't learn from, and break it down by hour, city and weather. One range for all orders can hold about 79 in 100 overall while it holds 72 at dinner and 85 at lunch. Fit the range's ends for each group, or with those as features, and check each group again."
+
+[[cards]]
+id = "ml-eta-labels"
+part = "design-delivery-eta"
+question = "What is the label of a delivery time model, and what do you do with an order cancelled after 42 minutes?"
+answer = "The minutes from paying, when the promise is made, to the door, from the courier's tap checked against the GPS. An order cancelled for being slow would have taken more than 42 minutes: with the pinball loss, count it as late for any time shown under 42, as dropping it leaves out the slowest orders. Drop a cancel that has nothing to do with the wait, such as a wrong address. An order the kitchen refused never started, and belongs to another model."
+
+[[cards]]
+id = "ml-recs-funnel"
+part = "design-recommendations"
+question = "A home page shows 20 of 20 million videos, and has 200 ms. Why is it built in stages, and what does each do?"
+answer = "No model with every feature can score 20 million videos in 200 ms. Cheap sources find a few hundred first: a two-tower model through a vector index, followed channels, trending and new videos, 800 in the page's example. A ranking model with all the features then predicts a click, the minutes and regret for each of the 800 and keeps the best 100. A last step applies variety and rules, such as at most 2 from a channel, and leaves 20."
+
+[[cards]]
+id = "ml-recs-towers"
+part = "design-recommendations"
+question = '''How is a two-tower model trained with the other videos of a batch as its wrong answers, and why does a popular video need a correction?'''
+answer = '''For each watch of a batch, a softmax over the batch's videos should put the watched one first:
+
+$$
+\text{loss}_i = -\log \frac{e^{u_i \cdot v_i}}{\sum_{j} e^{u_i \cdot v_j}}
+$$
+
+Here u is the user tower's vector and v the video tower's. A hit is in nearly every batch, so it is a wrong answer far more often than it should be, and gets pushed down. In training only, subtract from each video's score the log of how many times it is expected in a batch: log 50 = 3.9 for a video in 5 watches in 100 and a batch of 1,000. At serving, the index uses the plain dot product.'''
+
+[[cards]]
+id = "ml-recs-objectives"
+part = "design-recommendations"
+question = "Should a video home page rank by clicks, by minutes watched, or by something else?"
+answer = "Clicks reward a title that promises much, and minutes reward long videos as much as good ones. Asking people whether a video was worth their time measures regret, but only a few answer, so a model learns it from them. Predict each outcome, then join them in one score with weights, such as click + 0.03 × minutes − 2 × regret. The weights are a product decision tried in A/B tests, not learned."
+
+[[cards]]
+id = "ml-recs-new"
+part = "design-recommendations"
+question = "A video uploaded a minute ago, or a user who just signed up, has no history. How do they get on a home page?"
+answer = "The towers take more than ids: a new user has a country, a language, a device, an hour and the link they came from; a new video has its channel's past, its title and picture as vectors, its length. Those give a vector at once. To learn how a new video really does, give such videos a small share of the places, such as 1 in 20, and say what it costs: if they get 6 in 10 of the usual minutes, 2 in 100 of the page's minutes."
+
+[[cards]]
+id = "ml-recs-loop"
+part = "design-recommendations"
+question = "A recommender learns from logs of what it showed. What do the logs miss, and how do you get a fair sample?"
+answer = "A video never shown has no clicks, so the next model doesn't show it either, and the videos lucky early keep the page: the popular gets more popular. The first place is also clicked more for being first. Show a small share of pages at random, from one pool such as the day's new videos, each video with the same known chance, and mark them in the log: their click rates are a fair sample. Over all 20 million videos it couldn't work: 0.2 showings a day each. Give the model the place as a feature in training, and the first place for every video when scoring, which assumes the place changes every video's odds by one factor."
+
+[[cards]]
+id = "ml-adclick-money"
+part = "design-ad-click-prediction"
+question = "In a second-price ad auction ranked by bid × chance of a click, when does a chance that is off cost money, and when does its true size matter?"
+answer = "The winner pays for each click the least bid that still wins. With bids of €0.50 and €0.80 a click and real chances of 2.2 and 1.25 in 100, the first is worth €11.00 for 1,000 views, wins and pays €0.45 a click: €10.00 for 1,000 views. If the model says 1.5 for the second, 20% too high, the second wins: readers click 12.5 times for 1,000 views instead of 22, and the network earns €9.17. The winner 20% too high still wins but pays less, €8.33; all chances 20% too high change nothing, as only their sizes against each other count. The true size matters for a floor price or a forecast of what a budget buys, so check expected over real clicks overall and by ad, page and position."
+
+[[cards]]
+id = "ml-adclick-log-loss"
+part = "design-ad-click-prediction"
+question = "1 ad view in 100 is clicked. Why is accuracy no measure of a click model, and what do you report?"
+answer = "A model whose chances never reach 1 in 2 says no click for every view, so it is right 99% of the time, as is a constant guess. Report the log loss on a day the model never trained on, and divide it by the log loss of a constant guess at the training rate: 0.0517 ÷ 0.0544 = 0.950 in the page's example. Lower is better, and the ratio compares days with different click rates."
+
+[[cards]]
+id = "ml-adclick-sampling"
+part = "design-ad-click-prediction"
+question = '''A click model is trained on every click and 1 view without a click in 10. What do you do with what it says?'''
+answer = '''Correct it back before the auction reads it, as the sample makes the odds of a click 10 times too high. With q what the model says, the chance for a real view is:
+
+$$
+p = \frac{q}{q + 10(1 - q)}
+$$
+
+So 0.0917 becomes 0.0100. Then check on a day it never trained on that the clicks it expects are close to those there were, overall and by band.'''
+
+[[cards]]
+id = "ml-adclick-new-ad"
+part = "design-ad-click-prediction"
+question = '''An ad is an hour old and has a few hundred views. What click chance does the auction use?'''
+answer = '''Start from what a model of its words, campaign and advertiser says, p₀, and count that start as n views:
+
+$$
+\text{estimate} = \frac{c + n \, p_0}{v + n}
+$$
+
+Here c is its clicks and v its views. With p₀ = 1.2 in 100 and n = 2,000, 3 clicks in 500 views give 27 ÷ 2,500 = 1.08 in 100. As views come, the estimate moves to the ad's own rate, and it jumps about less than that rate does on a few views. Choose n on past new ads, not on the ad being scored. Only ads that win get views, so give ads with few views a small share of the places, marked in the log.'''
+
+[[cards]]
+id = "ml-adclick-position"
+part = "design-ad-click-prediction"
+question = "Ads at the top of a page are clicked more. How does a click model handle the position, and what does each way assume?"
+answer = "With one place on a page, every ad of an auction is scored at the position being sold. Top places sell for more and better ads win them, so the logs mix the two: in the page's example the top gets 1.84 times the middle's clicks, and the position itself is worth 1.65. Either give the model the position as a feature, in training and when scoring, which assumes it multiplies every ad's odds by one factor and that the features hold why an ad won the top; or multiply a model of being seen by a model of a click once seen, which assumes being seen depends on the position and the device, not on the ad. Both need the same ads seen in several places."
+
+[[cards]]
+id = "ml-visual-similar"
+part = "design-visual-search"
+question = "A shop wants a search by photo that shows similar products. What do you ask first, and why?"
+answer = "What similar means: the same product, the same style, or what people buy after looking. Each needs other pairs to learn from: photos of one product are labelled for free, a style needs people's labels, and clicks or orders follow what the search already showed. A shop that shows the same product first, then the same style, needs a way to say when it doesn't sell the product."
+
+[[cards]]
+id = "ml-visual-contrastive"
+part = "design-visual-search"
+question = '''How is a photo search's embedding model trained on pairs, and what does the temperature do?'''
+answer = '''With a contrastive loss: in a batch of pairs, each shopper's photo should pick the studio photo of its own product among all of them. The cosines are divided by the temperature τ (the T of generating text), a softmax of each row gives chances, and the loss is minus the log of the chance on the right one:
+
+$$
+L = -\log \frac{e^{s_{+} / τ}}{\sum_{j} e^{s_{j} / τ}}
+$$
+
+Here L is one photo's loss, and the batch's is the mean; sⱼ is the cosine with studio photo j and s₊ the one of its own product. A small τ, such as 0.1, sharpens it: once a model is trained, random negatives then count for nearly nothing, and the loss comes from look-alikes. A copy of the same product under another number, counted as a negative, is a false negative: the loss pushes two photos of one product apart.'''
+
+[[cards]]
+id = "ml-visual-shopper-photos"
+part = "design-visual-search"
+question = "A photo search finds the right product in its first 10 results for 98 of 100 studio photos. Why is that not enough, and what helps shoppers' photos?"
+answer = "Shoppers send photos of a room with the object in it, in other light, and the studio photos all share a clean background. Measure recall@k on labelled shoppers' photos, such as review photos kept out of training. What helps: find the object first and search with a crop, and train on changed photos (crops, other light, rooms pasted behind) so that the model gives the background less weight."
+
+[[cards]]
+id = "ml-visual-memory"
+part = "design-visual-search"
+question = "How much memory do 50 million image vectors of 256 numbers take, and how is a search over them kept fast?"
+answer = "As 4-byte numbers, 256 × 4 = 1,024 bytes a vector, 51.2 GB; as 2-byte numbers 25.6 GB; compressed to a 64-byte code with an 8-byte id, 3.6 GB. Exact search reads all 51.2 GB for each photo, about 0.2 s on one CPU server at an assumed 250 GB/s. An approximate index, such as IVF with codes, reads a few lists only, and searches only what is in stock, as filtering afterwards can leave too few. The 200 it returns are ranked again with their full vectors, kept as 2-byte numbers beside the codes, and grouped into products. Its recall against exact search, measured on shoppers' photos, is set by the lists searched and the code size."
+
+[[cards]]
+id = "ml-visual-new-model"
+part = "design-visual-search"
+question = "A new embedding model is better. Why can't it simply replace the old one, and how do you switch?"
+answer = "Its vectors can't be compared with the old ones, so every stored image has to be embedded again: 50 million at an assumed 4,000 a second is about 3.5 hours. Build a second index beside the first, embed new products with both models meanwhile, send a small share of searches to the new one in an A/B test, then all, and keep the old index for a while to go back."
+
+[[cards]]
+id = "ml-moderate-views"
+part = "design-content-moderation"
+question = "Why does a social network measure views of harmful posts per 10,000 views rather than harmful posts, and how is it measured?"
+answer = "One harmful post can be seen once or a million times, so what harms people is the views. Draw a random sample of all views, have people label the posts shown, and divide the harmful views by all the views sampled: at about 1 in 1,000, some 100,000 labelled views give an interval of about a fifth either way. Meta reports this as prevalence and YouTube as its violative view rate, each from samples labelled by reviewers. A rare harm needs more: at 1 view in 20,000, 100,000 views hold about 5, too few to measure it. Draw more views where the model's chance is high and weight each by 1 ÷ its chance of being drawn, a chance that must be above 0 for every view."
+
+[[cards]]
+id = "ml-moderate-policy"
+part = "design-content-moderation"
+question = "A platform's policy changes, or a new scam appears. What can act before a trained model has labels, and how is each checked?"
+answer = "A rule or a list (a link, a phrase, a known photo) ships in minutes, checked on last week's posts it would have hit. A language model that reads the policy as text is ready in hours, but costs more a post, so it reads only the posts a cheap model or a rule sends, and is checked on a few hundred posts the policy team labelled, with enough of each harm among them. A trained model comes in days or weeks, once there are labels, and is the cheapest a post."
+
+[[cards]]
+id = "ml-moderate-who-decides"
+part = "design-content-moderation"
+question = "How do two thresholds split the work between a moderation model and people, and how many people does it take?"
+answer = "Above the upper threshold the model removes alone, set where the posts it removes are harmful as often as asked, such as 95 in 100. Between the two a person decides, and below nothing happens. The posts in the middle times the seconds a post gives the hours: for harassment, 17,396 posts at an assumed 30 s are 145 hours, 29 people at 5 hours of review each, and the other harms add to it. On a day with three times the posts, order the queue by expected harm, views to come if left up × chance × the cost of a miss, so the worst wait least."
+
+[[cards]]
+id = "ml-moderate-rare"
+part = "design-content-moderation"
+question = "Why does each harm need its own thresholds, and what does a rare harm do to precision?"
+answer = "Harms differ in how often they occur and in what a miss costs. A model that finds 9 harmful posts in 10 and flags 1 harmless post in 1,000 is right 90 times in 100 on spam that is 1 post in 100, but 4.3 times in 100 on threats that are 1 post in 20,000: the harmless posts flagged outnumber the threats. From the costs, a person looks when the chance times a miss's cost is more than a review costs, so a costly harm is looked at from a low chance. The same costs, in reviews, order the queue."
+
+[[cards]]
+id = "ml-moderate-groups"
+part = "design-content-moderation"
+question = "A harassment model flags 1.2 harmless posts in 1,000 on average. What can that hide, and what do appeals miss?"
+answer = "One group of speakers, such as a dialect, can have several times the average: measure flagged harmless posts for each group. A 2019 paper found a classifier flagged 46% of tweets in African American English not labelled offensive, against 9% in white-aligned English, though its accuracy was higher on the first. Appeals only come from removed posts, so they show only the wrong removals that were appealed, and never the misses: a sample of views does."
+
+[[cards]]
+id = "ml-support-handover"
+part = "design-support-assistant"
+question = "A shop's chat assistant answers from its help pages. When should it hand the chat to a person, and why is that a right outcome?"
+answer = "When the customer asks for one, or the topic is on the shop's list (an injury, a lawyer). When no source backs an answer, or the chance p that it is right is under 0.6, the assistant doesn't answer: it says so and offers a person, and a second such turn in a row hands over. A wrong answer costs €10 and a hand-over €4, so answering pays only when 10(1 − p) < 4. A hand-over on a question the pages don't answer is what the test chats count as right. The person gets the turns, the order, the reason and a summary."
+
+[[cards]]
+id = "ml-support-refund"
+part = "design-support-assistant"
+question = "The model can ask for a refund. What decides it, and what stops a retry from paying twice?"
+answer = "The program decides, by rules in code that no wording changes: the signed-in customer's own order, delivered less than 30 days ago, not refunded yet, at most €60, and €100 a customer a month. Above a cap a team lead says yes; a refund the rules refuse goes to a person. A key made for each refund before the first try is sent again on a retry, so the payment service answers with the first result and pays once."
+
+[[cards]]
+id = "ml-support-caps"
+part = "design-support-assistant"
+question = "300 refunds a day average €28, and 2 in 100 are not due. Should a person check each one, and what do the caps do?"
+answer = "A month is 9,000 refunds, €252,000, of which 180 are not due, €5,040. Checking each pays only if a check costs under €5,040 ÷ 9,000 = €0.56: about a minute at €30 an hour. At €4, a whole chat's 8 minutes, it would cost €36,000 a month. The caps bound a mistake or a fraud without stopping it: a ring of 100 accounts takes at most €10,000. A team lead looks above them."
+
+[[cards]]
+id = "ml-support-signals"
+part = "design-support-assistant"
+question = "Nobody labels a real support chat. Which signals measure the answers, and what does each miss?"
+answer = "People read a random 200 a week: honest, but two weeks compared need a gap of about 7 points to rule out chance. A model grader reads every chat, once checked against people on those 200. Solved, no second contact in 7 days, counts a customer who gave up as solved. Thumbs come from 4 chats in 100 and say what went wrong, not how often. A new prompt gets an A/B test with guardrails such as refunds a chat."
+
+[[cards]]
+id = "ml-support-tokens"
+part = "design-support-assistant"
+question = "Each turn of a chat reads the whole chat again. What does that do to the cost, and what cuts it without changing the answers?"
+answer = "Four turns read 3,650, 5,150, 6,650 and 8,150 tokens: the last costs almost twice the first, 8.58 cents in all with assumed prices. A cached start, the instructions and tools read at a tenth of the price, gives the same answers and saves about a quarter. Dropping earlier turns' chunks saves as much again but loses what they held. Still, with the test's mix of chats tokens are 4.5% of a day's cost: people and wrong answers are the rest."
+
+[[cards]]
+id = "ml-extract-empty"
+part = "design-document-extraction"
+question = "A wrong invoice field costs €20 when found later, and a person's look at a field €0.10. When should the reader fill a field?"
+answer = "When 20(1 − p) < 0.10, with p the chance that the field is right: from p = 0.995. Below it, a person looks; when the field isn't on the invoice, it stays empty. The p must come from a calibrated score, as a model's own score can be too sure."
+
+[[cards]]
+id = "ml-extract-checks"
+part = "design-document-extraction"
+question = "Which checks on an invoice need no model, and what can they miss?"
+answer = "The lines add up to the net and net + tax = total; the date is real; the IBAN's check digits pass, and the VAT number's where its country has them; the bank account is the one on file; two readings agree. They miss a wrong field that is in no sum, such as the supplier or the date, and a misread line written with a net that fits it."
+
+[[cards]]
+id = "ml-extract-calibrate"
+part = "design-document-extraction"
+question = "The reader's own score says 99.4 fields in 100 are under 0.5% wrong, and they are wrong 1.05% of the time. What do you do?"
+answer = "Calibrate it: on month 1's checked fields, replace each band of scores by its real share wrong, then check that on month 2, which the calibration didn't see. In the page's made-up month the calibrated score fills 69 fields in 100, wrong 0.10% of the time, and sends the rest to people. Calibrate again each month, with a random set of invoices checked whole, as people's corrections never show the errors that passed."
+
+[[cards]]
+id = "ml-extract-invoice"
+part = "design-document-extraction"
+question = "Each of an invoice's 12 fields is right 99 times in 100. How often is the whole invoice right, and why does the firm care?"
+answer = "If fields are wrong independently, 0.99¹² = 0.886: 88.6 invoices in 100; at 0.999, 98.8. One wrong field is an invoice to fix, so the firm feels invoices. Counting the lines too, 3 lines of 3 values make 21 values and 81 in 100. Errors that cluster in bad scans leave more invoices fully right at the same field rate."
+
+[[cards]]
+id = "ml-extract-suppliers"
+part = "design-document-extraction"
+question = "A small reader scores 99.3 fields in 100 on a random split of invoices. Why is that too high for a new supplier's invoices?"
+answer = "One supplier's invoices look alike, and a random split puts them on both sides, so the test holds layouts the model learned. Split by supplier, with 300 kept aside: it drops to 96.8, while the large model, trained on none of them, stays at 98.9. A new supplier's first invoices are checked whole."

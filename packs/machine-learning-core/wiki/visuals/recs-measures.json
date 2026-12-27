@@ -1,0 +1,7 @@
+{
+  "caption": "Offline, recall@k on later watches. Online, an A/B test of minutes, surveys and returns.",
+  "columns": [
+    {"title": "Offline, the next day", "pictures": [{"kind": "records", "cols": ["offline", "can't say"], "rows": [["recall@k", "the never shown"], ["log loss", "if it was worth it"]]}]},
+    {"title": "Online, two groups", "pictures": [{"kind": "records", "cols": ["A/B test", "can't say"], "rows": [["minutes a day", "long or good"], ["survey", "who didn't answer"], ["back in 7 days", "3 months on"]], "marks": {"1": "now"}}]}
+  ]
+}

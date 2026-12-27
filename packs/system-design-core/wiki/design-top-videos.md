@@ -22,6 +22,7 @@ Which K videos have the most views in the last hour, day or month, or of all tim
 >
 > - Good questions to ask: must the counts be exact? How old may a list be? Which countries get their own list?
 > - This page answers: exact, two minutes for the last hour, and none yet.
+> - Choosing videos for one person is [video recommendations](wiki:design-recommendations), in Machine learning.
 
 ## Non-functional requirements
 

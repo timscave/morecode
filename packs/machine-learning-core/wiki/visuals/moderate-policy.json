@@ -1,0 +1,7 @@
+{
+  "caption": "A rule ships in minutes, a model reading the policy in hours, a trained model in days or weeks.",
+  "columns": [
+    {"title": "How soon, and what a post costs", "pictures": [{"kind": "records", "cols": ["way", "ready in", "a post"], "rows": [["rule, list", "minutes", "near €0"], ["LLM, policy", "hours", "€0.001"], ["trained", "days, weeks", "€0.00002"]], "marks": {"1": "now"}}]},
+    {"title": "How each is checked", "pictures": [{"kind": "records", "cols": ["way", "checked on"], "rows": [["rule, list", "last week's posts"], ["LLM, policy", "500 labelled posts"], ["trained", "a labelled sample"]], "marks": {"1": "now"}}]}
+  ]
+}

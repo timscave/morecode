@@ -1,0 +1,57 @@
+title = "Design video recommendations"
+topic = "Case studies"
+
+[[questions]]
+question = "A two-tower model is trained with the other videos of each batch as wrong answers. A batch holds 2,000 watches, and a popular video is in 1 watch in 100. The correction for popular videos takes from its score, in training, the log of how many times it is expected in a batch. How much is that?"
+choices = [
+  { text = "3.0, the log of its 20 expected times", right = true },
+  { text = "4.6, the log of 100" },
+  { text = "20, the times it is expected in the batch" },
+  { text = "Nothing, as the correction raises only the videos that are rarely watched" },
+]
+why = "It is expected 2,000 × 1/100 = 20 times in a batch, so its term below the line counts 20 times. Taking log 20 = 3.0 from its score divides each of those terms by 20. Log 100 = 4.6 is the log of 1 ÷ its share, and ignores the batch's 2,000 watches; a rare video's log is negative, which raises it, but a popular one is lowered."
+part = "design-recommendations#candidates-first-then-ranking"
+
+[[questions]]
+question = "A home page ranks by score = click + 0.03 × minutes − 2 × regret, all predicted for one showing. Video A: click 0.25, minutes 1.0, regret 0.05. Video B: 0.10, 3.0, 0.01. Video C: 0.20, 1.5, 0.02. Which is shown first?"
+choices = [
+  { text = "A, which has the highest chance of a click" },
+  { text = "B, which has the most minutes and the least regret" },
+  { text = "A and C, which tie at 0.18" },
+  { text = "C, which has neither the most clicks nor the most minutes", right = true },
+]
+why = "A: 0.25 + 0.03 − 0.10 = 0.18. B: 0.10 + 0.09 − 0.02 = 0.17. C: 0.20 + 0.045 − 0.04 = 0.205. C has neither the most clicks nor the most minutes, but its regret is low enough to come first."
+part = "design-recommendations#clicks-minutes-or-regret"
+
+[[questions]]
+question = "A home page gives 1 of its 10 places to videos under a day old. A new video there gets half the minutes of the video that would have had the place. What share of the page's minutes does this cost, if every place gets the same minutes?"
+choices = [
+  { text = "10 in 100, the share of the places" },
+  { text = "5 in 100, half of 1 place in 10", right = true },
+  { text = "50 in 100, as each new video loses half" },
+  { text = "1 in 100, as only new videos are touched" },
+]
+why = "1 place in 10 loses half its minutes: 1/10 × 1/2 = 5 in 100 of the page's minutes. The other 9 places are as before."
+part = "design-recommendations#new-users-and-new-videos"
+
+[[questions]]
+question = "On 2,000 of the next day's watches from the old home page's logs, model A has a recall@10 of 0.40 and model B 0.38. B puts many more videos that the old page never showed among its first 10. What should you do?"
+choices = [
+  { text = "Keep A, which finds more of the watches that really happened" },
+  { text = "Keep B, as a lower recall@10 means its first 10 differ more" },
+  { text = "Test both in an A/B test", right = true },
+  { text = "Compare their recall@5 as well, and keep the one that wins on both" },
+]
+why = "The logs hold watches only of what the old page showed, so a video it never showed can't be found among them, and B's new videos can't score. Offline numbers choose what to test; an A/B test of minutes, survey answers and returns decides."
+part = "design-recommendations#metrics"
+
+[[questions]]
+question = "A row of a home page shows the 3 of its 20 new videos with the most clicks so far, and its model is trained each day on the log of what was shown. Which change gives the next model a fair sample of how good each video is?"
+choices = [
+  { text = "Rank by each video's clicks for each time it was shown, over all pages" },
+  { text = "On 1 page in 10, show 3 at random, each with the same known chance, marked in the log", right = true },
+  { text = "Train every hour instead of every day, so that the next model sees the newest clicks sooner than it does now" },
+  { text = "Count each click on the first place twice, as it is the place most seen" },
+]
+why = "A video that was never shown has no clicks and no rate, so ranking by clicks or by rate keeps it off the row, and training more often changes nothing. Random pages with a known chance show every video of the pool, and their click rates are a fair sample."
+part = "design-recommendations#what-it-chose-to-show"

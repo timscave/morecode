@@ -1,0 +1,182 @@
+# The deck of LLM applications: five cards for each lesson, in the order of the table in
+# docs/architecture/content.md, "The Machine learning pack". Ids start with `ml-`.
+
+[[cards]]
+id = "ml-prompt-parts"
+part = "prompts-and-context"
+question = "What does a language model actually receive when Tidewell's assistant answers a question?"
+answer = "One text that the application builds from parts, in an order: the instructions, the descriptions of the tools, the chunks the search found, the earlier turns of the chat and the new question. All of it is sent again with every request, and counted in tokens against the window, which the answer shares. What the prompt leaves is the room to write."
+
+[[cards]]
+id = "ml-prompt-measure"
+part = "prompts-and-context"
+question = "A guide or a paper says examples, a role or “think step by step” help. How should you treat that?"
+answer = "As what was measured, on which model and which task. Examples raised scores on many tasks in the GPT-3 paper (2020). A role did not raise accuracy on 2,410 factual questions in a study of 162. “Think step by step” was measured on arithmetic and logic questions, on a 2022 model. Whether one helps your questions is decided by running both prompts on your own test set."
+
+[[cards]]
+id = "ml-prompt-window"
+part = "prompts-and-context"
+question = "A chat's history fills the window. What do cutting, summarising and looking up again each give up?"
+answer = "Cutting drops the oldest turns at no cost and forgets whatever was said in them. Summarising has the model write a shorter version: it costs a call and a detail may not survive. Looking up again keeps all turns outside the prompt, searches them like documents and brings back those that match; the search can miss."
+
+[[cards]]
+id = "ml-prompt-middle"
+part = "prompts-and-context"
+question = "What did the “Lost in the Middle” paper find, and what can't you conclude from it?"
+answer = "It moved the passage with the answer through 10, 20 or 30 documents given to four models of 2023. Answers were often best with the passage first or last and worst in the middle, and one model scored below its rate with no documents. It was measured on those models, and on a plainer lookup one did nearly perfectly. It doesn't say what your model does: move the answer's chunk in your own test and score it."
+
+[[cards]]
+id = "ml-prompt-cache"
+part = "prompts-and-context"
+question = "How does prompt caching cut cost, and what makes a request miss it?"
+answer = "The provider keeps what the model worked out for the start of a prompt. A later request with the same start, up to the end of the cached part, reads it for a fraction of the price: 0.1 of an input token on many models (less on some newer ones), checked in December 2026, against 1.25 to write. A changed token before the end of the start, such as a time stamp in the first line, a cache that has lapsed (minutes after its last use), or a start under the minimum length, means a miss. Put what changes last."
+
+[[cards]]
+id = "ml-vector-exact"
+part = "vector-search"
+question = "What does exact vector search do, and why do large systems use an approximate index instead?"
+answer = "Exact search measures the distance from the question's vector to every stored vector and returns the k nearest, so it is always right. Its work grows with the number of vectors: 10 million vectors of 768 numbers are 30.7 GB to read for every question. An approximate index such as HNSW or IVF compares the question with a small share of them and finds most, not all, of the true nearest."
+
+[[cards]]
+id = "ml-vector-hnsw-ivf"
+part = "vector-search"
+question = "How do HNSW and IVF each avoid comparing a question with every vector, and what does each setting trade?"
+answer = "HNSW links each vector to a few near ones, in layers with fewer vectors higher up. A search walks from an entry point to the linked vector nearest the question, layer by layer; ef, how many candidates it keeps on the bottom layer, trades speed for recall. IVF groups the vectors into lists around k-means centers, compares the question with the centers, and searches only the nearest few lists, the probes. More probes find more and cost more."
+
+[[cards]]
+id = "ml-vector-two-recalls"
+part = "vector-search"
+question = "An index has a recall of 0.95, and a retriever a recall@5 of 0.95. What does each say?"
+answer = "The index's recall is measured against exact search: of the k vectors exact search returns, 95% are returned by the index too. It says nothing about whether they are useful. The retriever's recall@5 is measured against the texts people marked relevant: 95% of those are in its first 5 results. A perfect index can still give a poor recall@5 when the vectors don't capture what is relevant."
+
+[[cards]]
+id = "ml-vector-hybrid"
+part = "vector-search"
+question = '''Why combine a word search with a vector search, and how does reciprocal rank fusion merge their lists?'''
+answer = '''A vector search finds texts with the same meaning in other words, but a rare string such as the fault code E-417 or a part number often moves an embedding little, so it is often missed. A word score such as BM25 finds exactly those strings. RRF gives each text $$\frac{1}{c + r}$$ for its rank r in each list, with c usually 60, and adds them up. It uses ranks, so scores on different scales need no tuning: 1st and 3rd give 1/61 + 1/63 = 0.0323.'''
+
+[[cards]]
+id = "ml-vector-filters"
+part = "vector-search"
+question = "A vector search must return only chunks the asker may read. What happens if the filter is applied after the search, before it, or during it?"
+answer = "After: the index returns its k nearest and the filter removes some, so fewer than k may be left, even none, while allowed chunks a little farther away are never seen. Before: an exact search over only the allowed chunks, right and fast when few are allowed, slow when most are. During: the walk may step through chunks the asker can't read, but returns only allowed ones, so it returns k of them. Permissions are checked at search time from the asker's groups."
+
+[[cards]]
+id = "ml-rag-what"
+part = "retrieval-augmented-generation"
+question = "What is retrieval-augmented generation, and what does it change compared with asking a model alone?"
+answer = "A search finds the chunks of the company's own texts nearest the question, they go into the prompt beside it, and the model answers from them, naming the chunk each part came from. In this setup the model itself is not trained: what it knows about the company comes from the prompt, so a changed text changes the answers once it is indexed again. Asked alone, a model can only write what is likely, such as a number of leave days it never read."
+
+[[cards]]
+id = "ml-rag-chunks"
+part = "retrieval-augmented-generation"
+question = "What goes wrong when chunks are too small, and when they are too large?"
+answer = "Too small, such as one sentence: a chunk loses what it is about. “Up to 3 days carry over” can be found for a question about annual leave when it belongs to time off in lieu. Too large, such as a whole document: it is found for many questions, its vector mixes many topics, and the answer is one line among many in a long prompt, where some models use the middle less well. A common start is a few hundred tokens, cut at headings, with each chunk's heading kept."
+
+[[cards]]
+id = "ml-rag-rerank"
+part = "retrieval-augmented-generation"
+question = "What does a reranker read that the first search doesn't, and why is it used only on the first few dozen results?"
+answer = "The first search compares vectors made apart: each chunk was embedded before any question. A reranker, a cross-encoder, reads the question and one chunk together as one text, so it sees how their words relate, such as “Aurora 7 only” against a question about an Aurora 7. It runs the model once for each pair, so it is used on the 50 or so that a fast search found, and the best 5 go into the prompt."
+
+[[cards]]
+id = "ml-rag-fresh"
+part = "retrieval-augmented-generation"
+question = "A policy changed yesterday and the assistant still gives the old answer. What is the likely cause and the fix?"
+answer = "The index still holds the old version's chunks: a job that only adds documents it has never seen skips a changed one, as it keeps its id. Send an event on each change or delete, and replace all chunks of that document, which each keep its id. Store each chunk's version and date, so an answer can cite them, and apply changes of who may read a document the same way."
+
+[[cards]]
+id = "ml-rag-wrong"
+part = "retrieval-augmented-generation"
+question = "An answer of a RAG assistant is wrong. In what order do you look for the cause, and what fixes each?"
+answer = "Is the answer in any document? If not, add the text, or have the assistant say it doesn't know. Is it among the chunks found for the question? If not, fix the search: word search, chunk size, a reranker. Was it in the prompt and the answer still wrong, perhaps misled by another chunk? Then fix the prompt or give fewer chunks. Retrieval makes made-up answers rarer and does not end them: a model can still mix up or add to what it read."
+
+[[cards]]
+id = "ml-eval-small"
+part = "llm-evaluation"
+question = "A system gets 5 of 5 test questions right. What does that say about its true rate of right answers?"
+answer = "Little. A system that is right 85% of the time gets all 5 right 44% of the time. A 95% Wilson interval runs from 57% to 100% for 5 of 5, and from 78% to 90% for 102 of 120. Both assume questions drawn like the real ones, each on its own."
+
+[[cards]]
+id = "ml-eval-grader"
+part = "llm-evaluation"
+question = "A model grader agrees with people on 54 of 60 answers. Why isn't 90% enough to trust it?"
+answer = "Most answers are right, so chance alone gives 76.8% agreement, and kappa is 0.57. It can also pass wrong answers: here it let through 4 of 9, so its score read 88.3% for a true 85.0%. Check it on a sample with enough wrong answers, and again when the prompt, the model or the grader changes."
+
+[[cards]]
+id = "ml-eval-fooled"
+part = "llm-evaluation"
+question = "In what ways is a model grader fooled, and what is the fix for order?"
+answer = "It can favour the longer answer (a padded answer won 91.3% of 23 times for two judges in a 2023 paper), the first answer (verdicts survived a swap of two similar answers on 23.8% to 65.0% of 80 pairs) and its own answers, which that paper could not settle. For order, ask both ways and call it a win only if both agree; the rest are ties. It costs twice the calls."
+
+[[cards]]
+id = "ml-eval-paired"
+part = "llm-evaluation"
+question = "A new prompt fixes 10 answers and breaks 4 of 120. Is it better?"
+answer = "Not shown. Only the 14 changed answers count. If the prompts were equal each is a fair coin toss, and a split of 10 and 4 or worse in either direction has an exact two-sided p of 0.18. 13 fixed against 4 broken would give 0.049. Run the old prompt twice first, to see how many answers change by themselves."
+
+[[cards]]
+id = "ml-eval-aside"
+part = "llm-evaluation"
+question = "Why is the best of 20 prompts' score on the test set not a fair test, and what is the fix?"
+answer = "The prompt was picked because it did well on those questions, luck included. If all 20 are really right 85 times in 100, the best scores 91 on 120 questions on average and 85 on new ones. Choose among prompts on one part of the questions and look once, for the one chosen, at the part kept aside. A smaller part gives a wider interval."
+
+[[cards]]
+id = "ml-agent-who"
+part = "ai-agents"
+question = "When an agent \"calls\" a tool, what does the model do and what does the program do?"
+answer = "The model only writes text: a request that names a tool and its inputs, such as check_part with TW-30418. It runs nothing. The program reads that text and checks it (a tool that exists, inputs that fit, allowed for this user), runs the tool, puts the result into the text, and sends the model the longer text. The loop ends when the model writes an answer instead of a request, or when a limit is reached."
+
+[[cards]]
+id = "ml-agent-workflow"
+part = "ai-agents"
+question = "What decides the next step in a workflow and in an agent, and when is a workflow the better choice?"
+answer = "In a workflow the code decides: the steps and where the model is used are fixed, such as list the new bulletins, summarise each, post the digest. In an agent the model decides the next step from what it has read so far. A workflow is the better choice when the steps are known beforehand: it usually costs less, takes the same path each time, and each step can be tested alone. An agent fits when the next step depends on the last result, such as a bulletin that names the part to check."
+
+[[cards]]
+id = "ml-agent-steps"
+part = "ai-agents"
+question = "Ten steps are each right 95% of the time. What is the chance that all ten are right, what does that assume, and what does a check with one retry change?"
+answer = "0.95 multiplied ten times is 60%. It assumes the steps are independent and that no wrong step is ever put right. If a check catches 8 wrong results in 10, flags no right one, and the retry is right 95% of the time, a step ends right 98.8% of the time and ten steps 89%, for about twice the calls. Those rates are assumed: a real check errs too."
+
+[[cards]]
+id = "ml-agent-cost"
+part = "ai-agents"
+question = "An agent's text starts at 2,000 tokens and each turn adds 500. Why do the tokens read grow faster than the turns, and what does a cache change?"
+answer = "The model reads the whole text again each turn: turn t reads 2,000 + 500 × (t − 1) tokens, so 15,000 in 5 turns, 42,500 in 10 and 135,000 in 20. A provider can keep its work on text it has read before and charge less to read it again. With every earlier token at a tenth of the price, 10 turns cost as much as 10,100 fresh tokens (some providers charge more to write a cache entry, which this leaves out). A cache lasts a limited time, so a run that waits for a person may pay full price again."
+
+[[cards]]
+id = "ml-agent-undo"
+part = "ai-agents"
+question = "An agent's order times out and is sent again. What stops two orders, and when should a person say yes?"
+answer = "The program makes a key for each order, before the first send, and sends it again on each retry; the tool answers a repeated key with the first answer and orders nothing more, and refuses the same key on a different order. This is an idempotency key. A person says yes before what can't be undone: Tidewell asks a manager for orders over €250 and for leave, and shows the exact action from the tool's own data. Asking for every call teaches people to approve without reading. Caps on turns, tokens and time end a loop that runs on."
+
+[[cards]]
+id = "ml-guard-indirect"
+part = "prompt-injection-and-guardrails"
+question = "What is indirect prompt injection, and why can't a model tell such a text from its instructions?"
+answer = "It is a text that gives the model orders and reaches it through something it reads for the user, such as a web page, a document or a customer's message in a job note. The user never wrote or saw it. A model reads the instructions, the question and a tool's result as one text, and predicts the next token from all of it. Marks of who wrote each part are text too and nothing enforces them, so there is no equivalent of a parameterised query."
+
+[[cards]]
+id = "ml-guard-trifecta"
+part = "prompt-injection-and-guardrails"
+question = "Which three things make an agent dangerous together, and what do you do about them?"
+answer = "Private data, untrusted text and a way out. With all three, an injected text can make the agent read the data and send it out. With fewer, an order can still order a part or mislead the reader, but the three together are what leaks private data. The idea is known as the lethal trifecta (2025). Cut one in each task. Ways out are easy to forget: a link or picture in the answer that is loaded, a search query, a tool that writes where others read. For the answer, keep pictures and links only if they point to the company's own hosts."
+
+[[cards]]
+id = "ml-guard-rights"
+part = "prompt-injection-and-guardrails"
+question = "Why does a tool check the user's rights itself, and where does it get the user from?"
+answer = "The model's words are no proof of who is asking, and an injected text can make it write any call. The program keeps the user from the sign-in and sends it with every call. The tool takes the user from there, and compares any name in the call with what that user may do. A refusal says what is allowed, such as “You can book leave for yourself only”. The tool's own access reaches only what this user may read."
+
+[[cards]]
+id = "ml-guard-filter"
+part = "prompt-injection-and-guardrails"
+question = "A filter catches 99 attacks in 100 and stops 1 real question in 100. Why is it not enough?"
+answer = "With 10 attacks among 6,000 questions a day it lets 0.1 attack through, 36.5 a year, and stops 59.9 real questions with 9.9 attacks: 14% of what it stops is an attack. An attacker who tries n times, independently, gets through with chance 1 minus 0.99 multiplied n times: 50% in 69 tries, 99% in 459. Tries aren't independent, as an attacker learns from what is blocked: adaptive attacks got past 12 published defences. OWASP says no reliable prevention exists, so a filter is one layer."
+
+[[cards]]
+id = "ml-guard-personal"
+part = "prompt-injection-and-guardrails"
+question = "What should an assistant leave out of prompts, logs and a tuning set, and what must it decide for the rest?"
+answer = "Prompts: send only the fields a question needs, such as the model, the fault code and the job id, not the customer's phone or key code. Logs: keep the tool, the ids and the outcome, not the text of notes or answers. A tuning set: leave personal data out before training, as a model can repeat what it was trained on and a person's text is hard to take out again. For what is kept, decide how long (30 days for logs, assumed) and who may read it (few people). A log of an answer is as private as the notes it came from."

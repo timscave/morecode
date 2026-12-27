@@ -91,6 +91,8 @@ enum Picture {
     Records(RecordsPicture),
     Ring(RingPicture),
     Curves(CurvesPicture),
+    Plot(Box<PlotPicture>),
+    Matrix(MatrixPicture),
 }
 
 /// `now` is worked on now, `open` is begun, `done` is finished or the answer, `bad` breaks the
@@ -382,6 +384,120 @@ struct Curve {
     mark: Option<Mark>,
 }
 
+/// Points on a plane in up to three groups, lines through them and areas behind them, on axes that
+/// may begin below 0. A point, a line and an area are matched to those of the step before by their
+/// place in their list, and slide from where they were.
+#[derive(Serialize, ToSchema)]
+struct PlotPicture {
+    across: PlotAxis,
+    up: PlotAxis,
+    /// Whether one step across is as long as one step up.
+    equal: bool,
+    /// In order: filled circles, open squares, filled triangles.
+    groups: Vec<String>,
+    points: Vec<PlotPoint>,
+    lines: Vec<PlotLine>,
+    /// Behind the rest, in order.
+    areas: Vec<PlotArea>,
+}
+
+#[derive(Serialize, ToSchema)]
+struct PlotAxis {
+    /// What it measures.
+    name: String,
+    /// Where it begins, at the bottom or the left.
+    from: f64,
+    to: f64,
+}
+
+#[derive(Serialize, ToSchema)]
+struct PlotPoint {
+    x: f64,
+    y: f64,
+    /// One of `groups`; `null` is a plain dot.
+    group: Option<String>,
+    /// Written beside it.
+    label: Option<String>,
+    /// Drawn larger: the center of a cluster.
+    big: bool,
+    mark: Option<Mark>,
+}
+
+/// Points joined in order.
+#[derive(Serialize, ToSchema)]
+struct PlotLine {
+    points: Vec<Spot>,
+    /// Written at its last point.
+    name: Option<String>,
+    dashed: bool,
+    /// The last point is joined to the first.
+    closed: bool,
+    /// An arrow head at the last point.
+    arrow: bool,
+    mark: Option<Mark>,
+}
+
+/// Filled as its group's points are, or lightly grey without one.
+#[derive(Serialize, ToSchema)]
+struct PlotArea {
+    /// Its corners, in order.
+    points: Vec<Spot>,
+    group: Option<String>,
+}
+
+/// Up to three grids of numbers, shaded by them, with a sign between each two. A cell's key in a
+/// grid's `marks` is `row,column`, from 0. Every step of an animation has the same grids, with the
+/// same titles, names, sizes and keys.
+#[derive(Serialize, ToSchema)]
+struct MatrixPicture {
+    grids: Vec<MatrixGrid>,
+    /// One fewer than the grids: `×`, `∗`, `=`, `→` or `+`.
+    signs: Vec<String>,
+}
+
+#[derive(Serialize, ToSchema)]
+struct MatrixGrid {
+    /// Written over it.
+    title: Option<String>,
+    /// A name beside each row, or none at all.
+    rows: Vec<String>,
+    /// A name over each column, or none at all.
+    cols: Vec<String>,
+    /// Row by row; `null` is a hidden cell, as a mask hides it.
+    cells: Vec<Vec<Option<MatrixCell>>>,
+    /// A frame over some cells, which slides to its place of the next step.
+    window: Option<MatrixWindow>,
+    marks: BTreeMap<String, Mark>,
+    /// A bar from the lightest shade to the darkest, with what each end is.
+    key: Option<MatrixKey>,
+}
+
+#[derive(Serialize, ToSchema)]
+struct MatrixCell {
+    /// From 0, the paper, to 1, the ink.
+    shade: f64,
+    /// The number, written in the cell.
+    text: Option<String>,
+}
+
+/// The cells from `row` and `col`, `rows` down and `cols` across.
+#[derive(Serialize, ToSchema)]
+struct MatrixWindow {
+    row: u32,
+    col: u32,
+    rows: u32,
+    cols: u32,
+    /// Whether it breaks the rule now.
+    broken: bool,
+}
+
+#[derive(Serialize, ToSchema)]
+struct MatrixKey {
+    /// The number of the lightest shade, and of the darkest.
+    low: String,
+    high: String,
+}
+
 /// Servers at their places on a hash ring, from 0 at the top to `size`, clockwise.
 #[derive(Serialize, ToSchema)]
 struct RingPicture {
@@ -556,6 +672,8 @@ impl From<pack::Picture> for Picture {
                 up: curves.up.into(),
                 lines: all(curves.lines),
             }),
+            pack::Picture::Plot(plot) => Self::Plot(Box::new((*plot).into())),
+            pack::Picture::Matrix(matrix) => Self::Matrix(matrix.into()),
             pack::Picture::Ring(ring) => Self::Ring(RingPicture {
                 size: ring.size,
                 nodes: all(ring.nodes),
@@ -586,6 +704,122 @@ impl From<pack::Curve> for Curve {
             name: of.name,
             points: all(of.points),
             mark: of.mark.map(Into::into),
+        }
+    }
+}
+
+impl From<pack::MatrixPicture> for MatrixPicture {
+    fn from(of: pack::MatrixPicture) -> Self {
+        Self {
+            grids: all(of.grids),
+            signs: of.signs,
+        }
+    }
+}
+
+impl From<pack::MatrixGrid> for MatrixGrid {
+    fn from(of: pack::MatrixGrid) -> Self {
+        Self {
+            title: of.title,
+            rows: of.rows,
+            cols: of.cols,
+            cells: of
+                .cells
+                .into_iter()
+                .map(|row| row.into_iter().map(|cell| cell.map(Into::into)).collect())
+                .collect(),
+            window: of.window.map(Into::into),
+            marks: by_key(of.marks),
+            key: of.key.map(Into::into),
+        }
+    }
+}
+
+impl From<pack::MatrixCell> for MatrixCell {
+    fn from(of: pack::MatrixCell) -> Self {
+        Self {
+            shade: of.shade,
+            text: of.text,
+        }
+    }
+}
+
+impl From<pack::MatrixWindow> for MatrixWindow {
+    fn from(of: pack::MatrixWindow) -> Self {
+        Self {
+            row: of.row,
+            col: of.col,
+            rows: of.rows,
+            cols: of.cols,
+            broken: of.broken,
+        }
+    }
+}
+
+impl From<pack::MatrixKey> for MatrixKey {
+    fn from(of: pack::MatrixKey) -> Self {
+        Self {
+            low: of.low,
+            high: of.high,
+        }
+    }
+}
+
+impl From<pack::PlotPicture> for PlotPicture {
+    fn from(of: pack::PlotPicture) -> Self {
+        Self {
+            across: of.across.into(),
+            up: of.up.into(),
+            equal: of.equal,
+            groups: of.groups,
+            points: all(of.points),
+            lines: all(of.lines),
+            areas: all(of.areas),
+        }
+    }
+}
+
+impl From<pack::PlotAxis> for PlotAxis {
+    fn from(of: pack::PlotAxis) -> Self {
+        Self {
+            name: of.name,
+            from: of.from,
+            to: of.to,
+        }
+    }
+}
+
+impl From<pack::PlotPoint> for PlotPoint {
+    fn from(of: pack::PlotPoint) -> Self {
+        Self {
+            x: of.x,
+            y: of.y,
+            group: of.group,
+            label: of.label,
+            big: of.big,
+            mark: of.mark.map(Into::into),
+        }
+    }
+}
+
+impl From<pack::PlotLine> for PlotLine {
+    fn from(of: pack::PlotLine) -> Self {
+        Self {
+            points: all(of.points),
+            name: of.name,
+            dashed: of.dashed,
+            closed: of.closed,
+            arrow: of.arrow,
+            mark: of.mark.map(Into::into),
+        }
+    }
+}
+
+impl From<pack::PlotArea> for PlotArea {
+    fn from(of: pack::PlotArea) -> Self {
+        Self {
+            points: all(of.points),
+            group: of.group,
         }
     }
 }

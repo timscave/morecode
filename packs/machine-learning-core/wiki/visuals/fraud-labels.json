@@ -1,0 +1,6 @@
+{
+  "caption": "Assumed: disputes show 65 in 100 by day 30, 90 by 60, nearly all by 120; warnings 60 by day 7.",
+  "columns": [
+    {"pictures": [{"kind": "plot", "across": {"name": "days after payment", "from": 0, "to": 120}, "up": {"name": "frauds known (%)", "from": 0, "to": 100}, "points": [{"x": 60, "y": 90, "label": "60 days", "mark": "now"}, {"x": 7, "y": 60}], "lines": [{"points": [{"x": 0, "y": 0}, {"x": 7, "y": 15}, {"x": 14, "y": 35}, {"x": 30, "y": 65}, {"x": 60, "y": 90}, {"x": 90, "y": 97}, {"x": 120, "y": 99}], "name": "disputes"}, {"points": [{"x": 0, "y": 0}, {"x": 3, "y": 40}, {"x": 7, "y": 60}, {"x": 120, "y": 60}], "name": "warnings"}]}]}
+  ]
+}

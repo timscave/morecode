@@ -1,0 +1,7 @@
+{
+  "caption": "Each change alone, 4 weeks of 4,000 rentals, against the check and limit of weeks 1 to 10.",
+  "columns": [
+    {"title": "First: what changed", "pictures": [{"kind": "records", "cols": ["change", "what"], "rows": [["none", "as before"], ["inputs", "more mowers"], ["label", "more kept"], ["relation", "looks clean"]]}]},
+    {"title": "Second: what the check did", "pictures": [{"kind": "records", "cols": ["change", "PSI", "caught"], "rows": [["none", "0.00", "31%"], ["inputs", "0.21", "32%"], ["label", "0.00", "29%"], ["relation", "0.00", "11%"]], "marks": {"3": "now"}, "focus": 2}], "note": "PSI of the feature that moved most"}
+  ]
+}

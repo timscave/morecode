@@ -1,0 +1,7 @@
+{
+  "caption": "Distances and descent want one scale. Trees only compare with a cut, so only the order counts.",
+  "columns": [
+    {"title": "Does it want scaling", "pictures": [{"kind": "records", "cols": ["model", "scaling"], "rows": [["Linear, descent", "needs it"], ["Linear, L1 or L2", "needs it"], ["Neighbors", "needs it"], ["SVMs, k-means", "needs it"], ["Neural nets", "helps"], ["Trees, boosting", "no need"]], "marks": {"0": "now", "1": "now", "2": "now", "3": "now", "4": "now", "5": "done"}}]},
+    {"title": "Why", "pictures": [{"kind": "records", "cols": ["model", "because"], "rows": [["Linear, descent", "one shared η"], ["Linear, L1 or L2", "penalty reads w"], ["Neighbors", "distances"], ["SVMs, k-means", "distances"], ["Neural nets", "descent, one η"], ["Trees, boosting", "only the order"]], "marks": {"0": "now", "1": "now", "2": "now", "3": "now", "4": "now", "5": "done"}}]}
+  ]
+}

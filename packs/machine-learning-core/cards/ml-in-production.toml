@@ -1,0 +1,188 @@
+# The deck of ML in production: five cards for each lesson, in the order of the table in
+# docs/architecture/content.md, "The Machine learning pack". Ids start with `ml-`.
+
+[[cards]]
+id = "ml-labels-sources"
+part = "training-data-and-labels"
+question = "Name four places labels come from, and the weakness of each."
+answer = "People, such as reviewers ruling on claims: careful, but slow, costly, and they disagree. What users did, such as bookings and clicks: free and plentiful, but only about what they were shown. Rules, such as \"not returned 14 days late\": cheap, but they miss what they don't name. Another model's answers: cheap, but its mistakes become labels."
+
+[[cards]]
+id = "ml-labels-agreement"
+part = "training-data-and-labels"
+question = '''Two reviewers label the same claims. Why is their share of agreement not enough, and what does kappa measure?'''
+answer = '''When one answer fits most of the examples, two people agree often by chance, each guessing at their own rate of saying yes. Kappa is $$κ = \frac{p_o - p_e}{1 - p_e}$$, with p_o the share they agree on and p_e the share expected by chance: 1 is full agreement, 0 no better than chance. 85% agreement with 65% by chance gives 0.57.'''
+
+[[cards]]
+id = "ml-labels-late"
+part = "training-data-and-labels"
+question = "A label is known only weeks after the event, such as a claim or a chargeback. What goes wrong if you train on the latest data, and what do you do?"
+answer = "The newest examples have no bad label yet, so they are counted as good, and the model learns that recent cases are safer than they are. Train only on examples whose labels are final, those older than the longest wait, and accept that the newest data is that old. Compare weeks at the same age."
+
+[[cards]]
+id = "ml-labels-selected"
+part = "training-data-and-labels"
+question = "A model declines risky requests, and the next model is trained on the outcomes of the approved ones. What is missing, and how do you get it?"
+answer = "The outcomes of every request the old model declined: they were never seen, so the new model knows nothing about them and carries on what it saw, often too hopefully. Approve a small share of them at random, with a guard such as a deposit, and in training count each one as the many declined requests it stands for."
+
+[[cards]]
+id = "ml-labels-rare"
+part = "training-data-and-labels"
+question = "With 1 positive in 1,000, what do class weights, sampling and a threshold each do to the probabilities a model gives?"
+answer = "Weighting the positives 10 times, or keeping 1 negative in 10, makes the model see 10 times the positives' share, so its chances come out too high: 0.09 for a real 0.01. They have to be corrected back where they are used as chances. A threshold leaves the chances as they are and moves only which of them lead to a decision."
+
+[[cards]]
+id = "ml-abtest-offline-online"
+part = "offline-and-online-evaluation"
+question = "Why can a model that scores better offline do worse in an A/B test?"
+answer = "The offline test uses past data: what users did with what the old model showed them, then. It can't see how users react to what the new model shows, or what has changed since. A ranking that puts last month's popular tools first scores well on last month's bookings, and fails when those tools are already booked."
+
+[[cards]]
+id = "ml-abtest-interval"
+part = "offline-and-online-evaluation"
+question = "An A/B test gives B − A = +0.47 ± 0.17 points with 95% confidence. What does the 95% mean, and what does a p-value say?"
+answer = "The range comes from a rule that, used on many tests, gives ranges holding the true gap 95 times in 100; it doesn't mean this range holds it with 95% probability. The p-value is how often a gap at least this large would come by chance if B changed nothing. The range narrows with the square root of the users: 4 times as many, half as wide."
+
+[[cards]]
+id = "ml-abtest-sample-size"
+part = "offline-and-online-evaluation"
+question = "How does the number of users an A/B test needs depend on the size of the effect to find?"
+answer = '''It grows with 1 over the effect squared: half the effect needs four times the users. For two rates p_A and p_B, a rise δ, a 5% risk and 80% power, each group needs
+
+$$
+n = \frac{7.85 \left( p_A(1 - p_A) + p_B(1 - p_B) \right)}{δ^2}
+$$
+
+From a 10% booking rate: 14,700 a group for +1 point, 57,800 for +0.5, 228,600 for +0.25.'''
+
+[[cards]]
+id = "ml-abtest-peeking"
+part = "offline-and-online-evaluation"
+question = "Why is it wrong to stop an A/B test as soon as it looks significant?"
+answer = "The 5% risk holds for one look at the planned end. Every extra look is another chance for a gap that is only noise to cross the line. In simulated tests with no real gap, 5% were wrong when looked at once, and 27% when they could stop at any of 25 looks. Fix the length in advance, or use a sequential test made for many looks."
+
+[[cards]]
+id = "ml-abtest-interference"
+part = "offline-and-online-evaluation"
+question = "In a marketplace, why can splitting users at random give a wrong A/B result, and what do you do instead?"
+answer = "The groups share the same supply: if B's users take the best items first, A's find fewer, so A does worse because of B and the gap can be larger than a launch to all would give. Split by something that keeps them apart, such as whole cities, or switch a whole city between A and B every hour, and accept a wider range from fewer units."
+
+[[cards]]
+id = "ml-skew-what"
+part = "training-serving-skew"
+question = "What is training-serving skew, why does it raise no error, and how is it not drift?"
+answer = "A feature is worked out one way for training and another way when the model answers: different code, different data, a different time or age. The model still gets a number and answers, so offline tests look fine and the harm shows later as worse decisions. Drift is the world changing under the model; skew is two programs disagreeing on the same input today."
+
+[[cards]]
+id = "ml-skew-average"
+part = "training-serving-skew"
+question = "A renter's last 5 rentals were 0, 0, 3, 0 and 2 days late, and the table leaves an on-time return empty. The training job counts empty as 0; the server's `AVG` skips it. What does each work out, and when do they agree?"
+answer = "Training: (0 + 0 + 3 + 0 + 2) ÷ 5 = 1.0. Server: (3 + 2) ÷ 2 = 2.5. The two agree for a renter who was always late. They agree for one who was never late only because this server turns the empty average (SQL's `AVG` over no rows is NULL) into 0. They differ for one who was both. Two programs counting the same data differently give two numbers for the same renter."
+
+[[cards]]
+id = "ml-skew-join"
+part = "training-serving-skew"
+question = "Why must training join a feature to a request as it was at that moment, and not as it is today?"
+answer = "The newest value holds what happened after the request, even the outcome the row is about: a renter's average days late today counts the late return of the very rental to predict, a leak. The model learns from it, and the server never has it. Join each request to the newest value known before it, as the server would have read."
+
+[[cards]]
+id = "ml-skew-age"
+part = "training-serving-skew"
+question = "A feature comes from a nightly job, from a job that runs by the minute, or from the request. Which number should a training row for a 14:20 request get?"
+answer = "The number the server would have read: for a nightly job the newest night before 14:20, readable from 02:30 and 11 h 50 min old, and not the exact value at 14:20. Each way trades freshness against cost: a job that is always on, or time taken from the request's own limit. Training must copy the way chosen, age included."
+
+[[cards]]
+id = "ml-skew-ways"
+part = "training-serving-skew"
+question = "How do you find skew, and what do one shared piece of code, a feature store and a log of what the model saw each leave to you?"
+answer = "Replay logged requests through the training code and compare its numbers with the server's, feature by feature, then look at the rows that differ. Shared code leaves the history the request does not carry. A store leaves your definitions, what empty means, how old a value may be, and a copy that can fail or lag. A log leaves the weeks before a new feature has examples, and keeps the server's bugs."
+
+[[cards]]
+id = "ml-serve-where"
+part = "model-serving"
+question = "A model can run ahead of time, on request, or on the device. What decides, and what does each give up?"
+answer = "Whether the input is known beforehand and when the answer is needed. Ahead of time (batch) suits known inputs, such as the day's photos scored overnight, and gives up newer facts: answers are as old as the last run. On request is for what depends on this moment, such as a rental check, and has to fit a time limit. On the device needs no network, and has to fit its size, with slower updates."
+
+[[cards]]
+id = "ml-serve-time"
+part = "model-serving"
+question = "A rental check has 50 ms and its parts take 4 + 8 + 14 + 3 = 29 ms. Why is that not enough, and what happens when the model is late?"
+answer = "A typical request is not the slowest. The mean says little: the slowest 1 in 100 (p99) decide, and the p99 of the parts do not add up to the total's. Give all that comes before the rules a deadline of 40 ms from the request's arrival; in the example 0.97% of requests, about 1 in 100, reach it with no answer, and a fallback answers in 1 ms: approve all, decline all or a simple rule, chosen by cost. With the deadline none of 100,000 ends over 50 ms. Count how often the fallback answers."
+
+[[cards]]
+id = "ml-serve-batch"
+part = "model-serving"
+question = "Why does batching raise throughput, and when does it raise latency too? Use a call of 6 ms plus 1 ms for each request."
+answer = "A call has a fixed time that a batch shares: 7 ms for 1 request, 14 ms for 8, so 143 requests a second against 571. A request waits for the others to fill the batch. At a request every 3 ms, batches of 8 keep every request at or under 35 ms while single ones queue up to 67; at a request every 10 ms, the first of a batch of 8 waits 70 ms, 84 in all, and the 8 average 49. So set a longest wait."
+
+[[cards]]
+id = "ml-serve-stages"
+part = "model-serving"
+question = "A cheap model keeps 500 of 5,000 tools and a big model orders them. What does that save, and what does it bound?"
+answer = "Time: 5,000 × 0.002 + 500 × 0.04 = 30 ms, against 5,000 × 0.04 = 200 ms (assumed per-tool times and scores). It bounds the result: a tool the cheap model drops is lost, so the top-5 hit rate of the pair cannot exceed the share of booked tools among the 500. Measure that recall of the first stage by itself."
+
+[[cards]]
+id = "ml-serve-small"
+part = "model-serving"
+question = "What do 8-bit quantization, pruning and distillation each do to a model's size and speed?"
+answer = "Quantization stores each weight in 8 bits, not 32: a quarter of the size. Speed depends on the hardware: faster where it has fast 8-bit arithmetic, slower on some old chips. Pruning sets weights to zero: stored dense, the file and the sums stay as they were unless a kernel or the model's shape uses the zeros. Distillation trains a small student, with a quarter of the weights say, on a large model's probabilities (soft targets), so it is smaller, with fewer sums."
+
+[[cards]]
+id = "ml-drift-kinds"
+part = "monitoring-and-drift"
+question = "The world can change the inputs, how common the label is, or the relation between them. What does each do to a model, and how is drift unlike training-serving skew?"
+answer = "Inputs moved (more mowers in spring): the check was as good as before, 32 of 100 bad rentals caught against 31. How common the label is moved: its ranking still served (29 caught), but its chances were off: it said 5.3 in 100 go bad and 6.9 did. The relation moved (thieves look clean): the inputs looked the same (PSI 0.00) and the check caught 11 where it caught 31; here only the labels showed it. Skew is two programs of today that disagree; drift is the world moving. (Made-up weeks of 4,000 rentals, 1 in 20 bad.)"
+
+[[cards]]
+id = "ml-drift-psi"
+part = "monitoring-and-drift"
+question = "What is PSI, and why is 0.1 a poor alert level for every week?"
+answer = "The population stability index sums over bins (b − a) × ln(b ÷ a), with a the share of last month's rows in a bin and b this week's. With nothing changed it is still above 0: the level that 999 of 1,000 quiet weeks stay under is about 33 divided by the week's rows, for 9 bins and a last month 4 times as large: 0.33 at 100 rentals, 0.036 at 1,000, 0.00047 at 70,000. So 0.1 fires on 38 of 100 quiet weeks of 100 rentals, and a small shift (garden tools 12 in 100 requests, not 10) gives 0.0032 at 70,000 rentals, 7 times its level, and 0.012 at 1,000, under its level. Under 0.1 and over 0.25 are conventions: set the level from past quiet weeks."
+
+[[cards]]
+id = "ml-drift-rows"
+part = "monitoring-and-drift"
+question = "A two-sample test finds a difference with p under one in a million on a week of 70,000 rentals. Does the model need retraining?"
+answer = "Not on that alone. With enough rows a test finds any difference. Here garden tools were 12 in 100 requests, not 10, and the check declined 3.88 in 100 against 3.85: 3 more in 10,000, about 3 a day. The same shift on 1,000 rentals gave p = 0.49 in that draw. A change that matters, spring at 30 in 100, is found even at 1,000 rentals, and the check declines 4.13. Ask what the model does, and what claims say, not only whether something moved."
+
+[[cards]]
+id = "ml-drift-labels"
+part = "monitoring-and-drift"
+question = "Owners claim up to 28 days after a return. What can be watched in the meantime, and what limits it?"
+answer = "On the evening of week 24, final claims reach week 20. Claims of the first week, about 4 in 10 of the bad rentals (assumed), reach week 23: three weeks sooner, and noisier. Alarm when the share caught over the latest 2 weeks falls under a floor, 3 standard errors under the earlier weeks: 24.2 against 23.7 in the example. PSI and the declined share stayed quiet. Claims exist only for approved rentals: with 1 in 10 of the declined approved at random, the same share is known to about ± 5.6 points, not 2.2, so pool more weeks."
+
+[[cards]]
+id = "ml-drift-units"
+part = "monitoring-and-drift"
+question = "A feature's values suddenly look very different. How do you tell a change in the world from a change of units, and what do you do about each?"
+answer = "Drift moves some rows: spring's tool values are 1.1 to 2.0 times last month's, decile by decile, PSI 0.21. A change of units moves every row by one factor: days written in hours are 23 to 24 times larger in every decile, PSI 2.81, and a renter averaging 3 days late has 72, which is not plausible. That is a bug: fix it upstream and do not retrain on it. Check each feature on arrival for type, unit, smallest and largest value."
+
+[[cards]]
+id = "ml-rollout-version"
+part = "retraining-and-rollout"
+question = "What is a model version, and what has to be kept to go back to one?"
+answer = "A name for everything that made its answers: the code, the data weeks, the settings and its limit (the score above which it declines), with its scores and who approved it. In the example v6 is the check fitted on weeks 1 to 8 and v7 the one fitted on weeks 23 to 28. To go back keep the model file, the code of its features, its limit and the weeks it learned from. A limit goes with its model: v6 with v7's limit declined 6.1 in 100 requests of weeks 33 and 34, and 4.3 with its own. Moving a name such as `production` back to v6 is a setting, not a deploy."
+
+[[cards]]
+id = "ml-rollout-shadow"
+part = "retraining-and-rollout"
+question = "In shadow mode a new version answers every request and nobody sees it. What can that tell you, and what can it not?"
+answer = "It shows time, errors, fallbacks and how often it differs from the old version: 134 of 4,000 requests in the example. Of those, 59 only v7 would decline: v6 approved them, so the rentals happened and have labels. 75 only v6 declined: no rental, no label, so no log says whether v7 would have been right about those renters. Shadow cannot say what users would have done."
+
+[[cards]]
+id = "ml-rollout-canary"
+part = "retraining-and-rollout"
+question = "How long does a 1% canary of the rental check need to see a difference, and what is it good for?"
+answer = "The days of the sample-size count, at a 5% risk and 80% power, for 10,400 requests a day: fallbacks from 1 in 100 to 5, 2.2 days at 1%. Declines from 3.8 in 100 to 4.6: 52 days at 1%, 5.7 at 10%, 1.9 at 50%. Bad rentals from 1.0 in 1,000 to 0.8: 1,588 days (4.4 years) at 1%, 179 at 10%, 71 at 50% and then 28 days of claims. A small canary guards time, errors and big jumps in fallbacks; quality needs a large share or offline weeks."
+
+[[cards]]
+id = "ml-rollout-when"
+part = "retraining-and-rollout"
+question = "Retrain never, by the calendar, on a signal or every week: what did 30 paired samples of 40 weeks show?"
+answer = "In weeks 31 to 40 never retraining caught 10.7 of 100 bad rentals in the middle sample. In the same worlds every 8 weeks (3 trainings) beat it in 30 of 30 samples, by 4.1 points in the middle. A signal (first-week claims of the latest 2 weeks under 22 of 100, at least 4 weeks after the last training; 5 trainings) added 0.8 over every 8 weeks, and every week (29 trainings) 1.5. Every week was ahead of the signal by 0.6, in 29 of 30. When training is costly the signal gets close with few trainings. Late claims hold even a weekly model 4 to 11 weeks behind."
+
+[[cards]]
+id = "ml-rollout-loop"
+part = "retraining-and-rollout"
+question = "A ranking trained each day on its own logs never shows a good option. Why, and what fixes it?"
+answer = "It learns only from what it showed. Two drills booked 8 and 12 in 100 when shown, which the old ranking never showed, have no rate, so a ranking that shows its 3 best-rated drills never shows them: 220 bookings per 1,000 searches against 290 for the best 3, in all 100 samples. Answering 5 searches in 100 with 3 drills at random, marked as random in the log, shows drill 8 by day 2 to 10 and reaches about 285. The price is about 5 bookings per 1,000 searches, and the log is a fair sample for later tests."

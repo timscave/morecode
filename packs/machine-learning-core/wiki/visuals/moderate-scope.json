@@ -1,0 +1,7 @@
+{
+  "caption": "Settle which harms, in what, how fast and who decides; then what is left out, and why.",
+  "columns": [
+    {"title": "Ask first", "pictures": [{"kind": "records", "cols": ["ask", "Pebblepost"], "rows": [["which harms?", "5, in the policy"], ["in what?", "text and photos"], ["how fast?", "before most views"], ["who decides?", "model and people"]]}]},
+    {"title": "Say these are out", "pictures": [{"kind": "records", "cols": ["left out", "why"], "rows": [["private messages", "other rules"], ["ads", "checked before"], ["legal requests", "a legal team"]]}]}
+  ]
+}

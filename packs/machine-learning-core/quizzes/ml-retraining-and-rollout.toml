@@ -1,0 +1,57 @@
+title = "Retraining and rollout"
+topic = "ML in production"
+
+[[questions]]
+question = "A canary decides for 10% of the rental check's 10,400 requests a day. At a 5% risk and 80% power, which difference can it have shown after 3 days: fallbacks from 1 in 100 to 5 (0.23 days), declines from 3.8 in 100 to 4.6 (5.7 days), or bad rentals from 1.0 in 1,000 to 0.8 (179 days)?"
+choices = [
+  { text = "The first two, as 3 days is more than the first" },
+  { text = "Only the fallbacks", right = true },
+  { text = "All three, as 10% is a large share of requests" },
+  { text = "None: a canary shows nothing before the 28 days of claims" },
+]
+why = "A canary shows a difference once its days are over. 3 days are more than 0.23 and less than 5.7 and 179. Fallbacks need no claims, so the 28 days are not needed for them."
+part = "retraining-and-rollout#what-a-small-share-can-see"
+
+[[questions]]
+question = "In shadow v7 differs from v6 on 134 of 4,000 requests: 59 that only v7 would decline and 75 that only v6 declined. What do the logs say about what would have happened to the 75?"
+choices = [
+  { text = "That v7 would have been right on most of them, as it approves them" },
+  { text = "That 5 in 100 of them would have gone bad, as in all requests" },
+  { text = "That they are as good as the 59, as both groups are differences" },
+  { text = "Nothing: there was no rental, so there is no label", right = true },
+]
+why = "A declined request has no rental and no outcome. Shadow shows what v7 answers, not what users would have done. The 59 were approved by v6, so the rentals happened and have claims."
+part = "retraining-and-rollout#shadow-then-1-then-all"
+
+[[questions]]
+question = "After a canary, `production` moves back to v6. On the same requests of weeks 33 and 34, v6 with its own limit, −1.4, declines 4.3 in 100, and with v7's limit, −1.7, it declines 6.1. Why?"
+choices = [
+  { text = "A limit is set on one model's scores, so it goes with that version", right = true },
+  { text = "v6 got worse while it was switched off, as models decay when they are idle" },
+  { text = "Requests changed since v6 was last live, and the new ones are harder" },
+  { text = "A lower limit means v6 is better, so it declines more of them" },
+]
+why = "Each limit was set to decline 1 request in 26 of that model's scores. v7's scores are on another scale, so v6 with v7's limit declines a different share of the same requests. To go back, keep the model file, the features, its limit and its data weeks."
+part = "retraining-and-rollout#going-back"
+
+[[questions]]
+question = "In the same 30 worlds, weeks 31 to 40, the bad rentals caught of 100 beat never retraining by these middle gaps: every 8 weeks (3 trainings) 4.1, on a signal (5) 4.9, every week (29) 5.4. Every week is ahead of the signal by 0.6 and of every 8 weeks by 1.5. Each training costs a week of work. Which is the cheapest way that gets within 1 point of every week's gain?"
+choices = [
+  { text = "Never retraining, which costs nothing" },
+  { text = "Every 8 weeks, 3 trainings" },
+  { text = "On a signal, 5 trainings", right = true },
+  { text = "Every week, 29 trainings" },
+]
+why = "Every 8 weeks is 1.5 points behind every week, more than 1. The signal is 0.6 behind, with 5 trainings instead of 29. Never retraining is 5.4 behind. Every week is the best, but not the cheapest within a point of itself."
+part = "retraining-and-rollout#when-to-train-again"
+
+[[questions]]
+question = "A search ranking trains each day on its logs and shows the 3 drills with the best booking rate in them. The old ranking showed 6 of 12 drills. Drill 8, booked 12 in 100 when shown, was not among them. What happens to drill 8, and what helps?"
+choices = [
+  { text = "It is shown on day 1, as 12 in 100 is the best rate of all 12 drills, and stays on top" },
+  { text = "Never: it has no rate; random answers for 5 searches in 100, logged, fix it", right = true },
+  { text = "It is shown after a few weeks, once the ranking has trained long enough on its logs" },
+  { text = "Never: it has no rate, and only a larger model would find it" },
+]
+why = "A drill not shown has no booking rate in the logs, and so is never among the best 3: the ranking stays at 220 bookings per 1,000 searches against 290. With 5 in 100 random answers drill 8 was shown by day 10 in every one of 100 samples."
+part = "retraining-and-rollout#a-model-that-learns-from-what-it-showed"

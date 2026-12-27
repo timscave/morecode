@@ -1,0 +1,57 @@
+title = "Precision, recall and thresholds"
+topic = "Foundations"
+
+[[questions]]
+question = "Ten days of Cranklet's listings: 200,000, of which 1,000 are scams. Check A approves every listing. Check B sends 2,383 to a person, 808 of them scams. Which measure ranks B above A?"
+choices = [
+  { text = "Recall: 80.8% for B and 0% for A", right = true },
+  { text = "Accuracy: 99.5% for A and 99.1% for B, so B is the one that errs more" },
+  { text = "The false positive rate: 0% for A, 0.8% for B" },
+  { text = "Precision: A has no listing sent, so it is perfect" },
+]
+why = "Recall asks how many of the scams were found: 808 of 1,000 for B and none for A. Accuracy and the false positive rate favour A, which sends nothing, and A has no precision, as it sent nothing."
+part = "classification-metrics"
+
+[[questions]]
+question = "A check sends 2,383 listings to a person. 808 of them are scams, and there are 1,000 scams in all. What are its precision and its recall?"
+choices = [
+  { text = "Precision 80.8%, as 808 are scams, and recall 33.9%" },
+  { text = "Precision 33.9% and recall 80.8%", right = true },
+  { text = "Precision 80.8% and recall 80.8%, as both use 808" },
+  { text = "Precision 33.9% and recall 99.1%, as 99.1% are right" },
+]
+why = "Precision is TP / (TP + FP), the scams among the listings sent: 808 / 2,383 = 33.9%. Recall is TP / (TP + FN), the scams that were sent: 808 / 1,000 = 80.8%."
+part = "classification-metrics#precision-and-recall"
+
+[[questions]]
+question = "The review team can look at 600 listings in ten days. A threshold of 0.3 sends 17,532, 0.5 sends 2,383, 0.7 sends 502 and 0.8 sends 263. Which of these thresholds finds the most scams within the limit?"
+choices = [
+  { text = "0.3: it finds 96.8% of the scams" },
+  { text = "0.8: the fewest listings, so the most careful" },
+  { text = "0.5: it is the usual threshold, and finds 80.8% of the scams" },
+  { text = "0.7: the lowest of these four that stays within 600", right = true },
+]
+why = "A lower threshold finds more scams and sends more listings. 0.3 and 0.5 are over the limit, and 0.7 sends 502, so it is the lowest of these four that fits and finds 45.8% of the scams. 0.8 sends fewer and finds less."
+part = "classification-metrics#moving-the-threshold"
+
+[[questions]]
+question = "Cranklet has 10 times as many harmless listings per scam, with the same scores for each. At a threshold of 0.5, what happens to the AUC and to the precision?"
+choices = [
+  { text = "Both fall, as the check has more to get wrong" },
+  { text = "The AUC falls and the precision stays, since the scams are as easy to find" },
+  { text = "The AUC stays at 0.989 and the precision falls from 33.9% to 4.9%", right = true },
+  { text = "Both stay, as the scores of each listing are the same" },
+]
+why = "The AUC is the chance that a scam outscores a harmless listing, and does not depend on how many harmless listings there are. At 0.5, ten times as many harmless listings are sent, 15,750 against 808 scams, and precision falls to 4.9%."
+part = "classification-metrics#what-many-harmless-listings-change"
+
+[[questions]]
+question = "Every listing a person looks at costs €2, a scam or not. A scam that gets through costs €100. A calibrated score says a listing has a 3 in 100 chance of being a scam. Do you send it to a person?"
+choices = [
+  { text = "No: 3 in 100 is a low chance" },
+  { text = "Only above 50 in 100, as a threshold is 0.5" },
+  { text = "Yes: approving it costs 3 in 100 of €100, €3, against €2 for a look", right = true },
+  { text = "No: a calibrated score can't be used for a decision" },
+]
+why = "Approving a listing with a 3 in 100 chance loses €3 on average, and a look costs €2, so send it. The break-even chance is 2 / 100, 2 in 100, which is why the best threshold is far from 0.5."
+part = "classification-metrics#choosing-the-threshold-from-the-costs"
