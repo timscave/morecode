@@ -6,7 +6,7 @@ order = 5
 
 ![A 3 × 3 filter slides over a 5 × 5 patch of a photo, and at each place the nine products add up: 16 or 17 where the skin meets the bruise](visuals/conv-slide.json)
 
-A **convolutional layer** slides a small grid of weights, a **filter**, over a photo, and at each place adds up the products of the numbers under it and the filter's. [Pomwick](wiki:deep-learning#the-company-in-these-lessons)'s camera gives each apple a photo of 64 × 64 pixels in 3 colours: 12,288 numbers.
+A **convolutional layer** slides a small grid of weights, a **filter**, over a photo, and at each place adds up the products of the numbers under it and the filter's. [Pomwick](wiki:deep-learning#the-company-in-these-lessons)'s photos are 64 × 64 pixels in 3 colours.
 
 - **This filter** is 1, 0 and −1 in every row: it adds up how much brighter the left of its window is than the right.
 - **Its output** is 16 or 17 where the skin meets the bruise, and 1 or 2 elsewhere: the filter found an edge.
@@ -23,7 +23,7 @@ A **convolutional layer** slides a small grid of weights, a **filter**, over a p
 
 ![On a 3 × 3 photo a dense layer has 36 weights, the same 4 numbers in 4 places and 0 elsewhere; on Pomwick's photo, 196,608 weights against 432](visuals/conv-weights.json)
 
-A [dense layer](wiki:neural-networks#counting-the-parameters) gives every pixel its own weight for every neuron. A convolution is such a layer with almost all weights 0, and the rest one filter, repeated at each place. It has far fewer weights to learn, and what it learns works anywhere on the photo.
+A [dense layer](wiki:neural-networks#counting-the-parameters) gives every pixel its own weight for every neuron. A convolution is such a layer with nearly all weights 0 and the rest one filter, repeated at each place. It has far fewer weights, which work anywhere on the photo.
 
 - **A 3 × 3 photo**: the dense layer for four outputs has 36 weights, 16 of them not 0, and only 4 different numbers: the filter's.
 - **Pomwick's photo**: 16 dense neurons have 12,288 × 16 = 196,608 weights.
@@ -109,7 +109,7 @@ The layers up to the last, the **body**, can feed different ends. What changes i
 
 ![The vision transformer's paper: pre-trained on 303 million images it reaches 87.76% on ImageNet against 87.54% for a ResNet; on 14 million, 85.30%](visuals/conv-vit.json)
 
-A **vision transformer** cuts the photo into patches and reads them as a sequence with attention. It has no built-in sense of nearby pixels and of one filter at every place, which a convolution has, so it needs more data to learn them.
+A **vision transformer** cuts the photo into patches and reads them as a sequence with [attention](wiki:attention). It has no built-in sense of nearby pixels and of one filter at every place, which a convolution has, so it needs more data to learn them.
 
 - **Patches**: a 64 × 64 photo in 16 × 16 pixel patches is 16 patches of 768 numbers each.
 - **Less data**: on ImageNet alone, 1.3 million photos, the paper found them a few points below ResNets of comparable size.

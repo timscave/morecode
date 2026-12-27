@@ -6,7 +6,7 @@ order = 6
 
 ![A network trained on about a million photos loses its head, and gets a new one for 3 grades with 6,147 numbers to train on 300 photos](visuals/transfer-swap.json)
 
-**Transfer learning** starts from a network trained elsewhere, on a large set, and adapts it to a small one. [Pomwick](wiki:deep-learning#the-company-in-these-lessons)'s new variety comes with 300 labelled photos: too few to train a [convolutional network](wiki:convolutional-networks) from nothing, but enough to teach a new last layer.
+**Transfer learning** adapts a network trained elsewhere on a large set. [Pomwick](wiki:deep-learning#the-company-in-these-lessons)'s new variety has 300 labelled photos: too few to train a [convolutional network](wiki:convolutional-networks) from scratch, enough for a new head.
 
 - **A body and a head**: the body turns a photo into features, 2,048 numbers; the head picks one of 1,000 kinds of things.
 - **The sizes** are a ResNet-50's: a body of 23,508,032 numbers and a head of 2,048 × 1,000 + 1,000 = 2,049,000.

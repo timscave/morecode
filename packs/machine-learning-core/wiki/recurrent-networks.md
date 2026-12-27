@@ -28,7 +28,7 @@ Here x is the reading at step t, h the state after it, and w_x and w_h two weigh
 
 ![After 1 reading a change of 1 in the first reading changes the state by 0.54; after 5, 0.062; after 10, 0.0013; after 30, 0.00000000013](visuals/rnn-fade.json)
 
-Each step multiplies the first reading's effect by the weight w_h and by tanh's slope, 1 − h², which is at most 1. With w_h = 0.9 every factor is below 1, and a product of many shrinks, so the state forgets, and the gradient that should teach the early steps shrinks the same way: the **vanishing gradient**.
+Each step multiplies the first reading's effect by the weight w_h and by tanh's slope, 1 − h², at most 1. With w_h = 0.9 each factor is below 1 and the product shrinks: the state forgets, and the gradient for the early steps shrinks too, the **vanishing gradient**.
 
 - **After 1 reading**: a change of 1 in x₁ changes the state by 0.54. After 5: 0.062. After 10: 0.0013.
 - **After 30 readings**, 5 hours: 0.00000000013. The state hardly knows the door opened.
@@ -102,10 +102,9 @@ Three families can read a series. They differ in what they are handed, how the w
 
 - **Lags and trees**: the last values, averages and the weekday, as columns of a table for a boosted tree. Cheap, and a strong second baseline.
 - **Recurrent**: a state carried from step to step, so a stream can be read as it arrives. The steps run in turn.
-- **Transformer**: looks back at every step at once. 1,008 readings make 1,016,064 pairs, and it usually wants more data.
+- **Transformer**: looks back at every step at once, with [attention](wiki:attention). 1,008 readings make 1,016,064 pairs, and it usually wants more data.
 - **Start** with a baseline, then lags in a tree, and move on when the network beats them on later days.
 
 > **More detail.**
 >
 > - A paper of May 2022, "Are Transformers Effective for Time Series Forecasting?", found a one-layer linear model ahead of the Transformer-based forecasters of its day on nine datasets. Later designs may differ: check on your own series.
-> - [Attention](wiki:attention) is how a transformer looks back at every step.
