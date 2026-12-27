@@ -1,0 +1,66 @@
+# The deck of Language models: five cards for each lesson, in the order of the table in
+# docs/architecture/content.md, "The Machine learning pack". Ids start with `ml-`.
+
+[[cards]]
+id = "ml-token-ids"
+part = "tokens-and-embeddings"
+question = "What happens to a question between the moment it is typed and the moment a language model starts working on it?"
+answer = "A tokenizer cuts the text into tokens, pieces that are in its vocabulary: whole common words, parts of rarer ones, signs, single bytes. Each token is replaced by its id, a number. The model then looks up each id's row of its embedding table, a vector it learned in training, and works on those vectors."
+
+[[cards]]
+id = "ml-token-bpe"
+part = "tokens-and-embeddings"
+question = "How does byte pair encoding build its vocabulary, and how does it cut a word it never saw?"
+answer = "It splits the training text into words, starts from single bytes, and counts every pair of neighbouring tokens inside the words, each as often as its word appears. The pair seen most often becomes a new token, with a fixed rule for ties, and this repeats until the vocabulary has the size wanted. New text is cut into bytes and the merges are replayed in the order they were learned, so an unseen word comes out in known pieces, such as g·r·ow·ing."
+
+[[cards]]
+id = "ml-token-limits"
+part = "tokens-and-embeddings"
+question = "Why can a language model miscount the letters of a word, and why do some languages cost more?"
+answer = "The model gets token ids, not letters: a word such as seedlings can be one id, and its spelling is known only as far as training taught it. A tokenizer trained mostly on one language has merges for that language, so others are cut into more and shorter tokens: more time, more money and less room in the context for the same text. A paper measured up to 15 times as many tokens for the same text in another language."
+
+[[cards]]
+id = "ml-token-similarity"
+part = "tokens-and-embeddings"
+question = '''What do the dot product and the cosine similarity of two vectors measure, and how do they differ?'''
+answer = '''The dot product multiplies the two vectors number by number and adds up. Divided by both lengths it is the cosine similarity, $$\cos(a, b) = \frac{a \cdot b}{‖a‖ ‖b‖}$$: 1 for the same direction, 0 at a right angle, −1 for opposite ones. The dot product also grows with the lengths: (4, 3) and (3, 4) give 24 and a cosine of 0.96, and (4, 3) with (6, 8) gives 48 and still 0.96.'''
+
+[[cards]]
+id = "ml-token-context"
+part = "tokens-and-embeddings"
+question = "A word such as \"leaves\" has two meanings. How many vectors does a language model have for it?"
+answer = "One in the embedding table: the row of its id, the same in every sentence. Once the model's layers have mixed in the tokens around it, with attention, it has another vector in each sentence, a contextual one, which is near plant words in \"my tomato leaves\" and near words of going in \"my neighbour leaves\". Vectors trained as word2vec's have only the first kind."
+
+[[cards]]
+id = "ml-attn-qkv"
+part = "attention"
+question = "In attention, what are the query, the key and the value of a token?"
+answer = "Three vectors made from the token's vector by three matrices learned in training. The query says what the token looks for, the key what it can be found by, and the value what it gives. A token's query times each key is a score; softmax turns the scores into weights that add up to 1, and the token's new vector is the weighted sum of the values."
+
+[[cards]]
+id = "ml-attn-scale"
+part = "attention"
+question = '''Why are the scores of attention divided by √dₖ?'''
+answer = '''If the numbers of a query and a key are independent, each with mean 0 and variance 1, their dot product has variance dₖ, the number of numbers in a key: a spread of 11.3 at dₖ = 128. Such scores make softmax give nearly all the weight to one key, where its slope is near 0 and training barely moves the queries and keys. Dividing by √dₖ brings the spread back to 1. In full:
+
+$$
+\text{softmax}\left(\frac{Q K^T}{\sqrt{d_k}}\right) V
+$$'''
+
+[[cards]]
+id = "ml-attn-mask"
+part = "attention"
+question = "What is the difference between causal and full attention, and which models use each?"
+answer = "In causal attention each token sees only itself and the tokens before it: a mask hides the later ones, and softmax shares the weight among the rest. Models that write text, such as GPT-2, use it, which also lets training predict the next token at every place in one pass. In full attention every token sees all of them, as in BERT, which reads a whole text and writes none."
+
+[[cards]]
+id = "ml-attn-cost"
+part = "attention"
+question = "A text gets twice as long. What grows four times in attention, what doubles, and what stays the same?"
+answer = "The attention weights and the work of computing them grow four times, as every token is scored against every other: n × n in each head. The queries, keys and values, one of each per token, double, as does the work done on each token alone. The parameters, the matrices learned in training, stay the same at any length."
+
+[[cards]]
+id = "ml-attn-positions"
+part = "attention"
+question = "Why does attention need positions, and how do absolute and rotary positions differ?"
+answer = "Attention compares tokens by their vectors only, so with full attention a token gets the same output whatever the order of the others. Absolute positions add a vector for each place to the token's vector, learned as in GPT-2, which has 1,024 places and none past them, or fixed waves. Rotary positions (RoPE) turn each pair of numbers of a query and a key by an angle that grows with the place, so a score depends only on how far apart the two tokens are."

@@ -1,0 +1,7 @@
+{
+  "caption": "tomato and pepper: dot product 4 × 3 + 3 × 4 = 24, cosine 24 / (5 × 5) = 0.96. Twice as long, the dot product doubles and the cosine stays.",
+  "columns": [
+    {"title": "Four vectors", "pictures": [{"kind": "plot", "across": {"name": "1st number", "from": -4, "to": 8}, "up": {"name": "2nd number", "from": 0, "to": 9}, "equal": true, "lines": [{"points": [{"x": 0, "y": 0}, {"x": 4, "y": 3}], "name": "tomato", "arrow": true, "mark": "now"}, {"points": [{"x": 0, "y": 0}, {"x": 3, "y": 4}], "name": "pepper", "arrow": true}, {"points": [{"x": 0, "y": 0}, {"x": -3, "y": 4}], "name": "basil", "arrow": true}, {"points": [{"x": 0, "y": 0}, {"x": 6, "y": 8}], "name": "2 × pepper", "arrow": true}]}]},
+    {"title": "Lengths 5, 5, 10 and 5", "pictures": [{"kind": "records", "cols": ["tomato and", "dot", "cosine"], "rows": [["pepper", "24", "0.96"], ["2 × pepper", "48", "0.96"], ["basil", "0", "0"]], "focus": 2}]}
+  ]
+}

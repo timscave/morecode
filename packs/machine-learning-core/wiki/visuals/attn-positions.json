@@ -1,0 +1,7 @@
+{
+  "caption": "Without positions, kills gets 1.23, 0.23 in both orders. Turned by 20° a place, q at 3 and k at 1 score 0.31, as do q at 6 and k at 4.",
+  "columns": [
+    {"title": "No positions", "pictures": [{"kind": "records", "cols": ["text", "output of kills"], "rows": [["frost kills basil", "1.23, 0.23"], ["basil kills frost", "1.23, 0.23"]], "focus": 1}], "note": "Full attention, the numbers of attn-qkv."},
+    {"title": "Rotary positions", "pictures": [{"kind": "plot", "across": {"name": "1st number", "from": -1.2, "to": 1.2}, "up": {"name": "2nd number", "from": -1.2, "to": 1.2}, "equal": true, "lines": [{"points": [{"x": 0, "y": 0}, {"x": 0.154, "y": 1.066}], "name": "q at 3", "arrow": true, "mark": "now"}, {"points": [{"x": 0, "y": 0}, {"x": 0.564, "y": 0.205}], "name": "k at 1", "arrow": true, "mark": "now"}, {"points": [{"x": 0, "y": 0}, {"x": -0.846, "y": 0.666}], "name": "q at 6", "arrow": true}, {"points": [{"x": 0, "y": 0}, {"x": 0.104, "y": 0.591}], "name": "k at 4", "arrow": true}]}]}
+  ]
+}

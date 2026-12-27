@@ -1,0 +1,7 @@
+{
+  "caption": "The model gets ids, not letters. A tokenizer trained on English questions cuts “When should I plant the peas?” into 7 tokens and the same in German into 25.",
+  "columns": [
+    {"title": "Letters", "pictures": [{"kind": "records", "cols": ["word", "letters", "ids it gets"], "rows": [["seedlings", "9", "322"], ["courgettes", "10", "447 273"]], "focus": 2}]},
+    {"title": "One question, two languages", "pictures": [{"kind": "records", "cols": ["language", "words", "tokens"], "rows": [["English", "6", "7"], ["German", "6", "25"]], "marks": {"1": "now"}, "focus": 2}]}
+  ]
+}
