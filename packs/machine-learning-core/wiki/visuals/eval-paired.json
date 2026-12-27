@@ -1,0 +1,7 @@
+{
+  "caption": "10 fixed and 4 broken of 120: if the prompts were equal, a split this lopsided either way comes up 18 times in 100. 13 against 4, or 20 against 8, would settle it.",
+  "columns": [
+    {"title": "The 120 answers, in pairs", "pictures": [{"kind": "records", "cols": ["old prompt", "new right", "new wrong"], "rows": [["right", "98", "4"], ["wrong", "10", "8"]], "marks": {"1": "now"}, "focus": 1}]},
+    {"title": "If the prompts were equal", "pictures": [{"kind": "plot", "across": {"name": "fixes of the 14", "from": 0, "to": 14}, "up": {"name": "chance (%)", "from": 0, "to": 25}, "groups": ["counted", "not"], "points": [{"x": 0, "y": 0, "group": "counted"}, {"x": 1, "y": 0.1, "group": "counted"}, {"x": 2, "y": 0.6, "group": "counted"}, {"x": 3, "y": 2.2, "group": "counted"}, {"x": 4, "y": 6.1, "group": "counted"}, {"x": 5, "y": 12.2, "group": "not"}, {"x": 6, "y": 18.3, "group": "not"}, {"x": 7, "y": 20.9, "group": "not"}, {"x": 8, "y": 18.3, "group": "not"}, {"x": 9, "y": 12.2, "group": "not"}, {"x": 10, "y": 6.1, "group": "counted", "mark": "now"}, {"x": 11, "y": 2.2, "group": "counted"}, {"x": 12, "y": 0.6, "group": "counted"}, {"x": 13, "y": 0.1, "group": "counted"}, {"x": 14, "y": 0, "group": "counted"}]}, {"kind": "records", "cols": ["fixed", "broken", "p"], "rows": [["10", "4", "0.18"], ["13", "4", "0.049"], ["20", "8", "0.036"]], "focus": 2}], "note": "circles: the tails that p counts"}
+  ]
+}

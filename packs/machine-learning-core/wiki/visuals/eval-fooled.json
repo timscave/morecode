@@ -1,0 +1,8 @@
+{
+  "caption": "Measured in 2023 by one paper: how often a padded answer wins, and how often a verdict survives swapping the order of two similar answers.",
+  "columns": [
+    {"title": "A padded answer wins", "pictures": [{"kind": "bars", "bars": [{"name": "Judge A", "value": 91.3, "text": "91.3%", "mark": "bad"}, {"name": "Judge B", "value": 91.3, "text": "91.3%", "mark": "bad"}, {"name": "Judge C", "value": 8.7, "text": "8.7%"}]}], "note": "23 answers"},
+    {"title": "The verdict survives a swap", "pictures": [{"kind": "bars", "bars": [{"name": "Judge A", "value": 23.8, "text": "23.8%"}, {"name": "Judge B", "value": 46.2, "text": "46.2%"}, {"name": "Judge C", "value": 65.0, "text": "65.0%"}]}], "note": "80 pairs of similar answers"},
+    {"title": "Ask both ways", "pictures": [{"kind": "records", "cols": ["call", "shows"], "rows": [["1", "old, then new"], ["2", "new, then old"], ["win", "both agree"]], "focus": 1}], "note": "2 calls a pair: 240 for 120"}
+  ]
+}

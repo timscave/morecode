@@ -1,0 +1,7 @@
+{
+  "caption": "Each question gets five scores, so that a wrong answer can be traced to a part. The results on Tidewell's 120 questions are assumed.",
+  "columns": [
+    {"title": "Scored for each question", "pictures": [{"kind": "records", "cols": ["part", "asks"], "rows": [["retrieval", "answer chunk in the 5?"], ["answer", "matches the key?"], ["format", "cites a chunk, parses?"], ["cost", "tokens in and out"], ["time", "seconds to the answer"]], "focus": 1}]},
+    {"title": "Tidewell's results, assumed", "pictures": [{"kind": "records", "cols": ["part", "of the 120"], "rows": [["retrieval", "105 of 114"], ["answer", "102 of 120"], ["format", "117 of 120"], ["cost", "3,800 tokens"], ["time", "p95 6.8 s"]], "focus": 1}]}
+  ]
+}

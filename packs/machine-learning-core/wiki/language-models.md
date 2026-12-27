@@ -40,3 +40,5 @@ A language model reads text as tokens and writes text one token at a time. These
 - [The transformer](wiki:transformer-block): how attention and a feed-forward layer make a block, how blocks make encoders and decoders, and where the parameters are.
 - [Generating text](wiki:generating-text): how a model picks each next token, with temperature, top-k and top-p, and why likely is not true.
 - [Making LLMs fast](wiki:llm-inference): the cache of keys and values, the two speeds of writing, batching, fewer bits and guessed tokens.
+- [Pretraining and scaling](wiki:pretraining-and-scaling): how a model learns from the next token, what scaling laws say, and what a run needs in tokens, operations, GPUs and memory.
+- [Fine-tuning and alignment](wiki:fine-tuning): how a base model is made to answer, with LoRA, preferences and checkable rewards, and what can go wrong.

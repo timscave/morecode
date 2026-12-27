@@ -1,0 +1,57 @@
+title = "Evaluating LLM systems"
+topic = "LLM applications"
+
+[[questions]]
+question = "A new prompt is tried on 5 test questions and gets all 5 right. A colleague says it is now 100% accurate. What is the best reply, using a Wilson 95% interval?"
+choices = [
+  { text = "Five questions fit any true rate from 57% to 100%", right = true },
+  { text = "It is at least 95%, since not one question failed on the test" },
+  { text = "It is 100% if the 5 were chosen by the leads" },
+  { text = "It is about 50%, as 5 questions are too few to say" },
+]
+why = "A 95% interval for 5 of 5 runs from 57% to 100%, and a system right 85% of the time gets 5 of 5 on 44 tries in 100. 120 questions narrow it to 78% to 90%."
+part = "llm-evaluation"
+
+[[questions]]
+question = "A model grader and people agree on 54 of 60 answers, 90%. Of the 51 answers people marked right, the grader marks 49 right. Of the 9 they marked wrong, it marks 4 right. What does this show?"
+choices = [
+  { text = "It drops too many good answers: it lost 2 of 51" },
+  { text = "90% agreement is high, so its score can be trusted" },
+  { text = "It passes 4 of 9 wrong answers, so it scores high", right = true },
+  { text = "Chance alone would agree on about 45% of answers" },
+]
+why = "Most answers are right, so chance alone agrees on 76.8%, and kappa is 0.57. The grader lets 44% of the wrong answers through, so on 120 it marks 106 right for a true 102: 88.3% for 85.0%."
+part = "llm-evaluation#a-model-as-the-grader"
+
+[[questions]]
+question = "On 120 questions a new prompt fixes 10 answers and breaks 4. If the two prompts were equally good, what is the exact two-sided probability of a split of 10 and 4, or one more lopsided in either direction?"
+choices = [
+  { text = "0.09, the chance in one direction only" },
+  { text = "0.71, the share of changed answers that were fixed" },
+  { text = "0.03, the share of answers that were broken" },
+  { text = "0.18, twice the chance of 4 or fewer of 14", right = true },
+]
+why = "The 106 answers that did not change say nothing. Of 14 fair coin tosses, 4 or fewer is 1,471 ÷ 16,384 = 0.090, and twice that is 0.18. 13 fixed against 4 broken would give 0.049."
+part = "llm-evaluation#does-the-new-prompt-help"
+
+[[questions]]
+question = "Tidewell scores 20 prompts on its 120 questions and keeps the best, which gets 91 in 100. Suppose all 20 are really right 85 times in 100, with independent errors. What does the best one get on 120 new questions?"
+choices = [
+  { text = "About 85 in 100, as the 91 was partly luck", right = true },
+  { text = "91 in 100, as it was the best of 20" },
+  { text = "About 88 in 100, halfway between the two" },
+  { text = "About 76 in 100, as a chosen prompt does worse than the rest" },
+]
+why = "All 20 prompts are right 85 times in 100, so a new set gives each about 85. On the old set the highest of 20 scores is 91 on average, which is the choosing, not the prompt. Keep a part of the questions aside."
+part = "llm-evaluation#choosing-on-the-test-set"
+
+[[questions]]
+question = "A public benchmark of maths word problems puts model A above model B. Tidewell's questions are about service bulletins and manuals. What does the ranking tell Tidewell?"
+choices = [
+  { text = "That A answers Tidewell's service questions better too" },
+  { text = "Little: it asks other questions, so run both on the 120", right = true },
+  { text = "That the benchmark's scores are not real measurements of anything" },
+  { text = "That B must have been trained on its own questions" },
+]
+why = "A benchmark says how a model does on its own questions, in their form. Public questions may also be in a model's training text: a 2024 check found some models up to 8% lower on new ones. Tidewell's 120 decide."
+part = "llm-evaluation#public-benchmarks"

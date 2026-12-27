@@ -1,0 +1,7 @@
+{
+  "caption": "First: rank 8 trains 32,768 of a matrix's 4,194,304 numbers. Second: state of 2.60 GB, not 20.38.",
+  "columns": [
+    {"title": "Numbers trained, one matrix", "pictures": [{"kind": "bars", "bars": [{"name": "one matrix W, all of it", "value": 4194304, "text": "4,194,304"}, {"name": "B and A, rank 8", "value": 32768, "text": "32,768"}]}], "note": "0.78%"},
+    {"title": "Gigabytes of state on a GPU", "pictures": [{"kind": "bars", "bars": [{"name": "full fine-tuning", "value": 20.377534464, "text": "20.38"}, {"name": "LoRA, weights and state", "value": 2.597523456, "text": "2.60"}]}], "note": "activations not counted"}
+  ]
+}
