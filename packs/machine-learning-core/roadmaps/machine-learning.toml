@@ -1,5 +1,6 @@
 # The topics come in the order of the table in docs/architecture/content.md, "The Machine learning
-# pack". Each is its own group and comes after Foundations; Case studies stays last.
+# pack". Each is its own group. Language models build on Deep learning and LLM applications on
+# Language models; the other two need only Foundations, and Case studies uses all six.
 title = "Machine learning learning path"
 description = "The machine learning lessons, in the order to learn them."
 
@@ -20,12 +21,12 @@ after = ["Foundations"]
 [[topics]]
 name = "Language models"
 group = "Language models"
-after = ["Foundations"]
+after = ["Deep learning"]
 
 [[topics]]
 name = "LLM applications"
 group = "LLM applications"
-after = ["Foundations"]
+after = ["Language models"]
 
 [[topics]]
 name = "ML in production"

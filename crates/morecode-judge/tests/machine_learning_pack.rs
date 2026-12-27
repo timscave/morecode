@@ -1,9 +1,5 @@
 //! The shipped Machine learning pack (`packs/machine-learning-core/`): its seven topics, and each
 //! lesson in its place with its cards and its quiz, as `docs/architecture/content.md` describes them.
-//!
-//! The 21 issues that write its lessons land in any order, two at a time. So the whole plan is here
-//! already, nothing is counted by hand, and a lesson that lands needs no change to this file: a
-//! topic or a page that is there has to be in its place, and one that is not yet is no error.
 
 mod lesson_pack_common;
 
@@ -144,14 +140,6 @@ fn pack() -> Pack {
     load("machine-learning-core", Subject::MachineLearning)
 }
 
-/// The topics of the plan that are on the path.
-fn on_the_path(pack: &Pack) -> Vec<Topic> {
-    let there = topics(pack);
-    PLAN.into_iter()
-        .filter(|(name, ..)| there.contains(name))
-        .collect()
-}
-
 #[test]
 fn the_plan_has_49_lessons_and_7_overviews_with_slugs_of_their_own() {
     let lessons: usize = PLAN.iter().map(|(_, _, lessons)| lessons.len()).sum();
@@ -195,46 +183,54 @@ fn no_other_shipped_pack_has_a_page_of_the_plan() {
     }
 }
 
+/// Language models build on Deep learning, and LLM applications on Language models.
 #[test]
-fn the_path_has_topics_of_the_plan_in_its_order_and_each_after_foundations() {
+fn the_path_is_the_plan_with_foundations_first_and_the_case_studies_after_all_others() {
     let pack = pack();
-    let planned: Vec<&str> = on_the_path(&pack).iter().map(|(name, ..)| *name).collect();
+    let planned = PLAN.map(|(name, ..)| name);
     assert_eq!(topics(&pack), planned);
-    assert_eq!(planned[0], "Foundations");
+    let (last, before) = planned.split_last().unwrap();
+    assert_eq!((planned[0], *last), ("Foundations", CASE_STUDIES));
     for topic in &pack.roadmaps[0].roadmap.topics {
         assert_eq!(topic.group.as_deref(), Some(topic.name.as_str()));
-        let first = topic.name == "Foundations";
-        assert!(
-            first || topic.after.iter().any(|name| name == "Foundations"),
-            "{} is not after Foundations",
-            topic.name
-        );
+        let after: &[&str] = match topic.name.as_str() {
+            "Foundations" => &[],
+            "Language models" => &["Deep learning"],
+            "LLM applications" => &["Language models"],
+            CASE_STUDIES => before,
+            _ => &["Foundations"],
+        };
+        assert_eq!(topic.after, after, "{}", topic.name);
     }
 }
 
 #[test]
 fn every_lesson_is_in_its_place_with_its_cards_and_quiz() {
     let pack = pack();
-    let mut placed = 0;
-    for (topic, overview, lessons) in on_the_path(&pack) {
+    for (topic, overview, lessons) in PLAN {
         let parts = a_topic(&pack, topic, overview);
-        assert!(!parts.is_empty(), "{topic} has no lesson");
-        placed += 1 + parts.len();
-        for page in parts {
-            let at = lessons
-                .iter()
-                .position(|(slug, _)| *slug == page.slug)
-                .unwrap_or_else(|| panic!("{}.md is no lesson of {topic}", page.slug));
-            let (_, title) = lessons[at];
-            assert_eq!(
-                (page.title.as_str(), page.order),
-                (title, Some(u32::try_from(at + 1).unwrap())),
-                "{}.md",
-                page.slug
-            );
+        let there: Vec<_> = parts
+            .iter()
+            .map(|page| (page.slug.as_str(), page.title.as_str()))
+            .collect();
+        assert_eq!(there, lessons, "{topic}");
+        for (order, page) in (1..).zip(parts) {
+            assert_eq!(page.order, Some(order), "{}.md", page.slug);
         }
     }
-    assert_eq!(placed, pack.wiki.len(), "a page is of no topic of the path");
+}
+
+#[test]
+fn it_has_49_lessons_7_overviews_245_cards_and_49_quizzes() {
+    let pack = pack();
+    let overviews = pack.wiki.iter().filter(|page| page.overview.is_some());
+    let overviews = overviews.count();
+    let cards: usize = pack.decks.iter().map(|deck| deck.cards.len()).sum();
+    assert_eq!(
+        (pack.wiki.len() - overviews, overviews, cards),
+        (49, 7, 245)
+    );
+    assert_eq!(pack.quizzes.len(), 49);
 }
 
 /// Ids are unique across packs, and the other subjects have plain ones such as
