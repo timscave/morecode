@@ -46,12 +46,12 @@ why = "An average over all hours hides that dinner orders fall outside the range
 part = "design-delivery-eta#a-range-and-not-a-single-number"
 
 [[questions]]
-question = "An order is cancelled by the customer 45 minutes after paying, and never arrives. How should it enter the training data of the delivery time model?"
+question = "An order is cancelled by the customer 45 minutes after paying, with the courier still on the way. What do you know about how long its delivery would have taken?"
 choices = [
-  { text = "As one of more than 45 minutes", right = true },
-  { text = "Left out, as it has no delivery time" },
-  { text = "As a delivery of 45 minutes" },
-  { text = "As a delivery of 0 minutes" },
+  { text = "45 minutes" },
+  { text = "Nothing: it never arrived" },
+  { text = "More than 45 minutes", right = true },
+  { text = "0 minutes" },
 ]
-why = "The order would have taken more than 45 minutes, which is what is known. Leaving it out drops the slowest orders, so the model learns times that are too short. 45 is too short, and 0 is not a time at all."
+why = "It was still on the way at 45, so it would have taken more than 45 minutes. Leaving such orders out loses the slowest, so the model learns times that are too short."
 part = "design-delivery-eta#data-and-features"

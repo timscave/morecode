@@ -41,6 +41,6 @@ still(
             lines=[line([(PAID, SHOWN), (READY, SHOWN), (READY, AT_READY), (PICKED, AT_READY), (PICKED, AT_PICKUP), (ARRIVED, AT_PICKUP)])],
             areas=[box(left=0, right=READY, bottom=RANGE[0], top=RANGE[1])],
         ),
-        title="Nora's order, 19:02",
+        title="Shaded: her range, 17 to 31 min",
     ),
 )

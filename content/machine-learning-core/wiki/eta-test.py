@@ -4,7 +4,7 @@ so the test counts both, and it is split by city and half-hour, as couriers are 
 from visuals import column, records, still
 
 still(
-    "A shorter time sells more, is late more often and sends couriers later. Split by city and half-hour.",
+    "A shorter time sells more, is late more often and sends couriers later: split by city and time.",
     column(
         records(
             ["it changes", "so measure"],

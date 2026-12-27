@@ -28,14 +28,15 @@ Two estimates, from what is known at two moments. Ask which is meant, and offer 
 
 An average error doesn't say how often a customer waits past the time they were told.
 
-- **Off by, on average** (MAE): 4.9 minutes on week 5, which trained nothing.
-- **After the list's time**: 25.5% of orders, as meant: 3 in 4 should beat it.
-- **Inside the range**: 80.1%, for a range meant to hold 80 in 100.
-- **Once it is used**: orders, refunds for late food, and couriers' waits at kitchens.
+- **Off by, on average** (MAE), for the middle time, on week 5, which trained nothing.
+- **After the list's time**: about 1 order in 4, as meant.
+- **Inside the range**: about 80 in 100, as meant.
+- **Once it is used**: orders, refunds, and couriers' waits at kitchens.
 
 > **More detail.**
 >
 > - The pictures use a sample of 1 order in 100: 500 a day, 14,000 in weeks 1 to 4, 3,500 in week 5. How long each stage takes is made up.
+> - The list's time is a 75th percentile, so its own score is the pinball loss and the share after it. The MAE scores the middle only.
 > - Measure by hour and by city too: an average over all orders hides where it fails.
 
 ## Data and features
@@ -46,35 +47,36 @@ The label is the minutes from paying to the door. Decide when its clock starts a
 
 - **Start** at payment, when the promise is made.
 - **Stop** at the courier's tap at the door, checked against the GPS.
-- **Cancelled after 42 minutes**: no label of 42, and dropping it loses the slowest orders. Keep it as "over 42".
+- **Cancelled after 42 minutes**: it would have taken more than 42, so with the pinball loss it is late for any time shown under 42.
 - **A refused order** never started, and belongs to another model.
 
 > **More detail.**
 >
-> - Each stage has a label of its own too: the kitchen's from paying to "ready", the courier's wait to pick-up, the road to the door.
+> - Dropping orders cancelled for being slow loses the slowest orders. Drop a cancel that has nothing to do with the wait: a wrong address, a change of mind at minute 3.
 > - Store each feature as it was when the promise was made, as in [training-serving skew](wiki:training-serving-skew#joined-as-it-is-today). The kitchen's queue changes by the minute.
 
 ## Model
 
 ![Week 5, minutes off on average: one time for each city 6.9, a rule from the map 5.9, a linear model on eight features 4.9](visuals/eta-model.json)
 
-Start with one time for each city, then a rule, then a model: each fitted on weeks 1 to 4, measured on week 5.
+All are fitted on weeks 1 to 4 and measured on week 5.
 
-- **One time a city**: the median of its past orders, 6.9 minutes off.
-- **A rule**: the map's road time and 15 minutes, 5.9. It doesn't see a busy kitchen.
-- **A [linear model](wiki:linear-regression)** on distance, queue, hour, city, rain and match nights: 4.9.
-- **Next**: [boosted trees](wiki:gradient-boosting#boosted-trees-on-tables) with a quantile loss, for mixes nobody wrote down.
+- **One time a city**: the median of its past orders.
+- **A rule**: the map's road time and 15 minutes. It doesn't see a busy kitchen.
+- **A [linear model](wiki:linear-regression)** on distance, queue, hour, city, rain and match nights: a middle time.
+- **The time shown** is that middle plus the 75th percentile of its misses on the training weeks, by city, hour and weather. The range takes the 10th and 90th.
+- **Scored as it is used**, a late minute counting 3: on week 5, 8.8 minutes a delivery for the time shown, 9.9 for the middle.
 
 > **More detail.**
 >
 > - Over 100 seeds, each with its own weeks, the median errors are 6.84, 5.87 and 4.95 minutes. Seed 26 is shown.
-> - Uber's DeepETA post describes a model that predicts the error of a routing engine's time, with a loss that can weigh late against early (2022).
+> - Next: [boosted trees](wiki:gradient-boosting#boosted-trees-on-tables) that predict the miss of the map's time, with a quantile loss. Uber's DeepETA post describes a model that predicts the error of a routing engine's time, with a loss that can weigh late against early (2022).
 
 ## Serving and monitoring
 
 ![Nora's estimate through her order: 27 before it, 28 when the kitchen is late, 25 once picked up; it arrives at 24.6](visuals/eta-updates.json)
 
-The promise runs for every restaurant on a list, so it must be cheap; an update runs on each event of one order.
+The promise runs for every restaurant on a list, so it must be cheap.
 
 - **Promise**: from fresh features, such as each kitchen's queue, in a [store read online](wiki:design-feature-store).
 - **Update**: from the stages left; after pick-up, only the road.
@@ -92,36 +94,37 @@ The promise runs for every restaurant on a list, so it must be cheap; an update 
 
 ![The average loss of ten past deliveries for each time shown, when a minute late costs three early: lowest at 27, their eighth](visuals/eta-pinball.json)
 
-A late minute costs more than an early one: a cold meal, a refund. With a loss that says so, the best time is a percentile, not the mean.
+A late minute costs more than an early one, three times here: a cold meal, a refund. With a loss that says so, the best time is a percentile.
 
-- **Ten past deliveries like Nora's**, from 17 to 36 minutes. A late minute counts three early ones.
-- **Shown 27**, the eighth: an average loss of 7.8, the lowest of these. The mean, 24, gives 8.8.
+- **Ten past deliveries like Nora's**, 17 to 36 minutes: the lowest average loss is at 27, the eighth, and the mean, 24, does worse.
 - **Why the eighth**: a minute later costs 1 for each delivery already early and saves 3 for each late one. That pays until 3 in 4 are early.
 
 $$
 τ = \frac{3}{3 + 1} = 0.75
 $$
 
-Here τ is the share that should arrive by the time shown: the late cost over both costs. This loss is the **pinball loss**, and its best answer the 75th percentile.
+Here τ, the late cost over both costs, is the share that should arrive by the time shown: the **pinball loss** is lowest at that percentile.
 
 ### One model, or one for each stage
 
-![For Nora's kind of order, 9 in 10 kitchens are within 17.6 minutes, couriers 9.3, roads 8.7: 35.6 together, while 9 in 10 whole orders are within 31.3](visuals/eta-stages.json)
+![For Nora's kind of order, drawn with independent stages: 9 in 10 kitchens are within 17.6 minutes, couriers 9.3, roads 8.7, 35.6 together, while 9 in 10 whole orders are within 31.3](visuals/eta-stages.json)
 
-Stages make updates easy: once the food is ready, two remain. A promise should not add up the stages' high percentiles, as they are rarely all slow at once.
+Stages make updates easy. Don't add their 90th percentiles for the range's top: the three vary independently here, so they are rarely all slow at once. When they move together, the gap shrinks.
 
-- **The three stages' 90th percentiles** add up to 35.6 minutes.
-- **The whole order's** is 31.3, so a promise from the sum is 4.3 minutes too long.
-- **So**: one model for the whole promise, and stage models for updates.
+- **So**: one model for the whole promise and range, and stage models for updates.
+
+> **More detail.**
+>
+> - At the 75th percentile, the promise, the gap is smaller: 14.6 + 5.5 + 8.0 = 28.1 minutes, against 26.9 for whole orders.
 
 ### A range, and not a single number
 
 ![Week 5: one range for every order holds 71.5 in 100 at dinner and 74.6 in Porto; a range for each city, hour and weather holds about 80 in each](visuals/eta-coverage.json)
 
-A range from the 10th to the 90th percentile should hold 80 orders in 100. Check it on later days, by hour and city.
+A 10th to 90th percentile range should hold 80 orders in 100: check it on later days, by hour and city.
 
-- **One range for all**: 78.9 in 100 overall, but 71.5 at dinner, when couriers are scarce.
-- **One for each city, hour and weather**, fitted on the training weeks: 79.9 at dinner, 80.5 in Porto.
+- **One range for all** holds 79 in 100 overall, but 72 at dinner.
+- **One for each city, hour and weather** holds 80 at dinner.
 
 ### Rain, a football night and a new city
 
@@ -129,10 +132,13 @@ A range from the 10th to the 90th percentile should hold 80 orders in 100. Check
 
 Give the model what makes a day unusual, and plan for a city with no past.
 
-- **Rain**: 68.3 in 100 inside without the feature, 80.8 with it.
-- **A match night in Porto**: 67.3 without, 80.9 with.
-- **Bologna, new**: on Bristol's model its orders are 6.6 minutes late on average, and 55.6 in 100 are in the range.
-- **A wider range** holds 93.3 in 100 until Bologna's own orders train the model.
+- **Rain** and a **match night in Porto**: about 7 in 10 in the range without the feature, 8 in 10 with it.
+- **Bologna, new**: Bristol's model is 6.6 minutes too short on average, and 55.6 in 100 orders are in its range.
+- **A 2nd to 98th range**, meant for 96 in 100, holds 93.3 until Bologna's own orders train the model.
+
+> **More detail.**
+>
+> - Over 100 seeds the middle result is about 69 to 80 in 100 for rain, and 68 to 79 for a match night; its 110 orders make the second noisy. Bologna's is 57 in Bristol's range, and 92 in the wide one.
 
 ### What the estimate changes
 
@@ -142,6 +148,7 @@ The time shown changes what people order and when couriers are sent. An [A/B tes
 
 - **Shorter times sell more** and are late more often: measure orders and refunds together.
 - **Couriers are shared**: split by city and half-hour, [not by customer](wiki:offline-and-online-evaluation#when-renters-affect-each-other).
+- **It shapes the next labels**, as it moves when couriers leave: log the time shown with each order.
 
 ### The whole design
 

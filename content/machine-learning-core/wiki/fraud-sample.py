@@ -98,7 +98,7 @@ def answer(p):
 
 P58213 = (1.0, 1, 1, 0)  # €84 on a card whose usual is €42, one payment in the ten minutes before, a new device, same country
 q, p = sampled(P58213), chance(P58213)
-assert (round(q, 2), round(p, 3), answer(p)) == (0.72, 0.026, "question")
+assert (round(q, 3), round(p, 3), answer(p)) == (0.724, 0.026, "question")
 
 
 def back(q):
@@ -111,7 +111,9 @@ def forth(p):
 
 
 assert round(back(0.5), 3) == 0.010
-assert (round(forth(ASK_FROM), 2), round(forth(REFUSE_FROM), 3)) == (0.69, 0.994)  # where the answers change
+assert (round(forth(ASK_FROM), 2), round(forth(REFUSE_FROM), 4)) == (0.69, 0.9945)  # where the answers change
+ROWS = [["0.50", "0.010", "—"], ["0.69", "0.022", "question from"], [f"{q:.3f}", f"{p:.3f}", "P-58213"], ["0.9945", "0.644", "refuse from"]]
+assert all(f"{back(float(a)):.3f}" == b for a, b, _ in ROWS)  # a reader who puts a printed q into the formula gets the printed p
 
 DAY6 = a_day(random.Random(SEED + 1000))  # day 6: not trained on, used only for this check
 expected = {name: 0.0 for name in ("accept", "question", "refuse")}
@@ -124,11 +126,11 @@ expected = {name: round(n) for name, n in expected.items()}
 assert expected == {"accept": 48, "question": 67, "refuse": 79} and found == {"accept": 52, "question": 70, "refuse": 78}
 
 still(
-    "Trained on 1 good payment in 100, it says 0.72 for P-58213: 0.026 corrected back. Day 6 checks.",
+    "Trained on 1 good payment in 100, it says 0.724 for P-58213: 0.026 corrected back. Day 6 checks.",
     column(
         records(
             ["q, sample", "p, real", "where"],
-            [["0.50", "0.010", "—"], ["0.69", "0.022", "question from"], [f"{q:.2f}", f"{p:.3f}", "P-58213"], ["0.994", "0.643", "refuse from"]],
+            ROWS,
             now=2,
         ),
         title="Corrected back",

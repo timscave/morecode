@@ -29,11 +29,14 @@ WHOLE = round(quantile(TOTAL, 0.9), 1)
 assert P90 == {"kitchen": 17.6, "courier": 9.3, "road": 8.7} and WHOLE == 31.3
 SUM = round(sum(P90.values()), 1)
 assert SUM == 35.6
+# The promise is the 75th percentile, where the gap is smaller: 14.6 + 5.5 + 8.0 = 28.1 against 26.9 for the whole.
+P75 = [round(quantile(v, 0.75), 1) for v in STAGES.values()]
+assert P75 == [14.6, 5.5, 8.0] and round(sum(P75), 1) == 28.1 and round(quantile(TOTAL, 0.75), 1) == 26.9
 # The medians don't add up either: 12.0 + 2.8 + 7.2 = 22.0, and the whole's is 22.9.
 assert [round(quantile(v, 0.5), 1) for v in STAGES.values()] == [12.0, 2.8, 7.2] and round(quantile(TOTAL, 0.5), 1) == 22.9
 
 still(
-    "90th percentiles: kitchen 17.6 min, courier 9.3, road 8.7. Their sum is 35.6; the whole order's, 31.3.",
+    "Drawn independently, the stages' 90th percentiles add up to 35.6 min; the whole order's is 31.3.",
     column(
         bars(
             ("kitchen", P90["kitchen"], f"{P90['kitchen']} min", "person"),

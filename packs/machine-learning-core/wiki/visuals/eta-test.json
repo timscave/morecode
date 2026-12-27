@@ -1,5 +1,5 @@
 {
-  "caption": "A shorter time sells more, is late more often and sends couriers later. Split by city and half-hour.",
+  "caption": "A shorter time sells more, is late more often and sends couriers later: split by city and time.",
   "columns": [
     {"title": "A test of a new estimate", "pictures": [{"kind": "records", "cols": ["it changes", "so measure"], "rows": [["what people order", "orders a visit"], ["how often late", "late, refunds"], ["when couriers go", "minutes waiting"], ["shared couriers", "split by time"]], "focus": 1}]}
   ]

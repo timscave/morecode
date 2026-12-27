@@ -33,7 +33,7 @@ def show(say, time, **drawn):
 
 
 show("Friday, 19:02. On the list, Lido Pizza says **27 min**: a time from what is known before any order.", "19:02", now=["ask", "app"], badges={"nora": "27 min"}, moves=[go("ask", tag="list")])
-show("At checkout: **17 to 31 min**, 19:19 to 19:33. Nora pays, and the clock of the label starts.", "19:02", now=["nora"], badges={"nora": "17–31 min"})
+show("At checkout: **17 to 31 min**, 19:19 to 19:33. Nora pays, and the clock of the label starts.", "19:02", now=["ask", "nora", "app"], badges={"nora": "17–31 min", "app": "paid"}, moves=[go("ask", tag="pay")])
 show("19:17: the pizza is ready, 3 minutes later than this kitchen's usual. The app now says **19:30**.", "19:17", now=["ready", "app"], badges={"nora": "19:30", "app": "ready"}, moves=[go("ready", tag="ready")])
 show("19:19: the courier picks it up, with 2 km of road left. The app says **19:27**.", "19:19", now=["ride", "app"], badges={"nora": "19:27", "app": "on the road"}, moves=[go("ride", tag="picked up")])
 show("19:27: delivered, 25 minutes after paying: the label. Inside the range, and before the list's 27.", "19:27", now=["ride", "nora"], badges={"nora": ("delivered", "done"), "app": ("label: 25", "done")}, moves=[go("ride", tag="delivered")])

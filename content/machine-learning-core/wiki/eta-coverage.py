@@ -142,7 +142,7 @@ def table(rows):
 
 
 still(
-    "Week 5: one range holds 78.9 in 100, but 71.5 at dinner and 74.6 in Porto; one a group, about 80.",
+    "Week 5: one range for all falls short at dinner and in Porto; one for each group holds about 80.",
     column(records(["by hour", "one", "each"], table(HOURS) + table({"all": ALL}), focus="each", now=2), title="By hour"),
     column(records(["by city", "one", "each"], table(CITIES), focus="each", now=1), title="By city"),
 )

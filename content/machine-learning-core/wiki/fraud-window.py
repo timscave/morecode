@@ -41,8 +41,8 @@ step(
     s.draw(now=["job", "now"], values={"job": "14:07", "now": "1 payment"}, badges={"now": "13:58 out"}),
 )
 step(
-    "14:12, P-58213. The check reads **1**, and that 1 is written to the log with the payment.",
-    s.draw(now=["read", "write", "log"], values={"job": "14:07, 14:12", "now": "2 payments", "log": "P-58213: 1"}, moves=[go("read", "write", tag="1")]),
+    "14:12, P-58213. The check reads **1**, before the job adds it, and that 1 goes to the log with it.",
+    s.draw(now=["read", "write", "log"], values={"job": "14:07", "now": "1 payment", "log": "P-58213: 1"}, badges={"check": "read: 1"}, moves=[go("read", "write", tag="1")]),
 )
 step(
     "Weeks later the bank's dispute says fraud. Training takes the logged 1, never a count made again.",

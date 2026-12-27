@@ -132,7 +132,7 @@ for name, shown in (("rule", by_rule), ("two", two), ("three", three)):
     assert low <= shown <= high
 
 still(
-    f"Day 7: accept all €{everything:,}, the rule €{by_rule:,}, the model €{two:,} with two answers, €{three:,} with three.",
+    "Day 7, which nothing was trained on: each one down the list costs less, three answers least.",
     column(
         bars(
             ("accept all", everything, f"€{everything:,}", "file"),

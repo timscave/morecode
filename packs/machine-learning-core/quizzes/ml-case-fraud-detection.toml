@@ -13,14 +13,14 @@ why = "A is wrong on the 100 frauds: right on 99,900, 99.90%, and €10,000. B l
 part = "design-fraud-detection#metrics"
 
 [[questions]]
-question = "A fraud let in costs €100, a good payer refused €20. Asking the payer's bank to check costs €2 for a good payer and €10 for a fraudster. A payment has a chance of 10 in 100 of being fraud. Which answer costs least, on average?"
+question = "A fraud let in costs €100, a good payer refused €20. Asking the payer's bank to check costs €2 for a good payer and €10 for a fraudster. A payment has a chance of 0.1 of being fraud. Which answer costs least, on average?"
 choices = [
   { text = "Accept: €10" },
   { text = "Refuse: €2, as it is fraud only 1 time in 10" },
   { text = "Question: €2.80", right = true },
   { text = "Refuse: €18" },
 ]
-why = "Accept costs 0.1 × €100 = €10. Question costs 0.1 × €10 + 0.9 × €2 = €2.80. Refuse costs 0.9 × €20 = €18. Question is the cheapest, as 10 in 100 lies between the thresholds of 2.2 and 64 in 100."
+why = "Accept costs 0.1 × €100 = €10. Question costs 0.1 × €10 + 0.9 × €2 = €2.80. Refuse costs 0.9 × €20 = €18. Question is the cheapest, as 0.1 lies between the thresholds of 2.2 and 64 in 100."
 part = "design-fraud-detection#a-wrong-refusal-costs-a-customer"
 
 [[questions]]

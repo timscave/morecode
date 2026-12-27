@@ -35,7 +35,7 @@ step(
     s.draw(now=["score", "model"], badges={"pay": "question", "model": "2.6 in 100"}, values={"store": FEATURES}, moves=[go("score", tag="4 numbers")]),
 )
 step(
-    "The bank asks the payer to confirm in its app. A fraudster gets through with a chance of 0.1.",
+    "The bank asks the payer to confirm in its app. A fraud dispute then usually moves to the bank.",
     s.draw(now=["ask", "check", "payer"], badges={"pay": "question", "payer": "confirm €84?"}, values={"store": FEATURES}, moves=[go("ask", "check", tag="?")]),
 )
 step(

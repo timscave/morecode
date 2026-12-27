@@ -25,7 +25,7 @@ still(
     column(
         records(
             ["order", "why"],
-            [["Nora", "tapped at her door"], ["Omar", "tapped early: GPS"], ["Ines", "cancelled at 19:50"], ["Tom", "the kitchen said no"]],
+            [["Nora", "tapped at her door"], ["Omar", "the GPS time, tap was early"], ["Ines", "cancelled at 19:50"], ["Tom", "the kitchen said no"]],
         ),
         title="What stopped the clock",
     ),

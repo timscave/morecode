@@ -110,7 +110,7 @@ assert COST == {"accept": 4_800, "question": 2_096, "refuse": 140} and sum(COST.
 assert round(100 * 81 / 88) == 92 and round(100 * 81 / 200) == 40  # the refusals' precision and recall
 
 still(
-    "Day 7: 48 frauds accepted, 71 questioned, 81 refused with 7 good payers. In all, €7,036.",
+    "Day 7: the question takes 764 payments with 71 frauds, and 81 of the 88 refused are frauds.",
     column(
         records(
             ["answer", "payments", "frauds", "cost"],

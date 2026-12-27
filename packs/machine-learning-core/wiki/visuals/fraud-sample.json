@@ -1,7 +1,7 @@
 {
-  "caption": "Trained on 1 good payment in 100, it says 0.72 for P-58213: 0.026 corrected back. Day 6 checks.",
+  "caption": "Trained on 1 good payment in 100, it says 0.724 for P-58213: 0.026 corrected back. Day 6 checks.",
   "columns": [
-    {"title": "Corrected back", "pictures": [{"kind": "records", "cols": ["q, sample", "p, real", "where"], "rows": [["0.50", "0.010", "—"], ["0.69", "0.022", "question from"], ["0.72", "0.026", "P-58213"], ["0.994", "0.643", "refuse from"]], "marks": {"2": "now"}}]},
+    {"title": "Corrected back", "pictures": [{"kind": "records", "cols": ["q, sample", "p, real", "where"], "rows": [["0.50", "0.010", "—"], ["0.69", "0.022", "question from"], ["0.724", "0.026", "P-58213"], ["0.9945", "0.644", "refuse from"]], "marks": {"2": "now"}}]},
     {"title": "Checked on day 6", "pictures": [{"kind": "records", "cols": ["day 6", "expected", "frauds"], "rows": [["accept", "48", "52"], ["question", "67", "70"], ["refuse", "79", "78"]], "focus": 2}]}
   ]
 }

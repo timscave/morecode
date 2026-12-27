@@ -39,5 +39,5 @@ def costs(top, upto, points):
 still(
     "Accept under p = 2.2 in 100, question up to 64, then refuse. With no question, refuse from 16.7.",
     column(costs(25, 100, [point(round(100 * REFUSE_FROM, 1), round(question(REFUSE_FROM), 2), label="64", mark="now")]), title="Chance 0 to 100%"),
-    column(costs(10, 10, [point(round(100 * ASK_FROM, 2), round(accept(ASK_FROM), 2), label="2.2", mark="now")]), title="Chance 0 to 10%"),
+    column(costs(10, 10, [point(round(100 * ASK_FROM, 2), round(accept(ASK_FROM), 2), label="2.2", mark="now")]), title="Zoom: chance 0 to 10%"),
 )

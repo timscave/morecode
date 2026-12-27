@@ -141,6 +141,21 @@ assert (ONE, RULE, LINEAR) == (6.9, 5.9, 4.9)
 USUAL = (6.84, 5.87, 4.95)
 assert all(abs(shown - usual) <= 0.1 for shown, usual in zip((ONE, RULE, LINEAR), USUAL))
 
+# The time on the list is the middle plus the 75th percentile of the middle's misses on weeks 1 to 4, for each city,
+# hour, weather and match night. Scored as it is used, a late minute counting 3 and an early one 1 (the pinball loss):
+# on week 5 it averages 8.8 minutes, against 9.9 for the middle alone.
+GROUPS = {}
+for o, miss in zip(TRAIN, model.misses):
+    GROUPS.setdefault(model.group(o), []).append(miss)
+LIST = {g: quantile(m, 0.75) for g, m in GROUPS.items()}
+
+
+def pinball(guess):
+    return round(sum(3 * (o["total"] - guess(o)) if o["total"] > guess(o) else guess(o) - o["total"] for o in LATER) / len(LATER), 1)
+
+
+assert (pinball(lambda o: model.middle(o) + LIST[model.group(o)]), pinball(model.middle)) == (8.8, 9.9)
+
 still(
     f"Week 5, minutes off on average: one time a city {ONE}, the map's rule {RULE}, a linear model {LINEAR}.",
     column(

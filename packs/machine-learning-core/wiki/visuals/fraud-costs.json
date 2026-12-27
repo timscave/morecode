@@ -2,6 +2,6 @@
   "caption": "Accept under p = 2.2 in 100, question up to 64, then refuse. With no question, refuse from 16.7.",
   "columns": [
     {"title": "Chance 0 to 100%", "pictures": [{"kind": "plot", "across": {"name": "chance of fraud (%)", "from": 0, "to": 100}, "up": {"name": "cost (€)", "from": 0, "to": 25}, "points": [{"x": 64.3, "y": 7.14, "label": "64", "mark": "now"}], "lines": [{"points": [{"x": 0, "y": 0}, {"x": 25, "y": 25}], "name": "accept"}, {"points": [{"x": 0, "y": 2}, {"x": 100, "y": 10}], "name": "question"}, {"points": [{"x": 0, "y": 20}, {"x": 100, "y": 0}], "name": "refuse"}]}]},
-    {"title": "Chance 0 to 10%", "pictures": [{"kind": "plot", "across": {"name": "chance of fraud (%)", "from": 0, "to": 10}, "up": {"name": "cost (€)", "from": 0, "to": 10}, "points": [{"x": 2.17, "y": 2.17, "label": "2.2", "mark": "now"}], "lines": [{"points": [{"x": 0, "y": 0}, {"x": 10, "y": 10}], "name": "accept"}, {"points": [{"x": 0, "y": 2}, {"x": 10, "y": 2.8}], "name": "question"}]}]}
+    {"title": "Zoom: chance 0 to 10%", "pictures": [{"kind": "plot", "across": {"name": "chance of fraud (%)", "from": 0, "to": 10}, "up": {"name": "cost (€)", "from": 0, "to": 10}, "points": [{"x": 2.17, "y": 2.17, "label": "2.2", "mark": "now"}], "lines": [{"points": [{"x": 0, "y": 0}, {"x": 10, "y": 10}], "name": "accept"}, {"points": [{"x": 0, "y": 2}, {"x": 10, "y": 2.8}], "name": "question"}]}]}
   ]
 }
