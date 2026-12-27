@@ -88,6 +88,7 @@ pub fn create_problem(user_packs: &Path, new: &NewProblem) -> Result<PathBuf, Cr
         topics: new.topics.clone(),
         video: None,
         examples: Vec::new(),
+        sql: None,
         signature: Signature {
             class: "Solution".to_owned(),
             method: "solve".to_owned(),

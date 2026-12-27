@@ -16,7 +16,7 @@ pub fn solved(home: &Path, days_ago: &[(&str, i64)], draft: &str) {
         let store = Store::open_with_clock(DataDir::new(home), clock).unwrap();
         let new = NewSubmission {
             slug: (*slug).into(),
-            language: progress::LANGUAGE.into(),
+            language: "python".into(),
             mode: Mode::Submit,
             code: "pass".into(),
             verdict: progress::ACCEPTED.into(),

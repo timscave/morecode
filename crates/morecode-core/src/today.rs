@@ -3,18 +3,18 @@
 //! out when there is none. See `docs/architecture/core.md`.
 //!
 //! There is an area per subject an installed pack teaches, Algorithms first and always there (S11).
-//! The problems are all Algorithms': it is the section with Problems. Another subject's area has
-//! its decks.
+//! A subject whose packs have problems (Algorithms and SQL) has the steps about them; another
+//! subject's area has its decks.
 
 use std::collections::HashMap;
 
 use crate::cards::{self, DeckSummary};
 use crate::catalog::{Catalog, ProblemSummary, SearchQuery, Status, Subject, WikiSummary};
-use crate::progress::{self, LANGUAGE};
+use crate::progress;
 use crate::reviews::{self, ProblemReview, ReviewError};
 use crate::store::Store;
 
-/// The id of the area of the problems, always the first.
+/// The id of the area that is always there, and the first.
 pub const ALGORITHMS: &str = "algorithms";
 
 /// Every area, with what to do in it today.
@@ -53,7 +53,7 @@ pub enum Step {
 /// The problems due today, as `GET /api/reviews` lists them, and the area's decks with cards due.
 #[derive(Debug, Clone, PartialEq)]
 pub struct ReviewStep {
-    /// In the review queue's order; only in Algorithms' area. With `decks`, never both empty.
+    /// The area's problems, in the review queue's order. With `decks`, never both empty.
     pub problems: Vec<ProblemReview>,
     /// The area's decks with a card due, in the review queue's order (S11).
     pub decks: Vec<DeckSummary>,
@@ -90,14 +90,29 @@ pub fn today(store: &Store, catalog: &Catalog) -> Result<Today, ReviewError> {
     let problems = catalog.search(store, &SearchQuery::default())?;
     let input = store.stats_input()?;
     let usual = progress::usual_times(&input.problems, &input.submissions);
-    let solved_this_week = progress::count_stats(&input.problems, &input.submissions, input.today)
-        .weeks
-        .last()
-        .map_or(0, |week| week.new);
-    let solved = problems
+    let subject_of: HashMap<&str, Subject> = problems
         .iter()
-        .filter(|problem| problem.status == Status::Solved)
-        .count();
+        .map(|problem| (problem.slug.as_str(), problem.subject))
+        .collect();
+    // A problem that left its pack was Algorithms', as nearly all are.
+    let solved_this_week = |subject: Subject| {
+        let own: Vec<_> = input
+            .submissions
+            .iter()
+            .filter(|one| {
+                subject_of
+                    .get(one.slug.as_str())
+                    .copied()
+                    .unwrap_or_default()
+                    == subject
+            })
+            .cloned()
+            .collect();
+        progress::count_stats(&input.problems, &own, input.today)
+            .weeks
+            .last()
+            .map_or(0, |week| week.new)
+    };
 
     let queue = reviews::queue(store, catalog)?;
     let every_deck = cards::listed(store, catalog, None, false)?;
@@ -109,11 +124,16 @@ pub fn today(store: &Store, catalog: &Catalog) -> Result<Today, ReviewError> {
         }
         let of_subject = |deck: &&DeckSummary| deck.subject == subject;
         let decks: Vec<DeckSummary> = queue.decks.iter().filter(of_subject).cloned().collect();
-        let due = if algorithms {
-            queue.today.clone()
-        } else {
-            Vec::new()
-        };
+        let due: Vec<ProblemReview> = queue
+            .today
+            .iter()
+            .filter(|one| one.problem.subject == subject)
+            .cloned()
+            .collect();
+        let own_problems: Vec<&ProblemSummary> = problems
+            .iter()
+            .filter(|problem| problem.subject == subject)
+            .collect();
         let mut steps = Vec::new();
         if !due.is_empty() || !decks.is_empty() {
             let estimate_seconds = due
@@ -126,13 +146,12 @@ pub fn today(store: &Store, catalog: &Catalog) -> Result<Today, ReviewError> {
                 estimate_seconds,
             }));
         }
-        if algorithms {
-            if let Some(step) =
-                to_continue(store, &problems, |problem| usual.of(problem.difficulty))?
-            {
+        if !own_problems.is_empty() {
+            let usual = |problem: &ProblemSummary| usual.of(problem.difficulty);
+            if let Some(step) = to_continue(store, subject, &own_problems, usual)? {
                 steps.push(Step::Continue(step));
             }
-            if let Some(step) = next_topic(store, catalog)? {
+            if let Some(step) = next_topic(store, catalog, subject)? {
                 steps.push(Step::NextTopic(step));
             }
         }
@@ -140,9 +159,12 @@ pub fn today(store: &Store, catalog: &Catalog) -> Result<Today, ReviewError> {
         areas.push(Area {
             id: subject.as_str().to_owned(),
             name: subject.name().to_owned(),
-            solved: if algorithms { solved } else { 0 },
-            total: if algorithms { problems.len() } else { 0 },
-            solved_this_week: if algorithms { solved_this_week } else { 0 },
+            solved: own_problems
+                .iter()
+                .filter(|problem| problem.status == Status::Solved)
+                .count(),
+            total: own_problems.len(),
+            solved_this_week: solved_this_week(subject),
             cards: own.iter().map(|deck| deck.cards).sum(),
             cards_known: own.iter().map(|deck| deck.known).sum(),
             steps,
@@ -151,19 +173,20 @@ pub fn today(store: &Store, catalog: &Catalog) -> Result<Today, ReviewError> {
     Ok(Today { areas })
 }
 
-/// The unsolved problem of `problems` that was worked on last: by its draft or by a Run or Submit.
+/// The unsolved problem of `problems`, all of `subject`, that was worked on last: by its draft or by a Run or Submit.
 fn to_continue(
     store: &Store,
-    problems: &[ProblemSummary],
+    subject: Subject,
+    problems: &[&ProblemSummary],
     usual: impl Fn(&ProblemSummary) -> Option<u64>,
 ) -> Result<Option<ContinueStep>, ReviewError> {
     let by_slug: HashMap<&str, &ProblemSummary> = problems
         .iter()
         .filter(|problem| problem.status != Status::Solved)
-        .map(|problem| (problem.slug.as_str(), problem))
+        .map(|problem| (problem.slug.as_str(), *problem))
         .collect();
     let last = store
-        .worked_on(LANGUAGE)?
+        .worked_on(subject.language().as_str())?
         .into_iter()
         .filter(|worked| by_slug.contains_key(worked.slug.as_str()))
         // The latest, and the first slug when two were touched at the same moment.
@@ -183,10 +206,14 @@ fn to_continue(
     }))
 }
 
-/// The first topic of the Algorithms learning path, in its order, whose problems are not all
+/// The first topic of the learning path of `subject`, in its order, whose problems are not all
 /// solved, with its first lesson. A topic with no problem is skipped.
-fn next_topic(store: &Store, catalog: &Catalog) -> Result<Option<NextTopicStep>, ReviewError> {
-    let path = catalog.path(store, Subject::Algorithms)?;
+fn next_topic(
+    store: &Store,
+    catalog: &Catalog,
+    subject: Subject,
+) -> Result<Option<NextTopicStep>, ReviewError> {
+    let path = catalog.path(store, subject)?;
     let Some(topic) = path
         .topics
         .into_iter()
@@ -195,7 +222,7 @@ fn next_topic(store: &Store, catalog: &Catalog) -> Result<Option<NextTopicStep>,
         return Ok(None);
     };
     let lesson = catalog
-        .wiki(store, None, Some(Subject::Algorithms))?
+        .wiki(store, None, Some(subject))?
         .into_iter()
         .find(|page| page.topic() == Some(topic.name.as_str()));
     Ok(Some(NextTopicStep {

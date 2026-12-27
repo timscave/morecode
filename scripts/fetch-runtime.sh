@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Downloads the CPython and ruff pinned in runtime.lock, checks their SHA-256, unpacks them and
-# precompiles the Python standard library.
+# Downloads the CPython, ruff and PostgreSQL pinned in runtime.lock, checks their SHA-256, unpacks
+# them and precompiles the Python standard library.
 # A build and development step only: nothing at run time may need the network.
 # Safe to run again: what already matches the lock is left alone.
 set -euo pipefail
@@ -22,6 +22,9 @@ Usage: scripts/fetch-runtime.sh [--arch x86_64|aarch64] [--dest DIR] [--lock FIL
   --arch  the Linux architecture to fetch (default: this machine's)
   --dest  where to unpack (default: runtime/, or runtime-ARCH/ for another architecture)
   --lock  the lock file (default: runtime.lock)
+
+An archive that is already in .cache/archives/ (or $MORECODE_ARCHIVES), where
+scripts/build-postgres.sh leaves its own, is used from there when its checksum is right.
 USAGE
 }
 
@@ -79,14 +82,19 @@ pinned() {
 # unpack BINARY DIR: downloads $url and, if its checksum is $sha, unpacks it into the new DIR.
 unpack() {
   local binary="$1" dir="$2" archive="$2.tar.gz" actual
-  curl --proto '=https,file' --proto-redir '=https' -sSfL --retry 3 -o "$archive" "$url" ||
-    die "could not download $url"
+  local kept="${MORECODE_ARCHIVES:-$root/.cache/archives}/${url##*/}"
+  if [ -f "$kept" ] && [ "$(sha256sum <"$kept")" = "$sha  -" ]; then
+    cp "$kept" "$archive"
+  else
+    curl --proto '=https,file' --proto-redir '=https' -sSfL --retry 3 -o "$archive" "$url" ||
+      die "could not download $url"
+  fi
   actual="$(sha256sum "$archive")"
   actual="${actual%% *}"
   [ "$actual" = "$sha" ] ||
     die "checksum mismatch for $url: $lock says $sha, the download is $actual. It was not unpacked."
 
-  # Both archives hold one top-level directory.
+  # Every archive holds one top-level directory.
   mkdir "$dir"
   tar -xzf "$archive" -C "$dir" --strip-components=1
   [ -x "$dir/$binary" ] || die "$url holds no $binary"
@@ -138,11 +146,18 @@ precompile() {
 
 fetch python bin/python3
 fetch ruff ruff
+# Only SQL problems need it: an architecture it is not built for yet does without them.
+if grep -qE "^postgres +$arch " "$lock"; then
+  fetch postgres bin/postgres
+else
+  echo "No Postgres is pinned for $arch: SQL problems will not run"
+fi
 precompile # only now, when every checksum has held
 
 # Another architecture's binaries cannot run here.
 if [ "$arch" = "$host" ]; then
   "$dest/python/bin/python3" --version
   "$dest/ruff/ruff" --version
+  [ ! -x "$dest/postgres/bin/postgres" ] || "$dest/postgres/bin/postgres" --version
 fi
 echo "The $arch runtime is in $dest"

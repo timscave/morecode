@@ -458,15 +458,23 @@ progress is in SQLite. Python and ruff are bundled, so the app never uses your s
 [`docs/plan.md`](docs/plan.md) has the design, and [`docs/architecture/`](docs/architecture/README.md)
 one page for each part.
 
+## Inspirations and thanks
+
+MoreCode builds on the work of others. Here is each of them, with what it gave us; every pack's
+`NOTICE` says what came from where.
+
+| Project | Licence | What it gave MoreCode |
+|---|---|---|
+| [NeetCode](https://github.com/neetcode-gh/leetcode) | MIT | The Python problems' hints, solution articles, reference solutions and lists ([starter](packs/starter/NOTICE), [neetcode-150](packs/neetcode-150/NOTICE)) |
+| [openleetcode](https://github.com/mbucko/openleetcode) | MIT | Statements and test cases |
+| [LeetCodeDataset](https://huggingface.co/datasets/newfacade/LeetCodeDataset) | Apache-2.0 | Test inputs |
+| [PostgreSQL Exercises](https://pgexercises.com) by Alisdair Owens | BSD-2-Clause | The skills the SQL problems practise and their order; the tables, stories and data are our own |
+
+The System design, Data engineering and Machine learning packs are original material under
+MoreCode's own licence.
+
 ## Licence
 
 [AGPL-3.0-only](LICENSE). Copyright (c) 2026 Mouhcine Toumi.
 
-The problems build on the work of others, with thanks:
-[NeetCode](https://github.com/neetcode-gh/leetcode) (MIT) for the hints, solution articles, reference
-solutions and lists, [openleetcode](https://github.com/mbucko/openleetcode) (MIT) for statements and
-test cases, and [LeetCodeDataset](https://huggingface.co/datasets/newfacade/LeetCodeDataset)
-(Apache-2.0) for test inputs. Each pack's `NOTICE` says what came from where:
-[starter](packs/starter/NOTICE), [neetcode-150](packs/neetcode-150/NOTICE). The System design,
-Data engineering and Machine learning packs are original material under the same licence. MoreCode is not affiliated with
-NeetCode or LeetCode.
+MoreCode is not affiliated with any of the projects above.

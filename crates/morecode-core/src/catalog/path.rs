@@ -10,7 +10,6 @@ use morecode_judge::pack::{ROADMAPS_DIR, Roadmap, RoadmapFile, Subject};
 
 use super::{Catalog, ProblemSummary, SearchQuery, Status};
 use crate::cards::{self, rule::CardReview};
-use crate::progress::LANGUAGE;
 use crate::store::{Date, Store, StoreError};
 
 /// A pack's path the catalog lists.
@@ -293,7 +292,7 @@ impl Catalog {
         let slugs = unique_slugs(path.topics.iter().map(|t| t.name.as_str()));
         let reads = store.lesson_reads()?;
         let worked: BTreeMap<String, i64> = store
-            .worked_on(LANGUAGE)?
+            .worked_on(subject.language().as_str())?
             .into_iter()
             .map(|one| {
                 let at = one.last_at();

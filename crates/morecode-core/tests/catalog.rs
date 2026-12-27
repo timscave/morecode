@@ -64,6 +64,7 @@ fn get_returns_the_whole_problem_with_its_examples_and_progress() {
     assert_eq!(
         detail.summary,
         ProblemSummary {
+            subject: Subject::Algorithms,
             slug: "double".into(),
             pack: "local".into(),
             title: "Double It".into(),
@@ -650,6 +651,7 @@ fn query() -> impl Strategy<Value = SearchQuery> {
     )
         .prop_map(
             |(text, difficulties, topics, statuses, starred, set, sort)| SearchQuery {
+                subject: None,
                 text: text.map(str::to_owned),
                 difficulties,
                 topics,

@@ -1,7 +1,8 @@
 //! Where the bundled Python and ruff are.
 //!
 //! A runtime directory holds `python/bin/python3` and `ruff/ruff`, as `scripts/fetch-runtime.sh`
-//! lays them out. The host's Python is never used.
+//! lays them out. The host's Python is never used. It also holds `postgres/`, which only SQL
+//! problems need: a runtime without it works for everything else.
 
 use std::ffi::OsString;
 use std::fmt;
@@ -14,6 +15,7 @@ pub const ENV_VAR: &str = "MORECODE_RUNTIME";
 
 const PYTHON: &str = "python/bin/python3";
 const RUFF: &str = "ruff/ruff";
+const POSTGRES: &str = "postgres";
 
 /// A runtime directory holding both programs.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -43,6 +45,13 @@ impl Runtime {
     /// The ruff binary.
     pub fn ruff(&self) -> PathBuf {
         self.root.join(RUFF)
+    }
+
+    /// The bundled PostgreSQL's directory, which holds `bin/postgres`; `None` when this runtime
+    /// has none, and so cannot run SQL problems.
+    pub fn postgres(&self) -> Option<PathBuf> {
+        let home = self.root.join(POSTGRES);
+        is_executable(&home.join("bin/postgres")).then_some(home)
     }
 
     /// Which of the places it came from.

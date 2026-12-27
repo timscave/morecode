@@ -49,7 +49,7 @@ fn record(
     clock.set(at);
     let new = NewSubmission {
         slug: slug.into(),
-        language: progress::LANGUAGE.into(),
+        language: "python".into(),
         mode,
         code: String::new(),
         verdict: verdict.into(),

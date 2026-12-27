@@ -10,7 +10,7 @@ use super::cards::{Deck, load_decks};
 use super::case::Case;
 use super::image::{image_references, locate_image};
 use super::manifest::{Manifest, is_slug};
-use super::meta::{Checker, Meta};
+use super::meta::{Checker, Language, Meta};
 use super::quiz::{QuizFile, load_quizzes};
 use super::roadmap::{RoadmapFile, load_roadmaps};
 use super::set::ProblemSet;
@@ -18,7 +18,7 @@ use super::statement::{defines_expected, defines_method, parse_hints, statement_
 use super::wiki::{WikiPage, load_wiki};
 use super::{
     CHECK_FILE, HINTS_FILE, META_FILE, PACK_FILE, PROBLEMS_DIR, REFERENCE_FILE, SETS_DIR,
-    SOLUTION_FILE, STARTER_FILE, STATEMENT_FILE, TESTS_DIR,
+    SOLUTION_FILE, SQL_REFERENCE_FILE, SQL_STARTER_FILE, STARTER_FILE, STATEMENT_FILE, TESTS_DIR,
 };
 
 /// One thing wrong with a pack: where, and why.
@@ -73,9 +73,9 @@ pub struct Problem {
     pub hints: Vec<String>,
     /// `solution.md`.
     pub solution: String,
-    /// `reference.py`.
+    /// `reference.py`, or `reference.sql`.
     pub reference: String,
-    /// `starter.py`.
+    /// `starter.py`, or `starter.sql`.
     pub starter: String,
     /// `check.py`, present exactly when the checker is `custom`.
     pub check: Option<String>,
@@ -188,8 +188,12 @@ pub fn load_index(dir: &Path) -> Result<(Pack<ProblemIndex>, Vec<Diagnostic>), V
 /// A problem as one of the loaders reads it.
 trait Slugged {
     fn slug(&self) -> &str;
+    /// `meta.toml`.
+    fn meta(&self) -> &Meta;
     /// `meta.toml`'s `topics`.
-    fn topics(&self) -> &[String];
+    fn topics(&self) -> &[String] {
+        &self.meta().topics
+    }
 }
 
 impl Slugged for Problem {
@@ -197,8 +201,8 @@ impl Slugged for Problem {
         &self.slug
     }
 
-    fn topics(&self) -> &[String] {
-        &self.meta.topics
+    fn meta(&self) -> &Meta {
+        &self.meta
     }
 }
 
@@ -207,8 +211,8 @@ impl Slugged for ProblemIndex {
         &self.slug
     }
 
-    fn topics(&self) -> &[String] {
-        &self.meta.topics
+    fn meta(&self) -> &Meta {
+        &self.meta
     }
 }
 
@@ -224,7 +228,10 @@ fn read_pack<'a, P: Slugged>(
     let manifest = loader.manifest();
     // Whatever is wrong with `pack.toml` makes the whole pack unusable.
     let manifest_is_sound = loader.diagnostics.is_empty();
-    let found = loader.problems(problem);
+    let mut found = loader.problems(problem);
+    if let (Some(manifest), Some((_, problems))) = (&manifest, &mut found) {
+        problems.retain(|problem| loader.speaks(manifest, problem.slug(), problem.meta()));
+    }
     if let (Some(manifest), Some((slugs, _))) = (&manifest, &found) {
         loader.order(manifest, slugs);
     }
@@ -404,6 +411,23 @@ impl Loader<'_> {
         Some(manifest)
     }
 
+    /// Whether the problem `slug` is solved in the language of the pack's subject, reporting it when
+    /// it is not: a list, a draft and a review know a problem's language by its subject.
+    fn speaks(&mut self, manifest: &Manifest, slug: &str, meta: &Meta) -> bool {
+        let subject = manifest.subject;
+        if meta.language() == subject.language() {
+            return true;
+        }
+        let reason = match meta.language() {
+            Language::Sql => {
+                format!("has `[sql]`, but the pack's subject is `{subject}`, not `sql`")
+            }
+            Language::Python => "has no `[sql]`, but the pack's subject is `sql`".to_owned(),
+        };
+        self.report(&Path::new(PROBLEMS_DIR).join(slug).join(META_FILE), reason);
+        false
+    }
+
     /// Checks `pack.toml`'s `problems` order against the problem directories found.
     fn order(&mut self, manifest: &Manifest, slugs: &BTreeSet<String>) {
         for slug in &manifest.problems {
@@ -573,10 +597,15 @@ impl Loader<'_> {
         self.images(dir, &hints_path, hints.iter().flatten().map(String::as_str));
         self.images(dir, &solution_path, solution.as_deref());
 
-        let python = |loader: &mut Self, file: &str| {
+        let is_sql = meta.as_ref().is_some_and(|meta| meta.sql.is_some());
+        let code = |loader: &mut Self, file: &str| {
             let path = dir.join(file);
             let source = loader.read(&path)?;
-            if let Some(meta) = &meta {
+            // Whether a query is right is for Postgres to say, when `pack check` runs it.
+            if is_sql && source.trim().is_empty() {
+                loader.report(&path, "is empty");
+            }
+            if let Some(meta) = meta.as_ref().filter(|_| !is_sql) {
                 let class = &meta.signature.class;
                 // A design problem's methods and a round trip's decoding method too.
                 let methods = std::iter::once(&meta.signature.method)
@@ -600,8 +629,13 @@ impl Loader<'_> {
             }
             Some(source)
         };
-        let reference = python(self, REFERENCE_FILE);
-        let starter = python(self, STARTER_FILE);
+        let (reference, starter) = if is_sql {
+            (SQL_REFERENCE_FILE, SQL_STARTER_FILE)
+        } else {
+            (REFERENCE_FILE, STARTER_FILE)
+        };
+        let reference = code(self, reference);
+        let starter = code(self, starter);
 
         let check_path = dir.join(CHECK_FILE);
         let check = self.read_optional(&check_path);

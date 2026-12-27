@@ -15,6 +15,7 @@
 mod compare;
 mod custom;
 mod design;
+mod rows;
 
 use std::fmt;
 use std::io;
@@ -93,6 +94,10 @@ pub fn check(
 ) -> Result<Verdict, CheckError> {
     let expected = &case.expected;
     let output = observed.output;
+    if let Some(sql) = &problem.meta.sql {
+        let reason = rows::rows(expected, output, sql.ordered);
+        return Ok(reason.map_or(Verdict::Pass, Verdict::Fail));
+    }
     if problem.meta.design.is_some() {
         let reason = design::calls(&problem.meta, &case.args, expected, output);
         return Ok(reason.map_or(Verdict::Pass, Verdict::Fail));

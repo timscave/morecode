@@ -29,14 +29,14 @@ use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
 
-use morecode_judge::pack::{self, Case, Checker, Design, Limits, RoundTrip, Signature};
+use morecode_judge::pack::{self, Case, Checker, Design, Limits, RoundTrip, Signature, Sql};
 
 use hash::Depth;
 
 pub use crate::store::{Difficulty, ProblemSummary, SearchQuery, Sort, Status, WikiSummary};
 pub use decks::{Deck, DeckCard};
 pub use locations::{BUNDLED_PACK, DEV_PACKS, ENV_VAR, Locations, NotFound, PackDirs};
-pub use morecode_judge::pack::{SetSection, Subject};
+pub use morecode_judge::pack::{Language, SetSection, Subject};
 pub use path::{
     LearningPath, Lesson, Part, PathTopic, TopicCounts, TopicRef, TopicState, WORDS_PER_MINUTE,
     current_topic, topic_slug,
@@ -93,12 +93,14 @@ pub struct Example {
 pub struct ProblemDetail {
     /// The list's view of it, with the user's progress.
     pub summary: ProblemSummary,
-    /// The method; a design problem's constructor; a round trip's encoding method.
+    /// The method; empty for an SQL problem; a design problem's constructor; a round trip's encoding method.
     pub signature: Signature,
     /// A design problem's methods, which its cases call after the constructor.
     pub design: Option<Design>,
     /// A round trip's decoding method.
     pub round_trip: Option<RoundTrip>,
+    /// An SQL problem's tables.
+    pub sql: Option<Sql>,
     pub checker: Checker,
     pub limits: Limits,
     /// A link, shown with the title and never fetched.
@@ -535,6 +537,14 @@ impl Catalog {
         self.slugs.contains_key(slug)
     }
 
+    /// What `slug` is solved in, as of the last load; Python for a problem no pack has, as every
+    /// problem was before there was SQL.
+    pub fn language(&self, slug: &str) -> Language {
+        self.slugs
+            .get(slug)
+            .map_or(Language::Python, |origin| origin.subject.language())
+    }
+
     /// Whether a pack has the wiki page `slug`, as of the last load; no file is read.
     pub fn has_wiki_page(&self, slug: &str) -> bool {
         self.wiki.page(slug).is_some()
@@ -730,6 +740,7 @@ impl Catalog {
             summary: ProblemSummary {
                 slug: problem.slug,
                 pack: origin.pack.clone(),
+                subject: origin.subject,
                 title: problem.meta.title,
                 difficulty: difficulty(problem.meta.difficulty),
                 topics: problem.meta.topics,
@@ -741,6 +752,7 @@ impl Catalog {
             signature: problem.meta.signature,
             design: problem.meta.design,
             round_trip: problem.meta.round_trip,
+            sql: problem.meta.sql,
             checker: problem.meta.checker,
             limits: problem.meta.limits,
             video: problem.meta.video,

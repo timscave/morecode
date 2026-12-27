@@ -187,6 +187,7 @@ enum Subject {
     SystemDesign,
     DataEngineering,
     MachineLearning,
+    Sql,
 }
 
 /// An enum above as the query writes it.
@@ -200,6 +201,9 @@ fn word(value: impl Serialize) -> String {
 #[derive(Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 struct Filters {
+    /// Only this subject's problems (`algorithms` is Python, `sql` is SQL); every subject's when
+    /// left out.
+    subject: Option<Subject>,
     /// Words of the title, or part of the slug.
     text: Option<String>,
     /// Any of these.
@@ -229,6 +233,8 @@ struct Filters {
 #[derive(Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 struct PickFrom {
+    /// Only this subject's problems (`algorithms` is Python, `sql` is SQL); any when left out.
+    subject: Option<Subject>,
     /// Words of the title, or part of the slug.
     text: Option<String>,
     /// Any of these.
@@ -252,6 +258,7 @@ impl PickFrom {
     fn query(self, client: &Client) -> Result<Vec<(&'static str, String)>, client::Error> {
         let mut query = Vec::new();
         query.extend(self.text.map(|it| ("text", it)));
+        query.extend(self.subject.map(|it| ("subject", word(it))));
         query.extend(
             self.difficulty
                 .into_iter()
@@ -438,7 +445,7 @@ struct Read {
 struct Solution {
     /// The problem, such as `two-sum`.
     slug: String,
-    /// The whole Python file: the class of the problem's signature with its method (a design
+    /// For an SQL problem (`language` is `sql`), the query. Else the whole Python file: the class of the problem's signature with its method (a design
     /// problem's class with its constructor and the `design` methods; a round trip's with its
     /// two methods).
     code: String,
@@ -449,10 +456,18 @@ struct Solution {
 struct SubmitSolution {
     /// The problem, such as `two-sum`.
     slug: String,
-    /// The whole Python file, as `run_code` takes it.
+    /// The query or the whole Python file, as `run_code` takes it.
     code: String,
     /// The workspace timer's elapsed seconds. Kept only when the submission is accepted.
     elapsed_seconds: Option<u64>,
+}
+
+#[derive(Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+struct LintedCode {
+    code: String,
+    /// The problem it is for; needed for an SQL problem's query, which is checked against its tables.
+    slug: Option<String>,
 }
 
 #[derive(Deserialize, JsonSchema)]
@@ -629,7 +644,7 @@ struct Server;
 impl Server {
     #[tool(
         description = "List, search and filter the practice problems. Each has its slug, title, \
-                       difficulty, topics (the main one first), status (todo, attempted, \
+                       difficulty, subject, language (python or sql), topics (the main one first), status (todo, attempted, \
                        solved), star and best runtime. Every filter given must pass. When \
                        `topics_hidden` is true the user does not want to know the topics before \
                        solving the problem: they are left out unless `show_topics`, and you must \
@@ -639,6 +654,7 @@ impl Server {
     async fn list_problems(&self, Parameters(filters): Parameters<Filters>) -> CallToolResult {
         call(move |client| {
             let from = PickFrom {
+                subject: filters.subject,
                 text: filters.text,
                 difficulty: filters.difficulty,
                 topics: filters.topics,
@@ -832,14 +848,18 @@ impl Server {
     }
 
     #[tool(
-        description = "Lint Python code with ruff. Each diagnostic has its rule `code`, \
+        description = "Lint Python code with ruff, or with `slug` naming an SQL problem check a \
+                       query against its tables with Postgres. Each diagnostic has its rule `code`, \
                        `message`, `line` and `column` (from 1), `span` (offsets in UTF-16 code \
                        units) and a `fix` when ruff offers one.",
         annotations(read_only_hint = true, open_world_hint = false)
     )]
-    async fn lint_code(&self, Parameters(Code { code }): Parameters<Code>) -> CallToolResult {
+    async fn lint_code(
+        &self,
+        Parameters(LintedCode { code, slug }): Parameters<LintedCode>,
+    ) -> CallToolResult {
         call(move |client| {
-            let found = client.post(&path(&["lint"]), &json!({"code": code}))?;
+            let found = client.post(&path(&["lint"]), &json!({"code": code, "slug": slug}))?;
             Ok(shape::lint(&code, found))
         })
         .await
@@ -1639,13 +1659,15 @@ impl Server {
 #[tool_handler(
     name = "morecode",
     instructions = "MoreCode is an offline app for practising coding interview problems in \
-                    Python. A problem is named by its `slug`. To solve one: `list_problems`, \
+                    Python and SQL. A problem is named by its `slug`. To solve one: `list_problems`, \
                     `get_problem` (statement, signature, starter code), `run_code` against the \
                     examples, then `submit_solution` against every case; both wait for the \
                     verdict. The code is a `class Solution` with the method the signature \
                     names (or, for a design problem, the class with its constructor and the \
                     `design` methods, which each case calls in sequence; for a round trip, the \
-                    class with both methods). A run's cases are counted from 0. Lists of problems \
+                    class with both methods). A problem whose `language` is `sql` is answered \
+                    with one PostgreSQL query on the tables in `sql`: a case's input has each \
+                    table's rows, and its output has `columns` and `rows`. A run's cases are counted from 0. Lists of problems \
                     to work through are sets: `list_sets` and `get_set`. \
                     Solved problems come back for review: `list_reviews` says which today. \
                     `pick_problem` picks an unsolved one at random. Never name the topics of a \
