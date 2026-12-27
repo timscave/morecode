@@ -693,16 +693,16 @@ introduces it, and its numbers are assumptions. A lesson adds its rows below:
 | An answer | about 150 words, 200 tokens: 10 million answer tokens a day |
 | Its model | assumed: a vocabulary of 32,000 tokens, vectors of 2,048 numbers, 24 layers, 16 heads of 128 numbers, room for 4,096 tokens; causal attention |
 | Its own answers | 600, written by Leafline's gardeners in the voice the app wants: the likely cause first, then one thing to do today |
-| The tokenizer of `tokens-and-embeddings` | byte-level BPE trained in the pictures' sources on 40 of Leafline's questions, 244 merges: 500 tokens. “Why are my courgettes wilting?” is 8 tokens (Why, ␣are, ␣my, ␣courgett, es, ␣wilt, ing, ?), ids 266, 298, 271, 447, 273, 408, 289, 63; seedlings is one id, 322; “When should I plant the peas?” 7 tokens, its German 25 |
+| The tokenizer of `tokens-and-embeddings` | byte-level BPE trained in the pictures' sources on 40 of Leafline's questions, 244 merges: 500 tokens. “Why are my courgettes wilting?” is 8 tokens (Why, ␣are, ␣my, ␣courgett, es, ␣wilt, ing, ?), ids 266, 298, 271, 447, 273, 408, 289, 63; ␣seedlings is one id, 322; “When should I plant the peas?” 7 tokens, its German 25 |
 | Five words for BPE | sowing 6, sow 4, mowing 3, weeding 3, mow 2, and growing never seen: merges o·w (15), i·n (12, a tie with n·g), in·g (12), s·ow (10), sow·ing (6); growing becomes g·r·ow·ing |
-| Made-up word vectors | tomato (4, 3), pepper (3, 4), courgette (4.5, 1), basil (−3, 4), mint (−4.5, 2), parsley (−1.5, 4.5), frost (1, −4.5), rain (−1, −3.5), sun (2, −2.5). tomato and pepper: dot product 24, cosine 0.96; with pepper doubled 48 and 0.96; tomato and basil 0 |
+| Made-up word vectors | tomato (4, 3), pepper (3, 4), courgette (4.5, 1), basil (−3, 4), mint (−4.5, 2), parsley (−1.5, 5.5), frost (1, −4.5), rain (−1, −3.5), sun (2, −2.5). tomato and pepper: dot product 24, cosine 0.96; with pepper doubled 48 and 0.96; tomato and basil 0 |
 | Word2vec in 2 numbers | 24 sentences, 42 words, window 2, 3 random words, η = 0.05, seed 0: after 300 passes cosine 0.99 or more inside crops and herbs, −0.17 at most across; 7 other seeds part them too |
 | “it” in `attention` | frost hit basil so cover it: made-up scores 1, 0, 3, −1, 0, 0, weights 0.10, 0.04, 0.77, 0.01, 0.04, 0.04 |
 | Query, key and value | frost, kills, basil, dₖ = 4, made up: Q (1, −1, 1, 0), (−1, 1, −1, 1), (0, 0, 1, −1); K (−1, 1, 2, 2), (1, 0, 2, 2), (0, 2, 1, −1); V (1, 0), (1, 0), (2, 1). Scores 0, 3, −1 / 2, −1, 0 / 0, 0, 2; ÷ 2; weights 0.16, 0.74, 0.10 / 0.63, 0.14, 0.23 / 0.21, 0.21, 0.58; outputs (1.10, 0.10), (1.23, 0.23), (1.58, 0.58) |
-| √dₖ | on random vectors, seed 128: spread of q·k 2.0 at dₖ = 4 and 11.3 at 128; the largest of 8 weights 0.91 on average at 128, 0.36 once divided |
+| √dₖ | on random vectors, seed 128: spread of q·k 2.0 at dₖ = 4 and 11.3 at 128; the largest of 8 weights 0.91 on average at 128, 0.36 once divided (0.35 at dₖ = 4) |
 | The mask | the 6 tokens of “it”, made-up scores; basil's row: 0.16, 0.16, 0.44 before the mask (0.76 left), 0.21, 0.21, 0.58 after |
 | Longer texts, one layer | 16 n² attention weights: 16 million at 1,000 tokens, 64 million at 2,000; keys and values 2 × 2,048 n: 4.1 and 8.2 million; attention parameters 4 × 2,048²: 16.8 million |
-| Rotary positions | one pair turned 20° a place, q (1, 0.4), k (0.6, 0): q at 3 and k at 1 score 0.31, as do q at 6 and k at 4 |
+| Rotary positions | one pair turned 20° a place, q (1, −0.2), k (0.7, 0): q at 3 and k at 1 score 0.63, as do q at 6 and k at 4 |
 
 **The example of ML in production is Borrowbench**, a made-up platform where people rent tools from
 their neighbours, with no link to Cranklet. It has late labels, labels people disagree on, outcomes

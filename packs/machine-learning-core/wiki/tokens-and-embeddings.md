@@ -25,7 +25,7 @@ A **tokenizer** cuts text into **tokens**, each an id in a fixed vocabulary, and
 **Byte pair encoding** (BPE) builds the vocabulary from training text. It starts from single bytes, joins the pair of neighbouring tokens seen most often into one new token, and does it again until the vocabulary has the size asked for.
 
 - **Counted inside words**: the text is split into words first, a space kept with the word after it, and each pair counts once for every time its word appears.
-- **Ties**: a fixed rule settles them, so the same text always gives the same merges. This one takes the pair first in the alphabet.
+- **Ties**: a fixed rule settles them, so the same text always gives the same merges. This one takes the pair first in the alphabet; libraries have rules of their own.
 - **New text**: cut into bytes, then the merges are replayed in the order they were learned.
 - **Size**: 256 bytes, one token for each merge, and a few special tokens such as end-of-text.
 
@@ -40,7 +40,7 @@ A **tokenizer** cuts text into **tokens**, each an id in a fixed vocabulary, and
 
 The model gets ids, not letters, so it knows how a token is spelled only as far as training taught it. A tokenizer trained mostly on one language cuts other languages into more, shorter pieces, which cost more.
 
-- **Letters**: seedlings is one id, 322. How many e's it has is a question about letters the model doesn't see.
+- **Letters**: ␣seedlings, with the space before it, is one id, 322. How many e's it has is a question about letters the model doesn't see.
 - **Languages**: the same question of 6 words is 7 tokens in English and 25 in German, with this tokenizer trained on English.
 - **The cost**: more tokens take more time and money, and leave less room in the text a model can read at once.
 - **Real tokenizers**: the same text translated can be up to 15 times as many tokens in one language as in another.
@@ -89,10 +89,10 @@ Vectors are learned from text: a word should predict the words near it. Each ste
 Two vectors are compared by multiplying them number by number and adding up: the **dot product**. Divided by their two lengths, it becomes the **cosine similarity**, which says only how close their directions are.
 
 $$
-\cos(a, b) = \frac{a \cdot b}{‖a‖ ‖b‖}
+\cos(u, v) = \frac{u \cdot v}{‖u‖ \; ‖v‖}
 $$
 
-Here a and b are two vectors, a · b is their dot product (24 for tomato and pepper), and ‖a‖ and ‖b‖ are their lengths (5 each).
+Here u and v are two vectors, u · v is their dot product (24 for tomato and pepper), and under the line are their two lengths (5 each).
 
 - **Cosine**: 1 for the same direction, 0 at a right angle, −1 for opposite ones. tomato and pepper: 0.96.
 - **Dot product**: grows with the lengths. With a pepper twice as long it is 48, and the cosine is still 0.96.

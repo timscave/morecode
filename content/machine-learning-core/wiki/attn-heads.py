@@ -32,7 +32,7 @@ assert all(row.index(max(row)) == i - 1 for i, row in enumerate(before) if i > 0
 assert nouns[5].index(max(nouns[5])) in NOUNS and round(alike[5][0], 2) == 0.17  # 1 / 6
 
 still(
-    "Three made-up heads over the same 6 tokens, with the mask: the largest weight of each row is on the token before, on frost or basil, or nowhere.",
+    "Three made-up heads over the same 6 tokens, with the mask: the largest weight of each row is on the token before, on frost or basil, or on none.",
     *[
         column(matrix(grid(w, f"head {n}", rows=TOKENS, cols=TOKENS, scale=(0, 1), hide=lambda i, j: j > i, numbers=False)), title=name)
         for n, (name, w) in enumerate(heads.items(), 1)

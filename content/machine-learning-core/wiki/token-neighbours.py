@@ -109,7 +109,7 @@ middle = apart(shots[90])[1]
 assert early > 0.95 and 0.5 < middle < 0.8 and within >= 0.99
 
 step("Six words of Leafline's text start at random points (seed 0). Their neighbours differ: ripe, fruit; fresh, leaves.", picture(0))
-step(f"After 20 passes all six have moved one way, as each is next to the: every circle and square, cosine {down(early)} or more.", picture(20))
+step(f"After 20 passes all six have moved one way, as “the” is next to each: any two have a cosine of {down(early)} or more.", picture(20))
 step(f"After 90, the circles, next to ripe and fruit, part from the squares, next to fresh and leaves: cosine across {up(middle)} at most.", picture(90))
 step("After 150 passes, the two groups point two ways.", picture(150))
 step(

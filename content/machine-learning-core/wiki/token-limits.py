@@ -100,7 +100,7 @@ still(
     column(
         records(
             ["word", "letters", "ids it gets"],
-            [[w.strip(), len(w.strip()), " ".join(map(str, got[w]))] for w in WORDS],
+            [[w.replace(" ", "␣"), len(w.strip()), " ".join(map(str, got[w]))] for w in WORDS],
             focus="ids it gets",
         ),
         title="Letters",

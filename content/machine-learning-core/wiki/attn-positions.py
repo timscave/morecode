@@ -31,9 +31,10 @@ def written(v):
     return ", ".join(f"{x:.2f}" for x in v)
 
 
-# Rotary: one pair of numbers of a query and a key, each turned by 20° for each place. Made up.
+# Rotary: one pair of numbers of a query and a key, each turned by 20° for each place. Made up, so that
+# the four arrows stand apart.
 STEP = math.radians(20)
-q, k = (1.0, 0.4), (0.6, 0.0)
+q, k = (1.0, -0.2), (0.7, 0.0)
 
 
 def turned(v, place):
@@ -47,7 +48,7 @@ def score(a, b):
 
 near = score(turned(q, 3), turned(k, 1))
 far = score(turned(q, 6), turned(k, 4))
-assert abs(near - far) < 1e-12 and round(near, 2) == 0.31  # two places apart, wherever they are
+assert abs(near - far) < 1e-12 and round(near, 2) == 0.63  # two places apart, wherever they are
 assert abs(score(turned(q, 3), turned(k, 0)) - near) > 0.1  # three apart is another score
 
 
@@ -56,11 +57,11 @@ def arrow(v, name, mark=None):
 
 
 still(
-    f"Without positions, kills gets {written(same)} in both orders. Turned by 20° a place, q at 3 and k at 1 score {near:.2f}, as do q at 6 and k at 4.",
+    f"Without positions, kills gets {written(same)} in both orders. Turned 20° a place, q at 3 and k at 1 score {near:.2f}, as do q at 6 and k at 4.",
     column(
         records(["text", "output of kills"], [[" ".join(A), written(same)], [" ".join(B), written(same)]], focus="output of kills"),
         title="No positions",
-        note="Full attention, the numbers of attn-qkv.",
+        note="Full attention, with the queries, keys and values above.",
     ),
     column(
         plot(
@@ -74,6 +75,6 @@ still(
             ],
             equal=True,
         ),
-        title="Rotary positions",
+        title="Rotary positions, made-up q and k",
     ),
 )

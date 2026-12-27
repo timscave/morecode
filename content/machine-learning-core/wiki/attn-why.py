@@ -21,11 +21,11 @@ every = graph(
 for drawing in (one, every):
     for node in drawing.nodes:
         node["text"] = WRITTEN.get(node["id"], node["text"])  # ids are plain letters
-assert len(one.edges) == 2 * len(WORDS) - 1  # basil reaches h₅ through 3 more steps
+assert len(one.edges) == 2 * len(WORDS) - 1  # basil goes into h₃, which is passed on twice
 assert len(every.edges) == len(WORDS)  # every word one step from the last
 
 still(
-    "A recurrent network passes one state on: by h₅, basil is three steps back. With attention the last word looks at each word directly.",
+    "A recurrent network passes one state on: by h₅, basil has been passed on twice. With attention the last word looks at each word directly.",
     column(one.draw(now="h5", open=[(a, b) for a, b in zip(STATES, STATES[1:])]), title="One state, passed on"),
     column(every.draw(now=LOOK, open=[(w, LOOK) for w in WORDS]), title="A look at every word"),
 )

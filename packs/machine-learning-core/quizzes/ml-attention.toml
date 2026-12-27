@@ -13,14 +13,14 @@ why = "The dot product is 1 × 2 + 2 × 0 + 0 × 1 + (−1) × 1 = 1, and it is 
 part = "attention#the-formula"
 
 [[questions]]
-question = "A model's keys grow from dₖ = 64 to dₖ = 128 numbers, but its scores are still divided by 8, the √ of 64. The numbers of queries and keys are independent, with mean 0 and variance 1. What happens to the spread of the scores?"
+question = "A model's keys grow from dₖ = 64 to dₖ = 128 numbers, but its scores are still divided by 8, the √ of 64. The numbers of queries and keys are independent, with mean 0 and variance 1. What happens to the standard deviation of the scores?"
 choices = [
   { text = "It grows from 1 to about 1.41, so softmax puts more weight on fewer keys", right = true },
   { text = "It stays at 1, as each number has variance 1" },
   { text = "It doubles, from 1 to 2" },
   { text = "It shrinks, as more numbers average out" },
 ]
-why = "q · k has variance dₖ, so its spread is √128 = 11.3. Divided by 8 that is 1.41, not 1. Each number has variance 1, but a sum of 128 products has variance 128."
+why = "q · k has variance dₖ, so its standard deviation is √128 = 11.3. Divided by 8 that is 1.41, not 1. Each number has variance 1, but a sum of 128 products has variance 128."
 part = "attention#the-formula"
 
 [[questions]]
@@ -46,7 +46,7 @@ why = "There is one weight for each pair of tokens in each head, n × n, so 3 ti
 part = "attention#longer-texts"
 
 [[questions]]
-question = "With rotary positions, the query of a token at place 5 and the key of a token at place 2 score 0.8. The same two tokens come again at places 105 and 102. What do they score there?"
+question = "With rotary positions, the query of a token at place 5 and the key of a token at place 2 score 0.8. The same query and key come again at places 105 and 102. What do they score there?"
 choices = [
   { text = "Less, as they are 100 places further from the start" },
   { text = "Nothing can be said without the model's learned position vectors" },

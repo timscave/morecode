@@ -4,11 +4,11 @@ topics = ["Language models"]
 order = 2
 +++
 
-![A recurrent network passes one state from word to word, so basil is three steps back by the end; with attention the last word looks at every word directly](visuals/attn-why.json)
+![A recurrent network passes one state from word to word, so basil has been passed on twice by the end; with attention the last word looks at every word directly](visuals/attn-why.json)
 
 A recurrent network reads a question one word at a time and passes one state on, so the end of a long question has to hold all of it. **Attention** keeps a vector for every token, and lets each token take what it needs from the others directly.
 
-- **One state**: by the last word, basil is three steps back, mixed with everything read since.
+- **One state**: by the last word, basil has been passed on twice, mixed with everything read since.
 - **A look at every token**: frost reaches basil in one step, however far back it is.
 - **Side by side**: in training, all the tokens of a text are worked on at once, not one after another, which suits GPUs.
 
@@ -61,13 +61,13 @@ $$
 Here Q, K and V hold the queries, keys and values, one row for each token, and dₖ is how many numbers a key has: 4 in the picture, 128 in Leafline's model.
 
 - **The output**: kills takes 0.63 of frost's value, 0.14 of its own and 0.23 of basil's: (1.23, 0.23).
-- **Why √dₖ**: if the numbers of q and k are independent, each with mean 0 and variance 1, q · k has variance dₖ: a spread of 11.3 at 128.
+- **Why √dₖ**: if the numbers of a query q and a key k are independent, each with mean 0 and variance 1, q · k has variance dₖ: a spread (standard deviation) of 11.3 at 128.
 - **Without it**: at 128, the largest of 8 weights is 0.91 on average. Softmax's slope is then near 0, and training hardly moves Q and K.
-- **With it**: the spread is 1 at any dₖ, and the largest weight 0.36.
+- **With it**: the spread is 1 at any dₖ, and the largest of the 8 weights 0.36 on average at 128.
 
 > **More detail.**
 >
-> - The spread is the standard deviation, the square root of the variance. The assumption is roughly true at the start of training, when the weights are random.
+> - The standard deviation is the square root of the variance. The assumption is roughly true at the start of training, when the weights are random.
 > - The slope: when one weight is near 1, a small change of the scores barely changes the weights, so the gradients for Q and K are near 0.
 
 ## The mask
@@ -106,7 +106,7 @@ One head gives each token one weighted average. Several heads, each with its own
 
 ![Curves against the number of tokens: the attention weights grow 4 times from 1,000 to 2,000 tokens, the keys and values twice, and the parameters stay flat](visuals/attn-cost.json)
 
-Every token is scored against every other, so twice as many tokens make four times as many attention weights. The keys and values only double, and the matrices the model learned stay the same size.
+Each head has a weight for every pair of tokens, so twice as many tokens make four times as many. These weights are worked out for each text, not learned. The keys and values only double, and the matrices the model learned stay the same size.
 
 - **1,000 tokens**, a question with its notes: 16 million weights in one layer of Leafline's model.
 - **2,000 tokens**: 64 million weights, 4 times as many.
@@ -115,19 +115,20 @@ Every token is scored against every other, so twice as many tokens make four tim
 
 > **More detail.**
 >
+> - The causal mask sets nearly half of the weights to 0, at any length, so they still grow 4 times.
 > - Fast kernels such as FlashAttention work through the weights block by block and never keep them all at once. The work still grows 4 times.
 > - The rest of a layer works on each token alone, so it grows twice.
 
 ## Order
 
-![Without positions, kills gets the same output in frost kills basil and basil kills frost; with rotary positions, a query and a key two places apart score 0.31 wherever they are](visuals/attn-positions.json)
+![Without positions, kills gets the same output in frost kills basil and basil kills frost; with rotary positions, a query and a key two places apart score 0.63 wherever they are](visuals/attn-positions.json)
 
-Attention compares tokens by their vectors, not their places, so by itself it can't tell frost kills basil from basil kills frost. Models add each token's place: to its vector, or by turning its query and key.
+Attention compares tokens by their vectors, not their places, so without a mask it can't tell frost kills basil from basil kills frost. Models add each token's place: to its vector, or by turning its query and key.
 
 - **No positions**: with full attention, kills gets (1.23, 0.23) in both orders.
 - **Absolute**: a vector for each place, often learned, is added to the token's vector. GPT-2 has 1,024, and none for place 1,025.
-- **Rotary (RoPE)**: each pair of numbers of a query and a key is turned by an angle that grows with the place.
-- **Only the distance counts**: q at 3 and k at 1 score 0.31, and so do q at 6 and k at 4.
+- **Rotary (RoPE)**: each pair of numbers of a query and a key is turned by an angle that grows with the place, faster for some pairs than for others.
+- **Only the distance counts**: the made-up q at 3 and k at 1 score 0.63, and so do q at 6 and k at 4.
 
 > **More detail.**
 >
