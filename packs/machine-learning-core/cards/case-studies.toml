@@ -71,7 +71,13 @@ answer = "No model with every feature can score 20 million videos in 200 ms. Che
 id = "ml-recs-towers"
 part = "design-recommendations"
 question = '''How is a two-tower model trained with the other videos of a batch as its wrong answers, and why does a popular video need a correction?'''
-answer = '''For each watch of a batch, a softmax over the batch's videos should put the watched one first: $$\text{loss}_i = -\log \frac{e^{u_i \cdot v_i}}{\sum_{j} e^{u_i \cdot v_j}}$$, with u the user tower's vector and v the video tower's. A hit is in nearly every batch, so it is a wrong answer far more often than it should be, and gets pushed down. In training, subtract from each video's score the log of how many times it is expected in a batch: log 50 = 3.9 for a video in 5 watches in 100 and a batch of 1,000.'''
+answer = '''For each watch of a batch, a softmax over the batch's videos should put the watched one first:
+
+$$
+\text{loss}_i = -\log \frac{e^{u_i \cdot v_i}}{\sum_{j} e^{u_i \cdot v_j}}
+$$
+
+Here u is the user tower's vector and v the video tower's. A hit is in nearly every batch, so it is a wrong answer far more often than it should be, and gets pushed down. In training, subtract from each video's score the log of how many times it is expected in a batch: log 50 = 3.9 for a video in 5 watches in 100 and a batch of 1,000.'''
 
 [[cards]]
 id = "ml-recs-objectives"
@@ -107,13 +113,25 @@ answer = "A model whose chances never reach 1 in 2 says no click for every view,
 id = "ml-adclick-sampling"
 part = "design-ad-click-prediction"
 question = '''A click model is trained on every click and 1 view without a click in 10. What do you do with what it says?'''
-answer = '''Correct it back before the auction reads it, as the sample makes the odds of a click 10 times too high. With q what the model says, the chance for a real view is $$p = \frac{q}{q + 10(1 - q)}$$, so 0.0917 becomes 0.0100. Then check on a day it never trained on that the clicks it expects are close to those there were, overall and by band.'''
+answer = '''Correct it back before the auction reads it, as the sample makes the odds of a click 10 times too high. With q what the model says, the chance for a real view is:
+
+$$
+p = \frac{q}{q + 10(1 - q)}
+$$
+
+So 0.0917 becomes 0.0100. Then check on a day it never trained on that the clicks it expects are close to those there were, overall and by band.'''
 
 [[cards]]
 id = "ml-adclick-new-ad"
 part = "design-ad-click-prediction"
 question = '''An ad is an hour old and has a few hundred views. What click chance does the auction use?'''
-answer = '''Start from what a model of its words, campaign and advertiser says, p₀, and count that start as n views: $$\text{estimate} = \frac{c + n \, p_0}{v + n}$$, with c its clicks and v its views. With p₀ = 1.2 in 100 and n = 2,000, 3 clicks in 500 views give 27 ÷ 2,500 = 1.08 in 100. The estimate moves to the ad's own rate as views come, and jumps about less than the rate of its few views. Choose n on past new ads, not on the ad being scored.'''
+answer = '''Start from what a model of its words, campaign and advertiser says, p₀, and count that start as n views:
+
+$$
+\text{estimate} = \frac{c + n \, p_0}{v + n}
+$$
+
+Here c is its clicks and v its views. With p₀ = 1.2 in 100 and n = 2,000, 3 clicks in 500 views give 27 ÷ 2,500 = 1.08 in 100. The estimate moves to the ad's own rate as views come, and jumps about less than the rate of its few views. Choose n on past new ads, not on the ad being scored.'''
 
 [[cards]]
 id = "ml-adclick-position"
