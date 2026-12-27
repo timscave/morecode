@@ -1,0 +1,8 @@
+{
+  "steps": [
+    {"say": "The same four counts, for a score of 0.5 or more.", "picture": {"kind": "records", "cols": ["listing", "sent", "approved"], "rows": [["a scam", "808", "192"], ["harmless", "1,575", "197,425"]]}},
+    {"say": "**Precision**: of the listings sent, how many are scams? 808 of 2,383: 33.9%.", "picture": {"kind": "records", "cols": ["listing", "sent", "approved"], "rows": [["a scam", "808", "192"], ["harmless", "1,575", "197,425"]], "focus": 1}},
+    {"say": "**Recall**: of the scams, how many were sent? 808 of 1,000: 80.8%.", "picture": {"kind": "records", "cols": ["listing", "sent", "approved"], "rows": [["a scam", "808", "192"], ["harmless", "1,575", "197,425"]], "marks": {"0": "now"}}},
+    {"say": "Neither asks about the 197,425 harmless listings that were approved. One number for both, F1, is 0.48.", "picture": {"kind": "records", "cols": ["listing", "sent", "approved"], "rows": [["a scam", "808", "192"], ["harmless", "1,575", "197,425"]]}}
+  ]
+}
