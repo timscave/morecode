@@ -25,7 +25,7 @@ Ask what a person costs: the assistant is worth the people's time it saves, less
 
 ![Assumed: the model's tokens cost 8.58 cents a chat, a hand-over €4 more, a wrong answer €10 more, a refund not due its amount](visuals/support-costs.json)
 
-A hand-over is not a failure: for a question the help pages don't answer, it is the right outcome. A wrong answer that is believed is. So the assistant answers only when
+A hand-over is not a failure: for a question the help pages don't answer, it is the right outcome. A wrong answer that is believed is one. So the assistant answers only when
 
 $$
 10(1 - p) < 4
@@ -77,7 +77,7 @@ A customer waits on each answer, so the first words must come fast; the rest is 
 
 A person takes over in the same chat.
 
-- **When**: the customer asks, no source is found, p is under 0.6, the topic is on a list, such as an injury, or two turns in a row fail.
+- **When**: the customer asks, or the topic is on a list, such as an injury. With no source, or p under 0.6, the reply says so and offers a person; a second such turn in a row hands over.
 - **What the person gets**: the turns, the order, the reason and a summary, so the customer says nothing twice.
 - **Always a person**: a button in every turn; out of hours it takes a message.
 

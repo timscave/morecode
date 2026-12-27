@@ -143,7 +143,7 @@ answer = "With one place on a page, every ad of an auction is scored at the posi
 id = "ml-support-handover"
 part = "design-support-assistant"
 question = "A shop's chat assistant answers from its help pages. When should it hand the chat to a person, and why is that a right outcome?"
-answer = "When the customer asks for one, when no source backs an answer, when the topic is on the shop's list (an injury, a lawyer), after two failed turns in a row, or when the chance p that the answer is right is under 0.6. A wrong answer costs €10 and a hand-over €4, so answering pays only when 10(1 − p) < 4. A hand-over on a question the pages don't answer is what the test chats count as right. The person gets the turns, the order, the reason and a summary."
+answer = "When the customer asks for one, or the topic is on the shop's list (an injury, a lawyer). When no source backs an answer, or the chance p that it is right is under 0.6, the assistant doesn't answer: it says so and offers a person, and a second such turn in a row hands over. A wrong answer costs €10 and a hand-over €4, so answering pays only when 10(1 − p) < 4. A hand-over on a question the pages don't answer is what the test chats count as right. The person gets the turns, the order, the reason and a summary."
 
 [[cards]]
 id = "ml-support-refund"

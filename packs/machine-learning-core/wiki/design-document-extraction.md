@@ -35,7 +35,7 @@ Here p is the chance that a field is right, from a calibrated score: above 0.995
 
 ## Data and features
 
-![Assumed: 6 files in 10 are PDFs with a text layer, 25 scans, 10 phone photos, 5 e-invoices; files hold several pages or several invoices](visuals/extract-inputs.json)
+![Assumed: of 100 files, 60 are PDFs with a text layer, 25 scans, 10 phone photos and 5 e-invoices; files hold several pages or several invoices](visuals/extract-inputs.json)
 
 The model reads the text layer where there is one, else the image.
 
