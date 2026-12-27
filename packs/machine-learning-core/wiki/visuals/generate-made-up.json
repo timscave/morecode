@@ -1,0 +1,7 @@
+{
+  "caption": "“Basil is killed by” → ␣frost, 88%. “Leafline Gold tomatoes ripen in” → ␣July, 31%: a likely month, not a known one.",
+  "columns": [
+    {"title": "Basil is killed by …", "pictures": [{"kind": "bars", "bars": [{"name": "␣frost", "value": 88, "text": "88%", "mark": "now"}, {"name": "␣cold", "value": 7, "text": "7%"}, {"name": "␣slugs", "value": 3, "text": "3%"}, {"name": "␣heat", "value": 2, "text": "2%"}]}], "note": "often in its training text"},
+    {"title": "Leafline Gold ripens in …", "pictures": [{"kind": "bars", "bars": [{"name": "␣July", "value": 31, "text": "31%", "mark": "now"}, {"name": "␣August", "value": 28, "text": "28%"}, {"name": "␣June", "value": 22, "text": "22%"}, {"name": "␣September", "value": 19, "text": "19%"}]}], "note": "a variety no text describes"}
+  ]
+}

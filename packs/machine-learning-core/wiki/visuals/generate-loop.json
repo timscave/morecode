@@ -1,0 +1,9 @@
+{
+  "steps": [
+    {"say": "“My basil went black after a frost. What now?” The model gives each of its 32,000 tokens a share: Cut 38%. It picks Cut.", "picture": {"kind": "records", "cols": ["next token", "share"], "rows": [["Cut", "38%"], ["Move", "27%"], ["Sorry", "12%"], ["Frost", "8%"], ["31,996 others", "15%"]], "marks": {"0": "now"}, "focus": 1}},
+    {"say": "“Cut” is appended, and the model reads the longer text: ␣off gets 46%, and is picked.", "picture": {"kind": "records", "cols": ["next token", "share"], "rows": [["␣off", "46%"], ["␣the", "30%"], ["␣back", "14%"], ["␣it", "4%"], ["31,996 others", "6%"]], "marks": {"0": "now"}, "focus": 1}},
+    {"say": "Again with “Cut off”: ␣the, 71%. Each new token is read with all the text before it.", "picture": {"kind": "records", "cols": ["next token", "share"], "rows": [["␣the", "71%"], ["␣black", "18%"], ["␣any", "6%"], ["␣all", "3%"], ["31,996 others", "2%"]], "marks": {"0": "now"}, "focus": 1}},
+    {"say": "“Cut off the”: ␣black, 52%. Two more rounds write ␣leaves and the full stop.", "picture": {"kind": "records", "cols": ["next token", "share"], "rows": [["␣black", "52%"], ["␣dead", "30%"], ["␣leaves", "10%"], ["␣soft", "5%"], ["31,996 others", "3%"]], "marks": {"0": "now"}, "focus": 1}},
+    {"say": "After “Cut off the black leaves.” the end token wins, with 64%, and the answer stops. Made-up shares.", "picture": {"kind": "records", "cols": ["next token", "share"], "rows": [["end", "64%"], ["␣Then", "20%"], ["␣Keep", "9%"], ["␣Move", "4%"], ["31,996 others", "3%"]], "marks": {"0": "now"}, "focus": 1}}
+  ]
+}

@@ -1,0 +1,57 @@
+title = "The transformer"
+topic = "Language models"
+
+[[questions]]
+question = "In a pre-norm block, a token's vector x = (0.5, 0.3, −1.1, 0.7) gets the attention update a = (0.73, 0.58, 0.57, −0.69). What vector h goes on to the feed-forward half?"
+choices = [
+  { text = "(0.73, 0.58, 0.57, −0.69), as attention's output replaces the vector" },
+  { text = "x + a, divided by the root of the mean of its squares, as the sum is normalised" },
+  { text = "(1.23, 0.88, −0.53, 0.01)", right = true },
+  { text = "(0.5, 0.3, −1.1, 0.7), as the update waits for the next block" },
+]
+why = "The residual connection adds the update to the vector: h = x + a = (1.23, 0.88, −0.53, 0.01). In pre-norm the norm is on each half's input, so the sum itself is not normalised; normalising the sum is the 2017 paper's post-norm."
+part = "transformer-block"
+
+[[questions]]
+question = "A model has vectors of d = 1,024 numbers, attention with four matrices of d × d, and a feed-forward layer 1,024 → 4,096 → 1,024, all with no biases. How many parameters does one layer's feed-forward layer have?"
+choices = [
+  { text = "4,194,304, as many as its attention" },
+  { text = "8,388,608, twice as many as its attention", right = true },
+  { text = "16,777,216, four times its attention, as it is four times as wide" },
+  { text = "4,096, one for each number inside it" },
+]
+why = "Two matrices, 1,024 × 4,096 and 4,096 × 1,024: 2 × 4,194,304 = 8,388,608. Attention's four matrices of 1,024 × 1,024 make 4,194,304, so the feed-forward layer holds two thirds of the layer."
+part = "transformer-block#counting-parameters"
+
+[[questions]]
+question = "Leafline wants a small model that sorts each question into frost, pests or watering, and writes no text. The last word of a question often decides it, and the first token's vector should take it into account. Which kind of transformer lets the first token see the last one?"
+choices = [
+  { text = "An encoder", right = true },
+  { text = "A decoder, as its causal mask lets each token see the whole text" },
+  { text = "A decoder with more layers, so that the last word reaches the first through them" },
+  { text = "None: attention only reaches the tokens next to a token" },
+]
+why = "In an encoder each token sees every token of the text, as BERT's do. A decoder's causal mask lets a token see only those up to it, however many layers it has, so the first token never sees the last."
+part = "transformer-block#encoders-and-decoders"
+
+[[questions]]
+question = "A mixture-of-experts model sends each token to 2 of the 16 experts of each such layer. Its experts hold 80 billion parameters in all, and the rest of the model 4 billion. How much memory do its weights need at 2 bytes a parameter?"
+choices = [
+  { text = "28 GB, for the 14 billion parameters a token uses" },
+  { text = "20 GB, for the experts a token uses" },
+  { text = "84 GB" },
+  { text = "168 GB", right = true },
+]
+why = "A token uses 2/16 of the experts, 10 billion, plus the 4 billion: 14 billion active. But the next token may go to any expert, so all 84 billion stay in memory: 84 × 2 = 168 GB."
+part = "transformer-block#mixture-of-experts"
+
+[[questions]]
+question = "In a model with 24 mixture-of-experts layers of 8 experts each, the token “basil” goes to experts 7 and 2 in the first layer. Which experts does it use in the second layer?"
+choices = [
+  { text = "7 and 2 again, as a token keeps the experts it was given" },
+  { text = "The 2 that the second layer's router scores highest for it, which may be others", right = true },
+  { text = "All 8, as only the first layer has a router" },
+  { text = "The 2 experts the router picked for the whole question" },
+]
+why = "Each mixture-of-experts layer has its own router, and it scores the experts for each token separately. So basil is routed again in every such layer."
+part = "transformer-block#mixture-of-experts"

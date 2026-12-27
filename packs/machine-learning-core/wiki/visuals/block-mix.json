@@ -1,0 +1,7 @@
+{
+  "caption": "Attention: basil's output takes 0.26 of frost, 0.24 of kills and 0.50 of itself. Feed-forward: each output reads only its own token (1), never another (0).",
+  "columns": [
+    {"title": "Attention", "pictures": [{"kind": "matrix", "grids": [{"title": "weights", "rows": ["frost", "kills", "basil"], "cols": ["frost", "kills", "basil"], "cells": [[{"shade": 1, "text": "1"}, null, null], [{"shade": 0.52, "text": "0.52"}, {"shade": 0.48, "text": "0.48"}, null], [{"shade": 0.26, "text": "0.26"}, {"shade": 0.24, "text": "0.24"}, {"shade": 0.5, "text": "0.5"}]]}]}], "note": "moves things between tokens"},
+    {"title": "Feed-forward", "pictures": [{"kind": "matrix", "grids": [{"title": "reads the token", "rows": ["frost", "kills", "basil"], "cols": ["frost", "kills", "basil"], "cells": [[{"shade": 1, "text": "1"}, {"shade": 0, "text": "0"}, {"shade": 0, "text": "0"}], [{"shade": 0, "text": "0"}, {"shade": 1, "text": "1"}, {"shade": 0, "text": "0"}], [{"shade": 0, "text": "0"}, {"shade": 0, "text": "0"}, {"shade": 1, "text": "1"}]]}]}], "note": "works on each token alone"}
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "caption": "Long notes: reuse their cache. Each token slow: fewer bits, or guesses. Memory full: a smaller cache. Places empty: continuous batching.",
+  "columns": [
+    {"title": "Where the time goes", "pictures": [{"kind": "records", "cols": ["what is slow", "try first"], "rows": [["slow first token", "a prefix cache"], ["slow next tokens", "8 bits, guesses"], ["few answers fit", "smaller cache"], ["places sit empty", "continuous batch"]], "focus": 1}]}
+  ]
+}

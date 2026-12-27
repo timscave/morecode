@@ -1,0 +1,7 @@
+{
+  "caption": "The first token: 25.47 ms of computing for 1,000 tokens at once. Each next token: 2.74 ms of reading all the weights again.",
+  "columns": [
+    {"title": "First token", "pictures": [{"kind": "bars", "bars": [{"name": "computing", "value": 25.47, "text": "25.47 ms", "mark": "now"}, {"name": "reading memory", "value": 2.74, "text": "2.74 ms"}]}], "note": "limited by computing"},
+    {"title": "Each next token", "pictures": [{"kind": "bars", "bars": [{"name": "computing", "value": 0.03, "text": "0.03 ms"}, {"name": "reading memory", "value": 2.74, "text": "2.74 ms", "mark": "now"}]}], "note": "limited by memory"}
+  ]
+}
