@@ -1,0 +1,57 @@
+title = "Making LLMs fast"
+topic = "Language models"
+
+[[questions]]
+question = "A model has 32 layers and 8 key and value heads of 128 numbers in each, and stores its cache in 16 bits. How many bytes of cache does each token take?"
+choices = [
+  { text = "65,536, a key for each layer and head" },
+  { text = "131,072", right = true },
+  { text = "4,096, for one layer" },
+  { text = "262,144, as each number takes 4 bytes" },
+]
+why = "A key and a value, for each layer and each key-value head: 2 × 32 × 8 × 128 = 65,536 numbers, at 2 bytes each 131,072 bytes."
+part = "llm-inference#how-big-the-cache-gets"
+
+[[questions]]
+question = "The cache of 100 Leafline answers of 1,200 tokens takes 23.6 GB with 16 key and value heads. A variant of the model keeps its 16 query heads but has 4 key and value heads, each shared by 4. What does that cache take now?"
+choices = [
+  { text = "23.6 GB, as there are still 16 queries" },
+  { text = "1.5 GB, 16 times less" },
+  { text = "5.9 GB", right = true },
+  { text = "23.6 GB, but the weights take 4 times less" },
+]
+why = "The cache holds keys and values, not queries, so it shrinks with the key and value heads: 4 instead of 16 is a quarter, 23.6 ÷ 4 = 5.9 GB."
+part = "llm-inference#how-big-the-cache-gets"
+
+[[questions]]
+question = "Leafline sends longer notes, so that question and notes make 3,000 tokens instead of 1,000, with the same answers of 200 tokens, on the lesson's assumed GPU. Which time grows the most?"
+choices = [
+  { text = "The time per output token, 3 times, as each token reads 3 times as much" },
+  { text = "The time to the first token, about 3 times or more", right = true },
+  { text = "Neither, as the cache saves all the work on the notes" },
+  { text = "Both, 3 times each" },
+]
+why = "The first token works through all the notes, so its computing grows 3 times, plus more for the attention scores. Each next token still reads the 2.55 GB of weights, and the cache only grows from 0.2 to 0.59 GB: about 14% more reading."
+part = "llm-inference#two-speeds"
+
+[[questions]]
+question = "A server has room for 2 answers. P needs 10 tokens and Q 2, both from step 1; R comes at step 2 and needs 2. Each answer in the batch writes one token a step. At which step is R done with a fixed batch, and with continuous batching?"
+choices = [
+  { text = "Step 12 and step 4", right = true },
+  { text = "Step 4 with both, as Q's place frees up at step 2" },
+  { text = "Step 12 with both, as P holds the batch" },
+  { text = "Step 11 and step 3" },
+]
+why = "A fixed batch of P and Q runs until P's 10 tokens are done, so R writes at steps 11 and 12. With continuous batching Q is done after step 2, R takes its place at step 3 and is done at step 4."
+part = "llm-inference#batches-that-change-at-every-step"
+
+[[questions]]
+question = "Leafline adds speculative decoding, with the paper's rule, to its large model, at the same temperature. What does that change in the answers gardeners get?"
+choices = [
+  { text = "They get closer to what the small model would write" },
+  { text = "They stay the same only at T = 0" },
+  { text = "They change a little, as a guess is sometimes kept when p is below q" },
+  { text = "Nothing about them: the tokens follow the large model's shares, only the time changes", right = true },
+]
+why = "A guess with p below q is kept only with chance p ÷ q, and at the first one not kept the large model draws from what is left. Together that gives each token exactly the large model's share, in exact arithmetic, at any temperature."
+part = "llm-inference#guess-and-check"

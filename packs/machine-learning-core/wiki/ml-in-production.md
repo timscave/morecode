@@ -39,3 +39,5 @@ A course gives you clean labels and one score. At work you find the labels, prov
 - [Offline tests and A/B tests](wiki:offline-and-online-evaluation): why a model better on old data can lose with users, and how to run a test that can be trusted.
 - [Training-serving skew](wiki:training-serving-skew): how a feature worked out two ways makes a model worse with no error, and how to find it and prevent it.
 - [Serving models](wiki:model-serving): where a model runs, a request's time budget, batching, two-stage ranking, smaller models, and what to do when the model is late.
+- [Monitoring and drift](wiki:monitoring-and-drift): the three things that change, PSI and how far it moves with nothing changed, what many rows find, claims that come late, a change of units, and what to page.
+- [Retraining and rollout](wiki:retraining-and-rollout): model versions, checks, shadow and canary, how long a canary needs, going back, when to retrain, and a model that learns from what it showed.

@@ -1,0 +1,6 @@
+{
+  "caption": "1,200 tokens of cache take 236 MB; 100 answers at once 23.6 GB, more than 9 times the 2.55 GB of weights. With 4 shared heads, 5.9 GB.",
+  "columns": [
+    {"title": "Memory, in GB", "pictures": [{"kind": "bars", "bars": [{"name": "the weights, 16 bits", "value": 2.55, "text": "2.55 GB"}, {"name": "cache, 1 answer", "value": 0.24, "text": "236 MB"}, {"name": "cache, 100 answers", "value": 23.59, "text": "23.6 GB", "mark": "now"}, {"name": "cache, 100 answers, 4 shared heads", "value": 5.9, "text": "5.9 GB"}]}], "note": "1,200 tokens an answer"}
+  ]
+}
