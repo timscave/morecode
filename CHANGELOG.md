@@ -2,6 +2,41 @@
 
 Generated from the commit subjects by `scripts/release.py` (see `docs/RELEASING.md`).
 
+## 0.11.0
+
+### Features
+
+- **catalog:** Machine learning as a fourth subject, in packs, the API, the CLI and MCP (#711)
+- **content:** a picture of points: scatter plots, lines and decision boundaries (#712)
+- **content:** formulas in lessons, cards and quizzes, offline (#713)
+- **content:** a picture of a matrix, shaded by its numbers (#714)
+- **content:** the Machine learning pack, with its first lesson (#715)
+- **content:** ML in production, with training data and labels, and offline tests and A/B tests (#717)
+- **content:** Classical models, starting with logistic regression and regularization (#716)
+- **content:** Machine learning foundations: learning from data, gradient descent, features (#718)
+- **content:** Deep learning, starting with neural networks and backpropagation (#719)
+- **content:** Language models, starting with tokens, embeddings and attention (#721)
+- **content:** Machine learning foundations: splits and leakage, overfitting, metrics (#720)
+- **content:** LLM applications, starting with vector search and RAG (#723)
+- **content:** ML in production: training-serving skew and serving models (#724)
+- **content:** Classical models: decision trees, random forests, gradient boosting (#722)
+- **content:** Deep learning: convolutional networks, transfer learning, recurrent networks (#725)
+- **content:** Deep learning: optimizers, and training deep networks (#726)
+- **content:** ML in production: monitoring and drift, retraining and rollout (#727)
+- **content:** Language models: the transformer, generating text, making LLMs fast (#729)
+- **content:** Classical models: neighbors and SVMs, clustering, PCA (#728)
+- **content:** Machine learning case studies, starting with fraud and delivery times (#730)
+- **content:** LLM applications: prompts and context, evaluating LLM systems (#731)
+- **content:** Language models: pretraining and scaling, fine-tuning and alignment (#733)
+- **content:** LLM applications: tools and agents, prompt injection and guardrails (#732)
+- **content:** Machine learning case studies: video recommendations, ad click prediction (#734)
+- **content:** Machine learning case studies: visual search and content moderation (#735)
+- **content:** Case studies: a support assistant and document extraction (#736)
+
+### Fixes
+
+- **content:** Machine learning read as a whole (#737)
+
 ## 0.10.0
 
 ### Features
