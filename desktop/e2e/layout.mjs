@@ -234,11 +234,11 @@ const LESSON_SUBJECTS = [
     lesson,
   ],
   ["a data case study", `${DATA_ENGINEERING}/learn/case-studies/design-clickstream`, lesson],
-  // Machine learning has a lesson with plots and formulas.
+  // Machine learning has seven topics too, and lessons with plots and formulas.
   [
     "Machine learning's Learn",
     `${MACHINE_LEARNING}/learn`,
-    (page) => page.locator(".mc-learn-row").first().waitFor(),
+    (page) => page.locator(".mc-learn-row").nth(6).waitFor(),
   ],
   [
     "a part of a Machine learning lesson, with plots and formulas",
@@ -249,10 +249,20 @@ const LESSON_SUBJECTS = [
     },
   ],
   [
-    // A topic of one lesson is one row, which doesn't fold.
+    "a machine learning case study",
+    `${MACHINE_LEARNING}/learn/case-studies/design-support-assistant`,
+    lesson,
+  ],
+  [
     "Machine learning's Cards & quizzes, opened at a topic",
     `${MACHINE_LEARNING}/cards?topic=foundations`,
-    (page) => page.getByRole("link", { name: /^Foundations, flashcards, / }).waitFor(),
+    async (page) => {
+      await page.getByRole("button", { name: "Hide the parts of Foundations" }).waitFor();
+      await page
+        .getByRole("link", { name: /^Quiz: / })
+        .nth(6)
+        .waitFor();
+    },
   ],
   [
     "Data engineering's Cards & quizzes, opened at a topic",
