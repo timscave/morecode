@@ -37,7 +37,10 @@ Machine learning finds a rule in examples, where you would otherwise write the r
 
 ## The lessons of Foundations
 
+- [Learning from data](wiki:learning-from-data): what a model learns from, the kinds of learning, a table of examples, and when not to use one.
 - [Linear regression](wiki:linear-regression): a price from a straight line, the loss that picks the line, and how to say how good it is.
+- [Gradient descent](wiki:gradient-descent): fitting in small steps, the learning rate, batches, and why features on one scale help.
+- [Features](wiki:features): the numbers a model gets: scaling, categories, missing values and skewed amounts.
 - [Data splits and leakage](wiki:data-splits-and-leakage): training, validation and test sets, cross-validation, and what leaks when a split or a feature is wrong.
 - [Overfitting, bias and variance](wiki:overfitting): a model that learned its examples, and what to try for too little freedom and for too much.
 - [Precision, recall and thresholds](wiki:classification-metrics): the confusion matrix, the measures that rare positives need, and choosing a threshold.

@@ -1,0 +1,7 @@
+{
+  "caption": "A kind has no order, so one column each. Wear has one, so a number. 50,000 names get an embedding.",
+  "columns": [
+    {"title": "The category", "pictures": [{"kind": "records", "cols": ["feature", "its values"], "rows": [["kind", "city, road, kids"], ["wear", "poor to like new"], ["model", "50,000 names"]], "marks": {"0": "now"}}]},
+    {"title": "How a model gets it", "pictures": [{"kind": "records", "cols": ["feature", "given as"], "rows": [["kind", "one column each"], ["wear", "ordered number"], ["model", "an embedding"]], "marks": {"0": "now"}}]}
+  ]
+}

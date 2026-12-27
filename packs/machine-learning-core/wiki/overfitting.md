@@ -17,7 +17,7 @@ A model **overfits** when it learns its training examples, noise included, and d
 > **More detail.**
 >
 > - These road bikes are made up: the price follows 100 + 520 × 0.7 to the power of the age, plus a random miss of about €30 on each bike. The error is the RMSE of [linear regression](wiki:linear-regression#how-good-the-line-is), in euros.
-> - A curve of degree 3 is still linear regression, with x, x² and x³ as three features. How new bikes are kept aside is in [the lesson before](wiki:data-splits-and-leakage).
+> - A curve of degree 3 is still linear regression, with x, x² and x³ as three [features](wiki:features). How new bikes are kept aside is in [the lesson before](wiki:data-splits-and-leakage).
 > - The degree is a choice made before fitting, not a weight. Penalties on the weights are in [Regularization](wiki:regularization#the-loss-with-its-penalty).
 
 ## Training and validation error as the model grows
@@ -84,7 +84,7 @@ Read the two errors first, then change the cheapest thing that fits what they sa
 - **Both errors high and close, so too stiff:** look for a feature that is missing, then a more flexible model: a curve of degree 3 for the line, €52 to €35.
 - **Training error far under validation, so too loose:** more examples first, if you can get them: 12 bikes to 100 takes the curve from €125 to €31.
 - **Then**: a simpler model, such as degree 3 for the curve, €35, or a penalty on the weights.
-- **Stop early** for a model trained in steps, at the lowest validation error ([early stopping](wiki:regularization#early-stopping)).
+- **Stop early** for a model trained in [steps](wiki:gradient-descent), at the lowest validation error ([early stopping](wiki:regularization#early-stopping)).
 
 > **More detail.**
 >

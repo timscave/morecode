@@ -112,7 +112,7 @@ What a pipeline learns from data, such as a mean and a spread for scaling, a cod
 - **Seller's average price as a feature**: 300 sellers, 3 bikes each, 60 bikes kept aside.
 - **Over all 900 bikes**: the average includes the bike's own price. Off by €38.
 - **Over the 840 training bikes**: off by €58, the score you will really get for bikes of sellers already in training. A new seller has no average yet.
-- **Scaling the age**: with the mean and spread of all 900 bikes instead of the 840, a scaled age moves by less than 0.03. A habit that costs little here, and a lot with an average of the label.
+- **Scaling the age** ([standardising](wiki:features#standardising-features)): with the mean and spread of all 900 bikes instead of the 840, a scaled age moves by less than 0.03. A habit that costs little here, and a lot with an average of the label.
 
 > **More detail.**
 >

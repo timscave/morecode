@@ -9,7 +9,7 @@ order = 7
 A **classifier** answers yes or no. [Cranklet](wiki:ml-foundations#the-marketplace-in-these-lessons)'s scam check scores each listing from 0 to 1, and one at or above a threshold goes to a person. Its **accuracy**, the share right, hides what matters when scams are rare.
 
 - **The first ten days of listings**: 200,000, of which 1,000 are scams, 1 in 200. The numbers are from these days, until the threshold and the scores are chosen: those are tried on ten more.
-- **A check that approves everything**: right on 199,000 listings, 99.5%, and it finds no scam.
+- **A check that approves everything**: right on 199,000 listings, 99.5%, and it finds no scam. It is the [baseline](wiki:learning-from-data#a-baseline-first) any check must beat.
 - **The real check**, sending a score of 0.5 or more to a person: right on 198,233, 99.1%, and it finds 808 of the 1,000 scams.
 - **Accuracy ranks the check that finds nothing first.** The pictures that follow use these same scores.
 
