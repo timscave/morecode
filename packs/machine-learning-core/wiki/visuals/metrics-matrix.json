@@ -1,0 +1,9 @@
+{
+  "steps": [
+    {"say": "Each listing is a scam or harmless, and the check sends it to a person or approves it. Four boxes count the pairs.", "picture": {"kind": "records", "cols": ["listing", "sent", "approved"], "rows": [["a scam", "0", "0"], ["harmless", "0", "0"]]}},
+    {"say": "A scam that was sent: a **true positive**, TP. 808 of the 1,000 scams.", "picture": {"kind": "records", "cols": ["listing", "sent", "approved"], "rows": [["a scam", "808", "0"], ["harmless", "0", "0"]], "marks": {"0": "now"}, "focus": 1}},
+    {"say": "A scam that was approved: a **false negative**, FN. 192 of the 1,000 got through.", "picture": {"kind": "records", "cols": ["listing", "sent", "approved"], "rows": [["a scam", "808", "192"], ["harmless", "0", "0"]], "marks": {"0": "now"}, "focus": 2}},
+    {"say": "A harmless listing that was sent: a **false positive**, FP. 1,575 of the 199,000.", "picture": {"kind": "records", "cols": ["listing", "sent", "approved"], "rows": [["a scam", "808", "192"], ["harmless", "1,575", "0"]], "marks": {"1": "now"}, "focus": 1}},
+    {"say": "A harmless listing that was approved: a **true negative**, TN. 197,425 of the 199,000. In all, 200,000.", "picture": {"kind": "records", "cols": ["listing", "sent", "approved"], "rows": [["a scam", "808", "192"], ["harmless", "1,575", "197,425"]], "marks": {"1": "now"}, "focus": 2}}
+  ]
+}

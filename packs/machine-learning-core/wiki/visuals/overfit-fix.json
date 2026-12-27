@@ -1,0 +1,7 @@
+{
+  "steps": [
+    {"say": "A straight line and a curve of degree 9, each fitted to 12 bikes, then measured on 2,000 new ones (the median of 100 sets).", "picture": {"kind": "records", "cols": ["RMSE (€)", "line", "degree 9"], "rows": [["12 bikes", "52", "125"], ["100 bikes", "51", "31"], ["degree 3 instead", "35", "35"]]}},
+    {"say": "Many more bikes: the straight line stays at €51, the curve falls from €125 to €31.", "picture": {"kind": "records", "cols": ["RMSE (€)", "line", "degree 9"], "rows": [["12 bikes", "52", "125"], ["100 bikes", "51", "31"], ["degree 3 instead", "35", "35"]], "marks": {"1": "now"}}},
+    {"say": "A curve of degree 3 helps both: the line gains the bend (€52 to €35), the curve loses its swings.", "picture": {"kind": "records", "cols": ["RMSE (€)", "line", "degree 9"], "rows": [["12 bikes", "52", "125"], ["100 bikes", "51", "31"], ["degree 3 instead", "35", "35"]], "marks": {"2": "now"}}}
+  ]
+}
