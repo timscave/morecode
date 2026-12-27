@@ -117,7 +117,7 @@ answer = "A random head gives large, meaningless gradients, which would flow bac
 id = "ml-transfer-batchnorm"
 part = "transfer-learning"
 question = "What does freezing a body do to its batch normalisation layers, and what should you do?"
-answer = "Freezing stops the weights from changing, but a batch normalisation layer also stores a running mean and variance, which move in training mode: with a momentum of 0.1, ten batches bring a stored mean 65% of the way to the new photos' mean. Keep those layers in inference mode while the body is frozen and also after it is thawed, so the stored numbers keep the values the other weights were found for."
+answer = "Freezing stops the weights from changing, but a batch normalisation layer also stores a running mean and variance, which move in training mode: with a momentum of 0.1, ten batches bring a stored mean 65% of the way to the new photos' mean. Keep those layers in inference mode while the body is frozen, and the usual advice is to keep them there after thawing too, so the stored numbers keep the values the other weights were found for."
 
 [[cards]]
 id = "ml-transfer-augment"
@@ -130,3 +130,45 @@ id = "ml-transfer-choose"
 part = "transfer-learning"
 question = "How much of a pretrained network do you train with few photos, with many, alike or unlike the old ones?"
 answer = "A rule of thumb, to check on validation photos. Alike photos: with few, train the head only; with many, the head, then the body with a small rate. Unlike photos: with few, a classifier on the features of an earlier layer; with many, all layers starting from the pretrained weights. The fewer the photos and the less alike, the less to train."
+
+[[cards]]
+id = "ml-rnn-state"
+part = "recurrent-networks"
+question = "What does a recurrent network compute at each step, and what is shared between steps?"
+answer = '''It reads one input at a time and updates a state:
+
+$$
+h_t = \tanh(w_x x_t + w_h h_{t-1})
+$$
+
+Here x is the input at step t, h the state after it, and w_x and w_h two weights, the same at every step (the bias is left out). With w_x = 1.2, w_h = 0.9 and readings 0.4, 0.9, 1.5, 0.6 the state goes 0.45, 0.90, 0.99, 0.92. The shared weights get gradients that add up over the steps.'''
+
+[[cards]]
+id = "ml-rnn-vanishing"
+part = "recurrent-networks"
+question = "What is the vanishing gradient in a recurrent network, and why does it happen?"
+answer = "The effect of an early input on a late state, and the gradient that goes back to it, is a product with one factor w_h × (1 − h²) for each step in between, and each factor is below 1 in size when tanh is not at its steepest. So it shrinks with the number of steps: in one example 0.54 after 1 reading, 0.0013 after 10, and 0.00000000013 after 30. The network can hardly learn from what is far back. If the factors are above 1, the gradient explodes instead."
+
+[[cards]]
+id = "ml-rnn-lstm"
+part = "recurrent-networks"
+question = "What do the forget, write and read gates of an LSTM do, and does it end the vanishing gradient?"
+answer = '''Each gate is a number from 0 to 1, worked out from the input and the last output, that scales something: the forget gate f scales the old memory c, the write gate i the new content g, and the read gate o what is shown, h = o · tanh(c).
+
+$$
+c_t = f_t \cdot c_{t-1} + i_t \cdot g_t
+$$
+
+With f = 0.9, c = 2.0, i = 0.2 and g = 0.5 the new memory is 1.9. Back through the memory a step multiplies by f, so f = 0.99 leaves 0.75 after 29 steps, against 0.047 for 0.9. That eases the vanishing gradient but does not end it: the paths through the output still fade or explode.'''
+
+[[cards]]
+id = "ml-rnn-forecast"
+part = "recurrent-networks"
+question = "How is a forecast set up, and how must it be tested?"
+answer = "Cut the past into windows: the last 7 days in, the next day as the label, so 119 days give 112 windows. Fit on the earlier days and score on later days that were neither fitted on nor used to choose anything. Do not shuffle days into training and test, since a random split puts days after a test day into training and lets the model see the future."
+
+[[cards]]
+id = "ml-rnn-baseline"
+part = "recurrent-networks"
+question = "What should you try before a recurrent network for a forecast, and which model when?"
+answer = "A baseline from numbers you have: yesterday's value, last week's, or the mean of the last few weeks at the same time. Keep a model only if it beats them on later days: in one example last week's gave 0.21 °C, yesterday's 0.26, and a small recurrent network 0.2 to 0.3 over 10 starts. Next try lags in a boosted tree. A recurrent network reads a stream one step at a time, in turn. A transformer compares all steps, 1,016,064 pairs for 1,008, and usually wants more data."

@@ -1,0 +1,8 @@
+{
+  "caption": "Gates are numbers from 0 to 1 that scale: the forget gate keeps 0.90 of the memory 2.0, the write gate lets in 0.20 of the new 0.50.",
+  "columns": [
+    {"title": "three gates", "pictures": [{"kind": "records", "cols": ["gate", "scales", "here"], "rows": [["forget", "old memory", "0.90"], ["write", "new content", "0.20"], ["read", "memory shown", "0.80"]], "focus": 2}]},
+    {"title": "one step, memory 2.0 before", "pictures": [{"kind": "records", "cols": ["step", "number"], "rows": [["0.90 × 2.0", "1.80"], ["0.20 × 0.50", "0.10"], ["new memory", "1.90"], ["0.80 × tanh(1.9)", "0.77"]], "marks": {"2": "now"}, "focus": 1}]},
+    {"title": "gradient through memory", "pictures": [{"kind": "records", "cols": ["forget", "left after 29"], "rows": [["0.99", "0.75"], ["0.90", "0.047"]], "focus": 1}]}
+  ]
+}

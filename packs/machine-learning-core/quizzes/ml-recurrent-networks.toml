@@ -1,0 +1,57 @@
+title = "Sequences and recurrent networks"
+topic = "Deep learning"
+
+[[questions]]
+question = "A recurrent network reads 20 readings of a cold room, one at a time. How many separate sets of input and recurrent weights does it use?"
+choices = [
+  { text = "20, one for each reading" },
+  { text = "One, used again at every step", right = true },
+  { text = "2, one for the first reading and one for the others" },
+  { text = "As many as it has hidden units, each used once" },
+]
+why = "The same weights read every step, which is why one network can read a sequence of any length. Their gradients add up over the 20 steps, as for a weight used twice."
+part = "recurrent-networks"
+
+[[questions]]
+question = "Assume tanh's slope is 1 at every step. A reading's effect on the state is multiplied by the recurrent weight w_h = 0.5 at each of the 9 steps after it. What is left of it at step 10?"
+choices = [
+  { text = "0.5" },
+  { text = "0.05" },
+  { text = "About 0.002", right = true },
+  { text = "Nothing at all, exactly 0" },
+]
+why = "0.5 multiplied nine times is 1/512, about 0.002: the vanishing gradient. A slope below 1, as tanh has away from 0, makes it smaller still. It is never exactly 0, but it is too small to teach the early steps."
+part = "recurrent-networks#memory-that-fades"
+
+[[questions]]
+question = "An LSTM's memory is 4.0. Its forget gate is 0.5, its write gate 0.25 and its new content 0.8. What is the memory after the step?"
+choices = [
+  { text = "2.2", right = true },
+  { text = "2.0" },
+  { text = "2.4" },
+  { text = "4.2" },
+]
+why = "The forget gate keeps 0.5 × 4.0 = 2.0, the write gate lets in 0.25 × 0.8 = 0.2, and the memory is 2.0 + 0.2 = 2.2. 2.0 forgets to add the new content, 2.4 adds the content without its gate, and 4.2 adds it to a memory that was not scaled."
+part = "recurrent-networks#the-gates-of-an-lstm"
+
+[[questions]]
+question = "Pomwick has the highest reading of each of 140 days of cold room 3 and wants to test a forecast of tomorrow's. Which test shows how it will do on days to come?"
+choices = [
+  { text = "Fit on days 1 to 119 and score on days 120 to 140, which nothing was fitted or chosen on", right = true },
+  { text = "Shuffle all 140 days, fit on 80% of them and score on the other 20%" },
+  { text = "Fit on all 140 days and score on the same 140" },
+  { text = "Fit on days 120 to 140 and score on days 1 to 119" },
+]
+why = "The model will be asked about days after the ones it was fitted on, so the test must too. A shuffled split puts days after a test day into training, and scoring on the days fitted on only shows how well it fits them. Fitting on later days and testing on earlier ones lets it see the future."
+part = "recurrent-networks#a-week-in-tomorrow-out"
+
+[[questions]]
+question = "On 21 later days, last week's number gives a mean error of 0.21 °C for tomorrow's highest reading and a small recurrent network 0.22 °C, from one start of 10 that gave 0.2 to 0.3. What do you do?"
+choices = [
+  { text = "Ship the network: its error is 0.22, a small number" },
+  { text = "Keep last week's number, and look for a model that beats it on later days", right = true },
+  { text = "Ship the network, since networks beat baselines once trained" },
+  { text = "Conclude that no network can forecast this series" },
+]
+why = "The network did not beat a baseline that needs no training, so it is not worth keeping yet. That says nothing about every network: this one was small, on a made-up series, so try another design or lags in a boosted tree, and compare on the same later days."
+part = "recurrent-networks#first-a-baseline"
