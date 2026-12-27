@@ -23,7 +23,13 @@ answer = "The model gets token ids, not letters: a word such as seedlings can be
 id = "ml-token-similarity"
 part = "tokens-and-embeddings"
 question = '''What do the dot product and the cosine similarity of two vectors measure, and how do they differ?'''
-answer = '''The dot product multiplies the two vectors number by number and adds up. Divided by both lengths it is the cosine similarity, $$\cos(u, v) = \frac{u \cdot v}{‖u‖ \; ‖v‖}$$: 1 for the same direction, 0 at a right angle, −1 for opposite ones. The dot product also grows with the lengths: (4, 3) and (3, 4) give 24 and a cosine of 0.96, and (4, 3) with (6, 8) gives 48 and still 0.96.'''
+answer = '''The dot product multiplies the two vectors number by number and adds up. Divided by both lengths it is the cosine similarity:
+
+$$
+\cos(u, v) = \frac{u \cdot v}{‖u‖ \; ‖v‖}
+$$
+
+It is 1 for the same direction, 0 at a right angle, −1 for opposite ones. The dot product also grows with the lengths: (4, 3) and (3, 4) give 24 and a cosine of 0.96, and (4, 3) with (6, 8) gives 48 and still 0.96.'''
 
 [[cards]]
 id = "ml-token-context"
