@@ -37,3 +37,5 @@ A course gives you clean labels and one score. At work you find the labels, prov
 
 - [Training data and labels](wiki:training-data-and-labels): where labels come from, why they disagree, come late or are missing, and what a rare class does to them.
 - [Offline tests and A/B tests](wiki:offline-and-online-evaluation): why a model better on old data can lose with users, and how to run a test that can be trusted.
+- [Training-serving skew](wiki:training-serving-skew): how a feature worked out two ways makes a model worse with no error, and how to find it and prevent it.
+- [Serving models](wiki:model-serving): where a model runs, a request's time budget, batching, two-stage ranking, smaller models, and what to do when the model is late.

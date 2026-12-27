@@ -1,0 +1,57 @@
+title = "Training-serving skew"
+topic = "ML in production"
+
+[[questions]]
+question = "A table leaves `days_late` empty for a tool that came back on time. A renter's last 4 rentals are empty, 4, empty and 2. The training job counts an empty value as 0, and the server asks the database for `AVG(days_late)`, which skips empty values. What do the two work out?"
+choices = [
+  { text = "Training 1.5, server 3.0", right = true },
+  { text = "Training 3.0, server 1.5" },
+  { text = "1.5 for both, as both use the same four rentals" },
+  { text = "Training 1.5, server 6.0" },
+]
+why = "The training job divides 4 + 2 by all 4 rentals: 1.5. The server's average has two numbers left: (4 + 2) ÷ 2 = 3.0. They would agree only for a renter who was never late, or always late."
+part = "training-serving-skew"
+
+[[questions]]
+question = "A table has Ana's average days late from a nightly job: 1.0 on Jun 1, 2.0 on Jun 8 and 4.0 on Jun 15. Her request of Jun 10 becomes a training row. Which number matches what the server read on Jun 10, and which does a join on today's newest number give?"
+choices = [
+  { text = "1.0 as it was, 2.0 as it is today" },
+  { text = "4.0 as it was, 2.0 as it is today" },
+  { text = "2.0 as it was, 4.0 as it is today", right = true },
+  { text = "3.0 as it was, 4.0 as it is today" },
+]
+why = "The newest night before Jun 10 is Jun 8: 2.0. The newest night of all is Jun 15: 4.0, which counts what Ana did after the request."
+part = "training-serving-skew#joined-as-it-is-today"
+
+[[questions]]
+question = "Lea's average days late is worked out by a nightly job at 02:00: 1.0. At 09:10 she returns a tool 6 days late, so the true average becomes 2.0. The server reads the nightly number. What should the training row for her 14:20 request hold?"
+choices = [
+  { text = "Either one: they differ by only 1 day" },
+  { text = "1.5, the middle of the two numbers" },
+  { text = "2.0, the true average at 14:20" },
+  { text = "1.0, the number the server read", right = true },
+]
+why = "Training must copy what the server had: the nightly 1.0, 12 hours old. With 2.0 the model would learn from a number that the server, reading the nightly job, never has. If the server read a number kept up to the minute, the row would hold 2.0."
+part = "training-serving-skew#how-old-a-number-is"
+
+[[questions]]
+question = "A replay of 10,000 logged requests gives the same number from the training code and from the server for 9,700 of them in one feature. A colleague says that 97% is good enough. What is the best next step?"
+choices = [
+  { text = "Raise the tolerance until fewer rows differ" },
+  { text = "Look at the 300 rows that differ and find what they share", right = true },
+  { text = "Accept it: skew under 5% is too small to matter" },
+  { text = "Retrain the model, as it must be wrong for those rows" },
+]
+why = "300 rows can all be one kind of renter, such as those with late and on-time returns, and the check may treat that kind worst. What they share points to the cause, such as how an empty value is counted. A looser tolerance only hides them."
+part = "training-serving-skew#finding-it-by-replay"
+
+[[questions]]
+question = "Borrowbench keeps its features in a feature store with one definition, an offline store for training with point-in-time joins, and an online store for the server. Its definition of average days late skips on-time returns, and the model was trained when it counted them as 0. What does the store do about it?"
+choices = [
+  { text = "It changes the definition, so that the two stores agree with what the model learned" },
+  { text = "Nothing: the meaning of empty is in the definition that the team wrote", right = true },
+  { text = "It joins each training row to the newest value, which removes the difference" },
+  { text = "It works out the average again in each request, so the server's number is right" },
+]
+why = "A store serves one definition to both sides, and it gives the same numbers if the definition is right. It does not know that counting empty as 0 was what the model learned. Joining by time fixes the age of a value, not what it means."
+part = "training-serving-skew#ways-out"

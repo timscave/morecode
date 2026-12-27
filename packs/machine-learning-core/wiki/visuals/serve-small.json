@@ -1,0 +1,7 @@
+{
+  "caption": "The photo model is 100 MB at 32 bits, and the phone allows 30. Each way gives a different smaller model.",
+  "columns": [
+    {"title": "Stored on the phone, and when time falls", "pictures": [{"kind": "records", "cols": ["way", "size", "faster if"], "rows": [["32 bits", "100 MB", "baseline"], ["8 bits", "25 MB", "hardware helps"], ["half zeros", "100 MB", "zeros skipped"], ["distilled", "25 MB", "fewer sums"]], "focus": 1}]},
+    {"title": "Targets to learn from", "pictures": [{"kind": "records", "cols": ["photo", "label", "large"], "rows": [["bent blade", "1", "0.95"], ["scratch", "1", "0.60"], ["clean", "0", "0.03"]], "focus": 2}]}
+  ]
+}

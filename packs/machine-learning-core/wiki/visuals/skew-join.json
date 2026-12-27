@@ -1,0 +1,8 @@
+{
+  "steps": [
+    {"say": "Omar's nights and his two rentals, in the order they happened. Each rental's row needs a number.", "picture": {"kind": "records", "cols": ["day", "what", "joined"], "rows": [["Mar 1", "night 0.0", ""], ["Mar 4", "good rental", "?"], ["Mar 15", "night 1.0", ""], ["Mar 20", "bad rental", "?"], ["Mar 29", "night 2.0", ""]], "marks": {"1": "now", "3": "now"}, "focus": 2}},
+    {"say": "Joined as it is today, both take the newest night, Mar 29: **2.0**.", "picture": {"kind": "records", "cols": ["day", "what", "joined"], "rows": [["Mar 1", "night 0.0", ""], ["Mar 4", "good rental", "2.0"], ["Mar 15", "night 1.0", ""], ["Mar 20", "bad rental", "2.0"], ["Mar 29", "night 2.0", ""]], "marks": {"1": "now", "3": "now", "4": "now"}, "focus": 2}},
+    {"say": "Joined as it was that day, each takes the newest night before it: Mar 4 gets **0.0**, Mar 20 gets **1.0**.", "picture": {"kind": "records", "cols": ["day", "what", "joined"], "rows": [["Mar 1", "night 0.0", ""], ["Mar 4", "good rental", "0.0"], ["Mar 15", "night 1.0", ""], ["Mar 20", "bad rental", "1.0"], ["Mar 29", "night 2.0", ""]], "marks": {"0": "now", "1": "now", "2": "now", "3": "now"}, "focus": 2}},
+    {"say": "Mar 29's 2.0 includes the 6 days late of the Mar 20 rental itself, which nobody knew on Mar 20.", "picture": {"kind": "records", "cols": ["day", "what", "joined"], "rows": [["Mar 1", "night 0.0", ""], ["Mar 4", "good rental", "2.0"], ["Mar 15", "night 1.0", ""], ["Mar 20", "bad rental", "2.0"], ["Mar 29", "night 2.0", ""]], "marks": {"3": "now", "4": "now"}, "focus": 2}}
+  ]
+}
