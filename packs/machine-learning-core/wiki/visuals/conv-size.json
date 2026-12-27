@@ -1,0 +1,7 @@
+{
+  "caption": "On a 64 × 64 photo, padding of 1 keeps the size and a step of 2 halves it, for a filter of 3 × 3. A 5 × 5 filter needs a padding of 2.",
+  "columns": [
+    {"title": "a 3 × 3 filter", "pictures": [{"kind": "records", "cols": ["padding", "step", "output"], "rows": [["0", "1", "62 × 62"], ["1", "1", "64 × 64"], ["0", "2", "31 × 31"], ["1", "2", "32 × 32"]], "marks": {"1": "now"}, "focus": 2}]},
+    {"title": "a 5 × 5 filter", "pictures": [{"kind": "records", "cols": ["padding", "step", "output"], "rows": [["0", "1", "60 × 60"], ["2", "1", "64 × 64"], ["0", "2", "30 × 30"], ["2", "2", "32 × 32"]], "marks": {"1": "now"}, "focus": 2}]}
+  ]
+}

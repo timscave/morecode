@@ -1,0 +1,8 @@
+{
+  "steps": [
+    {"say": "BM25 finds 50 of 200 chunks fast. Its first 6: the answer, bulletin 44 for the Aurora 7, is 4th.", "picture": {"kind": "records", "cols": ["BM25 #", "chunk", "reranker"], "rows": [["1", "note 58801", "…"], ["2", "note 60412", "…"], ["3", "manual A9 §7", "…"], ["4", "bulletin 44", "…"], ["5", "note 40069", "…"], ["6", "note 40163", "…"]], "marks": {"3": "now"}, "focus": 0}},
+    {"say": "A reranker reads the question with each of the 50 chunks, and scores each (scores made up).", "picture": {"kind": "records", "cols": ["BM25 #", "chunk", "reranker"], "rows": [["1", "note 58801", "0.32"], ["2", "note 60412", "0.61"], ["3", "manual A9 §7", "0.27"], ["4", "bulletin 44", "0.94"], ["5", "note 40069", "0.22"], ["6", "note 40163", "0.21"]], "marks": {"0": "now", "1": "now", "2": "now", "3": "now", "4": "now", "5": "now"}, "focus": 2}},
+    {"say": "Sorted by its score: bulletin 44 first. The note about an Aurora 9, 1st by words, is 3rd.", "picture": {"kind": "records", "cols": ["BM25 #", "chunk", "reranker"], "rows": [["4", "bulletin 44", "0.94"], ["2", "note 60412", "0.61"], ["1", "note 58801", "0.32"], ["3", "manual A9 §7", "0.27"], ["5", "note 40069", "0.22"], ["6", "note 40163", "0.21"]], "marks": {"0": "now"}, "focus": 2}},
+    {"say": "The first 5 go into the prompt; the other 45 don't, so the model reads 5 chunks, not 50.", "picture": {"kind": "records", "cols": ["BM25 #", "chunk", "reranker"], "rows": [["4", "bulletin 44", "0.94"], ["2", "note 60412", "0.61"], ["1", "note 58801", "0.32"], ["3", "manual A9 §7", "0.27"], ["5", "note 40069", "0.22"], ["6", "note 40163", "0.21"]], "marks": {"0": "done", "1": "done", "2": "done", "3": "done", "4": "done"}, "focus": 2}}
+  ]
+}

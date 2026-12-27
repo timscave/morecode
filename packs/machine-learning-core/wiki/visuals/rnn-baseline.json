@@ -1,0 +1,6 @@
+{
+  "caption": "Mean error, on these 21 days: last week's 0.21 °C beats yesterday's 0.26. The network's median over 40 starts, 0.21, does not beat last week's, and the last 4 weeks' 0.19 does better still.",
+  "columns": [
+    {"title": "Error of tomorrow's highest reading, in °C", "pictures": [{"kind": "bars", "bars": [{"name": "the average", "value": 0.275, "text": "0.27"}, {"name": "yesterday's", "value": 0.259, "text": "0.26"}, {"name": "last week's", "value": 0.208, "text": "0.21", "mark": "now"}, {"name": "last 4 weeks", "value": 0.187, "text": "0.19"}, {"name": "the network", "value": 0.208, "text": "0.21"}]}], "note": "days 120 to 140; the network: median of 40 starts, 0.18 to 0.26"}
+  ]
+}

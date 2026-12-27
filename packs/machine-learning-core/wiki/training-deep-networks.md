@@ -15,7 +15,8 @@ Going back, a gradient is multiplied at each layer by the slope of its activatio
 > **More detail.**
 >
 > - ReLU's slope is 1 where a neuron is on and 0 where it is off, so the 0.25 is gone; what is left is the product of the weights, which can fade or grow, as the spread over starts shows.
-> - Factors above 1 explode instead: 4 a layer gives 4²⁰ = 1.1 × 10¹² after 20. The last section but one clips such a gradient.
+> - Factors above 1 explode instead: 4 a layer gives 4²⁰ = 1.1 × 10¹² after 20. [Clipping](wiki:training-deep-networks#clipping-a-gradient) bounds such a gradient.
+> - A recurrent network multiplies by the same factor at every step of time, so it fades the same way: see [Sequences and recurrent networks](wiki:recurrent-networks).
 > - The apple's 8 measures are made up numbers of spread 1.
 
 ## Starting weights
@@ -55,7 +56,7 @@ Here x is a number, mean and variance are those of its group, ε a tiny number t
 >
 > - So in training an apple's numbers depend on the other apples in its batch; when predicting they don't. With a batch of 1, a column has variance 0, which leaves batch normalisation in training nothing to work with.
 > - Variance here is the mean squared distance from the mean, as in training. The stored numbers 4.2, 2.9, 3.1 and 2.1, 2.3, 1.8 are made up.
-> - Layer normalisation is what the transformer of a later lesson uses.
+> - What freezing a network does to its batch normalisation layers is in [Transfer learning](wiki:transfer-learning). Layer normalisation is what the transformer of a later lesson uses.
 
 ## A road around the layers
 

@@ -1,0 +1,6 @@
+{
+  "caption": "Pre-trained on the same 303 million images, the vision transformer is 0.22 points ahead of BiT-L, a ResNet152x4. On 14 million, it gets 85.30%.",
+  "columns": [
+    {"title": "Pre-trained on, then fine-tuned", "pictures": [{"kind": "records", "cols": ["model", "images", "top-1"], "rows": [["ViT-L/16", "303M", "87.76%"], ["BiT-L ResNet152x4", "303M", "87.54%"], ["ViT-L/16", "14M", "85.30%"]], "marks": {"0": "now"}, "focus": 2}], "note": "top-1 accuracy on ImageNet, in the paper's Table 2"}
+  ]
+}

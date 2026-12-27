@@ -1,0 +1,6 @@
+{
+  "caption": "The first question of each of 100 trees grown on 300 subscribers: with all 5 columns, 3 of them; with 2 random, 4.",
+  "columns": [
+    {"title": "trees that start with each column", "pictures": [{"kind": "records", "cols": ["column", "all 5", "2 of 5"], "rows": [["weeks away", "65", "46"], ["stars", "34", "30"], ["late boxes", "1", "13"], ["subscribed", "0", "11"], ["recipes", "0", "0"]], "focus": 2}]}
+  ]
+}
