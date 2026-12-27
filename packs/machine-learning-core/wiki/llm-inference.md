@@ -120,5 +120,5 @@ Measure first: the time to the first token, the time per token after it, and how
 
 > **More detail.**
 >
-> - vLLM's automatic prefix caching reuses the cache of a prompt's start only while it is the same token for token, and speeds up the first token, not the ones after (its documentation, December 2026).
-> - So Leafline puts what stays the same, its instructions and a gardener's notes, before the question, not after.
+> - vLLM's automatic prefix caching reuses the cache of a prompt's start only while it is the same token for token, and speeds up the first token, not the ones after (its documentation, checked December 2026).
+> - So Leafline puts what stays the same, its instructions and a gardener's notes, before the question, not after, as for [a provider's cache](wiki:prompts-and-context#the-cached-start).

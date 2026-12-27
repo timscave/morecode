@@ -88,7 +88,7 @@ A wrong feature makes no error: the model answers as quickly as ever, and worse.
 
 > **More detail.**
 >
-> - This difference between training and serving is called **training-serving skew**.
+> - This difference between training and serving is called **[training-serving skew](wiki:training-serving-skew)**.
 > - Also compare this week's values with those the model learned from. Christmas moves them, and then nothing is broken, but the model may need newer examples.
 > - A sample of 1 in 100 baskets is enough to find a fault in all of them. A rare one needs more.
 

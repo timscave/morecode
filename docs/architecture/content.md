@@ -519,11 +519,11 @@ link stays in the text, opens a page that says there is no such page, and is a
 ## The Machine learning pack
 
 `packs/machine-learning-core/` is the shipped Machine learning pack (`subject = "machine-learning"`,
-no `problems/`). Whole, it has 49 lessons and 7 overviews, 245 cards and 49 quizzes; 21 issues of
-#652 write them, two at a time and in any order. Its learning path, `roadmaps/machine-learning.toml`,
-has the seven topics below in this order, each its own group. Case studies comes `after` all the
-others, and those between come `after` Foundations only. A topic goes on the path with the first of
-its lessons.
+no `problems/`): 49 lessons and 7 overviews, 245 cards and 49 quizzes. Its learning path,
+`roadmaps/machine-learning.toml`, has the seven topics below in this order, each its own group.
+Language models comes `after` Deep learning, and LLM applications `after` Language models;
+Classical models, Deep learning and ML in production come `after` Foundations only, and Case studies
+`after` all the others.
 
 **Foundations**, with the overview `ml-foundations`:
 
@@ -620,13 +620,10 @@ all at once:
 - a quiz of five questions, `quizzes/ml-<page>.toml` (`quizzes/ml-case-<name>.toml` for a case
   study, `design-` left out);
 - its line in the topic's overview, `- [Title](wiki:<page>): what it is about.`, in the table's order;
-- for the first lesson of a topic: the overview, the deck, and the topic's `[[topics]]` in the
-  roadmap, in the order of the tables, with `group` its own name and `after = ["Foundations"]`
-  (Case studies: all six).
+- links both ways with the lessons that teach what it uses or uses what it teaches, in this subject
+  and in System design and Data engineering where they teach the same idea.
 
-The tables above and the test's `PLAN` hold all 49 lessons already, and the test counts nothing by
-hand, so a lesson changes no other file. Two issues of one topic share its deck, its overview and the
-roadmap: when one lands first, merge `develop` and keep both, in the table's order.
+A new lesson also goes into the table above and into the test's `PLAN` and counts.
 
 **What differs from a System design lesson:**
 
@@ -651,7 +648,7 @@ roadmap: when one lands first, merge `develop` and keep both, in the table's ord
   examples (houses and their prices, iris flowers, digits, the Titanic) are not used.
 
 A case study follows [Writing a case study](#writing-a-case-study) with six headings of its own, in
-this order (#652), which the pack's test holds (its `STEPS`) from the first case study on:
+this order (#652), which the pack's test holds (its `STEPS`):
 
 | Heading | What it answers |
 |---|---|

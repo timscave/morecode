@@ -32,7 +32,7 @@ What a learner is given decides its kind. Most of this subject is the first kind
 >
 > - A number as the label, such as a price, is **regression**. A yes or no, such as scam or not, is **classification**.
 > - Some models are given a few labels and many rows without one. That is called semi-supervised learning.
-> - Reinforcement learning also trains parts of some language models, a later lesson of this subject.
+> - Reinforcement learning also trains parts of some language models: [learning from preferences](wiki:fine-tuning#what-each-method-needs).
 
 ## A table of examples
 
@@ -87,7 +87,7 @@ Before a model, try a guess that needs no learning: the average for a number, th
 
 - **Price**: always €415 is off by €120 on average on the ten bikes. The line of [linear regression](wiki:linear-regression) is off by €36 on the same bikes, which it was fitted to.
 - **Scam check**: always `not a scam` is right on 19,900 of 20,000 listings, 99.5%, and finds 0 of 100 scams.
-- **So** "right" says little when the yeses are rare. A later lesson measures such a check better.
+- **So** "right" says little when the yeses are rare. [Classification metrics](wiki:classification-metrics) measure such a check better.
 
 > **More detail.**
 >

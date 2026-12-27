@@ -227,7 +227,7 @@ answer = "PCA follows spread, and spread depends on the unit: counting bowls in 
 id = "ml-pca-variance"
 part = "dimensionality-reduction"
 question = "How many directions should PCA keep, and is the one with most variance the most useful?"
-answer = "It is a choice: keep a share of the variance, such as 80%, look for a drop, or take the number that does best on validation data. On Potlark's 50 dish columns the first 5 directions kept 77.27% and then none kept more than 1.26%, which is by construction of the made-up data. Most variance is not most use: the 4th direction kept 12.31% but separated who cancels best, 0.71 against 0.55 for the 1st."
+answer = "It is a choice: keep a share of the variance, such as 80%, look for a drop, or take the number that does best on validation data. On Potlark's 50 dish columns the first 5 directions kept 77.27% and then none kept more than 1.26%, which is by construction of the made-up data. Most variance is not most use: the 4th direction kept 12.31% but separated who cancels best, an area under the curve of 0.71 against 0.55 for the 1st."
 
 [[cards]]
 id = "ml-pca-squeeze"

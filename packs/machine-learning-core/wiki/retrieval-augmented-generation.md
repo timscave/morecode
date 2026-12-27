@@ -32,7 +32,7 @@ RAG is two pipelines that meet at the index. One prepares the texts whenever the
 
 > **More detail.**
 >
-> - The prompt also says how to answer: only from the chunks, with their sources, and "I don't know" when they don't hold the answer. That is the lesson Prompts and context.
+> - The prompt also says how to answer: only from the chunks, with their sources, and "I don't know" when they don't hold the answer. That is the lesson [Prompts and context](wiki:prompts-and-context).
 > - A chunk keeps its document's id, so a changed or deleted document can find and replace all its chunks.
 
 ## Chunk size
@@ -51,7 +51,7 @@ A chunk is what the search can find and what the model reads. Too small, and it 
 > - The picture runs BM25 on the three cuttings of the same 74 words, a toy beside a real policy, whose sections come nearer a few hundred tokens. Words are only lower-cased, so "day" and "days" differ.
 > - A vector of a long chunk is also a mix of many topics, near none of them.
 > - Chunks may overlap by a sentence or two, so that a line cut in half is whole in one of them.
-> - Models tend to use what is at the start and the end of a long prompt better than what is in the middle: "Lost in the Middle: How Language Models Use Long Contexts" (2023).
+> - Models tend to use what is at the start and the end of a long prompt better than [what is in the middle](wiki:prompts-and-context#a-fact-in-the-middle-of-a-long-text): "Lost in the Middle: How Language Models Use Long Contexts" (2023).
 
 ## Reranking
 
@@ -83,6 +83,7 @@ The model answers from what is in the index, not from what is in the documents n
 > **More detail.**
 >
 > - About 30 of Tidewell's documents change a day. Embedding the chunks of 30 documents takes far less than embedding again all 400,000 chunks of documents; the 9.6 million job notes are only added.
+> - How fresh a table is, and how to watch it: [monitoring and freshness](wiki:monitoring-and-freshness).
 > - A permission that changes, such as a document closed to everyone but managers, has to reach the index just as fast.
 
 ## Why an answer is wrong
@@ -98,7 +99,8 @@ A wrong answer has one of three causes, and each is fixed in another place. Chec
 
 > **More detail.**
 >
-> - Most of the 120 questions come with the chunks that hold their answers, so "found" is checked without a model. For those that no document answers, the right reply is that it is not known. How to grade the answers themselves is the lesson Evaluating LLM systems.
+> - Most of the 120 questions come with the chunks that hold their answers, so "found" is checked without a model. For those that no document answers, the right reply is that it is not known.
+> - How to grade the answers themselves is the lesson [Evaluating LLM systems](wiki:llm-evaluation).
 > - "Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools" (2024) found that legal research tools built on retrieval still gave wrong or unsupported answers to about 1 question in 6 or more.
 
 ## Search as a tool
@@ -114,5 +116,5 @@ The pipeline searches once, with the question's words. When the model may call t
 
 > **More detail.**
 >
-> - This is the simplest **agent**: a model that calls tools in a loop until it can answer. Tools and agents is a lesson of its own.
+> - This is the simplest **agent**: a model that calls tools in a loop until it can answer. [Tools and agents](wiki:ai-agents) is a lesson of its own.
 > - In a well-built assistant, the search tool still checks the asker's permissions: the model chooses the words, not whose documents it may read.

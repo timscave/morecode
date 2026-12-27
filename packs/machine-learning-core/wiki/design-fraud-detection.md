@@ -107,6 +107,7 @@ Here q is what the model says (0.724 for P-58213), and p the chance for a real p
 >
 > - Five days hold 1,000 frauds and 999,000 good payments, and the sample keeps 9,990 of the good ones.
 > - With four features, all the payments would train fine too. Sampling here saves training time; the correction keeps the chances right.
+> - [Ad click prediction](wiki:design-ad-click-prediction#a-chance-that-is-money) corrects its sampled chances the same way.
 
 ### Labels that come weeks later
 
@@ -120,7 +121,7 @@ A fraud is known when the payer's bank opens a dispute, usually within 120 days.
 > **More detail.**
 >
 > - The shares in the picture are assumed. Measure them from past disputes.
-> - Card issuers report suspected fraud to the networks, and payment services pass these warnings on, usually before a dispute. A warning is not a dispute, but many become one if the payment isn't refunded.
+> - Card issuers report suspected fraud to the networks, and payment services pass these warnings on, usually before a dispute. A warning is not a dispute, but some become one.
 
 ### A wrong refusal costs a customer
 
@@ -150,7 +151,7 @@ A stolen card is often tried several times in minutes. A stream job keeps each c
 A refused payment gets no dispute, so the next model never learns whether it was fraud. Let a few through at random to find out.
 
 - **Each with a chance of 0.05**, among payments only the model refused, and counted 20 times in training, as in [outcomes only for what was approved](wiki:training-data-and-labels#outcomes-only-for-what-was-approved).
-- **The price**: the frauds let through are paid back, less the sales kept.
+- **The price**: the frauds let through are paid back, less the sales kept. [Video recommendations](wiki:design-recommendations#what-it-chose-to-show) explore the same way.
 
 > **More detail.**
 >
@@ -162,7 +163,7 @@ A refused payment gets no dispute, so the next model never learns whether it was
 
 ![The whole design: shops, the check with its features and model, a payment log, and disputes from the banks that train the next model each week](visuals/fraud-design.json)
 
-Three answers from one calibrated chance, features logged as they were read, and labels that come late.
+Three answers from one [calibrated](wiki:classification-metrics#calibration) chance, features logged as they were read, and labels that come late.
 
 > **More detail.**
 >

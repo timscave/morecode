@@ -123,5 +123,6 @@ Give each person and each job only what its work needs. Then a stolen password o
 > **More detail.**
 >
 > - The name for this is **least privilege**: the minimum rights that the task needs.
+> - An assistant's tools follow the same rule: [the tool checks the user's rights](wiki:prompt-injection-and-guardrails#the-tool-checks-the-users-rights).
 > - Google Cloud advises a service account for each application, and another way than service account keys where there is one.
 > - Keep a record of who read what, so that a question after an incident has an answer.

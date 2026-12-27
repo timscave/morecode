@@ -14,7 +14,7 @@ Classical models learn from tables: a row for each example, a column for each fe
 
 > **More detail.**
 >
-> - On images, sound and text, networks usually do better (Deep learning). On tables, boosted trees are often hard to beat.
+> - On images, sound and text, networks usually do better ([Deep learning](wiki:deep-learning)). On tables, boosted trees are often hard to beat.
 > - The lessons name scikit-learn as an example. You can follow each without it.
 
 ## The company in these lessons

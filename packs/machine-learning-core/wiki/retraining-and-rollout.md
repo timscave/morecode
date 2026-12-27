@@ -8,7 +8,7 @@ order = 6
 
 [Monitoring](wiki:monitoring-and-drift) says the rental check got worse. The answer is a new model, and a new model is a change to a live system, so it goes out in steps and can come back.
 
-- **A sample, not Borrowbench**: the weeks are the made-up ones of the monitoring lesson, 4,000 rentals, 1 in 20 of them bad. Borrowbench's rate is 1 in 1,000.
+- **A sample, not Borrowbench**: the weeks are the made-up ones of the [monitoring lesson](wiki:monitoring-and-drift), 4,000 rentals, 1 in 20 of them bad. Borrowbench's rate is 1 in 1,000.
 - **A version** is a name for everything that made the answers: the code, the data weeks, the settings and its **limit**, the score above which it declines (1 request in 26 here).
 - **v6** is the check of weeks 1 to 8. **v7** is fitted on weeks 23 to 28, after the change began in week 15, and approved by the claims lead.
 - **Scored on weeks 29 and 30**, which neither has seen and whose claims are in: v6 catches 11 of 100 bad rentals and v7 16.
@@ -70,7 +70,7 @@ A small share is safe, and slow to learn from. The count of [how many renters](w
 > **More detail.**
 >
 > - The days are Z² × (p₁(1 − p₁) ÷ (1 − s) + p₂(1 − p₂) ÷ s) ÷ (R × δ²), with s the canary's share, R the counts a day and δ the gap between the rates. Z² is 7.85.
-> - At 50% of 10,000 rentals a day, 71 days is the 353,000 rentals a group of the test lesson.
+> - At 50% of 10,000 rentals a day, 71 days is the 353,000 rentals a group of [the test lesson](wiki:offline-and-online-evaluation#when-renters-affect-each-other).
 
 ## Going back
 
@@ -85,7 +85,7 @@ A step back needs the old version still there. A canary sends 10 in 100 requests
 
 > **More detail.**
 >
-> - Assumed: 54 in 100 fall back, as in the serving lesson where the model is twice as slow. 43 an hour is 10,400 × 10% ÷ 24.
+> - Assumed: 54 in 100 fall back, as in [the serving lesson](wiki:model-serving#when-the-model-is-late) where the model is twice as slow. 43 an hour is 10,400 × 10% ÷ 24.
 > - A version nobody can run again is a deletion. Keep the last good one for as long as claims on the newest one are still to come.
 
 ## When to train again
@@ -105,6 +105,7 @@ Training costs time, and each version has to pass its checks. How often is a num
 >
 > - A new model is fitted on the 8 newest weeks whose claims are final, and its limit set on the latest 2 weeks. With no change in the world the signal trained once in 2 of 30 samples.
 > - A rule of thumb, not tested here: the calendar suits slow change, a signal sudden change.
+> - The [case studies](wiki:ml-case-studies) put this topic to work, design by design.
 
 ## A model that learns from what it showed
 
@@ -121,4 +122,5 @@ A model trained on its own logs sees only what it showed. A good option it never
 > **More detail.**
 >
 > - Over 100 samples the greedy ranking never shows drill 8. With random answers it shows by day 2 to 10 every time, and day 40 gives 285 on average against 220.
-> - The rental check has the same gap: it learns only from the rentals it approved ([outcomes only for what was approved](wiki:training-data-and-labels#outcomes-only-for-what-was-approved)). The log marks the random answers, so that a later test can use them as a fair sample.
+> - The rental check has the same gap: it learns only from the rentals it approved ([outcomes only for what was approved](wiki:training-data-and-labels#outcomes-only-for-what-was-approved)).
+> - The log marks the random answers, so that a later test can use them as a fair sample. [Video recommendations](wiki:design-recommendations#what-it-chose-to-show) does the same.

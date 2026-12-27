@@ -29,7 +29,7 @@ answer = "It moved the passage with the answer through 10, 20 or 30 documents gi
 id = "ml-prompt-cache"
 part = "prompts-and-context"
 question = "How does prompt caching cut cost, and what makes a request miss it?"
-answer = "The provider keeps what the model worked out for the start of a prompt. A later request with the same start, up to the end of the cached part, reads it for a fraction of the price: 0.1 of an input token (less on some newer models) in December 2026, against 1.25 to write. A changed token before the end of the start, such as a time stamp in the first line, a cache that has lapsed (minutes after its last use), or a start under the minimum length, means a miss. Put what changes last."
+answer = "The provider keeps what the model worked out for the start of a prompt. A later request with the same start, up to the end of the cached part, reads it for a fraction of the price: 0.1 of an input token on many models (less on some newer ones), checked in December 2026, against 1.25 to write. A changed token before the end of the start, such as a time stamp in the first line, a cache that has lapsed (minutes after its last use), or a start under the minimum length, means a miss. Put what changes last."
 
 [[cards]]
 id = "ml-vector-exact"
@@ -161,7 +161,7 @@ answer = "It is a text that gives the model orders and reaches it through someth
 id = "ml-guard-trifecta"
 part = "prompt-injection-and-guardrails"
 question = "Which three things make an agent dangerous together, and what do you do about them?"
-answer = "Private data, untrusted text and a way out. With all three, an injected text can make the agent read the data and send it out. With fewer, an order can still order a part or mislead the reader, but the three together are what leaks private data. The idea is Simon Willison's, the lethal trifecta (2025). Cut one in each task. Ways out are easy to forget: a link or picture in the answer that is loaded, a search query, a tool that writes where others read. For the answer, keep pictures and links only if they point to the company's own hosts."
+answer = "Private data, untrusted text and a way out. With all three, an injected text can make the agent read the data and send it out. With fewer, an order can still order a part or mislead the reader, but the three together are what leaks private data. The idea is known as the lethal trifecta (2025). Cut one in each task. Ways out are easy to forget: a link or picture in the answer that is loaded, a search query, a tool that writes where others read. For the answer, keep pictures and links only if they point to the company's own hosts."
 
 [[cards]]
 id = "ml-guard-rights"

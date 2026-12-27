@@ -9,8 +9,8 @@ order = 1
 A language model never gets just "a question". The application builds one text from parts, in an order, and sends all of it again with every request. That text is the **prompt**, and what is in it is the **context**.
 
 - **Instructions**: how to answer: from the chunks only, naming the chunk, and “not known” when they don't say.
-- **Tools**: the names and descriptions of what the model may call.
-- **Chunks**: what the [search](wiki:retrieval-augmented-generation) found for this question, 5 of 400 tokens.
+- **Tools**: the names and descriptions of what the model [may call](wiki:ai-agents).
+- **Chunks**: pieces of the company's texts that the [search](wiki:retrieval-augmented-generation) found for this question, 5 of 400 tokens each.
 - **History and question**: the earlier turns of the chat, then the new question.
 - **The window**: how many tokens one request can hold, the answer included. Here an assumed 8,000.
 
@@ -34,7 +34,7 @@ The prompt is the part the application writes, so changing it changes the replie
 > **More detail.**
 >
 > - “Let's think step by step” was measured in 2022 on one model, text-davinci-002: MultiArith went from 17.7% to 78.7% and GSM8K from 10.4% to 40.7%. Those are arithmetic questions; for Tidewell's lookups the 120 questions say.
-> - Anthropic's guide says to treat a technique that names a model as measured on that model, and to test it on your own evaluations (December 2026).
+> - Anthropic's guide says to treat a technique that names a model as measured on that model, and to test it on your own evaluations (checked December 2026).
 
 ## When the history fills the window
 
@@ -66,7 +66,7 @@ A model may not use every part of a long prompt equally well. One paper moved th
 > **More detail.**
 >
 > - The models were MPT-30B-Instruct, LongChat-13B, GPT-3.5-Turbo and Claude-1.3. In the worst case GPT-3.5-Turbo scored below its rate with no documents at all, 56.1%.
-> - Anthropic's guide says to put long documents first and the question last, for up to 30% better quality in tests it doesn't describe (December 2026). The 2023 paper found that moving the question changed multi-document answers little.
+> - Anthropic's guide says to put long documents first and the question last, for up to 30% better quality in tests it doesn't describe (checked December 2026). The 2023 paper found that moving the question changed multi-document answers little.
 
 ## The cached start
 
@@ -74,11 +74,11 @@ A model may not use every part of a long prompt equally well. One paper moved th
 
 Every Tidewell prompt starts with the same instructions and tools. A provider can keep what the model worked out for that start, as [Making LLMs fast](wiki:llm-inference) shows, and charge a fraction to read it.
 
-- **The price**, on both providers' pages (December 2026): a read costs 0.1 of an input token on most models, less on some newer ones; a write 1.25 on Anthropic's and on OpenAI's newer ones.
+- **The price**, on both providers' pages (checked December 2026): a read costs 0.1 of an input token on many models and 0.05 or 0.025 on some newer ones; a write 1.25 at Anthropic and on OpenAI's newer models.
 - **What must be the same**: every token up to the end of the start. A time stamp in the first line writes it again with every request; a date does it once a day.
 - **So the order**: what stays comes first, and what changes, the chunks and the question, comes last.
 - **How long**: without use it lapses, after 5 minutes at Anthropic by default and at least 30 at OpenAI for its newer models.
-- **What to mark**: only the start, to pay 2,190. Anthropic's automatic mode, and OpenAI's default on its newer models, also write the chunks and the question at 1.25. Each has a way to mark the start alone.
+- **What to mark**: only the start, to pay 2,190. Anthropic's automatic mode, and OpenAI's implicit mode, also write the chunks and the question at 1.25. Each has a way to mark the start alone.
 
 > **More detail.**
 >
@@ -100,4 +100,5 @@ A prompt is easy to change and hard to judge. Keep it as a file in the repositor
 > **More detail.**
 >
 > - The questions, the tools and the model's version sit beside the prompt, so that a run can be repeated.
-> - The same guide advises tests and evaluation suites that measure prompt behaviour (December 2026).
+> - Text in the chunks can give the model orders of its own: [prompt injection](wiki:prompt-injection-and-guardrails). [A support assistant](wiki:design-support-assistant) puts this topic's lessons together.
+> - The same guide advises tests and evaluation suites that measure prompt behaviour (checked December 2026).

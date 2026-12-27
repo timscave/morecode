@@ -101,3 +101,4 @@ Some faults leave no bad row to find: here everything that arrived is right, and
 > - Compare with the source where you can. The usual number is for when you can't, or as a second pair of eyes.
 > - A shop that grows leaves its old range. Work it out again from recent weeks, and leave out the days that you know were wrong.
 > - The same idea works for a sum, an average, or the share of empty values in a column.
+> - A model's features need these checks too, and more: [monitoring and drift](wiki:monitoring-and-drift) watches what a change does to its answers.

@@ -25,9 +25,9 @@
 
 MoreCode is a desktop app with the whole loop in one window: pick a problem, write Python, run it
 against real test cases, see exactly what failed, fix it, and watch your progress grow. It comes
-with the NeetCode 150, lessons on System design and Data engineering, a judge that runs on your
-machine, and a wiki that explains each technique step by step. It is free and open source, and there
-is no account to make.
+with the NeetCode 150, lessons on System design, Data engineering and Machine learning, a judge
+that runs on your machine, and a wiki that explains each technique step by step. It is free and open
+source, and there is no account to make.
 
 ## Who it is for
 
@@ -197,6 +197,22 @@ shop, and each comes with five cards and a quiz. You need no product or cloud ac
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/data-engineering-lesson-dark.png">
     <img src="docs/assets/data-engineering-lesson.png" alt="A part of the Data modeling lesson: Grain and the star schema, with a drawing of one row of the sales table whose keys lead to the date, the product, the customer and the promotion, and the lesson's parts beside the text">
+  </picture>
+</p>
+
+### Study machine learning
+
+Machine learning is the fourth subject, on a page of its own too. It has seven topics:
+**Foundations**, **Classical models**, **Deep learning**, **Language models**, **LLM applications**,
+**ML in production**, and **Case studies**, which design whole systems, from fraud detection to a
+support assistant. Its 49 lessons are told in pictures, the first six topics each about one made-up
+company, and a picture of an algorithm runs it, so its numbers are those of what is drawn. Each
+lesson comes with five cards and a quiz, and needs no GPU, no API key and no account.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/machine-learning-lesson-dark.png">
+    <img src="docs/assets/machine-learning-lesson.png" alt="A part of the Foundations lesson: Linear regression, with a plot of ten city bikes by age and price and the line fitted through them, and the lesson's parts beside the text">
   </picture>
 </p>
 

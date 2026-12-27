@@ -23,6 +23,7 @@ A fact that arrives late is not a new event. Give it the keys of the versions th
 > - A closed month is another case: count the sale where finance books it, and keep the day it was made in a second date key.
 > - A load that only rewrites today would miss it. Summaries of the old day have to be built again, with a [backfill](wiki:idempotency-and-backfills).
 > - Events that come late in a stream are another matter: see [Event time, windows and late data](wiki:event-time-and-windows).
+> - A model's labels can come weeks late too: [labels that come late](wiki:training-data-and-labels#labels-that-come-late).
 
 ## A sale before its customer
 

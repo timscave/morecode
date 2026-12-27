@@ -22,6 +22,7 @@ Two features make the product: open an ad, and chart its clicks. In our example,
 >
 > - Good questions to ask: how fresh must the chart be? How far back does it go? Who corrects a wrong count?
 > - This page answers: 15 seconds, one year by the minute and longer by the day, and we do, every night.
+> - Predicting which ad will be clicked is [another design](wiki:design-ad-click-prediction), in Machine learning.
 
 ## Non-functional requirements
 

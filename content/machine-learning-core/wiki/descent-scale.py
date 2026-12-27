@@ -61,7 +61,7 @@ def picture(n):
     )
 
 
-step("Both start at w = 0, b = 0, loss **193,555**. Grey rings join equal loss: a long, narrow valley.", picture(0))
+step("Both start at w = 0, b = 0, loss **193,555**. The rings join equal loss: a long, narrow valley.", picture(0))
 step(
     f"After 1 step the plain run is at w = {raw[1][0]:.1f}, across the valley; the standardised run is at {drawn[1][0]:.1f}.".replace("-", "−"),
     picture(1),

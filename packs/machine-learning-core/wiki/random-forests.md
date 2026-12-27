@@ -80,7 +80,7 @@ Averaging trees takes out the part of their error that comes from the luck of th
 > **More detail.**
 >
 > - Each point is the mean over 24 training sets. A single forest wiggles around the curve.
-> - A single deep tree does overfit, as the lesson on trees showed. The forest's help is the average, not a smaller tree.
+> - A single deep tree does overfit, as [the lesson on trees](wiki:decision-trees#a-tree-grown-to-the-end) showed. The forest's help is the average, not a smaller tree.
 
 ## Which columns matter
 

@@ -117,14 +117,16 @@ Put a price on each mistake, and the lowest total cost gives the threshold. The 
 - **At 0.5, on the first ten days**: 192 scams get through, €19.2k, and 2,383 listings are looked at, €4.8k: €24.0k.
 - **At 0.42**: the lowest, €20.3k. Sending nothing to a person costs €100k, and sending everything, 200,000 looks, €400k.
 - **On the next ten days**, 0.42 costs €20.2k. That is the number to expect: the €20.3k was measured on the days that chose the threshold.
-- **A listing is worth sending** when its chance of being a scam is above 2 / 100, 2 in 100: a look costs €2 whatever it finds, and approving costs the chance times €100. On the first days, listings scored 0.4 to 0.5 are scams 2.6 times in 100, those scored 0.3 to 0.4 only 0.5 times.
-- **At €500 for a missed scam**, the break-even is 2 / 500, 0.4 in 100, and the first days choose 0.34. The next ten days cost €48.6k there, against €57.4k at 0.42.
+- **A listing is worth sending** when its chance of being a scam is above 2 / 100, or 2 in 100: a look costs €2 whatever it finds, and approving costs the chance times €100. On the first days, listings scored 0.4 to 0.5 are scams 2.6 times in 100, those scored 0.3 to 0.4 only 0.5 times.
+- **At €500 for a missed scam**, the break-even is 2 / 500, or 0.4 in 100, and the first days choose 0.34. The next ten days cost €48.6k there, against €57.4k at 0.42.
 
 > **More detail.**
 >
 > - The costs are guesses: a refund, a lost buyer, a minute of a person's time. Ask the people who pay them. The point is that the threshold follows from them, not from 0.5.
 > - The 2 in 100 rule assumes the score is a chance. The scores here are not, as the next section shows, so the best threshold was found by trying them.
 > - Choosing the threshold and measuring it on the same days would flatter it, as for a test set used to choose ([the lesson on splits](wiki:data-splits-and-leakage#the-test-set-used-again-and-again)).
+> - The case studies set their cut-offs this way: [fraud detection](wiki:design-fraud-detection#a-wrong-refusal-costs-a-customer) and [content moderation](wiki:design-content-moderation#one-threshold-for-each-harm).
+> - So do the [support assistant](wiki:design-support-assistant#metrics) and [document extraction](wiki:design-document-extraction#metrics).
 
 ## Calibration
 

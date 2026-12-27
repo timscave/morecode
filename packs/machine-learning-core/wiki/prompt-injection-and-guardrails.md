@@ -37,7 +37,7 @@ The model reads one text. Tidewell's instructions, the engineer's question and t
 
 ![Tidewell's tasks, summary, leave and manuals, each with two of private data, untrusted text and a way out, and what each task cuts](visuals/guard-trifecta.json)
 
-An injected order does the most harm when the agent can act on it, here by reading private data and sending it out. That takes three things together: private data, untrusted text and a way out. Simon Willison named them the “lethal trifecta” in June 2025.
+An injected order does the most harm when the agent can act on it, here by reading private data and sending it out. That takes three things together: private data, untrusted text and a way out. A blog post named them the “lethal trifecta” in June 2025.
 
 - **Private data**: what the user's session can read. Every Tidewell engineer reads every job note, with names, phones and key safe codes (assumed), so this is on whenever job notes are in reach.
 - **Untrusted text**: any text that someone you don't control can write, such as a customer's message, a supplier's bulletin or a web page.
@@ -74,7 +74,7 @@ Checks go in three places, and their kind matters more than their place. A **rul
 - **Before the model**: strip hidden characters, cap the size. A filter that flags texts giving orders is a guess.
 - **After it**: links to own hosts only, an answer that must fit its format. A second model that reads the answer is a guess.
 - **Around the tools**: the user's rights, caps, a person's yes. They judge the call, not the text that led to it, so rewording that text changes nothing. A call the user may make still passes, so what can't be undone also waits for a yes.
-- **Design for the bypass**: OWASP's advice is to assume the model's boundary will be bypassed, and to limit what it may do and what its output may reach.
+- **Design for the bypass**: OWASP's advice, as with [caps](wiki:ai-agents#limits) and [a person's yes](wiki:ai-agents#before-what-cant-be-undone), is to assume the model's boundary will be bypassed, and to limit what it may do and what its output may reach.
 
 > **More detail.**
 >
@@ -127,3 +127,4 @@ The assistant moves personal data through prompts, logs and training sets. For e
 > - In the EU's GDPR, Article 5 asks that personal data be limited to what is necessary for its purpose and kept no longer than necessary for it. Other laws differ.
 > - OWASP's LLM02:2026, Sensitive Information Disclosure, covers what an application reveals in its answers.
 > - A prompt goes to whoever runs the model, and its provider's terms say what it keeps. [Privacy and access](wiki:privacy-and-access) in Data engineering covers masking, deleting and least privilege.
+> - [A support assistant](wiki:design-support-assistant) puts these checks to work with the rest of the topic.

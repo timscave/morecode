@@ -68,7 +68,7 @@ When one number is used in two places, each use sends its own gradient back, and
 
 > **More detail.**
 >
-> - Convolutional and recurrent networks, later lessons, use the same weights at every place of a photo or every step in time, so their gradients are sums like this.
+> - [Convolutional](wiki:convolutional-networks#the-same-weights-everywhere) and [recurrent](wiki:recurrent-networks) networks, later lessons, use the same weights at every place of a photo or every step in time, so their gradients are sums like this.
 > - Apple 118's x₁ feeds both h₁ and h₂, so its gradient is 0.5 × 0.5 + (−0.5) × 1 = −0.25.
 
 ## What training keeps
@@ -85,7 +85,7 @@ Going back needs the numbers of the forward pass, so training keeps every layer'
 > **More detail.**
 >
 > - So training memory grows with the batch and with the number of layers. A smaller batch saves it, and so does working some activations out again on the way back.
-> - Some optimizers keep two more numbers for each weight, as a later lesson shows.
+> - Some optimizers keep two more numbers for each weight, as [a later lesson](wiki:optimizers#adam-a-step-for-each-weight) shows.
 
 ## One training step in code
 
@@ -97,7 +97,7 @@ $$
 w ← w - η \frac{∂L}{∂w}
 $$
 
-Here w is any weight, η the learning rate (0.1 above), and ∂L/∂w its gradient for the batch.
+Here w is any weight, η the learning rate (0.1 above), and ∂L/∂w its gradient for the batch: the step of [gradient descent](wiki:gradient-descent#the-slope-of-the-loss).
 
 - **Forward**: the model's ŷ for the batch, then the loss.
 - **`loss.backward()`**: the backward pass, a gradient for every weight.
@@ -106,4 +106,4 @@ Here w is any weight, η the learning rate (0.1 above), and ∂L/∂w its gradie
 
 > **More detail.**
 >
-> - One pass over all the training data is an **epoch**.
+> - One pass over all the training data is an **[epoch](wiki:gradient-descent#epoch-batch-and-step)**.

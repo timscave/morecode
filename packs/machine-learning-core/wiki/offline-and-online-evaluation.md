@@ -15,7 +15,7 @@ An **offline test** measures a model on past data. An **A/B test** gives it to s
 > **More detail.**
 >
 > - Last month's logs say which tool a renter booked, not whether it would be free on the day another renter asks. Popular tools score well there and are often out already.
-> - Logs of the old ranking favour models like it: renters could only book tools they were shown.
+> - Logs of the old ranking [favour models like it](wiki:retraining-and-rollout#a-model-that-learns-from-what-it-showed): renters could only book tools they were shown.
 
 ## Three kinds of measure
 
@@ -129,4 +129,4 @@ An average can hide a group that loses. Look at the slices you named before the 
 >
 > - The average is the slices weighted by their renters: 0.8 × 0.79 + 0.2 × (−0.79) = 0.47.
 > - What to do with it is a product choice: fix the ranking for renters with no history, or ship it to returning renters only.
-> - Shipping in steps, and rolling back, is a later lesson of this section.
+> - Shipping in steps, and rolling back, is [a later lesson](wiki:retraining-and-rollout#shadow-then-1-then-all) of this section.

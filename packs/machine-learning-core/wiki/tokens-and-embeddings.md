@@ -15,8 +15,8 @@ A **tokenizer** cuts text into **tokens**, each an id in a fixed vocabulary, and
 > **More detail.**
 >
 > - The tokenizer of the pictures is trained in their source on 40 of Leafline's questions, which is why its vocabulary is small. The question drawn is not one of the 40.
-> - GPT-2's tokenizer has 50,257 tokens: 256 bytes, 50,000 merges and one end-of-text token, as the Hugging Face documentation gives it (December 2026).
-> - The embedding table is trained with the rest of the model. Looking up row 447 is the same as multiplying the table by a row of zeros with a 1 at place 447.
+> - GPT-2's tokenizer has 50,257 tokens: 256 bytes, 50,000 merges and one end-of-text token, as the Hugging Face documentation gives it (checked December 2026).
+> - The embedding table is trained with the rest of the model. Looking up row 447 is the same as multiplying the table by a row of zeros with a 1 at place 447, a [one-hot](wiki:features#categories) row.
 
 ## Byte pair encoding
 
@@ -64,7 +64,7 @@ An embedding is a point in a space of many dimensions. Training tends to put tok
 > **More detail.**
 >
 > - The table holds tokens, not words: courgett and es have a row each.
-> - Pictures of real embeddings squeeze many numbers into 2 with a method such as PCA, a lesson of Classical models, and lose most distances on the way.
+> - Pictures of real embeddings squeeze many numbers into 2 with a method such as [PCA](wiki:dimensionality-reduction), a lesson of Classical models, and lose most distances on the way.
 
 ## Learning from neighbours
 
@@ -96,12 +96,12 @@ Here u and v are two vectors, u · v is their dot product (24 for tomato and pep
 
 - **Cosine**: 1 for the same direction, 0 at a right angle, −1 for opposite ones. tomato and pepper: 0.96.
 - **Dot product**: grows with the lengths. With a pepper twice as long it is 48, and the cosine is still 0.96.
-- **Where each is used**: search by meaning often uses the cosine. Attention, the next lesson, uses the dot product.
+- **Where each is used**: search by meaning often uses the cosine. [Attention](wiki:attention), the next lesson, uses the dot product.
 
 > **More detail.**
 >
 > - A length is the square root of the sum of the squares: √(4² + 3²) = 5 for tomato. For vectors of length 1, the dot product is the cosine.
-> - Finding the nearest of millions of vectors fast is vector search, a lesson of LLM applications.
+> - Finding the nearest of millions of vectors fast is [vector search](wiki:vector-search), a lesson of LLM applications.
 
 ## One word, two meanings
 

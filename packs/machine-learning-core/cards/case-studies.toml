@@ -53,7 +53,7 @@ answer = "When the three vary independently, they are rarely all slow at once, s
 id = "ml-eta-coverage"
 part = "design-delivery-eta"
 question = "A range of times should hold 80 deliveries in 100. How do you check it, and what does an average hide?"
-answer = "Count the share of deliveries inside their range on later days the model didn't learn from, and break it down by hour, city and weather. One range for all orders can hold about 79 in 100 overall while it holds 71 at dinner and 85 at lunch. Fit the range's ends for each group, or with those as features, and check each group again."
+answer = "Count the share of deliveries inside their range on later days the model didn't learn from, and break it down by hour, city and weather. One range for all orders can hold about 79 in 100 overall while it holds 72 at dinner and 85 at lunch. Fit the range's ends for each group, or with those as features, and check each group again."
 
 [[cards]]
 id = "ml-eta-labels"
@@ -179,7 +179,7 @@ answer = "Its vectors can't be compared with the old ones, so every stored image
 id = "ml-moderate-views"
 part = "design-content-moderation"
 question = "Why does a social network measure views of harmful posts per 10,000 views rather than harmful posts, and how is it measured?"
-answer = "One harmful post can be seen once or a million times, so what harms people is the views. Draw a random sample of all views, have people label the posts shown, and divide the harmful views by all the views sampled: at about 1 in 1,000, some 100,000 labelled views give an interval of about a fifth either way. Meta reports this as prevalence and YouTube, with spam left out, as its violative view rate, each from samples labelled by reviewers. A rare harm needs more: at 1 view in 20,000, 100,000 views hold about 5, too few to measure it. Draw more views where the model's chance is high and weight each by 1 ÷ its chance of being drawn, a chance that must be above 0 for every view."
+answer = "One harmful post can be seen once or a million times, so what harms people is the views. Draw a random sample of all views, have people label the posts shown, and divide the harmful views by all the views sampled: at about 1 in 1,000, some 100,000 labelled views give an interval of about a fifth either way. Meta reports this as prevalence and YouTube as its violative view rate, each from samples labelled by reviewers. A rare harm needs more: at 1 view in 20,000, 100,000 views hold about 5, too few to measure it. Draw more views where the model's chance is high and weight each by 1 ÷ its chance of being drawn, a chance that must be above 0 for every view."
 
 [[cards]]
 id = "ml-moderate-policy"

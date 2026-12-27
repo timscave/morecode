@@ -43,7 +43,7 @@ choices = [
   { text = "Both stay, as the scores of each listing are the same" },
 ]
 why = "The AUC is the chance that a scam outscores a harmless listing, and does not depend on how many harmless listings there are. At 0.5, ten times as many harmless listings are sent, 15,750 against 808 scams, and precision falls to 4.9%."
-part = "classification-metrics#roc-and-precision-recall-curves"
+part = "classification-metrics#what-many-harmless-listings-change"
 
 [[questions]]
 question = "Every listing a person looks at costs €2, a scam or not. A scam that gets through costs €100. A calibrated score says a listing has a 3 in 100 chance of being a scam. Do you send it to a person?"

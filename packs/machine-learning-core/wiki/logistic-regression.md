@@ -18,7 +18,7 @@ Here z = wx + b is a straight line's score, with x the weeks since the last box,
 >
 > - A yes or no makes this **classification**. A least-squares line through the 0s and 1s gives numbers below 0 and above 1, which are no chance.
 > - The function that bends the score is the **sigmoid**, written σ, so ŷ = σ(wx + b). It is 0.5 at z = 0, and near 0 or 1 far from it.
-> - There is no formula that gives w and b at once, as least squares has. Gradient descent finds them.
+> - There is no formula that gives w and b at once, as least squares has. [Gradient descent](wiki:gradient-descent) finds them.
 > - In scikit-learn this is `LogisticRegression`, whose `predict_proba` gives ŷ. It adds an L2 penalty by itself: `alpha=0` turns it off, as here.
 
 ## The decision boundary
@@ -34,7 +34,7 @@ A threshold turns the chance into an answer: at 0.5, "cancels" wherever the scor
 
 > **More detail.**
 >
-> - The threshold need not be 0.5. If a missed cancel costs Potlark more than an offer sent for nothing, it can act from 0.3.
+> - The threshold need not be 0.5. If a missed cancel costs Potlark more than an offer sent for nothing, it can [act from 0.3](wiki:classification-metrics#choosing-the-threshold-from-the-costs).
 > - With three features the boundary is a flat plane, and with more it is the same in more dimensions. It is straight in the features the model is given.
 
 ## Log loss
@@ -101,7 +101,7 @@ The boundary is straight in the features the model gets. When the subscribers wh
 
 - **Straight**: weeks subscribed and stars: 11 of these 30 subscribers wrong, on the training data.
 - **One more feature**: (weeks − 6)², the square of the distance from week 6. 2 of 30 wrong.
-- **Another model**: a decision tree cuts the weeks into bands by itself.
+- **Another model**: a [decision tree](wiki:decision-trees) cuts the weeks into bands by itself.
 - **Many such features** let a model overfit. [Regularization](wiki:regularization) holds it back.
 
 > **More detail.**

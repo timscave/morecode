@@ -15,7 +15,7 @@ A language model reads text as tokens and writes text one token at a time. These
 > **More detail.**
 >
 > - In an interview you may be asked to explain how such a model works inside, why long texts cost more, or how to adapt one to a company's own answers.
-> - Building on a model, with prompts, retrieval and tools, is the next topic, LLM applications.
+> - Building on a model, with prompts, retrieval and tools, is the next topic, [LLM applications](wiki:llm-applications).
 
 ## The gardening app in these lessons
 

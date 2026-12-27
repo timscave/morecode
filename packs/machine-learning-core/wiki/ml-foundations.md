@@ -32,7 +32,7 @@ Machine learning finds a rule in examples, where you would otherwise write the r
 > **More detail.**
 >
 > - 20,000 listings a day, of which 3 in 10 sell, make 6,000 sales a day. 1,000 days of them are 6 million.
-> - 1 in 200 of 20,000 is 100 scam listings a day. Few yeses among many noes make a model hard to measure, as a later lesson shows.
+> - 1 in 200 of 20,000 is 100 scam listings a day. Few yeses among many noes make a model hard to measure, as [a later lesson shows](wiki:classification-metrics#what-many-harmless-listings-change).
 > - Cranklet uses two models. One suggests a price when a seller lists a bike, and one decides whether a listing waits for a person to look at it.
 
 ## The lessons of Foundations

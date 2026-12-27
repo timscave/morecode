@@ -38,7 +38,7 @@ Here pᵢ is the share of token i, zᵢ its score, T the temperature, and the su
 > **More detail.**
 >
 > - T never changes the order of the tokens: the likeliest stays the likeliest. The five tokens are treated here as if they were the only ones.
-> - On a real server the same prompt can still give different answers. vLLM's documentation says it does not guarantee reproducible results by default: a server needs its batch invariance, and the same hardware and version (December 2026).
+> - On a real server the same prompt can still give different answers. vLLM's documentation says it does not guarantee reproducible results by default: a server needs its batch invariance, and the same hardware and version (checked December 2026).
 
 ## Cutting the tail
 
@@ -60,12 +60,12 @@ Drawn from all 32,000 tokens, a pick comes now and then from the long tail of po
 
 ![Leafline's tasks: the pest's name, JSON for the app and a test run twice take the likeliest token; an answer is drawn at T 0.7, five names for a bed at T 1](visuals/generate-choice.json)
 
-The likeliest token every time gives the same text for the same prompt, in principle, as a parser or a test wants. Servers can still differ a little, see Temperature. Drawing gives varied text, at the cost of a poorer token now and then.
+The likeliest token every time gives the same text for the same prompt, in principle, as a parser or a test wants. Servers can still differ a little, see [Temperature](#temperature). Drawing gives varied text, at the cost of a poorer token now and then.
 
 - **One right answer**: the pest's name, JSON for the app, a test run twice: the likeliest.
 - **Many good answers**: Leafline's answers to gardeners are drawn at T 0.7, so they don't all read alike.
 - **Ideas**: 5 names for a flower bed at T 1. The likeliest names would come out nearly the same each time.
-- **Starting points**: such temperatures are tried on a set of questions and compared, not set by taste.
+- **Starting points**: such temperatures are tried on a set of questions and [compared](wiki:llm-evaluation), not set by taste.
 
 > **More detail.**
 >
@@ -113,10 +113,10 @@ A share says how well a token continues the text, as learned from the training t
 - **Seen often**: “Basil is killed by” → ␣frost, 88%.
 - **Never seen**: Leafline Gold, made up here, still gets a month: ␣July 31%, ␣August 28%.
 - **What the gardener reads**: “They ripen in July.” The 31% is not in the text.
-- **What helps**: the facts given in the prompt, as [retrieval](wiki:retrieval-augmented-generation) does, an answer that may say “I don't know”, and checks.
+- **What helps**: the facts given in [the prompt](wiki:prompts-and-context), as [retrieval](wiki:retrieval-augmented-generation) does, an answer that may say “I don't know”, and checks.
 
 > **More detail.**
 >
 > - [Pretraining](wiki:pretraining-and-scaling)'s loss compares a token only with the next token of the training text.
-> - Shares spread over many tokens are a sign of trouble, not a proof: a share can be high and the claim wrong. Many APIs return them as log probabilities.
+> - Shares spread over many tokens are a sign of trouble, not a proof: a share can be high and the claim wrong. Some APIs, OpenAI's for one, return them as log probabilities.
 > - The shares are made up.

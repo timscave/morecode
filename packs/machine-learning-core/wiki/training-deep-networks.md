@@ -62,7 +62,7 @@ Here x is a number, mean and variance are those of its group, ε a tiny number t
 >
 > - So in training an apple's numbers depend on the other apples in its batch; when predicting they don't. With a batch of 1, a column has variance 0, which leaves batch normalisation in training nothing to work with.
 > - Variance here is the mean squared distance from the mean, as in training. The stored numbers 4.2, 2.9, 3.1 and 2.1, 2.3, 1.8 are made up, and the picture leaves out ε, γ and β.
-> - What freezing a network does to its batch normalisation layers is in [Transfer learning](wiki:transfer-learning). Layer normalisation is what the transformer of a later lesson uses.
+> - What freezing a network does to its batch normalisation layers is in [Transfer learning](wiki:transfer-learning). Layer normalisation is what [the transformer](wiki:transformer-block) of a later lesson uses.
 
 ## A road around the layers
 

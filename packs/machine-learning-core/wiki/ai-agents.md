@@ -58,7 +58,7 @@ The model reads the whole text again each turn, so the tokens read grow faster t
 
 - **Read in total**: 10 turns read 42,500 tokens, though the text at the last turn is 6,500.
 - **Where it grows**: from 10 turns to 20, 3.2 times as many tokens are read.
-- **A cache**: a provider can keep its work on text it has read before, as in [a prefix cache](wiki:llm-inference#where-the-time-goes), and charge less to read it again. With every earlier token at a tenth of the price, those 10 turns cost as much as 10,100 fresh tokens, not 42,500.
+- **A cache**: a provider can keep its work on [text it has read before](wiki:prompts-and-context#the-cached-start) and charge less to read it again. With every earlier token at a tenth of the price (assumed), those 10 turns cost as much as 10,100 fresh tokens, not 42,500.
 - **Not free**: a cache lasts a limited time, which differs by provider. A run that waits for a person's yes may have to read the text again at full price.
 
 > **More detail.**
@@ -82,7 +82,7 @@ A task of ten steps in a row is right only when all ten are. If each step is rig
 > **More detail.**
 >
 > - The rates are assumptions, not measurements. A check that is itself a model also errs: it passes some wrong results and may flag right ones.
-> - To know a real agent's rate, run it on questions with known answers, as in the lesson on evaluating LLM systems.
+> - To know a real agent's rate, run it on questions with known answers, as in [the lesson on evaluating LLM systems](wiki:llm-evaluation).
 
 ## Tools and MCP
 

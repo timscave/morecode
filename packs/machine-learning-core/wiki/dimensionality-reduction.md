@@ -48,7 +48,7 @@ Each direction keeps a share of the total spread, the **variance**. They add up 
 
 - **The first 5** of the 50 directions keep 77.27% of the variance. The 6th keeps 1.26%, and none after it more. This is on 400 subscribers, with every column scaled.
 - **Why 5 here**: the data are made up with 5 hidden tastes. A real table may show no clear drop.
-- **Most variance is not most use**: the 4th direction keeps 12.31% but tells best who cancels. Its [area under the curve](wiki:classification-metrics) is 0.71 on 1,000 other subscribers, against 0.55 for the 1st (a direction's sign is ignored).
+- **Most variance is not most use**: the 4th direction keeps 12.31% but tells best who cancels. Its [area under the curve](wiki:classification-metrics#roc-and-precision-recall-curves) is 0.71 on 1,000 other subscribers, against 0.55 for the 1st (a direction's sign is ignored).
 - **A rule for choosing**: a share of the variance, such as 80%, or the number that gives the best result on validation data.
 
 > **More detail.**
