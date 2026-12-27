@@ -1,6 +1,6 @@
 # MoreCode
 
-An offline Linux desktop app for practising coding interview problems in Python: a problem list, a
+An offline Linux desktop app for practising coding interview problems in Python and SQL: a problem list, a
 workspace with an editor, a sandboxed judge, history and progress, plus a CLI and an MCP server with
 the same features. The design is in [`docs/plan.md`](docs/plan.md); the workflow every agent follows
 is in [`AGENTS.md`](AGENTS.md). **Read both before your first change.**
