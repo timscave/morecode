@@ -1,0 +1,11 @@
+{
+  "steps": [
+    {"say": "A model graded all 120 answers: 106 right. People check a random 60 of them, and four boxes count the pairs.", "picture": {"kind": "records", "cols": ["people", "grader right", "grader wrong"], "rows": [["right", "0", "0"], ["wrong", "0", "0"]]}},
+    {"say": "People say right and the grader right: 49 of the 51 answers people marked right.", "picture": {"kind": "records", "cols": ["people", "grader right", "grader wrong"], "rows": [["right", "49", "0"], ["wrong", "0", "0"]], "marks": {"0": "now"}, "focus": 1}},
+    {"say": "People right, grader wrong: 2. The grader drops 2 good answers, 4% of them.", "picture": {"kind": "records", "cols": ["people", "grader right", "grader wrong"], "rows": [["right", "49", "2"], ["wrong", "0", "0"]], "marks": {"0": "now"}, "focus": 2}},
+    {"say": "People wrong, grader right: 4 of the 9 wrong answers go through, 44%.", "picture": {"kind": "records", "cols": ["people", "grader right", "grader wrong"], "rows": [["right", "49", "2"], ["wrong", "4", "0"]], "marks": {"1": "now"}, "focus": 1}},
+    {"say": "Both wrong: 5. They agree on 49 + 5 = 54 of 60: 90%.", "picture": {"kind": "records", "cols": ["people", "grader right", "grader wrong"], "rows": [["right", "49", "2"], ["wrong", "4", "5"]], "marks": {"1": "now"}, "focus": 2}},
+    {"say": "By chance alone, at 85.0% and 88.3% right, they would agree on 76.8%. Kappa is 0.57.", "picture": {"kind": "records", "cols": ["people", "grader right", "grader wrong"], "rows": [["right", "49", "2"], ["wrong", "4", "5"]]}},
+    {"say": "On all 120: 102 right × 96% + 18 wrong × 44% = 98 + 8 = 106 marked right, 88.3% for a true 85.0%.", "picture": {"kind": "records", "cols": ["people", "grader right", "grader wrong"], "rows": [["right", "49", "2"], ["wrong", "4", "5"]], "marks": {"1": "now"}, "focus": 1}}
+  ]
+}
