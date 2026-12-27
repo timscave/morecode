@@ -491,7 +491,7 @@ design and what was tried are in [`docs/design/sql.md`](../design/sql.md).
 
 `tests/sql.rs` holds it in the sandbox: the reference and wrong answers, errors and their places, a
 runaway query and one with too many rows, and what a query may not do (become an administrator, read a
-file, run a program). It has not been tried in Docker, on ARM or under Ubuntu's AppArmor profiles yet.
+file, run a program). The packages' smoke tests and the Docker image's submit an SQL problem too, on both architectures.
 
 ## Sandbox
 

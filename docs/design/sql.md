@@ -1,7 +1,7 @@
 # SQL: the fifth subject (draft)
 
-Status: the engine is being built on `feat/sql-engine`, the content on `feat/sql-content`. When both
-land, the decisions go to [`plan.md`](../plan.md) and the rest to the architecture files.
+Status: in 0.12.0. What is left: when it is settled,
+the decisions go to [`plan.md`](../plan.md) and the rest to the architecture files.
 
 SQL is practised as Python is: a list of problems, an editor, Run and Submit, history, reviews and a
 learning path. The engine is PostgreSQL itself. It is a subject of its own with Learn and Problems,
@@ -37,7 +37,7 @@ takes about 0.2 s in the app.
 | Is a missing `ORDER BY` caught? | Yes, when the judge shuffles the rows it inserts. |
 | Does `sqlformat` (Rust) format it? | Not safely: it turned `E'\n'` into `E' \ n '`. See "Format". |
 
-Not tried yet: the Docker image, AppArmor on Ubuntu 24.04, and ARM.
+The Docker image, AppArmor on Ubuntu 24.04 and ARM are tried by CI, in `package.yml`.
 
 ## A problem
 

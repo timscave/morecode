@@ -72,6 +72,14 @@ check() { # WHO
   }
 }
 
+# PostgreSQL, which judges SQL, starts inside a run's sandbox under these profiles too.
+query() {
+  local said
+  said="$(morecode submit big-orders - <<<"SELECT id, customer_id, total FROM orders WHERE status = 'paid' AND total >= 50")" ||
+    { echo "$said" >&2; fail "$1: the SQL problem was not accepted"; }
+  echo "$1: an SQL problem is accepted"
+}
+
 # The app, on a virtual display, in a session of its own so that stop() ends all of it.
 open_app() {
   setsid xvfb-run -a morecode-desktop >"$log" 2>&1 &
@@ -110,6 +118,7 @@ echo "$doctor"
 
 echo "== morecode first, then the app on its server"
 check "morecode"
+query "morecode"
 first="$(server pid)"
 open_app
 [ "$(server pid)" = "$first" ] || fail "the app started a server of its own"
@@ -119,6 +128,7 @@ stop
 echo "== the app first, then morecode on its server"
 open_app
 check "the app"
+query "the app"
 stop
 
 echo "== remove"

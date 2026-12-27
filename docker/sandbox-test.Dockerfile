@@ -7,9 +7,9 @@ FROM rust:1.100.1-trixie AS build
 WORKDIR /src
 COPY rust-toolchain.toml Cargo.toml Cargo.lock ./
 COPY crates crates
-RUN cargo test --release --locked -p morecode-judge --test sandbox --test pipeline --test hostile --no-run \
+RUN cargo test --release --locked -p morecode-judge --test sandbox --test pipeline --test hostile --test sql --no-run \
     && mkdir /tests \
-    && for test in sandbox pipeline hostile; do \
+    && for test in sandbox pipeline hostile sql; do \
         cp "$(find target/release -name "$test-*" -type f -executable)" "/tests/$test"; \
     done
 
@@ -24,10 +24,11 @@ RUN --mount=type=bind,from=build,source=/tests,target=/mnt/tests \
     && cp -r /mnt/tests /tests \
     && setcap cap_setuid,cap_setgid,cap_chown,cap_kill+ep /tests/sandbox \
     && setcap cap_setuid,cap_setgid,cap_chown,cap_kill+ep /tests/pipeline \
-    && setcap cap_setuid,cap_setgid,cap_chown,cap_kill+ep /tests/hostile
+    && setcap cap_setuid,cap_setgid,cap_chown,cap_kill+ep /tests/hostile \
+    && setcap cap_setuid,cap_setgid,cap_chown,cap_kill+ep /tests/sql
 USER 10001:10001
 ENV MORECODE_RUNTIME=/opt/morecode/runtime
 # The sandbox tests and the corpus fail without the separate uid. The pipeline tests that need a
 # cgroup skip instead: a container has none. They damage copies of the runtime that a run must read,
 # hence their umask.
-CMD ["sh", "-c", "export MORECODE_REQUIRE_SANDBOX=container && /tests/sandbox && MORECODE_HOSTILE=all /tests/hostile && unset MORECODE_REQUIRE_SANDBOX && umask 022 && /tests/pipeline"]
+CMD ["sh", "-c", "export MORECODE_REQUIRE_SANDBOX=container && /tests/sandbox && MORECODE_HOSTILE=all /tests/hostile && /tests/sql && unset MORECODE_REQUIRE_SANDBOX && umask 022 && /tests/pipeline"]

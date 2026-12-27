@@ -23,6 +23,9 @@ const code = `class Solution:
             seen[x] = i
 `;
 
+/** The answer to the SQL problem Big Orders, which the bundled PostgreSQL judges. */
+const query = "SELECT id, customer_id, total FROM orders WHERE status = 'paid' AND total >= 50";
+
 function morecode(args, input = "") {
   const done = spawnSync("morecode", args, { env, input, encoding: "utf8", timeout: 120_000 });
   assert.ifError(done.error);
@@ -83,8 +86,9 @@ try {
   // This one starts the server; the ones after it must find it still able to judge.
   assert.match(morecode(["submit", "two-sum", "-"], code), /Accepted/);
   assert.match(morecode(["history", "two-sum"]), /Accepted/);
+  assert.match(morecode(["submit", "big-orders", "-"], query), /Accepted/);
   await mcp();
-  console.log(`${version} on PATH submits, shows its history and serves MCP`);
+  console.log(`${version} on PATH submits Python and SQL, shows its history and serves MCP`);
 } finally {
   await stopServer();
   rmSync(home, { recursive: true, force: true });
