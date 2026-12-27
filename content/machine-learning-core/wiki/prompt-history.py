@@ -1,6 +1,7 @@
 """A chat grows until the window is full, and three ways make room. Tidewell's tokens (assumed sizes in
 docs/architecture/content.md): the start 1,500, five chunks of 400, a turn of 300 (a question of 40 and
-an answer of 260), the new question 40, in a window of 8,000. An answer may be up to 1,000 tokens."""
+an answer of 260), the new question 40, in a window of 8,000. An answer may be up to 1,000 tokens. The
+first bar of each step is the window, so that all bars share one scale."""
 
 from visuals import bars, step
 
@@ -14,6 +15,7 @@ def play(say, history, bad=False):
     step(
         say.format(left=f"{left:,}", h=f"{history:,}"),
         bars(
+            ("Window", WINDOW, f"{WINDOW:,}", None),
             ("Start", START, f"{START:,}", "file"),
             ("Chunks (5)", CHUNKS, f"{CHUNKS:,}", "file"),
             ("History", history, f"{history:,}", "person", "now"),

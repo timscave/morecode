@@ -17,21 +17,21 @@ question = "Tidewell's prompts have a start of 1,500 tokens and 2,040 more that 
 choices = [
   { text = "354, the whole prompt at 0.1" },
   { text = "2,040, the part that changes" },
-  { text = "3,915, the start written again" },
+  { text = "3,915, the start written again at 1.25 times" },
   { text = "2,190, the start at 150 plus 2,040", right = true },
 ]
 why = "Only the start can be read from the cache: 1,500 × 0.1 = 150. The chunks and the question differ for every request, so they cost 2,040 in full. 150 + 2,040 = 2,190, 62% of 3,540."
 part = "prompts-and-context#the-cached-start"
 
 [[questions]]
-question = "An engineer puts today's date in the first line of Tidewell's instructions, and the input cost of each request goes up, with the same prompts otherwise. What is the likely cause?"
+question = "An engineer puts the current time, to the second, in the first line of Tidewell's instructions, and the input cost of each request goes up, with the same prompts otherwise. What is the likely cause?"
 choices = [
-  { text = "The start differs from the cached one every day, so it is written again", right = true },
+  { text = "The start differs for every request, so it is written again", right = true },
   { text = "The cache is cleared every day at midnight" },
-  { text = "The date puts the prompt over the cache's maximum length" },
-  { text = "The model reads the date as a new question and answers twice" },
+  { text = "The time makes the prompt longer than the cache allows, so it is skipped" },
+  { text = "The time stamp pushes the chunks out of the window" },
 ]
-why = "A cache hit needs the same text from the first token to the end of the cached start. A changed first line makes a different start, which is written again at 1.25 times its price. Put the date after the question."
+why = "A cache hit needs the same text from the first token to the end of the cached start. A changed first line makes a different start, which is written again at 1.25 times its price. Put the time after the question."
 part = "prompts-and-context#the-cached-start"
 
 [[questions]]
@@ -48,7 +48,7 @@ part = "prompts-and-context#what-a-change-to-the-prompt-does"
 [[questions]]
 question = "A paper found that models of 2023 used the middle of a long prompt worse than its start and end. Tidewell sends 10 chunks of 400 tokens and wants to know whether its own model does this. What should it do?"
 choices = [
-  { text = "Trust the paper: every model dips in the middle" },
+  { text = "Trust the paper: its models dipped in the middle, so ours will too" },
   { text = "Move the answer's chunk to first, middle and last, and score each", right = true },
   { text = "Assume no dip, as the paper's models are old" },
   { text = "Ask the model which part of the prompt it read least" },

@@ -23,13 +23,13 @@ answer = "Cutting drops the oldest turns at no cost and forgets whatever was sai
 id = "ml-prompt-middle"
 part = "prompts-and-context"
 question = "What did the “Lost in the Middle” paper find, and what can't you conclude from it?"
-answer = "It moved the passage with the answer through 10, 20 or 30 documents given to four models of 2023. Answers were best with the passage first or last and worst in the middle, and one model scored below its rate with no documents. It was measured on those models, and on a plainer lookup one did nearly perfectly. It doesn't say what your model does: move the answer's chunk in your own test and score it."
+answer = "It moved the passage with the answer through 10, 20 or 30 documents given to four models of 2023. Answers were often best with the passage first or last and worst in the middle, and one model scored below its rate with no documents. It was measured on those models, and on a plainer lookup one did nearly perfectly. It doesn't say what your model does: move the answer's chunk in your own test and score it."
 
 [[cards]]
 id = "ml-prompt-cache"
 part = "prompts-and-context"
 question = "How does prompt caching cut cost, and what makes a request miss it?"
-answer = "The provider keeps what the model worked out for the start of a prompt. A later request with the same start, up to the end of the cached part, reads it for a fraction of the price: 0.1 of an input token on most models in December 2026, against 1.25 to write. A changed token before the end of the start, such as a date in the first line, a cache that has lapsed (minutes after its last use), or a start under the minimum length, means a miss. Put what changes last."
+answer = "The provider keeps what the model worked out for the start of a prompt. A later request with the same start, up to the end of the cached part, reads it for a fraction of the price: 0.1 of an input token (less on some newer models) in December 2026, against 1.25 to write. A changed token before the end of the start, such as a time stamp in the first line, a cache that has lapsed (minutes after its last use), or a start under the minimum length, means a miss. Put what changes last."
 
 [[cards]]
 id = "ml-vector-exact"
@@ -71,7 +71,7 @@ answer = "A search finds the chunks of the company's own texts nearest the quest
 id = "ml-rag-chunks"
 part = "retrieval-augmented-generation"
 question = "What goes wrong when chunks are too small, and when they are too large?"
-answer = "Too small, such as one sentence: a chunk loses what it is about. “Up to 3 days carry over” can be found for a question about annual leave when it belongs to time off in lieu. Too large, such as a whole document: it is found for many questions, its vector mixes many topics, and the answer is one line among many in a long prompt, where models use the middle less well. A common start is a few hundred tokens, cut at headings, with each chunk's heading kept."
+answer = "Too small, such as one sentence: a chunk loses what it is about. “Up to 3 days carry over” can be found for a question about annual leave when it belongs to time off in lieu. Too large, such as a whole document: it is found for many questions, its vector mixes many topics, and the answer is one line among many in a long prompt, where some models use the middle less well. A common start is a few hundred tokens, cut at headings, with each chunk's heading kept."
 
 [[cards]]
 id = "ml-rag-rerank"
@@ -107,7 +107,7 @@ answer = "Most answers are right, so chance alone gives 76.8% agreement, and kap
 id = "ml-eval-fooled"
 part = "llm-evaluation"
 question = "In what ways is a model grader fooled, and what is the fix for order?"
-answer = "It can favour the longer answer (a padded answer won 91.3% of 23 times for two judges in a 2023 paper), the first answer (verdicts survived a swap of two similar answers on 23.8% to 65.0% of 80 pairs) and its own style, which that paper could not settle. For order, ask both ways and call it a win only if both agree. It costs twice the calls."
+answer = "It can favour the longer answer (a padded answer won 91.3% of 23 times for two judges in a 2023 paper), the first answer (verdicts survived a swap of two similar answers on 23.8% to 65.0% of 80 pairs) and its own answers, which that paper could not settle. For order, ask both ways and call it a win only if both agree; the rest are ties. It costs twice the calls."
 
 [[cards]]
 id = "ml-eval-paired"

@@ -18,12 +18,12 @@ still(
         note="23 answers",
     ),
     column(
-        bars(*[(name, v, f"{v}%", None, "done" if v > 60 else None) for name, v in SAME]),
+        bars(*[(name, v, f"{v}%", None) for name, v in SAME]),
         title="The verdict survives a swap",
         note="80 pairs of similar answers",
     ),
     column(
-        records(["call", "shows"], [["1", "old, then new"], ["2", "new, then old"], ["win", "only if both agree"]], focus="shows"),
+        records(["call", "shows"], [["1", "old, then new"], ["2", "new, then old"], ["win", "both agree"]], focus="shows"),
         title="Ask both ways",
         note="2 calls a pair: 240 for 120",
     ),

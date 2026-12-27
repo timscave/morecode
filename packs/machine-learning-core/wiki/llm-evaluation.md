@@ -40,8 +40,8 @@ One score for the whole answer says that something is wrong, not what. Each ques
 Checking 120 answers by hand takes people an afternoon each time. A model can grade them from the question, the key and the answer, but it makes mistakes of its own, so people check it on a sample.
 
 - **Agreement**: 54 of 60, which is 90%.
-- **By chance**: most answers are right, so 76.8% would agree anyway. Kappa, 0.57, is what is left, as in [Training data and labels](wiki:training-data-and-labels#two-people-one-claim).
-- **Its errors**: it lets 4 of the 9 wrong answers through, so the score reads 3 points too high.
+- **By chance**: most answers are right, so 76.8% would agree anyway. Kappa, 0.57, is how much of the room above chance they use: (90 − 76.8) ÷ (100 − 76.8). See [Training data and labels](wiki:training-data-and-labels#two-people-one-claim).
+- **Its errors**: it lets 4 of the 9 wrong answers through and drops 2 of the 51 right ones: on this sample the score reads 3 points too high.
 - **After the check**: read every answer it marks wrong, and a sample of those it marks right, whenever the prompt, model or grader changes.
 
 > **More detail.**
@@ -53,12 +53,12 @@ Checking 120 answers by hand takes people an afternoon each time. A model can gr
 
 ![Three judges of 2023: a padded answer won 91.3%, 91.3% and 8.7% of 23 times, and the verdict survived a swap of the order 23.8%, 46.2% and 65.0% of 80 times; asking both ways costs two calls a pair](visuals/eval-fooled.json)
 
-A model that grades has habits people don't share. One paper (2023) measured three: it can favour the longer answer, the first answer and its own style. Its numbers are its own, for judges of its time.
+A model that grades has habits people don't share. One paper (2023) measured three: it can favour the longer answer, the first answer and its own answers. Its numbers are its own, for judges of its time.
 
 - **Longer**: a list repeated in other words won against the original on 91.3% of 23 answers for two judges, and on 8.7% for the third.
 - **First**: two similar answers, shown in both orders: the verdict stayed the same on 23.8% to 65.0% of 80 pairs.
-- **Its own style**: two judges had a 10% and a 25% higher win rate for their own model's answers; a third did not. The paper says its data can't settle it.
-- **Order, fixed**: ask both ways, and call it a win only if both agree. It costs twice the calls, 240 for 120 comparisons.
+- **Its own answers**: two judges gave their own model a win rate 10% and 25% higher than people did; a third did not. The paper says its data can't settle it.
+- **Order, handled**: ask both ways, and call it a win only if both agree; the rest are ties. It costs twice the calls, 240 for 120 comparisons.
 
 > **More detail.**
 >
@@ -73,12 +73,12 @@ The new prompt gets 108 right against 102: 6 more, but it fixed 10 answers and b
 
 - **If equal**: each of the 14 changes is a fair coin toss. This is the exact McNemar test, a binomial test on the changed answers.
 - **The p**: a split of 10 and 4, or one more lopsided either way, comes up 0.18 of the time. That is far from 0.05.
-- **To settle it**: with 4 broken, 13 fixed gives p = 0.049. The same split of 5 to 2 at 20 and 8 gives 0.036.
+- **To settle it**: with the 4 broken, 13 fixed would give p = 0.049.
 - **It assumes**: each question on its own, and the same answer each time. Run the old prompt twice and count the answers that change by themselves.
 
 > **More detail.**
 >
-> - 0.18 is 2 × (1 + 14 + 91 + 364 + 1001) ÷ 16,384. A change of 14 in 120 is 11.7%, so 28 changes need about 240 questions.
+> - 0.18 is 2 × (1 + 14 + 91 + 364 + 1001) ÷ 16,384. A change of 14 in 120 is 11.7%, so 28 changes need about 240 questions. The same 5 to 2 split at 20 and 8 gives 0.036.
 > - Comparing the two scores' intervals instead throws away that the 120 questions are the same for both prompts.
 
 ## Choosing on the test set
@@ -88,7 +88,7 @@ The new prompt gets 108 right against 102: 6 more, but it fixed 10 answers and b
 Try 20 prompts on the 120, keep the best, and its score is no longer a test: it was picked because it did well on those questions, luck included. [Data splits and leakage](wiki:data-splits-and-leakage#the-test-set-used-again-and-again) says it for models.
 
 - **Assumed**: 20 prompts that are all right 85 times in 100. The best scores 91 on the 120 and 85 on new questions.
-- **6 points** is the gain of the last section, from choosing alone.
+- **Compare**: the new prompt's 6 more answers, 5 points, are about what the best of 20 gains from choosing alone: 91 against 85.
 - **Keep a part aside**: choose among prompts on 60 questions, and look once, for the one chosen, at the other 60.
 - **The price**: 60 questions give a wider interval, 74% to 92%, against 78% to 90% for 120.
 
@@ -98,13 +98,13 @@ Try 20 prompts on the 120, keep the best, and its score is no longer a test: it 
 
 ## From a thumb down to a test question
 
-![An answer gets a thumb down and is logged; a person reads it, writes it as a question with its right answer, a second person checks it, and the test set grows from 120 to 121](visuals/eval-loop.json)
+![An answer gets a thumb down and is logged; a person reads it, writes it as a question with its right answer, a second person checks it, and it joins the questions prompts are tuned on, 120 becoming 121](visuals/eval-loop.json)
 
-A test set made once ages: about 30 of Tidewell's documents change a day, and its questions with them. Real questions that went wrong are the best new ones.
+A test set made once ages: about 30 of Tidewell's documents change a day, and its questions with them. Real questions that went wrong are good new ones.
 
 - **Log** the question, the chunks, the answer and the prompt version with each thumb.
 - **Read it**: was it wrong, and where? Not there, not found or not used.
-- **Write it**: the right answer and the chunks that hold it, without names and addresses.
+- **Write it**: the right answer and the chunks that hold it, without names and addresses. It joins the questions prompts are tuned on, not the ones kept aside.
 - **Know the bias**: a thumb says what went wrong, not how often, and most wrong answers get none. Read some ordinary questions too.
 
 > **More detail.**

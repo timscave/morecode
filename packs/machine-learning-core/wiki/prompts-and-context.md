@@ -28,7 +28,7 @@ The prompt is the part the application writes, so changing it changes the replie
 - **Say what is wanted**: the task, from which texts, in what form. Anthropic's guide starts there, and OpenAI's sets out identity, instructions, examples and context.
 - **Examples**: a few that differ from each other, 3 to 5 in Anthropic's guide. The GPT-3 paper (2020) found that examples in the prompt raised scores on many tasks.
 - **A role**: a line that sets voice and focus. A study of 162 roles on 2,410 factual questions found that adding one did not raise accuracy.
-- **A format**: the fields the app reads. A request, not a promise: the model may not follow it.
+- **A format**: the fields the app reads. Asked for in the prompt it is a request, not a promise; a provider's structured-output setting is meant to make the reply fit a schema.
 - **Then measure**: each version on Tidewell's 120 questions, as [Evaluating LLM systems](wiki:llm-evaluation) shows.
 
 > **More detail.**
@@ -50,7 +50,7 @@ A chat is sent again from its start with every question, so it grows by about 30
 > **More detail.**
 >
 > - A turn is a question of 40 tokens and an answer of 260. The summary of 300 tokens is assumed.
-> - Cutting or summarising changes the text just after the start. That matters to the cache, below.
+> - Cutting or summarising changes the history, which comes after the chunks, so the cached start below is not touched.
 
 ## A fact in the middle of a long text
 
@@ -66,25 +66,25 @@ A model may not use every part of a long prompt equally well. One paper moved th
 > **More detail.**
 >
 > - The models were MPT-30B-Instruct, LongChat-13B, GPT-3.5-Turbo and Claude-1.3. In the worst case GPT-3.5-Turbo scored below its rate with no documents at all, 56.1%.
-> - Anthropic's guide says to put long documents first and the question last, and reports up to 30% better responses in its own tests (December 2026).
+> - Anthropic's guide says to put long documents first and the question last, for up to 30% better quality in tests it doesn't describe (December 2026). The 2023 paper found that moving the question changed multi-document answers little.
 
 ## The cached start
 
-![Tidewell's prompt costs 3,540 input tokens; a request that reads its cached 1,500-token start costs 2,190, 62%, and one that changes the first line writes it again, 3,915](visuals/prompt-cache.json)
+![Tidewell's prompt costs 3,540 input tokens; a request that reads its cached 1,500-token start costs 2,190, 62%, and one with a time stamp in the first line writes it again, 3,915](visuals/prompt-cache.json)
 
 Every Tidewell prompt starts with the same instructions and tools. A provider can keep what the model worked out for that start, as [Making LLMs fast](wiki:llm-inference) shows, and charge a fraction to read it.
 
-- **The price**, on both providers' pages (December 2026): a read costs 0.1 of an input token on most models, a write 1.25 on Anthropic's and on OpenAI's newer ones.
-- **What must be the same**: every token up to the end of the start. A date in the first line, and it is written again.
+- **The price**, on both providers' pages (December 2026): a read costs 0.1 of an input token on most models, less on some newer ones; a write 1.25 on Anthropic's and on OpenAI's newer ones.
+- **What must be the same**: every token up to the end of the start. A time stamp in the first line writes it again with every request; a date does it once a day.
 - **So the order**: what stays comes first, and what changes, the chunks and the question, comes last.
 - **How long**: without use it lapses, after 5 minutes at Anthropic by default and at least 30 at OpenAI for its newer models.
-- **What differs**: Anthropic's request marks the start; OpenAI turns it on by default for supported models.
+- **What to mark**: only the start, to pay 2,190. Anthropic's automatic mode, and OpenAI's default on its newer models, also write the chunks and the question at 1.25. Each has a way to mark the start alone.
 
 > **More detail.**
 >
 > - A read costs 150 where an uncached start costs 1,500. Written once and read once is 1.35 times the start, against 2 for two uncached requests. The answer is the same with or without a cache.
 > - Longer lives cost more to write: 1 hour at 2 times at Anthropic, 12 hours at 2.5 at OpenAI. Some models read at 0.05, or 0.025.
-> - A start under a minimum length is sent but not cached: 1,024 tokens at OpenAI, 512 to 4,096 at Anthropic by model.
+> - A start under a minimum length is sent but not cached: 1,024 tokens at OpenAI, 512 to 4,096 at Anthropic by model. Tidewell's 1,500 is not enough on the 2,048 and 4,096 ones.
 
 ## Prompts as code
 
