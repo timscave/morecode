@@ -1,5 +1,5 @@
 """How big the cache of keys and values gets in Leafline's model (24 layers, 16 heads of 128
-numbers, 2 bytes a number), for one answer of 1,200 tokens (1,000 of notes, 200 written) and for
+numbers, 2 bytes a number), for one answer of 1,200 tokens (1,000 of question and notes, 200 written) and for
 100 written at once; and with grouped-query attention, 4 key and value heads shared by the 16
 query heads (an assumed variant). All are assumptions."""
 

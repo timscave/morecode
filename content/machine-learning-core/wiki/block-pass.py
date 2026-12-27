@@ -60,19 +60,19 @@ AT = TOKENS.index("basil")
 x = X["basil"]
 n1 = norm(x)
 a, share = attention([norm(X[t]) for t in TOKENS], AT)
-h = r2([u + v for u, v in zip(x, a)])
-n2 = norm(h)
+m = r2([u + v for u, v in zip(x, a)])  # the middle vector, between the two parts
+n2 = norm(m)
 f = feed_forward(n2)
-y = r2([u + v for u, v in zip(h, f)])
+out = r2([u + v for u, v in zip(m, f)])
 
 assert [round(s, 2) for s in share] == [0.26, 0.24, 0.50]
 assert n1 == [0.7, 0.42, -1.54, 0.98] and a == [0.73, 0.58, 0.57, -0.69]
-assert h == [1.23, 0.88, -0.53, 0.01] and f == [0.21, 0.29, 0.21, 0.17] and y == [1.44, 1.17, -0.32, 0.18]
+assert m == [1.23, 0.88, -0.53, 0.01] and f == [0.21, 0.29, 0.21, 0.17] and out == [1.44, 1.17, -0.32, 0.18]
 assert abs(sum(v * v for v in n1) / D - 1) < 0.02  # the mean of the squares is 1 after the norm
 assert round(math.sqrt(sum(v * v for v in x) / D), 2) == 0.71
 
-STAGES = ["x", "norm x", "attn", "h = x+a", "norm h", "ffn", "y = h+f"]
-VALUES = [x, n1, a, h, n2, f, y]
+STAGES = ["x", "norm x", "attn", "m = x+a", "norm m", "ffn", "out=m+f"]
+VALUES = [x, n1, a, m, n2, f, out]
 TOP = 2
 assert max(abs(v) for row in VALUES for v in row) <= TOP
 
@@ -87,7 +87,7 @@ def picture(shown, now):
 
 step("basil's vector comes in: 4 numbers, x = (0.5, 0.3, −1.1, 0.7). Leafline's model has 2,048.", picture(1, 0))
 step("**Normalise**: divide by the root of the mean of the squares, 0.71 here, so the squares average 1.", picture(2, 1))
-step("**Attention** over frost, kills and basil (weights 0.26, 0.24, 0.50) gives an update a.", picture(3, 2))
-step("**Add**: h = x + a. The update is added to x, so x itself goes on unchanged: 0.5 + 0.73 = 1.23.", picture(4, 3))
-step("Normalise h, then the **feed-forward** layer, 4 → 16 → 4 numbers, works on basil alone: f.", picture(6, 5))
-step("**Add** again: y = h + f = (1.44, 1.17, −0.32, 0.18), the input of the next block.", picture(7, 6))
+step("**Attention** over frost, kills and basil (weights 0.26, 0.24, 0.50) gives an update a, from random weights not shown.", picture(3, 2))
+step("**Add**: m = x + a. The update is added to x, so x itself goes on unchanged: 0.5 + 0.73 = 1.23.", picture(4, 3))
+step("Normalise m, then the **feed-forward** layer, 4 → 16 → 4 numbers, works on basil alone: f.", picture(6, 5))
+step("**Add** again: out = m + f = (1.44, 1.17, −0.32, 0.18), the input of the next block.", picture(7, 6))

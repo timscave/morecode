@@ -13,7 +13,7 @@ why = "The scores are divided by T before softmax: 1 and 0. Then e¹ ÷ (e¹ + e
 part = "generating-text#temperature"
 
 [[questions]]
-question = "The next token's shares are 50%, 30%, 15% and 5%. With top-p = 0.9 and nothing else, which tokens can be drawn, and with what shares?"
+question = "The next token's shares are 50%, 30%, 15% and 5%. With top-p at 0.9 and nothing else, which tokens can be drawn, and with what shares?"
 choices = [
   { text = "The first 2, as 80% is the nearest to 90%: 62.5% and 37.5%" },
   { text = "The first 3, with 52.6%, 31.6% and 15.8%", right = true },
@@ -24,14 +24,14 @@ why = "Top-p keeps the fewest likeliest tokens whose shares reach p: 50 + 30 = 8
 part = "generating-text#cutting-the-tail"
 
 [[questions]]
-question = "An answer can start with A (share 0.6) or B (0.4). After A, the likeliest next token has 0.5; after B, it has 0.9. Which two-token text does greedy decoding write?"
+question = "An answer can start with Cover (share 0.6) or Water (0.4). After Cover, the likeliest next token has 0.5; after Water, it has 0.85. Which two-token text does greedy decoding write?"
 choices = [
-  { text = "A and its likeliest next token, though B and its likeliest next token is likelier, 0.36 against 0.30", right = true },
-  { text = "B and its likeliest next token, as greedy finds the likeliest whole text" },
-  { text = "A and its likeliest next token, the likeliest text, as each of its steps was the likeliest" },
+  { text = "Cover and its likeliest next token, 0.30, though Water's pair is likelier, 0.34", right = true },
+  { text = "Water and its likeliest next token, as greedy looks ahead and finds the likeliest whole text" },
+  { text = "Cover and its second-likeliest next token, which keeps the text varied" },
   { text = "Either, as both texts have the same share" },
 ]
-why = "Greedy takes the likeliest token at each step: A, then A's best, 0.6 × 0.5 = 0.30. B then B's best is 0.4 × 0.9 = 0.36. A text's share is the product of its tokens' shares, which greedy doesn't look at."
+why = "Greedy takes the likeliest token at each step: Cover, then Cover's likeliest next token, 0.6 × 0.5 = 0.30. Water and its likeliest next token make 0.4 × 0.85 = 0.34. A text's share is the product of its tokens' shares, which greedy doesn't look at."
 part = "generating-text#the-likeliest-text"
 
 [[questions]]

@@ -88,7 +88,7 @@ assert FFN == [[1, 0, 0], [0, 1, 0], [0, 0, 1]]  # each token alone
 assert SHARES[2] == [0.26, 0.24, 0.5] and all(abs(sum(s for s in row if s is not None) - 1) < 0.015 for row in SHARES)
 
 still(
-    "Attention: basil's output takes 0.26 of frost, 0.24 of kills and 0.50 of itself. Feed-forward: each output reads only its own token (1), never another (0).",
+    "Attention: basil takes 0.26 of frost, 0.24 of kills and 0.50 of itself. Feed-forward: each output reads only its own token.",
     column(
         matrix(grid(SHARES, "weights", rows=TOKENS, cols=TOKENS, scale=(0, 1))),
         title="Attention",

@@ -72,5 +72,5 @@ def picture(scored, decided, new=None, now=None):
 step("The answer so far: “Cover”. A small model guesses 5 more tokens, each with its share q.", picture(False, 0))
 step("The large model scores all 5 guesses in **one pass**, as it reads many tokens at once: its shares p.", picture(True, 0))
 step("␣the and ␣basil: p is at least q, so both are kept.", picture(True, 2))
-step("␣with: p ÷ q = 0.5, and the draw, 0.3, is below it: kept. ␣a: 0.2, the draw 0.7: not kept, so ␣sheet is dropped.", picture(True, 5))
+step("␣with: p ÷ q = 0.5, and a random number from 0 to 1, 0.3, is below it: kept. ␣a: p ÷ q = 0.2, its number 0.7: not kept, so ␣sheet is dropped.", picture(True, 5))
 step("The large model draws a token from what is left, ␣fleece: 4 tokens from one large pass instead of 1.", picture(True, 5, new="fleece", now=FIRST_OUT))

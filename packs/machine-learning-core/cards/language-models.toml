@@ -78,16 +78,16 @@ question = "What does one block of a transformer do to a token's vector, and whe
 answer = '''It normalises the vector, lets attention compute an update from the other tokens and adds it to the vector, then normalises again and adds what a feed-forward layer computes from that token alone:
 
 $$
-h = x + \text{Attention}(\text{Norm}(x)) \qquad y = h + \text{FFN}(\text{Norm}(h))
+m = x + \text{Attention}(\text{Norm}(x)) \qquad \text{out} = m + \text{FFN}(\text{Norm}(m))
 $$
 
-The adds are residual connections: each half adds to the vector instead of replacing it. In pre-norm, used since GPT-2, the norm is on each half's input and the sum is never normalised. The 2017 paper's post-norm normalised after each add, h = Norm(x + Attention(x)), which is harder to train in deep stacks.'''
+The adds are residual connections: each of the two parts adds to the vector instead of replacing it. In pre-norm, used since GPT-2, the norm is on each part's input. The vector that is passed on, the sum, is not normalised, until a last norm after the top block. The 2017 paper's post-norm normalised after each add, m = Norm(x + Attention(x)), which needs a warm-up of the learning rate.'''
 
 [[cards]]
 id = "ml-block-ffn"
 part = "transformer-block"
 question = "How do attention and the feed-forward layer of a block differ in what they read, and how big is the feed-forward layer?"
-answer = "Attention is the only part where tokens exchange anything: each token's update is a weighted mix of the tokens it can see. The feed-forward layer works on each token alone, with the same weights for every token: two matrices with a nonlinearity between them, usually 4 times as wide inside as the vector (2,048 → 8,192 → 2,048 in Leafline's model). That is 8 d² parameters against attention's 4 d², so about two thirds of a layer."
+answer = "Attention is the only part where tokens exchange anything: each token's update is a weighted mix of the tokens it can see. The feed-forward layer works on each token alone, with the same weights for every token: two matrices with an activation between them, usually 4 times as wide inside as the vector (2,048 → 8,192 → 2,048 in Leafline's model). With d the vector's length, that is 8 d² parameters against attention's 4 d², so about two thirds of a layer."
 
 [[cards]]
 id = "ml-block-kinds"
@@ -105,13 +105,13 @@ answer = "Attention has 4 matrices of d × d in each layer (queries, keys, value
 id = "ml-block-experts"
 part = "transformer-block"
 question = "In a mixture-of-experts model, what does the router do, and what are the total and the active parameters?"
-answer = "A mixture-of-experts layer replaces one feed-forward layer by several experts. In each such layer, a router scores the experts for each token and sends it to a few, such as 2 of 8, shared by softmax; the others do no work for it. The total parameters are all the experts; the active ones are those a token uses: Mixtral has 47 billion and uses 13 billion for a token. Memory still has to hold all of them, as the next token may need any expert."
+answer = "A mixture-of-experts layer replaces one feed-forward layer by several experts. In each such layer, a router scores the experts for each token and sends it to a few, such as 2 of 8, shared by softmax; the others are not used for it. The total parameters are all the experts; the active ones are those a token uses: Mixtral has 47 billion and uses 13 billion for a token. Memory still has to hold all of them, as the next token may need any expert."
 
 [[cards]]
 id = "ml-generate-loop"
 part = "generating-text"
 question = "How does a language model write an answer, and when does it stop?"
-answer = "One token at a time. It gives every token of its vocabulary a score, softmax turns the scores into shares, one token is picked, the likeliest or a random draw, and it is appended to the text. The model then reads the longer text and does it again. It stops when the end token is picked, which it learned in training, or when the app's cap on the number of tokens is reached."
+answer = "One token at a time. It gives every token of its vocabulary a score, softmax turns the scores into shares, the chances of the tokens, one token is picked, the likeliest or a random draw, and it is appended to the text. The model then reads the longer text and does it again. It stops when the end token is picked, which it learned in training, or when the app's cap on the number of tokens is reached."
 
 [[cards]]
 id = "ml-generate-temperature"
@@ -129,7 +129,7 @@ Below 1 the shares move apart, so the likeliest token wins more often; above 1 t
 id = "ml-generate-top-p"
 part = "generating-text"
 question = "How do top-k and top-p cut the tail of the next token's shares, and does their order matter?"
-answer = "Top-k keeps the k likeliest tokens; top-p keeps the fewest likeliest whose shares add up to p or more, so it keeps more tokens where the shares are flat and fewer where one stands out. Either way the tokens kept share 100% again and one is drawn. Used together the order matters, as the second works on the shares the first left: top-k 3 then top-p 0.8 can keep 2 where the other order keeps 3. Libraries differ."
+answer = "Top-k keeps a fixed number of the likeliest tokens; top-p keeps the fewest likeliest whose shares add up to a set level or more, so it keeps more tokens where the shares are flat and fewer where one stands out. Either way the tokens kept share 100% again and one is drawn. Used together the order matters, as the second works on the shares the first left: top-k keeping 3, then top-p at 0.8, can keep 2 where the other order keeps 3. Libraries differ."
 
 [[cards]]
 id = "ml-generate-greedy"
@@ -153,7 +153,7 @@ answer = "The key and the value of every token read so far, for each layer and e
 id = "ml-infer-speeds"
 part = "llm-inference"
 question = "Why is the first token of an answer limited by computing and the next ones by memory?"
-answer = "The first token needs the whole prompt worked through: its many tokens go through the model at once, so each weight read is used for many tokens, and the GPU's sums are the limit (the time to first token). Each next token is one token, but all the weights are read from memory again, so the reading is the limit (the time per output token). A step becomes limited by computing once it has enough tokens at once: about 100 for a GPU that computes 100 operations in the time it reads a byte."
+answer = "The first token needs the whole prompt worked through: its many tokens go through the model at once, so each weight read is used for many tokens, and the GPU's sums are the limit (the time to first token). Each next token is one token, but all the weights are read from memory again, so the reading is the limit (the time per output token). A step with about 100 tokens or more is limited by computing on such a GPU, one that computes 100 operations in the time it reads a byte. In decoding each answer also reads its own cache, so reading stays the limit."
 
 [[cards]]
 id = "ml-infer-batching"
@@ -165,10 +165,10 @@ answer = "The server decides who is in the batch at every step of writing: a fin
 id = "ml-infer-bits"
 part = "llm-inference"
 question = "What do 8 and 4 bits do to a language model's memory and quality?"
-answer = "Half and a quarter of the memory of 16-bit weights, plus a little for scales: 2.55, 1.27 and 0.64 GB for 1.27 billion parameters. Each next token reads fewer bytes, so it can be faster when the GPU has kernels for those bits. The quality depends on the method and is measured: in the GPTQ paper, OPT-1.3B's perplexity on WikiText2 was 14.63 at 16 bits, 15.47 at 4 bits with GPTQ, and 48.17 with weights rounded plainly to 4 bits."
+answer = "Half and a quarter of the memory of 16-bit weights, plus a little for scales: 2.55, 1.27 and 0.64 GB for 1.27 billion parameters. Each next token reads fewer bytes, so it can be faster when the GPU has kernels for those bits. The quality depends on the method and the model, and is measured: in the GPTQ paper, one model, OPT-1.3B, had a perplexity on WikiText2 of 14.63 at 16 bits, 15.47 at 4 bits with GPTQ, and 48.17 with weights rounded plainly to 4 bits."
 
 [[cards]]
 id = "ml-infer-speculative"
 part = "llm-inference"
 question = "How does speculative decoding make a model faster without changing what it writes, and when does it not help?"
-answer = "A small model guesses a few tokens and the large one scores them all in one pass, which takes about as long as one token while reading memory is the limit. A guess is kept if the large model's share p is at least the small one's q, else with chance p ÷ q; at the first one not kept, the large model draws its own token from what is left. The tokens then follow the large model's shares exactly. It saves time only when enough guesses are kept: with 3 in 10 kept, it can be slower than the large model alone."
+answer = "A small model guesses a few tokens and the large one scores them all in one pass, which takes about as long as one token while reading memory is the limit. A guess is kept if the large model's share p is at least the small one's q, else with chance p ÷ q; at the first one not kept, the large model draws its own token from what is left. The tokens then follow the large model's shares exactly, in exact arithmetic. It saves time only when enough guesses are kept: with each guess kept with a chance of 0.3, it can be slower than the large model alone."

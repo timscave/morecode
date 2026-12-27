@@ -1,6 +1,6 @@
 {
-  "caption": "Since 2017: the norm moved to each branch's input, RMSNorm, SwiGLU, rotary positions, shared keys and values, decoders alone, and experts in some models.",
+  "caption": "Since 2017: norm on each branch's input, RMSNorm, SwiGLU, rotary positions, shared keys and values, decoders alone; experts in some.",
   "columns": [
-    {"title": "The transformer, then and now", "pictures": [{"kind": "records", "cols": ["part", "2017", "now"], "rows": [["norm at", "after add", "branch in"], ["norm", "LayerNorm", "RMSNorm"], ["ffn", "ReLU", "SwiGLU"], ["places", "waves", "rotary"], ["K, V", "each head", "shared"], ["model", "enc-dec", "decoder"], ["ffn kind", "one", "experts"]], "focus": 2}]}
+    {"title": "The transformer, then and now", "pictures": [{"kind": "records", "cols": ["part", "2017", "many models now"], "rows": [["norm", "after add", "branch in"], ["kind", "LayerNorm", "RMSNorm"], ["ffn", "ReLU", "SwiGLU"], ["places", "waves", "rotary"], ["K, V", "each head", "shared"], ["model", "enc-dec", "decoder"], ["ffns", "one", "experts (some)"]], "focus": 2}]}
   ]
 }

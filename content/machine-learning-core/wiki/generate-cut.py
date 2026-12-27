@@ -52,15 +52,16 @@ OTHER_ORDER = percent(again(top_p(SHARES, 0.8) & top_k(again(top_p(SHARES, 0.8))
 assert ALL == [58.1, 21.4, 9.6, 5.3, 3.5, 2.1] and round(sum(ALL), 1) == 100
 assert K3 == [65.2, 24.0, 10.8, 0, 0, 0] and P80 == K3
 assert round(ALL[0] + ALL[1], 1) == 79.5 and round(ALL[0] + ALL[1] + ALL[2], 1) == 89.1
-assert BOTH == [73.1, 26.9, 0, 0, 0, 0]  # top-p 0.8 of the three: 65.2 + 24.0 = 89.2 is enough
-assert OTHER_ORDER == K3  # top-p first keeps 3, and top-k 3 then keeps them all
+assert BOTH == [73.1, 26.9, 0, 0, 0, 0]  # top-p at 0.8 of the three: 65.2 + 24.0 = 89.2 is enough
+assert OTHER_ORDER == K3  # top-p first keeps 3, and top-k keeping 3 then keeps them all
 
 
-def picture(found):
-    return bars(*[(name, s, "cut" if s == 0 else f"{s}%", None, "bad" if s == 0 else None) for name, s in zip(TOKENS, found)])
+def picture(found, now=()):
+    marks = ["bad" if s == 0 else "now" if i in now else None for i, s in enumerate(found)]
+    return bars(*[(name, s, "cut" if s == 0 else f"{s}%", None, mark) for name, s, mark in zip(TOKENS, found, marks)])
 
 
 step("At T = 1 every token keeps a share: ␣morning 58.1%, and the tail, ␣sink and ␣rain, 5.6% together.", picture(ALL))
-step("**Top-k**, k = 3: keep the 3 likeliest and share 100% among them: ␣morning 65.2%.", picture(K3))
-step("**Top-p**, p = 0.8: keep the fewest likeliest that reach 80%: 58.1 + 21.4 + 9.6 = 89.1. Here also 3.", picture(P80))
-step("Top-k 3, then top-p 0.8 on the new shares: 65.2 + 24.0 = 89.2 is enough, so 2 are left.", picture(BOTH))
+step("**Top-k, keeping 3**: keep the 3 likeliest and share 100% among them: ␣morning 65.2%.", picture(K3))
+step("**Top-p at 0.8**: keep the fewest likeliest that reach 80%. ␣morning and ␣evening make 79.5%, so ␣pot is kept too: 3 again.", picture(P80, now={2}))
+step("Top-k keeping 3, then top-p at 0.8 on the new shares: 65.2 + 24.0 = 89.2% is enough, so 2 are left.", picture(BOTH))

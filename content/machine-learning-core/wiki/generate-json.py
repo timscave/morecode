@@ -27,5 +27,4 @@ assert after(STEPS[1][1]) == [80, 0, 0, 20] and after(STEPS[0][1])[1] == 100
 
 step("The answer must be JSON. Unconstrained, “Sure” has 45%, and would break it. Only { can start the object.", picture(STEPS[0][1]))
 step("“{” gets 100%. Later, the value of frost must be true or false: they share 100% again, 80% and 20%.", picture(STEPS[1][1], now=0))
-step("After true the form has no key left, so only } is allowed. The output parses, whatever was likeliest.", picture(STEPS[2][1], now=0))
-step("Sure of the form, not of the content: true may be wrong. Cut short, the answer never gets its }.", picture(STEPS[2][1], now=0))
+step("After true only } is allowed, so the output parses. The form is sure, not the content: true may be wrong, and an answer cut short never gets its }.", picture(STEPS[2][1], now=0))

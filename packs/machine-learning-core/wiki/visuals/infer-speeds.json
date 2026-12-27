@@ -1,7 +1,6 @@
 {
-  "caption": "The first token: 25.47 ms of computing for 1,000 tokens at once. Each next token: 2.74 ms of reading all the weights again.",
+  "caption": "First token: about 25 ms of computing. Next token: 2.74 ms of reading. 100 answers at once: 22.21 ms of reading, as each reads its own cache.",
   "columns": [
-    {"title": "First token", "pictures": [{"kind": "bars", "bars": [{"name": "computing", "value": 25.47, "text": "25.47 ms", "mark": "now"}, {"name": "reading memory", "value": 2.74, "text": "2.74 ms"}]}], "note": "limited by computing"},
-    {"title": "Each next token", "pictures": [{"kind": "bars", "bars": [{"name": "computing", "value": 0.03, "text": "0.03 ms"}, {"name": "reading memory", "value": 2.74, "text": "2.74 ms", "mark": "now"}]}], "note": "limited by memory"}
+    {"title": "Computing and reading, on one scale", "pictures": [{"kind": "bars", "bars": [{"name": "first token: computing", "value": 25.47, "text": "about 25 ms", "mark": "now"}, {"name": "first token: reading, and writing the cache", "value": 2.74, "text": "2.74 ms"}, {"name": "each next token: computing", "value": 0.03, "text": "0.03 ms"}, {"name": "each next token: reading weights and cache", "value": 2.74, "text": "2.74 ms", "mark": "now"}, {"name": "100 answers' next tokens: computing", "value": 2.55, "text": "2.55 ms"}, {"name": "100 answers' next tokens: reading", "value": 22.21, "text": "22.21 ms", "mark": "now"}]}]}
   ]
 }

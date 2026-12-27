@@ -2,14 +2,14 @@ title = "The transformer"
 topic = "Language models"
 
 [[questions]]
-question = "In a pre-norm block, a token's vector x = (0.5, 0.3, −1.1, 0.7) gets the attention update a = (0.73, 0.58, 0.57, −0.69). What vector h goes on to the feed-forward half?"
+question = "In a pre-norm block, a token's vector x = (0.5, 0.3, −1.1, 0.7) gets the attention update a = (0.73, 0.58, 0.57, −0.69). What is m, the vector after attention's add?"
 choices = [
   { text = "(0.73, 0.58, 0.57, −0.69), as attention's output replaces the vector" },
-  { text = "x + a, divided by the root of the mean of its squares, as the sum is normalised" },
+  { text = "x + a, divided by the root of the mean of its squares, as the sum is normalised before it goes on" },
   { text = "(1.23, 0.88, −0.53, 0.01)", right = true },
   { text = "(0.5, 0.3, −1.1, 0.7), as the update waits for the next block" },
 ]
-why = "The residual connection adds the update to the vector: h = x + a = (1.23, 0.88, −0.53, 0.01). In pre-norm the norm is on each half's input, so the sum itself is not normalised; normalising the sum is the 2017 paper's post-norm."
+why = "The residual connection adds the update to the vector: m = x + a = (1.23, 0.88, −0.53, 0.01). In pre-norm the feed-forward part reads Norm(m), but m is what goes on. Normalising the sum before passing it on is the 2017 paper's post-norm."
 part = "transformer-block"
 
 [[questions]]

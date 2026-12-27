@@ -1,6 +1,7 @@
 """A fixed batch against continuous batching, on the same six made-up requests and a GPU with room
 for the caches of 3 answers at once. In each step every answer in the batch writes one token, and a
-step takes the same time however many are in it (assumed: the step is limited by reading memory).
+step takes the same time however many are in it (assumed: in `infer-speeds` a step with 3 answers
+reads for 3.14 ms against 2.74 ms with 1, as each answer also reads its own cache).
 A fixed batch starts with what is waiting and runs until its last answer is done; continuous
 batching lets a waiting request take a place as soon as one is free. An answer is sent as soon as
 it is done in both."""
@@ -95,4 +96,6 @@ step("B is done at step 2 and C at 3, but their places stay empty until A is don
 step("**Continuous batching**, the same requests: D arrives at step 2 and waits, as 3 answers are running.", picture(CONTINUOUS, 2))
 step("B is done after step 2, so at step 3 D takes its place. C is done at step 3.", picture(CONTINUOUS, 3, now=(3, 2)))
 step("E and F take places as they free up, and everything is done at step 7, not 10.", picture(CONTINUOUS, 7))
-step("From arrival to last token, waiting counted: 4 steps on average, against 32 ÷ 6 = 5.3 for the fixed batch.", picture(CONTINUOUS, 10))
+WAITS = [(i, s) for i in range(len(REQUESTS)) for s in range(STEPS) if CONTINUOUS[i][s] == WAIT]
+assert len(WAITS) == 1 + 1 + 2
+step("Marked, the waits: D, E and F wait 1, 1 and 2 steps, against 5, 4 and 3. From arrival to last token, 4 steps on average, against 5.3.", picture(CONTINUOUS, 7, now=WAITS))

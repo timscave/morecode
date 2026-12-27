@@ -6,7 +6,7 @@ order = 4
 
 ![The model gives each next token a share, the likeliest is picked and appended, and the longer text is read again, until the end token wins: “Cut off the black leaves.”](visuals/generate-loop.json)
 
-A model writes by repeating one step: it gives every token of its vocabulary a share, one token is picked and appended to the text, and the longer text is read again. [Leafline](wiki:language-models#the-gardening-app-in-these-lessons)'s answers of 200 tokens are 200 such rounds.
+A model writes by repeating one step: it gives each token of its vocabulary a share, its chance to come next, picks one, appends it, and reads the longer text again. [Leafline](wiki:language-models#the-gardening-app-in-these-lessons)'s answers of 200 tokens take 200 rounds.
 
 - **Scores**: the last layer gives one score to each of the 32,000 tokens. Softmax turns them into shares that add up to 100%.
 - **Pick**: here the likeliest every time, which is **greedy decoding**. The next sections draw one at random instead.
@@ -38,29 +38,29 @@ Here pᵢ is the share of token i, zᵢ its score, T the temperature, and the su
 > **More detail.**
 >
 > - T never changes the order of the tokens: the likeliest stays the likeliest. The five tokens are treated here as if they were the only ones.
-> - On a real server, the same prompt can give different answers even at T = 0: vLLM's documentation says its results are not reproducible by default, as they depend on how requests are batched (December 2026).
+> - On a real server the same prompt can still give different answers. vLLM's documentation says it does not guarantee reproducible results by default; batch invariance, the same hardware and the same version are needed (December 2026).
 
 ## Cutting the tail
 
-![Six shares after “Water the basil in the”: top-k 3 and top-p 0.8 each keep ␣morning, ␣evening and ␣pot; top-k then top-p keeps 2](visuals/generate-cut.json)
+![Six shares after “Water the basil in the”: top-k keeping 3 and top-p at 0.8 each keep ␣morning, ␣evening and ␣pot; top-k then top-p keeps 2](visuals/generate-cut.json)
 
-Drawn from all 32,000 tokens, a pick comes now and then from the long tail of poor ones. **Top-k** keeps the k likeliest, **top-p** the fewest likeliest whose shares reach p. Either way, the tokens kept share 100% again.
+Drawn from all 32,000 tokens, a pick comes now and then from the long tail of poor ones. **Top-k** keeps a fixed number of the likeliest, **top-p** the fewest likeliest whose shares together reach a set level. Either way, the tokens kept share 100% again.
 
-- **Top-k, k = 3**: ␣morning, ␣evening and ␣pot, with 65.2%, 24.0% and 10.8%.
-- **Top-p, p = 0.8**: 58.1 + 21.4 = 79.5 falls short, and 89.1 with ␣pot reaches it: 3 tokens, more where shares are flat.
-- **Both**: these numbers apply top-k, then top-p on the new shares, which leaves 2. The other order leaves 3, and libraries differ.
+- **Top-k, keeping 3**: ␣morning, ␣evening and ␣pot, which then share 100%: 65.2% for ␣morning.
+- **Top-p at 0.8**: ␣morning and ␣evening reach only 79.5%, so ␣pot is kept too. It keeps 3 here, and more where shares are flat.
+- **Both**: top-k first, then top-p on the shares left, leaves 2 tokens here. The other order leaves 3, and libraries differ.
 - **Temperature first**: these shares are at T = 1. A lower T makes the shares steeper, so top-p keeps fewer tokens.
 
 > **More detail.**
 >
 > - Top-p is also called nucleus sampling, from "The Curious Case of Neural Text Degeneration" (2019).
-> - A fixed k suits no shape: where many tokens are good, 3 cuts some of them, and where one is, 3 keeps two poor ones. Top-p follows the shape.
+> - A fixed number fits only some shapes: where many tokens are good, 3 cuts some of them, and where one is, 3 keeps two poor ones. Top-p follows the shape.
 
 ## Likeliest or drawn
 
 ![Leafline's tasks: the pest's name, JSON for the app and a test run twice take the likeliest token; an answer is drawn at T 0.7, five names for a bed at T 1](visuals/generate-choice.json)
 
-The likeliest token every time gives one text for one prompt, as a parser or a test wants. Drawing gives varied text, for answers to people and for ideas, at the cost of a poorer token now and then.
+The likeliest token every time gives the same text for the same prompt, in principle, as a parser or a test wants. Servers can still differ a little, see Temperature. Drawing gives varied text, at the cost of a poorer token now and then.
 
 - **One right answer**: the pest's name, JSON for the app, a test run twice: the likeliest.
 - **Many good answers**: Leafline's answers to gardeners are drawn at T 0.7, so they don't all read alike.
@@ -69,7 +69,7 @@ The likeliest token every time gives one text for one prompt, as a parser or a t
 
 > **More detail.**
 >
-> - Long greedy texts often repeat themselves, a loop the likeliest tokens fall into. The paper on nucleus sampling measured it.
+> - Long greedy texts often repeat themselves, a loop the likeliest tokens fall into. The paper on nucleus sampling measured it on texts its model wrote.
 
 ## The likeliest text
 
@@ -85,7 +85,7 @@ The share of a whole text is the product of the shares of its tokens. Greedy dec
 > **More detail.**
 >
 > - The shares are made up.
-> - The likeliest text of all can't be searched for: 200 tokens of 32,000 make 32,000²⁰⁰ texts.
+> - The likeliest text of all can't be found by trying every text: 32,000²⁰⁰ of them for 200 tokens.
 
 ## Output that must be JSON
 
@@ -117,6 +117,6 @@ A share says how well a token continues the text, as learned from the training t
 
 > **More detail.**
 >
-> - Training rewards a likely next token. Nothing in it compares a claim with the world.
+> - Pretraining's loss compares a token only with the next token of the training text.
 > - Shares spread over many tokens are a sign of trouble, not a proof: a share can be high and the claim wrong. Many APIs return them as log probabilities.
 > - The shares are made up.

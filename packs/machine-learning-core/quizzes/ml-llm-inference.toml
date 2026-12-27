@@ -24,7 +24,7 @@ why = "The cache holds keys and values, not queries, so it shrinks with the key 
 part = "llm-inference#how-big-the-cache-gets"
 
 [[questions]]
-question = "Leafline sends longer notes, 3,000 tokens instead of 1,000, with the same answers of 200 tokens, on the lesson's assumed GPU. Which time grows the most?"
+question = "Leafline sends longer notes, so that question and notes make 3,000 tokens instead of 1,000, with the same answers of 200 tokens, on the lesson's assumed GPU. Which time grows the most?"
 choices = [
   { text = "The time per output token, 3 times, as each token reads 3 times as much" },
   { text = "The time to the first token, about 3 times or more", right = true },
@@ -53,5 +53,5 @@ choices = [
   { text = "They change a little, as a guess is sometimes kept when p is below q" },
   { text = "Nothing about them: the tokens follow the large model's shares, only the time changes", right = true },
 ]
-why = "A guess with p below q is kept only with chance p ÷ q, and at the first one not kept the large model draws from what is left. Together that gives each token exactly the large model's share, at any temperature."
+why = "A guess with p below q is kept only with chance p ÷ q, and at the first one not kept the large model draws from what is left. Together that gives each token exactly the large model's share, in exact arithmetic, at any temperature."
 part = "llm-inference#guess-and-check"

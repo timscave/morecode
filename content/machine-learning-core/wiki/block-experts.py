@@ -1,5 +1,5 @@
 """Mixture of experts: in each such layer, a router scores the 8 experts for each token, keeps the
-2 best and shares the token between them; the other 6 do no work for it. The router's weights and
+2 best and shares the token between them; the other 6 are not used for it. The router's weights and
 the tokens' vectors are drawn at random (seed 7): they show how routing works, not which expert a
 trained model would pick. The counts are of an assumed Leafline model whose 24 feed-forward layers
 each become 8 experts the size of one."""
@@ -51,9 +51,11 @@ def names(row):
     return f"{best[0]} ({row[best[0] - 1]}%) and {best[1]} ({row[best[1] - 1]}%)"
 
 
-def picture(shown):
+def picture(shown, active=False):
     """The shares of the tokens routed so far; a 0 is an expert that does nothing for that token."""
-    now = [(shown - 1, e) for e in ROUTES[shown - 1][1]] if shown <= len(TOKENS) else None
+    now = [(shown - 1, e) for e in ROUTES[shown - 1][1]]
+    if active:  # every share that does work: 2 experts for each token
+        now = [(t, e) for t, (_, best) in enumerate(ROUTES) for e in best]
     return matrix(
         grid(SHARES, "share, %", rows=TOKENS, cols=[str(e + 1) for e in range(EXPERTS)], scale=(0, 100), digits=0,
              hide=lambda i, j: i >= shown, now=now)
@@ -62,6 +64,6 @@ def picture(shown):
 
 step(f"In one layer the router scores 8 experts for “Do” and keeps 2: experts {names(SHARES[0])}.", picture(1))
 step(f"“slugs” goes to experts {names(SHARES[1])}. Each token is routed on its own.", picture(2))
-step(f"“basil” goes to {names(SHARES[3])}. The other 6 experts do no work for it.", picture(4))
+step(f"“basil” goes to {names(SHARES[3])}. 6 of the 8 experts are not used for this token and add nothing to it.", picture(4))
 step("All 5 tokens are routed. The next layer has a router of its own and picks again for each token.", picture(5))
-step("8 experts in each of 24 layers: 6.91 billion parameters, of which 2.08 billion (30%) work for a token.", picture(5))
+step("Marked: the 10 shares that do work. With 8 experts in each of 24 layers, 6.91 billion parameters, of which 2.08 billion (30%) work for a token.", picture(5, active=True))

@@ -9,15 +9,15 @@ order = 3
 A transformer is one block repeated, 24 times in [Leafline](wiki:language-models#the-gardening-app-in-these-lessons)'s model. A block normalises each token's vector, adds what [attention](wiki:attention) takes from other tokens, normalises, and adds a feed-forward layer's update.
 
 $$
-h = x + \text{Attention}(\text{Norm}(x)) \qquad y = h + \text{FFN}(\text{Norm}(h))
+m = x + \text{Attention}(\text{Norm}(x)) \qquad \text{out} = m + \text{FFN}(\text{Norm}(m))
 $$
 
-Here x is a token's vector coming in, h is x with attention's update added, y is what the block passes to the next one, and Norm divides a vector by the root of the mean of its squares.
+Here x is a token's vector coming in, d numbers long, m is x with attention's update added, out is what the block passes to the next one, and Norm divides a vector by the root of the mean of its squares.
 
-- **Residual connection**: each half adds its update to the vector instead of replacing it, so x is passed on, plus what was added.
-- **Pre-norm**: the norm is on the input of each half, and the sum is left as it is until a last norm after the top block. GPT-2 and many models since.
-- **Post-norm**: the 2017 paper normalised after each add, h = Norm(x + Attention(x)), which is harder to train in deep stacks.
-- **The picture's block**: d = 4, one head, weights drawn at random (seed 2). The sums are real, the block untrained.
+- **Residual connection**: each of the block's two parts, attention and feed-forward, adds its update to the vector instead of replacing it.
+- **Pre-norm**: the norm is on the input of each part. The sum is passed on as it is, until a last norm after the top block. GPT-2 and many models since.
+- **Post-norm**: the 2017 paper normalised after each add, m = Norm(x + Attention(x)), which needs a warm-up of the learning rate (below).
+- **The picture's block**: d = 4, one head, random weights not shown (seed 2). The sums are real, the block untrained.
 
 > **More detail.**
 >
@@ -27,19 +27,19 @@ Here x is a token's vector coming in, h is x with attention's update added, y is
 
 ## Between tokens, then each token
 
-![Attention weights of frost, kills and basil, with the later tokens hidden by the mask, beside the feed-forward layer, where each output reads only its own token](visuals/block-mix.json)
+![Attention weights of frost, kills and basil, with the later tokens hidden by the mask, and the feed-forward layer, where each output reads only its own token](visuals/block-mix.json)
 
 Attention is the one part of a block where tokens exchange anything: basil's update is a weighted mix of frost, kills and itself. The feed-forward layer then works on each token alone, with the same weights for every token.
 
 - **Attention**: mixes across tokens, with weights worked out again for each text.
-- **Feed-forward**: two matrices with a nonlinearity between them, 2,048 → 8,192 → 2,048 in Leafline's model: 4 times d inside.
+- **Feed-forward**: two matrices with an activation between them, 4 times as wide inside as the vector: 8,192 in Leafline's model.
 - **Same for every token**: one small neural network, run on each token's vector separately.
-- **Why both**: attention's output is a weighted sum of values, and the nonlinearity lets the block compute new features from what was gathered.
+- **Why both**: attention's output is a weighted sum of values, and the activation lets the block compute new features from what was gathered.
 
 > **More detail.**
 >
-> - The picture nudges each token's input and looks at which outputs change: 1 where one does, 0 where none does.
-> - The nonlinearity is ReLU in the picture and in the 2017 paper. Leafline's model is assumed to use GELU, as GPT-2 does: a smooth ReLU, with the same parameters.
+> - The second grid nudges each token's input and marks with 1 each output that changes, 0 where none does. The first shows the weights themselves.
+> - The activation is ReLU in the picture and in the 2017 paper. Leafline's model is assumed to use GELU, as the code OpenAI released for GPT-2 does: a smooth ReLU, with the same parameters.
 
 ## Encoders and decoders
 
@@ -62,17 +62,18 @@ The same block is used three ways. An **encoder** lets each token see the whole 
 
 ![Leafline's 1.27 billion parameters: the feed-forward layers hold 805.3 million, attention 402.7 million, the embedding table 65.5 million and the norms 0.1 million](visuals/block-count.json)
 
-How many parameters a model has follows from its sizes. In each of Leafline's 24 layers, attention has 4 matrices of 2,048 × 2,048 and the feed-forward layer 2 of 2,048 × 8,192. With the embedding table, that makes 1.27 billion.
+How many parameters a model has follows from its sizes. In each of Leafline's 24 layers, attention has 4 matrices of 2,048 × 2,048 and the feed-forward layer 2 of 2,048 × 8,192, with no biases. With the embedding table, that makes 1.27 billion.
 
 - **Attention**: 4 × 2,048² = 16.8 million a layer, for W_Q, W_K, W_V and the output matrix W_O.
-- **Feed-forward**: 2 × 2,048 × 8,192 = 33.6 million a layer, two thirds of it, and 63% of the model.
+- **Feed-forward**: two big matrices in each layer, 33.6 million parameters: two thirds of the layer, 63% of the whole model.
 - **Embedding table**: 32,000 × 2,048 = 65.5 million, used again to score the next token.
-- **Memory**: 1,273,595,904 parameters at 2 bytes each, 16 bits, are 2.55 GB before anything is computed.
+- **Memory**: at 2 bytes each, the 1.27 billion parameters take 2.55 GB before anything is computed.
 
 > **More detail.**
 >
-> - The norms' gains are 2 × 2,048 in each layer and 2,048 at the end: 100,352. Rotary positions have no parameters. A model with its own output table has 65.5 million more.
-> - A SwiGLU layer has three matrices, so it is made narrower to keep about the same count: 3 × 2,048 × 5,504 is 33.8 million.
+> - The norms' gains, 2,048 numbers each, two in each layer and one at the end, make 100,352: the total is then 1,273,595,904.
+> - Rotary positions have no parameters. A model with its own output table has 65.5 million more, and GPT-2's layers also have biases.
+> - A SwiGLU layer has three matrices, so it is made narrower to keep about the same count: three of 2,048 × 5,504 make 33.8 million.
 
 ## Mixture of experts
 
@@ -87,7 +88,7 @@ A **mixture-of-experts** layer replaces a feed-forward layer by several, the exp
 
 > **More detail.**
 >
-> - "Mixtral of Experts" (2024) has 8 experts in each layer and 2 for each token: 47 billion parameters, 13 billion active.
+> - "Mixtral of Experts" (2024) picks two of eight experts for each token in each layer: 47 billion parameters, 13 billion active.
 > - Training adds a term to the loss that keeps the experts' loads even. Without it, a router can come to send most tokens to a few experts.
 > - The router's weights here are random, so which expert is picked means nothing.
 
@@ -100,7 +101,7 @@ The block of 2017 is still there in today's language models, with changes from l
 - **The norm**: on each branch's input since GPT-2 (2019), and RMSNorm from "Root Mean Square Layer Normalization" (2019).
 - **The feed-forward layer**: SwiGLU, a gated layer, from "GLU Variants Improve Transformer" (2020).
 - **Positions**: rotary, from "RoFormer: Enhanced Transformer with Rotary Position Embedding" (2021), as in [Order](wiki:attention#order).
-- **Keys and values**: shared by several heads, from "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints" (2023).
+- **Keys and values**: shared by groups of heads, from "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints" (2023), which generalises multi-query attention, one key and value head for all.
 
 > **More detail.**
 >

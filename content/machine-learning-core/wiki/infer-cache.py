@@ -33,16 +33,15 @@ with_cache = NOTES + (ANSWER - 1)  # the notes once, then each token written exc
 assert (without, with_cache) == (219_900, 1_199)
 
 
-def picture(rows, shown, now=None):
+def picture(rows, shown, now=None, done=None):
     return matrix(
         grid(rows, "keys and values", rows=[f"round {r + 1}" for r in range(ROUNDS)], cols=TOKENS, scale=(0, 1),
-             numbers=lambda v: "new" if v == NEW else "read", hide=lambda i, j: i >= shown, now=now)
+             numbers=lambda v: "new" if v == NEW else "read", hide=lambda i, j: i >= shown, now=now, done=done)
     )
 
 
 step("No cache. Round 1 works out the keys and values of frost, hit and basil, and writes Cover.", picture(AGAIN, 1))
 step("Every round works through the whole text again: 3 + 4 + 5 + 6 = 18 tokens for 4 rounds.", picture(AGAIN, 4))
-step("With a cache, round 1 is the same: 3 tokens, whose keys and values are kept.", picture(CACHED, 1))
-step("Each later round works out only the newest token, and reads the rest: 6 new in all, not 18.", picture(CACHED, 4))
+step("With a cache, round 1 works through the same 3 tokens, and their keys and values are kept: marked.", picture(CACHED, 1, done=[(0, j) for j in range(PROMPT)]))
+step("Each later round works out only the newest token, and reads the rest: 6 new, not 18. For Leafline's question, notes and answer: 1,199, not 219,900.", picture(CACHED, 4))
 step("Still, round 4 reads all 5 earlier keys and values: the cache saves the work, not the reading.", picture(CACHED, 4, now=[(3, j) for j in range(5)]))
-step("For Leafline's 1,000 tokens of notes and 200 of answer: 219,900 tokens worked through, against 1,199.", picture(CACHED, 4))
