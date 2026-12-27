@@ -349,7 +349,7 @@ def build(slug: str) -> tuple[dict[Path, str], list[str]]:
 
 PARAGRAPH = 280  # as in the lessons of Algorithms: about three lines on a laptop
 
-EXAMPLE = re.compile(r"(^```sql example\n(.*?)^```\n)(\n(?:\|.*\n)+)?", re.DOTALL | re.MULTILINE)
+EXAMPLE = re.compile(r"(^```sql example\n(.*?)^```\n)(\n(?:\|[^\n]*\n)+)?", re.DOTALL | re.MULTILINE)
 
 
 def shown(value) -> str:

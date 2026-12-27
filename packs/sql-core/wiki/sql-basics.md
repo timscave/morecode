@@ -65,3 +65,59 @@ SELECT * FROM learners ORDER BY id;
 | 4 | Lena | lena@mail.test | NULL | 2 | 2026-02-14 |
 | 5 | Otis | otis@post.test | Turin | NULL | 2026-03-01 |
 | 6 | Ines | ines@mail.test | Oslo | 4 | 2026-03-09 |
+
+```sql example
+SELECT * FROM problems ORDER BY id;
+```
+
+| id | title | topic | difficulty | minutes |
+|---|---|---|---|---|
+| 1 | Two Bowls | arrays | easy | 10 |
+| 2 | Lost Keys | hashing | easy | 15 |
+| 3 | Train Yard | graphs | hard | 45 |
+| 4 | Night Shift | graphs | medium | 30 |
+| 5 | Paper Maze | graphs | hard | NULL |
+
+```sql example
+SELECT * FROM submissions ORDER BY id;
+```
+
+| id | learner_id | problem_id | status | runtime_ms | submitted_at |
+|---|---|---|---|---|---|
+| 1 | 1 | 1 | accepted | 40 | 2026-03-02 09:00:00 |
+| 2 | 1 | 2 | wrong answer | 55 | 2026-03-03 09:10:00 |
+| 3 | 1 | 2 | accepted | 52 | 2026-03-03 09:20:00 |
+| 4 | 1 | 3 | accepted | 210 | 2026-03-04 20:00:00 |
+| 5 | 2 | 1 | wrong answer | 90 | 2026-03-02 18:00:00 |
+| 6 | 2 | 1 | accepted | 61 | 2026-03-05 18:30:00 |
+| 7 | 3 | 1 | accepted | 35 | 2026-03-03 12:00:00 |
+| 8 | 3 | 4 | time limit | NULL | 2026-03-06 12:00:00 |
+| 9 | 1 | 4 | accepted | 120 | 2026-03-07 08:00:00 |
+| 10 | 2 | 4 | NULL | NULL | 2026-03-07 21:00:00 |
+
+```sql example
+SELECT * FROM products ORDER BY id;
+```
+
+| id | name | category | price | stock |
+|---|---|---|---|---|
+| 1 | Espresso | coffee | 2.20 | 100 |
+| 2 | Flat White | coffee | 3.80 | 80 |
+| 3 | Croissant | bakery | 2.50 | 12 |
+| 4 | Rye Loaf | bakery | 5.50 | 0 |
+| 5 | Grid Notebook | shop | 7.00 | 25 |
+| 6 | Breakfast Box | boxes | NULL | 5 |
+| 7 | Weekend Crate | boxes | 21.00 | 3 |
+
+```sql example
+SELECT * FROM orders ORDER BY id;
+```
+
+| id | customer_id | channel | status | total | refunded | ordered_at |
+|---|---|---|---|---|---|---|
+| 1 | 1 | counter | paid | 6.90 | NULL | 2026-03-02 08:15:00 |
+| 2 | 2 | online | paid | 14.00 | NULL | 2026-03-02 10:00:00 |
+| 3 | NULL | counter | paid | 3.80 | NULL | 2026-03-03 08:05:00 |
+| 5 | 1 | online | refunded | 12.50 | 5.50 | 2026-03-03 19:00:00 |
+| 6 | 3 | counter | cancelled | 2.20 | NULL | 2026-03-05 09:00:00 |
+| 9 | 1 | counter | paid | 8.80 | NULL | 2026-03-06 08:20:00 |

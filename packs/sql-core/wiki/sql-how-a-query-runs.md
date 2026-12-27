@@ -42,3 +42,44 @@ ORDER BY doubled DESC;
 | 9 | 17.60 |
 | 1 | 13.80 |
 | 3 | 7.60 |
+
+The new column `doubled` is worked out for each row that `WHERE` kept. `AS` gives it a name, and the
+problems check that name.
+
+## What a step can see
+
+A step knows only the names that exist by then. `ORDER BY` comes after `SELECT`, so it can use `doubled`.
+`WHERE` comes before it, so it can't:
+
+```sql fragment
+SELECT id, total * 2 AS doubled
+FROM orders
+WHERE doubled > 20;   -- ERROR: column "doubled" does not exist
+```
+
+Write the sum again, `WHERE total * 2 > 20`, or put the first query in the `FROM` of a second one
+([Subqueries](wiki:sql-subqueries)).
+
+## A table has no order
+
+![The same query twice, with the rows in two orders, beside ORDER BY id with one](visuals/sql-no-order.json)
+
+The rows of a table are a heap, not a list. Without `ORDER BY` the database gives them as it finds them,
+and that can change from one run to the next.
+
+- A problem that asks for an order says so. Then every tie has to be decided too.
+- Any other problem takes your rows in any order.
+
+## Common mistakes
+
+- **Double quotes around text.** `'paid'` is a text, `"paid"` is the name of a column.
+- **`SELECT *`** when the problem names its columns: one too many is a wrong answer.
+- **`==`** for equal. In SQL it is one `=`, and "different" is `<>` (or `!=`).
+- **A comma after the last column**, right before `FROM`: a syntax error.
+
+> **More detail.**
+>
+> Capitals don't matter outside quotes: `select`, `SELECT` and `Select` are one word, and so are `Orders`
+> and `orders`. In quotes they do: `'Paid'` is not `'paid'`.
+>
+> A comment starts with `--` and goes to the end of the line. The `;` at the end closes the statement.

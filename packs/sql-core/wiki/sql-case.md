@@ -41,3 +41,25 @@ ORDER BY id;
 | Grid Notebook | 7.00 | regular |
 | Breakfast Box | NULL | ask us |
 | Weekend Crate | 21.00 | splurge |
+
+## Use it when
+
+- A number becomes a word: bands, grades, "late" or "on time".
+- Two kinds of rows are worked out in two ways, such as cancelled orders that count as 0.
+- You want your own order: `ORDER BY CASE difficulty WHEN 'easy' THEN 1 WHEN 'medium' THEN 2 ELSE 3 END`.
+
+> **More detail.**
+>
+> The last one uses the short form, `CASE column WHEN value THEN …`, which compares one column with each
+> value. It can't find NULL, because it compares with `=`.
+>
+> `CASE` is a value, so it can stand wherever a value can: in `SELECT`, `WHERE`, `ORDER BY`, and inside a
+> sum, which gives [conditional totals](wiki:sql-conditional-totals).
+
+## Common mistakes
+
+- **NULL falls to `ELSE`.** A product without a price is not `< 3` and not `< 10`. Give NULL its own
+  branch when it can happen.
+- **No `ELSE`**: a row that fits no branch gets NULL.
+- **Branches of two types.** `THEN 0 … ELSE 'none'` is an error, as a column has one type.
+- **Forgetting `END`**, or the name after it.
