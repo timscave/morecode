@@ -1,0 +1,8 @@
+{
+  "steps": [
+    {"say": "The question “Why are my courgettes wilting?”, cut into 8 tokens. ␣ is a space, kept with the word after it.", "picture": {"kind": "records", "cols": ["token", "id", "vector"], "rows": [["Why", "?", "?"], ["␣are", "?", "?"], ["␣my", "?", "?"], ["␣courgett", "?", "?"], ["es", "?", "?"], ["␣wilt", "?", "?"], ["ing", "?", "?"], ["?", "?", "?"]], "focus": 0}},
+    {"say": "Each token is a number, its **id**. ? is 63, its byte; tokens learned by merging are 256 and up.", "picture": {"kind": "records", "cols": ["token", "id", "vector"], "rows": [["Why", "266", "?"], ["␣are", "298", "?"], ["␣my", "271", "?"], ["␣courgett", "447", "?"], ["es", "273", "?"], ["␣wilt", "408", "?"], ["ing", "289", "?"], ["?", "63", "?"]], "focus": 1}},
+    {"say": "Common words are one token each. Rarer ones are pieces: courgettes is 2 tokens, wilting 2.", "picture": {"kind": "records", "cols": ["token", "id", "vector"], "rows": [["Why", "266", "?"], ["␣are", "298", "?"], ["␣my", "271", "?"], ["␣courgett", "447", "?"], ["es", "273", "?"], ["␣wilt", "408", "?"], ["ing", "289", "?"], ["?", "63", "?"]], "marks": {"3": "now", "4": "now", "5": "now", "6": "now"}, "focus": 1}},
+    {"say": "Each id picks its row of the **embedding table**: a vector the model learns. 3 made-up numbers here.", "picture": {"kind": "records", "cols": ["token", "id", "vector"], "rows": [["Why", "266", "0.0 0.6 0.1"], ["␣are", "298", "−0.8 0.4 −0.7"], ["␣my", "271", "0.4 −0.8 0.6"], ["␣courgett", "447", "0.4 0.0 −0.8"], ["es", "273", "−0.2 0.3 0.8"], ["␣wilt", "408", "0.8 0.2 −0.2"], ["ing", "289", "1.0 −1.0 0.9"], ["?", "63", "−0.1 0.8 −0.1"]], "focus": 2}}
+  ]
+}

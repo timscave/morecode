@@ -1,0 +1,6 @@
+{
+  "caption": "Nine words of Leafline's questions as made-up vectors of 2 numbers. The circles, the squares and the triangles each sit together.",
+  "columns": [
+    {"title": "Near means used alike", "pictures": [{"kind": "plot", "across": {"name": "1st number", "from": -6, "to": 6}, "up": {"name": "2nd number", "from": -6, "to": 6}, "equal": true, "groups": ["fruiting crops", "herbs", "weather"], "points": [{"x": 4, "y": 3, "group": "fruiting crops", "label": "tomato"}, {"x": 3, "y": 4, "group": "fruiting crops", "label": "pepper"}, {"x": 4.5, "y": 1, "group": "fruiting crops", "label": "courgette"}, {"x": -3, "y": 4, "group": "herbs", "label": "basil"}, {"x": -4.5, "y": 2, "group": "herbs", "label": "mint"}, {"x": -1.5, "y": 5.5, "group": "herbs", "label": "parsley"}, {"x": 1, "y": -4.5, "group": "weather", "label": "frost"}, {"x": -1, "y": -3.5, "group": "weather", "label": "rain"}, {"x": 2, "y": -2.5, "group": "weather", "label": "sun"}]}]}
+  ]
+}

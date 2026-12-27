@@ -1,0 +1,57 @@
+title = "Attention"
+topic = "Language models"
+
+[[questions]]
+question = "A query is (1, 2, 0, −1) and a key is (2, 0, 1, 1). Keys have dₖ = 4 numbers. What is the score of the two, as attention computes it before softmax?"
+choices = [
+  { text = "1, as the scores are scaled after softmax" },
+  { text = "0.5", right = true },
+  { text = "0.25, the dot product divided by dₖ" },
+  { text = "2" },
+]
+why = "The dot product is 1 × 2 + 2 × 0 + 0 × 1 + (−1) × 1 = 1, and it is divided by √dₖ = √4 = 2 before softmax: 0.5. Dividing by dₖ itself would give 0.25."
+part = "attention#the-formula"
+
+[[questions]]
+question = "A model's keys grow from dₖ = 64 to dₖ = 128 numbers, but its scores are still divided by 8, the √ of 64. The numbers of queries and keys are independent, with mean 0 and variance 1. What happens to the standard deviation of the scores?"
+choices = [
+  { text = "It grows from 1 to about 1.41, so softmax puts more weight on fewer keys", right = true },
+  { text = "It stays at 1, as each number has variance 1" },
+  { text = "It doubles, from 1 to 2" },
+  { text = "It shrinks, as more numbers average out" },
+]
+why = "q · k has variance dₖ, so its standard deviation is √128 = 11.3. Divided by 8 that is 1.41, not 1. Each number has variance 1, but a sum of 128 products has variance 128."
+part = "attention#the-formula"
+
+[[questions]]
+question = "Leafline's model, which has a causal mask, reads the 9 tokens of “Why is my basil black after the frost?”. Which tokens can black, the fifth, look at?"
+choices = [
+  { text = "All 9, as the whole question was typed before the model reads it" },
+  { text = "Only basil, the token before it" },
+  { text = "Why, is, my, basil and black itself", right = true },
+  { text = "after, the, frost and ?, the tokens it must learn to predict" },
+]
+why = "With a causal mask each token sees itself and the tokens before it, whether or not the rest is already there, so that one pass can predict every next token. Full attention, as in BERT, would see all 9."
+part = "attention#the-mask"
+
+[[questions]]
+question = "A question with its notes is 1,000 tokens, which make 16 million attention weights in one layer of Leafline's model. With longer notes the text is 3,000 tokens. How many attention weights does that layer have now?"
+choices = [
+  { text = "48 million, 3 times as many" },
+  { text = "144 million", right = true },
+  { text = "16 million, as the layer's parameters don't change" },
+  { text = "32 million" },
+]
+why = "There is one weight for each pair of tokens in each head, n × n, so 3 times the tokens give 9 times the weights: 9 × 16 = 144 million. The parameters are what stays the same."
+part = "attention#longer-texts"
+
+[[questions]]
+question = "With rotary positions, the query of a token at place 5 and the key of a token at place 2 score 0.8. The same query and key come again at places 105 and 102. What do they score there?"
+choices = [
+  { text = "Less, as they are 100 places further from the start" },
+  { text = "Nothing can be said without the model's learned position vectors" },
+  { text = "More, as both vectors have turned further" },
+  { text = "0.8", right = true },
+]
+why = "Rotary positions turn the query and the key by an angle that grows with the place. Both turn by the same extra angle, so the angle between them, and their score, depends only on the distance: 3 places in both cases."
+part = "attention#order"

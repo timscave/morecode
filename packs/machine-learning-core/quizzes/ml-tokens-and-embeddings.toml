@@ -1,0 +1,57 @@
+title = "Tokens and embeddings"
+topic = "Language models"
+
+[[questions]]
+question = "A BPE tokenizer is trained on three words: sowing, which appears 5 times, mowing 3 times and sow 2 times. Pairs are counted inside words, once for each time the word appears. Which pair is merged first?"
+choices = [
+  { text = "w·i, which starts the ending ing" },
+  { text = "o·w, seen 10 times", right = true },
+  { text = "s·o, seen 7 times, as sowing is the most common word" },
+  { text = "o·w, seen 3 times: once in each word" },
+]
+why = "o·w is in all three words: 5 + 3 + 2 = 10. w·i, i·n and n·g are in sowing and mowing only, 8 times each, and s·o 7 times. Each word counts as often as it appears, not once."
+part = "tokens-and-embeddings#byte-pair-encoding"
+
+[[questions]]
+question = "Leafline's model gets “How many e's are in seedlings?” wrong, though its tokenizer has a token for every byte. Its tokenizer gives seedlings a single id. What is the likeliest reason?"
+choices = [
+  { text = "Its vocabulary has no token for the letter e" },
+  { text = "The vector of seedlings is far from the vector of e" },
+  { text = "The model gets one id for the word, so its letters are not in what it reads", right = true },
+  { text = "Questions in English cost too many tokens" },
+]
+why = "The model sees the id of the token, not its letters. It can count them only as far as training taught it how that token is spelled. Every byte has a token, e included."
+part = "tokens-and-embeddings#what-tokens-hide"
+
+[[questions]]
+question = '''Two tokens have the vectors (2, 1) and (4, 2). What are their dot product and their cosine similarity?'''
+choices = [
+  { text = "10 and 0.5, as one vector is twice as long" },
+  { text = "5 and 1" },
+  { text = "10 and 2" },
+  { text = "10 and 1", right = true },
+]
+why = '''The dot product is 2 × 4 + 1 × 2 = 10. The lengths are √5 and √20, whose product is 10, so the cosine is 10 / 10 = 1: the two point the same way. A longer vector raises the dot product, not the cosine.'''
+part = "tokens-and-embeddings#comparing-two-vectors"
+
+[[questions]]
+question = "In Leafline's questions, chard and spinach never appear in the same question, but both often come right after “wash the” and right before “leaves”. Word vectors are trained on the questions from their neighbours. Where do the two vectors end up?"
+choices = [
+  { text = "Near each other, as they have the same neighbours", right = true },
+  { text = "Far apart, as they never appear together" },
+  { text = "Anywhere, as no label says that they are alike" },
+  { text = "Both on the vector of “the”, their most common neighbour" },
+]
+why = "Each word's vector is pulled towards its neighbours and pushed away from random words. Words with the same neighbours are pulled the same way, whether or not they ever meet."
+part = "tokens-and-embeddings#learning-from-neighbours"
+
+[[questions]]
+question = "The token leaves has one id in “My tomato leaves are yellow” and in “Who waters my basil when my neighbour leaves?”. Which is true of its vectors in Leafline's model?"
+choices = [
+  { text = "Two rows of the embedding table, one for each meaning" },
+  { text = "One vector from the first layer to the last, as the id is the same" },
+  { text = "The same row of the table, and two vectors once the layers mix in the other tokens", right = true },
+  { text = "Two rows, the tokenizer picking one from the words around it" },
+]
+why = "The table has one row for each id, so both start the same. Attention in the layers mixes in the tokens around it, so it comes out with a contextual vector of its own in each sentence."
+part = "tokens-and-embeddings#one-word-two-meanings"
