@@ -24,5 +24,7 @@ Each case study is one interview question: here is a business, design the model 
 - [Design delivery time estimates](wiki:design-delivery-eta): a time that is better early than late, a range that has to hold, and a new city with no past.
 - [Design video recommendations](wiki:design-recommendations): 20 of 20 million videos in 200 ms, what to reward, and a model that learns from what it showed.
 - [Design ad click prediction](wiki:design-ad-click-prediction): a chance that is money, millions of pages, and an ad an hour old.
+- [Design visual search](wiki:design-visual-search): what similar means, a shopper's photo against a studio one, and fifty million images in 200 ms.
+- [Design content moderation](wiki:design-content-moderation): views of harmful posts, people and a model deciding together, and a threshold for each harm.
 - [Design a support assistant](wiki:design-support-assistant): answers with their source or a person, refunds decided in code, and chats nobody labelled.
 - [Design document extraction](wiki:design-document-extraction): a field better empty than wrong, people where the checks fail, and suppliers never seen before.

@@ -1,0 +1,6 @@
+{
+  "caption": "256 numbers of 4 bytes: 51.2 GB for 50 million images. Compressed to 64 bytes and an id: 3.6 GB.",
+  "columns": [
+    {"title": "50 million vectors of 256", "pictures": [{"kind": "records", "cols": ["a vector as", "bytes", "50M"], "rows": [["32-bit numbers", "1,024", "51.2 GB"], ["16-bit numbers", "512", "25.6 GB"], ["64-byte code", "64 + 8", "3.6 GB"]], "marks": {"2": "now"}, "focus": 2}]}
+  ]
+}
