@@ -34,8 +34,8 @@ assert [[shown(d) for d in row] for row in found] == [["2.2", "0.23", "0.05"], [
 still(
     "Days a canary needs to tell the old rate from the new: 5% risk, 80% power, rates in the text.",
     column(
-        records(["days at", "1%", "10%", "50%"], [[label, *(shown(d) for d in row)] for label, row in zip(("fall back", "declines", "bad rentals"), found)], focus="10%", now=2),
+        records(["old/new", "1%", "10%", "50%"], [[label, *(shown(d) for d in row)] for label, row in zip(("fallback 1/5", "decline 3.8/4.6", "bad 1.0/0.8"), found)], focus="10%", now=2),
         title="A canary of",
-        note="bad rentals: and 28 days for claims",
+        note="days; rates in 100 requests, bad in 1,000 rentals",
     ),
 )

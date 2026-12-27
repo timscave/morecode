@@ -28,7 +28,7 @@ draw = [
 assert all(len(a) + 1 + len(b) <= 32 for a, b in page + draw)
 
 still(
-    f"30 features a day: {quiet_1_in_100:.0%} of quiet days page at 1 in 100, {quiet_1_in_1000:.0%} at 1 in 1,000 (assumed).",
+    f"30 independent features: {quiet_1_in_100:.0%} of quiet days alarm at 1 in 100, {quiet_1_in_1000:.0%} at 1 in 1,000.",
     column(records(["page someone", "look at"], page, focus="page someone", now=[2, 3]), title="Someone can act today"),
     column(records(["only draw", "look for"], draw), title="Look at it each week"),
 )

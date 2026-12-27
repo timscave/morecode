@@ -115,9 +115,9 @@ still(
     ),
     column(
         records(
-            ["change", "PSI", "declined", "deciles ×"],
-            [[name, f"{psi_:.2f}", pct(dec), f"{min(r):.1f}–{max(r):.1f}"] for name, (psi_, dec, r) in found.items()],
-            focus="declined",
+            ["change", "PSI", "deciles ×"],
+            [[name, f"{psi_:.2f}", f"{min(r):.1f}–{max(r):.1f}"] for name, (psi_, dec, r) in found.items()],
+            focus="deciles ×",
             now=1,
         ),
         title="Two weeks, both over 0.1",

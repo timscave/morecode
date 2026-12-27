@@ -113,23 +113,24 @@ def pct(x, digits=1):
     return f"{100 * x:.{digits}f}%"
 
 
+NAMES = ["none", "inputs", "label", "relation"]
 still(
     "Each change alone, 4 weeks of 4,000 rentals, against the check and limit of weeks 1 to 10.",
     column(
         records(
             ["change", "what"],
-            [["none", "as before"], ["inputs", "more mowers"], ["the label", "more kept"], ["the relation", "looks clean"]],
+            [["none", "as before"], ["inputs", "more mowers"], ["label", "more kept"], ["relation", "looks clean"]],
         ),
-        title="What changed",
+        title="First: what changed",
     ),
     column(
         records(
-            ["PSI", "declined", "caught", "said", "bad"],
-            [[f"{f[0]:.2f}", pct(f[1]), pct(f[2], 0), pct(f[3]), pct(f[4])] for f in found],
+            ["change", "PSI", "caught"],
+            [[name, f"{f[0]:.2f}", pct(f[2], 0)] for name, f in zip(NAMES, found)],
             focus="caught",
             now=3,
         ),
-        title="What the check did",
+        title="Second: what the check did",
         note="PSI of the feature that moved most",
     ),
 )

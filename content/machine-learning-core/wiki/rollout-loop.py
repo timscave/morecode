@@ -49,24 +49,24 @@ many = [(run(s, 0.0), run(s, 0.05)) for s in range(100, 200)]
 found = sorted(m[1] for _, m in many if m[1] is not None)
 assert sum(g[1] is None for g, _ in many) == 100 and len(found) == 100 and (found[0], found[50], found[-1]) == (2, 2, 10)
 assert round(sum(m[0][-1] for _, m in many) / 100) == 285 and round(sum(g[0][-1] for g, _ in many) / 100) == 220
-assert OPT - mixed[0][-1] < 10  # what the random answers cost: bookings of 1,000 searches, against the best 3 always shown
+RANDOM = 1000 * SHOWN * sum(P) / 12  # bookings of 1,000 searches that 3 drills picked at random give
+assert round(RANDOM) == 190 and round(0.05 * (OPT - RANDOM)) == 5  # what the random answers cost: 5 in 100 searches book 190 and not 290
 
 
 def picture(upto, with_random=False, start=False):
-    lines = [line([(0, OPT), (DAYS, OPT)], dashed=True, name=None if with_random else "best 3")]
-    if not start:
-        lines.append(line([(d, greedy[0][d - 1]) for d in range(1, DAYS + 1)], name="learned", mark="now"))
+    lines = [line([(0, OPT), (DAYS - 10, OPT)], dashed=True)]
+    lines.append(line([(d, greedy[0][d - 1]) for d in range(1, (4 if start else DAYS) + 1)], name="learned", mark="now"))
     if with_random:
         lines.append(line([(d, mixed[0][d - 1]) for d in range(1, upto + 1)], name="5% random"))
-    return plot(("day", 0, DAYS), ("bookings per 1,000", 150, 300), points=[point(0, greedy[0][0], mark="now")] if start else [], lines=lines)
+    return plot(("day", 0, DAYS), ("bookings per 1,000", 150, 300), lines=lines)
 
 
 step(
-    "Day 0. The old ranking showed 6 of 12 drills; trained on it, the best 3 of those give 220.",
+    "Days 1 to 4. The old ranking showed 6 of 12 drills; the best 3 it knows book 220 (dashed: 290).",
     picture(0, start=True),
 )
 step(
-    "It learns from what it showed, so the same 3 stay: 220 on day 40. Drill 8 has no rate.",
+    "It learns from what it showed, so the same 3 stay: 220 on day 40. Drills 7 and 8 have no rate.",
     picture(0),
 )
 step(

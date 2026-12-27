@@ -97,7 +97,7 @@ still(
                 ["settings", "2 features", "2 features"],
                 ["limit", minus(v6[1]), minus(v7[1])],
                 ["caught", f"{100 * c6:.0f} of 100", f"{100 * c7:.0f} of 100"],
-                ["approved", "claims lead", "claims lead"],
+                ["approver", "claims lead", "claims lead"],
             ],
             focus="v7",
             now=[1, 4],

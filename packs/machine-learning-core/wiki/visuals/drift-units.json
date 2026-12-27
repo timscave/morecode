@@ -2,6 +2,6 @@
   "caption": "Four renters' average days late, once the job wrote hours; spring's tool values for contrast.",
   "columns": [
     {"title": "Days late, as written", "pictures": [{"kind": "records", "cols": ["renter", "month", "week", "×"], "rows": [["Ana", "0", "0", "0"], ["Ben", "0.5", "12", "24"], ["Cem", "1", "24", "24"], ["Dia", "3", "72", "24"]], "marks": {"1": "now", "2": "now", "3": "now"}, "focus": 2}], "note": "every one above 0 is 24 times as large"},
-    {"title": "Two weeks, both over 0.1", "pictures": [{"kind": "records", "cols": ["change", "PSI", "declined", "deciles ×"], "rows": [["spring", "0.21", "4.1%", "1.1–2.0"], ["hours", "2.81", "53.3%", "23.0–23.8"]], "marks": {"1": "now"}, "focus": 2}], "note": "4 weeks of 4,000 rentals against weeks 1 to 8"}
+    {"title": "Two weeks, both over 0.1", "pictures": [{"kind": "records", "cols": ["change", "PSI", "deciles ×"], "rows": [["spring", "0.21", "1.1–2.0"], ["hours", "2.81", "23.0–23.8"]], "marks": {"1": "now"}, "focus": 2}], "note": "4 weeks of 4,000 rentals against weeks 1 to 8"}
   ]
 }

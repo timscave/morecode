@@ -56,13 +56,14 @@ limit = [s[-4] for s in quiet]  # 999 of 1,000 weeks with nothing changed stay u
 small = [spread(n, 0.12, 400)[200] for n in SIZES]  # garden tools 12 requests in 100, not 10
 spring = [spread(n, 0.30, 400)[200] for n in SIZES]  # 30 in 100
 
-# Usual: the limit is close to 33 over the rentals of the week (1.25 × 26.1, the 99.9th point of a chi-squared with 8 degrees).
+# Usual: the level is close to 33 over the rentals of the week (1.25 × 26.1, the 99.9th point of a chi-squared with 8 degrees).
 above = lambda q, v: sum(x > v for x in quiet[q]) / len(quiet[q])  # noqa: E731
 assert round(100 * above(0, 0.1)) == 38 and round(1000 * above(0, 0.25)) == 6 and all(above(i, 0.1) == 0 for i in (1, 2, 3))  # a quiet week passes 0.1 in 38 of 100 at 100 rentals, and never at 1,000
 assert all(abs(l * n / 32.7 - 1) < 0.2 for l, n in zip(limit[1:], SIZES[1:]))
 assert limit[0] > 0.1 and limit[1] < 0.1 and limit[3] < 0.001  # 0.1 is too high for a week of 1,000 and far too high for 70,000
 assert round(small[3] / limit[3]) == 7 and round(0.1 / small[3]) == 31  # 7 times its level, 30 times under 0.1
-assert spring[0] < limit[0] and small[1] < limit[1] and small[3] > limit[3]  # the small shift shows at 70,000 and not at 1,000
+assert abs(spring[0] / limit[0] - 1) < 0.1 and 0.2 < spring[1] < 0.25 and limit[1] < 0.04  # spring at 100 rentals is about the level, at 1,000 six times it
+assert small[1] < limit[1] and small[3] > limit[3]  # the small shift shows at 70,000 and not at 1,000
 
 
 def log10(x):
@@ -73,30 +74,28 @@ def pts(values):
     return [(log10(n), log10(v)) for n, v in zip(SIZES, values)]
 
 
+def two(x):
+    """Two digits: the level is the 4th largest of 4,000 draws, good to about a fifth."""
+    return f"{x:.2g}"
+
+
 still(
-    "Nothing changed, 4,000 weeks: the PSI that 999 in 1,000 stay under, and the middle one.",
+    "Nothing changed, 4,000 weeks: the PSI that 999 in 1,000 stay under (level), and the middle.",
     column(
         plot(
             ("log₁₀ rentals a week", 2, 5),
             ("log₁₀ PSI", -4.5, 0),
-            lines=[
-                line([(2, -1), (5, -1)], dashed=True),
-                line([(2, log10(0.25)), (5, log10(0.25))], dashed=True),
-                line(pts(typical), name="middle"),
-                line(pts(limit), name="limit", mark="now"),
-                line(pts(small), name="12 in 100"),
-                line(pts(spring), name="spring"),
-            ],
+            lines=[line(pts(typical), name="middle"), line(pts(limit), name="level", mark="now")],
         ),
         title="PSI with nothing changed",
-        note="dashed: 0.1, 0.25; a shifted week: 12 and 30 in 100 garden tools",
     ),
     column(
         records(
-            ["rentals", "middle", "limit"],
-            [[f"{n:,}", f"{t:.4f}", f"{l:.4f}"] for n, t, l in zip(SIZES, typical, limit)],
-            focus="limit",
+            ["rentals", "middle", "level", "12/100"],
+            [[f"{n:,}", two(t), two(l), two(s)] for n, t, l, s in zip(SIZES, typical, limit, small)],
+            focus="level",
         ),
-        title="A week with no change",
+        title="Quiet week; 12/100 is garden tools",
+        note="12 in 100 garden tools, not 10: PSI of the median week",
     ),
 )

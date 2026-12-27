@@ -1,6 +1,6 @@
 {
   "caption": "Days a canary needs to tell the old rate from the new: 5% risk, 80% power, rates in the text.",
   "columns": [
-    {"title": "A canary of", "pictures": [{"kind": "records", "cols": ["days at", "1%", "10%", "50%"], "rows": [["fall back", "2.2", "0.23", "0.05"], ["declines", "52", "5.7", "1.9"], ["bad rentals", "1,588", "179", "71"]], "marks": {"2": "now"}, "focus": 2}], "note": "bad rentals: and 28 days for claims"}
+    {"title": "A canary of", "pictures": [{"kind": "records", "cols": ["old/new", "1%", "10%", "50%"], "rows": [["fallback 1/5", "2.2", "0.23", "0.05"], ["decline 3.8/4.6", "52", "5.7", "1.9"], ["bad 1.0/0.8", "1,588", "179", "71"]], "marks": {"2": "now"}, "focus": 2}], "note": "days; rates in 100 requests, bad in 1,000 rentals"}
   ]
 }

@@ -1,7 +1,7 @@
 {
   "caption": "A two-sample KS test of the tool value: a week against 4 times as many rentals last month.",
   "columns": [
-    {"title": "Is there a difference?", "pictures": [{"kind": "records", "cols": ["garden", "rentals", "p-value"], "rows": [["12 in 100", "70,000", "under 1e-6"], ["12 in 100", "1,000", "0.49"], ["30 in 100", "1,000", "under 1e-6"]], "marks": {"0": "now"}, "focus": 2}]},
-    {"title": "Does it matter?", "pictures": [{"kind": "records", "cols": ["PSI", "declined"], "rows": [["0.003", "3.85→3.88%"], ["0.012", "3.85→3.88%"], ["0.181", "3.85→4.13%"]], "marks": {"0": "now"}, "focus": 1}], "note": "PSI of that week; declined: of 100 requests"}
+    {"title": "First: is there a difference?", "pictures": [{"kind": "records", "cols": ["week", "rentals", "garden", "p-value"], "rows": [["1st", "70,000", "12%", "<0.000001"], ["2nd", "1,000", "12%", "0.49"], ["3rd", "1,000", "30%", "<0.000001"]], "marks": {"0": "now"}, "focus": 3}]},
+    {"title": "Second: does it matter?", "pictures": [{"kind": "records", "cols": ["week", "PSI", "declined"], "rows": [["1st", "0.003", "3.85→3.88%"], ["2nd", "0.012", "3.85→3.88%"], ["3rd", "0.181", "3.85→4.13%"]], "marks": {"0": "now"}, "focus": 2}], "note": "PSI of that week; declined: of 100 requests"}
   ]
 }

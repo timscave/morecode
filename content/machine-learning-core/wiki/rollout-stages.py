@@ -98,7 +98,7 @@ step(
     f"**Shadow.** v7 answers and is logged, nobody sees it. It differs from v6 on {differ} of 4,000 requests.",
     stage(100, 0, "now"),
 )
-step("**1%.** v7 decides 104 requests a day. Errors and time show in hours; quality does not.", stage(1, 1, "now"))
+step("**1%.** v7 decides 104 requests a day. A crash shows in hours; 5 fallbacks in 100, not 1, in 2.2 days.", stage(1, 1, "now"))
 step("**10%.** 1,040 requests a day. v6 still answers the other 90 in 100, and a person can stop it.", stage(10, 10, "now"))
 step("**50%.** Half of the requests, as in an A/B test: the share to read quality from, over weeks.", stage(50, 50, "now"))
 step("**All.** v7 decides every request; v6 stays stored and ready while claims are still to come.", stage(100, 100, "done"))

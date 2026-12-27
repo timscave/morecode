@@ -1,6 +1,6 @@
 {
-  "caption": "v6 and v7 on the same rentals, caught of 100 bad. The last two rows are assumed.",
+  "caption": "Caught of 100 bad on weeks 29–30, declined on weeks 35–36. The last two rows are assumed.",
   "columns": [
-    {"title": "What v7 shows", "pictures": [{"kind": "records", "cols": ["check", "v6", "v7", "rule"], "rows": [["caught", "11", "16", "≥ v6"], ["garden", "12", "40", "lose <5"], ["other", "10", "7", "lose <5"], ["declined", "4.3", "3.8", "±1 point"], ["p99 ms", "43", "41", "<50 ms"], ["replayed", "", "0 off", "equal"]], "marks": {"0": "done", "1": "done", "2": "done", "3": "done", "4": "done", "5": "done"}, "focus": 2}]}
+    {"title": "What v7 shows", "pictures": [{"kind": "records", "cols": ["check", "v6", "v7", "rule"], "rows": [["caught", "11", "16", "≥ v6"], ["garden", "12", "40", "lose <5"], ["other", "10", "7", "lose <5"], ["declined", "4.2", "3.9", "±1 point"], ["p99 ms", "43", "41", "<50 ms"], ["replayed", "", "0 off", "equal"]], "marks": {"0": "done", "1": "done", "2": "done", "3": "done", "4": "done", "5": "done"}, "focus": 2}]}
   ]
 }

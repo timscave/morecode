@@ -82,7 +82,7 @@ assert all(3.0 <= series[t][1] <= 4.6 for t in series)  # it declines about 3.8 
 
 def picture(last, mark=None):
     return plot(
-        ("week of the rental", 10, 28),
+        ("week of the return", 10, 28),
         ("of 100 (%)", 0, 100),
         points=[point(last, series[last][0], mark=mark or "now")],
         lines=[

@@ -115,28 +115,29 @@ assert found[2][5] > before + 0.002
 
 
 def p_text(p):
-    return "under 1e-6" if p < 1e-6 else f"{p:.2f}"
+    return "<0.000001" if p < 1e-6 else f"{p:.2f}"
 
 
+WEEKS = ["1st", "2nd", "3rd"]
 still(
     "A two-sample KS test of the tool value: a week against 4 times as many rentals last month.",
     column(
         records(
-            ["garden", "rentals", "p-value"],
-            [[f"{round(100 * g)} in 100", f"{n:,}", p_text(p)] for (_, n, g), (_, _, _, p, _, _) in zip(CASES, found)],
+            ["week", "rentals", "garden", "p-value"],
+            [[name, f"{n:,}", f"{round(100 * g)}%", p_text(p)] for name, (_, n, g), (_, _, _, p, _, _) in zip(WEEKS, CASES, found)],
             focus="p-value",
             now=0,
         ),
-        title="Is there a difference?",
+        title="First: is there a difference?",
     ),
     column(
         records(
-            ["PSI", "declined"],
-            [[f"{f[4]:.3f}", f"{100 * before:.2f}→{100 * f[5]:.2f}%"] for f in found],
+            ["week", "PSI", "declined"],
+            [[name, f"{f[4]:.3f}", f"{100 * before:.2f}→{100 * f[5]:.2f}%"] for name, f in zip(WEEKS, found)],
             focus="declined",
             now=0,
         ),
-        title="Does it matter?",
+        title="Second: does it matter?",
         note="PSI of that week; declined: of 100 requests",
     ),
 )

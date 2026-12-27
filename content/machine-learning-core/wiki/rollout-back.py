@@ -85,14 +85,14 @@ assert (round(own, 1), round(borrowed, 1), round(v6[1], 2), round(v7[1], 2)) == 
 
 s = scene(wide=(680, 330), narrow=(340, 470))
 s.part("router", "balancer", at(80, 165), at(170, 50), name="Router")
-s.part("v6", "server", at(330, 70, badge=(0, -46)), at(100, 200, badge=(-15, 85)), name="v6", note="limit −1.4")
-s.part("v7", "server", at(330, 250, badge=(0, -46)), at(255, 200, badge=(5, 85)), name="v7", note="limit −1.7")
+s.part("v6", "server", at(330, 70, badge=(0, -46)), at(100, 200, badge=(-45, -52)), name="v6", note="limit −1.4")
+s.part("v7", "server", at(330, 250, badge=(0, -46)), at(255, 200, badge=(0, 85)), name="v7", note="limit −1.7")
 s.part("registry", "database", at(590, 70), at(100, 390), name="Registry", note="files, limits")
 s.part("features", "database", at(590, 250), at(255, 390), name="Features", note="days late, value")
-s.wire("to6", "router", "v6", width=10, shift=(-14, 0), bend=200, narrow={"shift": (-14, 0), "bend": 125})
+s.wire("to6", "router", "v6", width=10, shift=(-14, 0), bend=200, narrow={"shift": (-14, 30), "bend": 125})
 s.wire("to7", "router", "v7", width=3, shift=(14, 0), bend=200, narrow={"shift": (14, 0), "bend": 125})
-s.wire("file", "registry", "v6", narrow={"shift": (50, 50)})
-s.wire("reads", "features", "v6", shift=(0, 20), bend=470, narrow={"shift": (0, 70)})
+s.wire("file", "registry", "v6")
+s.wire("reads", "features", "v6", shift=(0, 20), bend=470, narrow={"leave": "top", "enter": "right", "shift": (-75, 0)})
 
 step(
     "**10% canary.** The router sends 90 in 100 requests to v6 and 10 to v7: 43 an hour.",
@@ -112,5 +112,5 @@ step(
 )
 step(
     f"With v7's limit, v6 declines {borrowed:.1f} of 100 requests, not {own:.1f}: a limit goes with its version.",
-    s.draw(bad=["v6", "file"], badges={"v6": (f"{borrowed:.1f} declined", "bad")}, hidden=["to7"]),
+    s.draw(bad=["v6", "file"], badges={"v6": (f"{borrowed:.1f} of 100", "bad")}, hidden=["to7"]),
 )

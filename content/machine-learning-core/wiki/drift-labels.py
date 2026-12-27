@@ -78,6 +78,13 @@ floor = p0 - 3 * math.sqrt(p0 * (1 - p0) / bad_two)
 caught_two = sum(final[t][0] for t in (19, 20)) / bad_two
 assert round(100 * p0) == 31 and round(100 * floor, 1) == 24.2 and round(100 * caught_two, 1) == 23.7, (p0, floor, caught_two)
 assert caught_two < floor  # the claims of weeks 19 and 20 say it: today
+# Here every request's outcome is drawn as known. In real life a declined one has none, and 1 in 10 of them approved at random
+# stand for the rest, 10 times each: the share caught is D ÷ (A + D) with D worked out from the explored ones.
+caught_bad = round(caught_two * bad_two)  # declined and bad
+approved_bad = bad_two - caught_bad
+se_explored = 100 * approved_bad * math.sqrt(10 * caught_bad) / bad_two**2  # in points: the standard deviation of D is √(10 D)
+se_known = 100 * math.sqrt(p0 * (1 - p0) / bad_two)
+assert round(se_known, 1) == 2.2 and round(se_explored, 1) == 5.6, (se_known, se_explored)
 first_two = sum(first[t][0] for t in (22, 23)) / sum(first[t][1] for t in (22, 23))
 assert first_two < p0 - 3 * math.sqrt(p0 * (1 - p0) / sum(first[t][1] for t in (22, 23)))  # and so do those of 22 and 23
 
@@ -118,7 +125,7 @@ def picture(final_to, first_to=None, level=False):
     if level:
         lines.append(line([(10, 100 * floor), (25, 100 * floor)], name="floor", dashed=True))
     return plot(
-        ("week of the rental", 10, 25),
+        ("week of the return", 10, 25),
         ("caught of 100 bad", 0, 50),
         points=points,
         lines=lines,
@@ -127,6 +134,6 @@ def picture(final_to, first_to=None, level=False):
     )
 
 
-step("Evening of week 24. Claims come up to 28 days after a return, so final claims reach week 20.", picture(FINAL_TO))
+step("Evening of week 24: claims run 28 days from the return, so final ones reach week 20.", picture(FINAL_TO))
 step("First-week claims reach weeks 21 to 23: 4 in 10 of the bad rentals, so each is noisier.", picture(FINAL_TO, FIRST_TO))
 step("Floor 24.2, from weeks 11 to 14. Weeks 19 and 20 together caught 23.7: the alarm is today.", picture(FINAL_TO, FIRST_TO, level=True))

@@ -56,7 +56,7 @@ def risk(w, r):
 
 
 rng = random.Random(15)
-weeks = [week(rng, min(1.0, max(0.0, (t - START) / SPAN))) for t in range(1, 35)]
+weeks = [week(rng, min(1.0, max(0.0, (t - START) / SPAN))) for t in range(1, 37)]
 
 
 def version(first, last, latest):
@@ -83,7 +83,7 @@ assert abs(d6 - 1 / 26) < 0.01 and abs(d7 - 1 / 26) < 0.01
 
 v6, v7 = version(1, 8, (9, 10)), version(23, 28, (33, 34))
 newest = weeks[28] + weeks[29]
-latest = weeks[32] + weeks[33]  # the requests of weeks 33 and 34, which need no claim
+latest = weeks[34] + weeks[35]  # the requests of weeks 35 and 36: no claim needed, and neither limit was set on them
 
 
 def declines(v, r):
@@ -107,7 +107,7 @@ only7 = sum(declines(v7, r) and not declines(v6, r) for r in newest if r[2] and 
 spread = 100 * 1.96 * math.sqrt(only6 + only7) / 318  # the 95% range of the difference in the slice, in points
 assert (only6, only7) == (12, 2) and round(100 * (only7 - only6) / 318, 1) == -3.1 and round(spread, 1) == 2.3
 share6, share7 = (100 * sum(declines(v, r) for r in latest) / len(latest) for v in (v6, v7))
-assert (round(share6, 1), round(share7, 1)) == (4.3, 3.8), (share6, share7)
+assert (round(share6, 1), round(share7, 1)) == (4.2, 3.9), (share6, share7)
 
 
 def pct(x):
@@ -119,7 +119,7 @@ RULES = ["≥ v6", "lose <5", "lose <5", "±1 point", "<50 ms", "equal"]
 checks = [[SHORT[k], pct(a), pct(b)] for k, (name, n, a, b) in enumerate(rows)] + [["declined", f"{share6:.1f}", f"{share7:.1f}"], ["p99 ms", "43", "41"], ["replayed", "", "0 off"]]
 checks = [row + [rule] for row, rule in zip(checks, RULES)]
 still(
-    "v6 and v7 on the same rentals, caught of 100 bad. The last two rows are assumed.",
+    "Caught of 100 bad on weeks 29–30, declined on weeks 35–36. The last two rows are assumed.",
     column(
         records(["check", "v6", "v7", "rule"], checks, focus="v7", done=[0, 1, 2, 3, 4, 5]),
         title="What v7 shows",

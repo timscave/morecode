@@ -1,7 +1,7 @@
 {
   "caption": "v6 and v7 of the check, scored on weeks 29 and 30, which neither has seen; all claims are in.",
   "columns": [
-    {"title": "Two versions", "pictures": [{"kind": "records", "cols": ["made of", "v6", "v7"], "rows": [["code", "a41f9c2", "e03b7d1"], ["data", "weeks 1–8", "weeks 23–28"], ["settings", "2 features", "2 features"], ["limit", "−1.4", "−1.7"], ["caught", "11 of 100", "16 of 100"], ["approved", "claims lead", "claims lead"]], "marks": {"1": "now", "4": "now"}, "focus": 2}]},
+    {"title": "Two versions", "pictures": [{"kind": "records", "cols": ["made of", "v6", "v7"], "rows": [["code", "a41f9c2", "e03b7d1"], ["data", "weeks 1–8", "weeks 23–28"], ["settings", "2 features", "2 features"], ["limit", "−1.4", "−1.7"], ["caught", "11 of 100", "16 of 100"], ["approver", "claims lead", "claims lead"]], "marks": {"1": "now", "4": "now"}, "focus": 2}]},
     {"title": "Kept with each", "pictures": [{"kind": "records", "cols": ["to keep", "so that"], "rows": [["model file", "it can run"], ["feature code", "same inputs"], ["its limit", "same declines"], ["weeks learned", "refit, compare"]]}]}
   ]
 }
