@@ -150,3 +150,93 @@ id = "ml-boost-tables"
 part = "gradient-boosting"
 question = "When are boosted trees the first thing to try, and when is something else?"
 answer = "On a table of rows and columns of medium size, they are a good first try and often hard to beat: in one study of 45 tables, with about 10,000 rows, tree models stayed ahead of networks even with tuning counted. They need no scaling and take mixed columns. For images, sound and text, a network does better. With very few rows a simple model such as logistic regression may do as well, and for a very large table, compare both on validation data."
+
+[[cards]]
+id = "ml-margin-neighbors"
+part = "neighbors-and-svms"
+question = "How does nearest neighbors answer for a new row, and what must be done to the columns first?"
+answer = "It finds the k training rows nearest to the new one, by the straight-line distance, and lets them vote; the share of the votes is a rough chance. There is nothing to train, and every prediction compares the new row with all the training rows. The columns are scaled first with the training rows' mean and spread, as otherwise a column in large numbers decides the distance: for a new Potlark subscriber, only 3 of the 5 nearest were the same without scaling."
+
+[[cards]]
+id = "ml-margin-k"
+part = "neighbors-and-svms"
+question = "How is k chosen for nearest neighbors, and what do k = 1 and k = all do?"
+answer = "k is chosen on validation data. With k = 1 every training row is its own nearest neighbor, so none is wrong on the training rows (when no two equal rows disagree), and the line wraps noise: 25.3% of 300 validation rows were wrong against 19.0% for the chosen k = 11. With k = all, everyone gets the majority answer, and there is no line: 34.3% on validation here."
+
+[[cards]]
+id = "ml-margin-street"
+part = "neighbors-and-svms"
+question = "What does a support vector machine choose, and which rows set its line?"
+answer = '''Of the lines that separate the groups, it chooses the one with the widest street, the empty band either side of it, of width $$\frac{2}{\lVert w \rVert}$$ where w is the line's weights. Only the support vectors, the rows on the street's edges, set the line: 3 of 14 in the lesson. Moving another row, while it stays outside the street, changes nothing, and a support vector that moves turns the line and narrows the street.'''
+
+[[cards]]
+id = "ml-margin-soft"
+part = "neighbors-and-svms"
+question = "What does C do in a soft-margin SVM, and how is it chosen?"
+answer = "A soft margin lets rows be inside the street or on the wrong side, at a price set by C. A larger C allows fewer (in scikit-learn, C is inversely related to the strength of the penalty), so the street narrows: 2.68 wide at C = 0.1 and 1.05 at C = 100 on the lesson's 48 subscribers. C is chosen on validation data: C = 1 had the lowest error, 18.0%."
+
+[[cards]]
+id = "ml-margin-kernel"
+part = "neighbors-and-svms"
+question = "What does a kernel do for an SVM, and what is the cost of an SVM or of nearest neighbors?"
+answer = "A kernel gives the product of two rows as if extra columns made from the others were written out, without writing them, so the boundary can curve in the original columns: two rings that no line separates were separated. Its reach γ is another setting for validation data. Nearest neighbors does nothing at training and compares a new row with all n rows of d columns, 10 million products at Potlark; a linear SVM takes d, a kernel SVM one kernel for each support vector."
+
+[[cards]]
+id = "ml-cluster-kmeans"
+part = "clustering"
+question = "How does k-means work, and what does it never do?"
+answer = "It picks k centers, then repeats two steps: each row joins the group of the nearest center, and each center moves to the mean of its group. It stops when no row changes group; the inertia, the sum of squared distances to the centers, never rises. It reaches a place where it stops falling, not always the lowest, and it returns k groups whatever the data, assuming round groups of about the same size."
+
+[[cards]]
+id = "ml-cluster-start"
+part = "clustering"
+question = "Why does k-means need several starts, and what is k-means++?"
+answer = "Where it stops depends on the first centers: one start with two of three centers among the quick cooks ended at inertia 38.2, against 8.3. k-means++ draws the first center at random and each next one with a chance that grows with its squared distance to the nearest chosen. Over 1,000 starts, random ones ended at 8.3 in 784, and k-means++ in 968. Run several and keep the lowest inertia, compared at the same k."
+
+[[cards]]
+id = "ml-cluster-count"
+part = "clustering"
+question = "How are the elbow and the silhouette used to choose k, and how far can they be trusted?"
+answer = "The elbow is where the inertia, which always falls as k grows, stops falling much. The silhouette compares a row's mean distance to its own group with that to the nearest other group, from −1 to 1, averaged. Both are hints: on 48 evenly spread subscribers with no groups the silhouette was between 0.39 and 0.46. A clustering is worth keeping when it holds up on other rows and differs in something that matters."
+
+[[cards]]
+id = "ml-cluster-dbscan"
+part = "clustering"
+question = "How does DBSCAN differ from k-means, and where does it struggle?"
+answer = "It has no k but two settings: eps, a distance, and min_samples, how many rows, itself included, must lie within eps of a core point. A cluster grows from a core point through the core points it reaches, and rows no cluster reaches are noise. It follows curved bands that k-means cuts across (29 and 30 against 11 in the wrong band), but eps 0.3 left 15 of 54 as noise and 0.8 joined two groups, and one eps cannot suit groups of different density."
+
+[[cards]]
+id = "ml-cluster-useful"
+part = "clustering"
+question = "How can a clustering be judged useful when it has no labels?"
+answer = "Check that the groups hold up on other rows (599 of 600 got the same group from the first centers), name them from their columns, and see whether they differ in something that matters that was kept out of making them: here cancels, 3.5%, 10.6% and 13.7% on 600 others. The first group differs; the other two, 24 and 20 cancels, cannot be told apart. A group is not a cause."
+
+[[cards]]
+id = "ml-pca-direction"
+part = "dimensionality-reduction"
+question = "What does PCA find, and which of its properties are arbitrary?"
+answer = "The directions along which the rows, with each column's mean taken off, spread most; the first has the largest spread, and each next is at a right angle to the earlier ones with the most spread left. The sign of a direction is arbitrary, as an arrow either way gives the same spread. The spreads along the directions add up to the total, so none is lost: 0.64 + 0.05 = 0.42 + 0.27 for two columns."
+
+[[cards]]
+id = "ml-pca-scale"
+part = "dimensionality-reduction"
+question = "Why scale columns before PCA, and what does it change?"
+answer = "PCA follows spread, and spread depends on the unit: counting bowls in 12 weeks instead of a week turned the first direction from (0.79, 0.61) to (0.09, 1.00), almost the bowls alone. Dividing each column by its spread, taken from the training rows, gave (0.71, 0.71) in either unit. Columns that share a unit may not need it. scikit-learn's PCA centers the columns but does not scale them."
+
+[[cards]]
+id = "ml-pca-variance"
+part = "dimensionality-reduction"
+question = "How many directions should PCA keep, and is the one with most variance the most useful?"
+answer = "It is a choice: keep a share of the variance, such as 80%, look for a drop, or take the number that does best on validation data. On Potlark's 50 dish columns the first 5 directions kept 77.27% and then each kept about 1%, which is by construction of the made-up data. Most variance is not most use: the 4th direction kept 12.31% but separated who cancels best, 0.71 against 0.55 for the 1st."
+
+[[cards]]
+id = "ml-pca-squeeze"
+part = "dimensionality-reduction"
+question = "How is a row reduced to a few scores and rebuilt, and how is the error read?"
+answer = "Its scores are its places along the first k directions, and it is rebuilt as the mean row plus each score times its direction. The error of the rebuilt counts fell from 2.31 dishes with nothing kept to 1.00 with 5 numbers and 0.95 with 10, where the counts carry about 1 dish of noise: the last 5 directions held little but noise. Keeping all 50 would give the counts back exactly, noise included."
+
+[[cards]]
+id = "ml-pca-tsne"
+part = "dimensionality-reduction"
+question = "How is a t-SNE map read, and what does it not show?"
+answer = "t-SNE draws each row as a point so that rows near in the columns are near on the map. It does not keep the sizes of groups or the gaps between them, and it starts at random, so other starts end in other places: one group was 1.6 times as wide as another in the columns, 1.4 on one map and 3.1 on another. Read it for which rows are near, never for how big or how far apart groups are; perplexity, roughly the number of neighbors considered, is a setting."

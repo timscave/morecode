@@ -1,0 +1,7 @@
+{
+  "caption": "Inertia (as a share of its value at k = 1) falls less and less after k = 3 for the cooks, and the silhouette is highest, 0.75, at 3. For 48 subscribers with no groups the silhouette still reaches 0.46.",
+  "columns": [
+    {"title": "3 kinds of cooks", "pictures": [{"kind": "plot", "across": {"name": "clusters k", "from": 1, "to": 8}, "up": {"name": "score", "from": 0, "to": 1}, "lines": [{"points": [{"x": 1, "y": 1}, {"x": 2, "y": 0.411}, {"x": 3, "y": 0.087}, {"x": 4, "y": 0.064}, {"x": 5, "y": 0.051}, {"x": 6, "y": 0.042}, {"x": 7, "y": 0.036}, {"x": 8, "y": 0.03}], "name": "inertia"}, {"points": [{"x": 2, "y": 0.588}, {"x": 3, "y": 0.745}, {"x": 4, "y": 0.651}, {"x": 5, "y": 0.543}, {"x": 6, "y": 0.524}, {"x": 7, "y": 0.398}, {"x": 8, "y": 0.421}], "name": "silhouette", "mark": "now"}]}], "note": "Silhouette: 0.59, 0.75, 0.65, 0.54 for k = 2 to 5."},
+    {"title": "No groups at all", "pictures": [{"kind": "plot", "across": {"name": "clusters k", "from": 1, "to": 8}, "up": {"name": "score", "from": 0, "to": 1}, "lines": [{"points": [{"x": 1, "y": 1}, {"x": 2, "y": 0.562}, {"x": 3, "y": 0.293}, {"x": 4, "y": 0.221}, {"x": 5, "y": 0.159}, {"x": 6, "y": 0.124}, {"x": 7, "y": 0.091}, {"x": 8, "y": 0.073}], "name": "inertia"}, {"points": [{"x": 2, "y": 0.387}, {"x": 3, "y": 0.453}, {"x": 4, "y": 0.418}, {"x": 5, "y": 0.431}, {"x": 6, "y": 0.418}, {"x": 7, "y": 0.446}, {"x": 8, "y": 0.458}], "name": "silhouette", "mark": "now"}]}], "note": "Inertia falls smoothly; silhouette stays between 0.39 and 0.46."}
+  ]
+}

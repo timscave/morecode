@@ -1,0 +1,7 @@
+{
+  "caption": "What 5 directions of the 50 columns give, and what they take away, on 1,000 subscribers the directions were not found on. The data are made up, so their counts without noise are known.",
+  "columns": [
+    {"title": "What it gives", "pictures": [{"kind": "records", "cols": ["gain", "how much"], "rows": [["speed", "5 products, not 50"], ["less noise", "error 1.05 → 0.40"], ["a picture", "2 numbers to plot"]]}], "note": "Error: root mean squared miss, in dishes, against the counts without noise."},
+    {"title": "What it takes away", "pictures": [{"kind": "records", "cols": ["lost", "how much"], "rows": [["names", "50 dishes in each"], ["a label", "4th: 12.31% of variance"], ["the rest", "error stays 0.40"]]}], "note": "Each direction has a weight, at most 0.25, for every dish."}
+  ]
+}
