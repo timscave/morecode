@@ -57,7 +57,7 @@ Most labels come from posts someone already flagged, so they say little about wh
 
 First, rules and lists. Then one network for text and photos with a head for each harm, as a post can be both spam and a scam.
 
-- **The text**: a [pretrained](wiki:transfer-learning) language model, trained further on Pebblepost's labels.
+- **The text**: a pretrained language model, [fine-tuned](wiki:fine-tuning) on Pebblepost's labels.
 - **The photo**: a [convolutional network](wiki:convolutional-networks), pretrained on other photos.
 - **The account**: its age, its past removals, how many accounts share its device.
 - **Trained** on last month's labels with a log loss for each head, checked on the next week's.
@@ -82,12 +82,12 @@ A post is scored when it is posted, before anyone sees it, and again when its vi
 A new scam or rule can't wait weeks for labels: use the fastest way that is good enough, then replace it.
 
 - **A rule or a list**, in minutes: a link, a phrase, a known photo. Checked on last week's posts it would have hit.
-- **A language model that reads the policy as text**, in hours: €0.001 a post (assumed) is €20,000 a day on every post, so it reads only those a cheap model sends.
+- **A language model that reads the policy** [in its prompt](wiki:prompts-and-context), in hours: €0.001 a post (assumed) is €20,000 a day on every post, so it reads only those a cheap model sends.
 - **A trained model**, in days or weeks, once there are labels: €0.00002 a post (assumed).
 
 > **More detail.**
 >
-> - Check the language model against 500 posts the policy team labelled before it acts on any. The paper "Llama Guard: LLM-based Input-Output Safeguard for Human-AI Conversations" describes a model given its categories in its prompt (2023).
+> - Check the language model against 500 posts the policy team labelled before it acts on any, as in [evaluating LLM systems](wiki:llm-evaluation). A post is text it reads, so a post can carry [instructions to it](wiki:prompt-injection-and-guardrails). The paper "Llama Guard: LLM-based Input-Output Safeguard for Human-AI Conversations" describes a model given its categories in its prompt (2023).
 
 ### Who decides: the model, a person, or both
 
