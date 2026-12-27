@@ -6,12 +6,13 @@ order = 4
 
 ![Voters that are each right 60% of the time and err independently: 3 are right together with chance 0.648, 11 with 0.753, 101 with 0.979, while voters right only 45% of the time get worse](visuals/forest-voters.json)
 
-A **forest** is many trees that vote. [Potlark](wiki:classical-models#the-company-in-these-lessons) uses it for the same question, whether a subscriber cancels, and a forest of trees is right more often than one tree, for a reason a calculation shows.
+A **forest** is many trees that vote. [Potlark](wiki:classical-models#the-company-in-these-lessons) uses it for the same question, whether a subscriber cancels. A forest is right more often than one tree, for a reason a calculation shows.
 
 - **Independent voters**: if each voter is right 60% of the time and they err independently, a majority of 3 is right 64.8% of the time, 11 75.3%, 31 87.2% and 101 97.9%.
 - **Right more than half the time**: voters right only 45% of the time get worse with their number, 15.6% right for 101.
 - **Alike**: voters that make the same mistakes are right 60% of the time, however many.
 - **Trees are not independent.** They learn from the same subscribers, so a forest lands between the two lines: the rest of the lesson is how to make the trees differ.
+- **The samples** of this lesson have about 1 in 3 who cancel (108 of the 300 below), not Potlark's 1 in 10, so that there are cancels to learn from.
 
 > **More detail.**
 >
@@ -26,7 +27,7 @@ Each tree is grown on its own **bootstrap sample**: as many draws as there are s
 
 - **8 subscribers**, 3 of whom cancelled. Each of the 3 trees drew 5 different ones and left 3 out.
 - **Left out**: 8 × (7/8)⁸ = 2.75 on average, 34.4%, so 5.25 of 8 are drawn. For 40 subscribers 36.3% are left out, and for very many, 1/e, 36.8%.
-- **The vote**: for subscriber 4021 (1 week, 1.5 stars) the three trees ask different first questions and say cancels, stays, cancels: cancels.
+- **The vote**: the three trees ask different first questions (`weeks ≤ 2`, `weeks ≤ 1`, `stars ≤ 1.8`). For a new subscriber, 1 week away with 1.5 stars, they say cancels, stays, cancels: the vote is cancels.
 
 > **More detail.**
 >
@@ -37,7 +38,7 @@ Each tree is grown on its own **bootstrap sample**: as many draws as there are s
 
 ![The first question of 100 trees on 300 subscribers: with all 5 columns, trees start with 3 of them; with 2 random columns at each question, with 4](visuals/forest-columns.json)
 
-Bootstrap samples alone leave the trees alike: one column is the best first question for nearly all of them. A **random forest** lets each question choose among only a few columns drawn at random, here 2 of 5.
+Bootstrap samples alone leave the trees alike: two columns start almost all of them. A **random forest** lets each question choose among only a few columns drawn at random, here 2 of 5.
 
 - **All 5 columns**: 65 trees of 100 start with weeks away, 34 with stars, 1 with late boxes.
 - **2 of 5**: 46 start with weeks away, 30 with stars, 13 with late boxes, 11 with weeks subscribed.
@@ -56,9 +57,9 @@ Bootstrap samples alone leave the trees alike: one column is the best first ques
 A tree never saw about 37% of the subscribers, so they test it for free. For each subscriber only the trees that **left them out** vote, and the share they get wrong is the **out-of-bag** error.
 
 - **4001** was left out by 37 of the 100 trees. 11 of those 37 say cancels, so the vote is no, and 4001 stayed.
-- **All 400**: 91 wrong, 22.8%, from votes of trees that never saw the subscriber.
-- **New subscribers**: 253 of 1,000 wrong, 25.3%. A guess made with no data held back.
-- **Close, not equal**: on 10 other training sets the new-subscriber share was within 3.1 points of the out-of-bag one, and higher in 7.
+- **All 400**: 91 wrong, 22.8%, from votes of trees that never saw the subscriber: an estimate made with no data held back.
+- **New subscribers**: 253 of 1,000 wrong, 25.3%, as a check.
+- **Close, not equal**: on 40 other training sets the two shares were 2.2 points apart on average, up to 5.2, either way: new subscribers were higher in 24 of the 40.
 
 > **More detail.**
 >
@@ -69,7 +70,7 @@ A tree never saw about 37% of the subscribers, so they test it for free. For eac
 
 ![With more trees the variance of the forest's answer falls from 0.137 for one tree to 0.018 for 99, and the share wrong falls from 28.0% to 20.7% and flattens](visuals/forest-more.json)
 
-Averaging trees takes out the part of their error that comes from the luck of the draw, the **variance**. With more trees it falls, to a floor above 0. Adding trees does not make a forest overfit more.
+Averaging trees takes out the part of their error that comes from the luck of the draw, the **variance**. With more trees it falls toward a floor above 0. Adding trees does not make a forest overfit more.
 
 - **Variance** of a subscriber's chance, over 24 training sets of 300: 0.137 for 1 tree, 0.027 for 11, 0.020 for 31, 0.018 for 99.
 - **Share wrong** on 500 new subscribers: 28.0%, 22.1%, 21.4%, 20.7%. After 31 trees it stays within 1.2 points.
@@ -88,9 +89,10 @@ Averaging trees takes out the part of their error that comes from the luck of th
 Two answers to "which columns does the forest use?". **Impurity importance** adds up what each column took off the Gini as the trees grew. **Permutation importance** shuffles a column on new subscribers and measures how much worse the forest gets.
 
 - **Signup minute**, a made-up column of 731 different values among 1,000 subscribers, with no effect: 19% of the impurity, and 0.8 points of share wrong when shuffled, which is noise.
+- **Weeks subscribed** has many values too (150): 18% of the impurity, and −1.0 shuffled. Its true effect in the made-up rule is small; the same pattern.
 - **Recipes in a box**, 2 values, no effect: 3% and −0.4.
 - **Weeks away and stars** lead in both: 25% and 29%, and 14.1 and 9.1 points.
-- **Over 4 draws**, signup minute's impurity share was 18% to 20%, its permutation effect within 0.8 points.
+- **Over 30 draws**, signup minute's impurity share was 16% to 20%. Shuffling it moved the share wrong by about 0.5 points either way, up to 1.5: noise, so 0.8 says nothing.
 
 > **More detail.**
 >

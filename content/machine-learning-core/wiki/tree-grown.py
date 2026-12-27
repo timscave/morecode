@@ -123,5 +123,5 @@ assert [round(m * 2000) for m in medians] == [500, 562] and worse == 233, ([m * 
 
 step("Depth 3: four leaves, **5** of the 40 training subscribers wrong. These are ringed.", shallow)
 step("Grown to the end: 10 leaves, **0** wrong on the 40. 3 leaves hold one subscriber each.", full)
-step("On 2,000 new subscribers: this tree is wrong on **533**, the depth-3 tree on 546. Always stays: 677.", full)
-step("301 other samples of 40, on the same 2,000: the full tree is wrong on a median **562**, depth 3 on 500.", full)
+step("On 2,000 other subscribers (677 cancel, 1 in 3, not Potlark's 1 in 10): this tree is wrong on **533**, depth 3 on 546. A lucky sample for the full tree: see the next step. Always stays: 677.", full)
+step("301 other samples of 40, on the same 2,000: the full tree is wrong on a median **562**, depth 3 on 500, and is the worse in 233 of 301.", full)

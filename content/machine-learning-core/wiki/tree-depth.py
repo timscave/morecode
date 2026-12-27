@@ -95,15 +95,20 @@ assert all(a >= b for a, b in zip(training, training[1:]))  # the training error
 assert round(wrong(free[best], test), 3) == 0.204
 assert round(limited[13], 3) == 0.192 and min(limited) < validation[13]
 
-# One draw says little: 12 other draws of the three sets.
+# One draw says little: 100 other draws of the three sets (only the trees without a leaf limit are needed).
 chosen, gaps = [], []
-for seed in range(100, 136, 3):
-    t, v, _, trees, held_out = curves(seed)
+for seed in range(100, 400, 3):
+    train, valid, held_out = draw(seed), draw(seed + 1), draw(seed + 2)
+    trees = [grow(*train, list(range(3000)), d, 1) for d in DEPTHS]
+    v = [wrong(t, valid) for t in trees]
     d = min(range(14), key=v.__getitem__)
     chosen.append(d + 1)
-    gaps.append(wrong(trees[d], held_out) - v[d])
-chosen.sort()
-assert chosen == [3, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5] and sum(g > 0 for g in gaps) == 7, (chosen, gaps)  # depth 3 to 5; the test error above the validation error in 7 of 12
+    gaps.append(wrong(trees[d], held_out) - v[d])  # the test error minus the validation error at the depth picked
+mean = sum(gaps) / 100
+spread = (sum((g - mean) ** 2 for g in gaps) / 99) ** 0.5
+counts = {d: chosen.count(d) for d in sorted(set(chosen))}
+assert counts == {3: 20, 4: 52, 5: 23, 6: 3, 7: 2}, counts
+assert round(mean, 3) == 0.003 and round(spread, 3) == 0.009 and sum(g > 0 for g in gaps) == 62, (mean, spread)
 
 
 def each(values):
@@ -111,7 +116,7 @@ def each(values):
 
 
 still(
-    "Depth 3 has the lowest validation error, 18.7%. Training keeps falling, to 5.6% at depth 14.",
+    "Depth 3 has the lowest validation error, 18.7%. Training keeps falling, to 5.6% at depth 14. `leaf ≥ 50` is the validation error with leaves of at least 50.",
     column(
         plot(
             *AXES,
@@ -119,6 +124,6 @@ still(
             lines=[line(each(training), name="training"), line(each(validation), name="validation", mark="now"), line(each(limited), name="leaf ≥ 50")],
         ),
         title="3,000 subscribers to train, 3,000 to validate",
-        note="Depth 3 picked on validation: 20.4% wrong on 3,000 new subscribers (test).",
+        note="Depth 3 picked on validation: 20.4% wrong on 3,000 other subscribers (test).",
     ),
 )

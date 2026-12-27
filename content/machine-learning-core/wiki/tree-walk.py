@@ -74,10 +74,11 @@ def grow(idx, depth):
 t = tree(grow(range(40), 3))
 root = t.root
 labels = {(node, child): "yes" if child is node.left else "no" for node in t if node.left for child in (node.left, node.right)}
-counts = {node: f"{node.cancels} of {node.size}" for node in t if not node.left}
+counts = {node: f"{node.cancels}/{node.size}" for node in t if not node.left}
 
-# Subscriber 4015: 1 week since the last box, 1.8 stars on average.
-WALK = (1, 1.8)
+# A new subscriber, not one of the 40: 1 week since the last box, 2.0 stars on average.
+WALK = (1, 2.0)
+assert WALK not in X
 path = [root]
 while path[-1].left:
     node = path[-1]
@@ -92,8 +93,8 @@ def picture(k):
     return t.draw(done=path[:k], now=path[k], labels=labels | (counts if k == len(path) - 1 else {}))
 
 
-step("Potlark's cancel tree, grown from 40 subscribers. Subscriber 4015: 1 week away, 1.8 stars on average.", t.draw(labels=labels))
+step("Potlark's cancel tree, grown from 40 subscribers. A new subscriber: 1 week away, 2.0 stars on average.", t.draw(labels=labels))
 step("Question 1: weeks since the last box, 2 or fewer? 1 is: yes, go left.", picture(0))
-step("Question 2: average stars, 2.1 or fewer? 1.8 is: yes.", picture(1))
-step("Question 3: stars, 1.5 or fewer? 1.8 is not: no, go right.", picture(2))
-step("A leaf: 5 of the 9 training subscribers who got here cancelled. The answer is cancels.", picture(3))
+step("Question 2: average stars, 2.1 or fewer? 2.0 is: yes.", picture(1))
+step("Question 3: stars, 1.5 or fewer? 2.0 is not: no, go right.", picture(2))
+step("A leaf: 5 of the 9 training subscribers who got here cancelled. The answer for the new one is cancels.", picture(3))

@@ -4,8 +4,8 @@ topic = "Classical models"
 [[questions]]
 question = "Three voters are each right with chance 0.6, and they err independently of each other. What is the chance that the majority of the three is right?"
 choices = [
-  { text = "0.648", right = true },
   { text = "0.6, as a vote is no better than one voter" },
+  { text = "0.648", right = true },
   { text = "0.216, all three right together" },
   { text = "0.936, at least one of the three right" },
 ]
@@ -15,10 +15,10 @@ part = "random-forests"
 [[questions]]
 question = "A tree is grown on 400 subscribers by drawing 400 times from them, each put back after it is drawn. About how many of the 400 never get drawn?"
 choices = [
-  { text = "About 147", right = true },
   { text = "None: 400 draws from 400 subscribers reach each one" },
   { text = "About 200, half of them, by symmetry" },
   { text = "About 253, the number drawn at least once" },
+  { text = "About 147", right = true },
 ]
 why = "Each subscriber is missed with chance (399/400)⁴⁰⁰ = 0.367, so about 147 of 400 are left out and about 253 are drawn at least once. Those left out are what make the out-of-bag error."
 part = "random-forests#rows-drawn-with-replacement"
@@ -46,7 +46,7 @@ why = "Averaging takes out the variance of the trees up to a floor, because the 
 part = "random-forests#more-trees"
 
 [[questions]]
-question = "A made-up column of random signup minutes has 731 different values among 1,000 subscribers and no effect. The forest's impurity importance gives it 19%. Shuffled on new subscribers, it costs 0.8 points of share wrong, and on 4 other draws never more than 0.8. What do you conclude?"
+question = "A made-up column of random signup minutes has 731 different values among 1,000 subscribers and no effect. The forest's impurity importance gives it 19%. Shuffled on new subscribers, it costs 0.8 points of share wrong; over 30 draws, shuffling such a column moves the share by about 0.5 points either way, up to 1.5. What do you conclude?"
 choices = [
   { text = "The column matters: 19% is more than the late boxes get" },
   { text = "The column is a little useful, as both measures are above 0" },

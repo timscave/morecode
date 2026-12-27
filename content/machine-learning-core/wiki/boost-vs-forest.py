@@ -81,6 +81,28 @@ assert [f"{v:.2f}" for v in adds] == ["-0.49", "-0.49", "-0.38"] and f"{total:.2
 assert round(2.53 - 0.49 - 0.49 - 0.38, 2) == 1.17  # the printed numbers add up
 
 
+# One subscriber says little: 30 other training sets of 150. How far each answer is from the rule's mean, 1.05
+# (three rounds of boosting, as in the picture, and a forest of 100 trees).
+def both(seed):
+    X2, Y2 = draw(seed, 150)
+    rng2, found = random.Random(seed + 7), []
+    for _ in range(100):
+        found.append(predict(small_tree(X2, Y2, [rng2.randrange(150) for _ in range(150)], DEPTH), SUBSCRIBER))
+    guess2, now = [sum(Y2) / 150] * 150, sum(Y2) / 150
+    for _ in range(3):
+        tree2 = small_tree(X2, [y - g for y, g in zip(Y2, guess2)], list(range(150)), DEPTH)
+        guess2 = [g + RATE * predict(tree2, x) for g, x in zip(guess2, X2)]
+        now += RATE * predict(tree2, SUBSCRIBER)
+    return sum(found) / 100, now
+
+
+others = [both(seed) for seed in range(1000, 1030)]
+gap_forest = sum(abs(f - rule) for f, _ in others) / 30
+gap_boost = sum(abs(b - rule) for _, b in others) / 30
+assert (round(gap_forest, 2), round(gap_boost, 2)) == (0.27, 0.40)  # boosting, stopped at 3 rounds, is further off
+assert sum(abs(b - rule) > abs(f - rule) for f, b in others) == 22  # in 22 of the 30
+
+
 def signed(v):
     return f"{v:+.2f}".replace("-", "−")
 

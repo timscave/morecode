@@ -108,10 +108,11 @@ assert round(sum(len(v) for v in out_votes) / 400 / 100, 3) == 0.367  # of the t
 assert round((399 / 400) ** 400, 3) == 0.367
 assert (round(oob * 400), round(valid * 1000)) == (91, 253)  # 91 of 400 wrong out of bag; 253 of 1,000 new ones
 
-# One forest says little: 10 other training sets of 400.
-many = [study(s) for s in range(60, 70)]
-gaps = [round((m[5] - m[4]) * 100, 1) for m in many]
-assert max(abs(g) for g in gaps) <= 3.1 and sum(g > 0 for g in gaps) == 7, gaps  # validation above out-of-bag in 7 of 10
+# One forest says little: 40 other training sets of 400. The new-subscriber share minus the out-of-bag one, in points.
+many = [study(s) for s in range(60, 100)]
+gaps = [(m[5] - m[4]) * 100 for m in many]
+assert round(sum(abs(g) for g in gaps) / 40, 1) == 2.2 and round(max(abs(g) for g in gaps), 1) == 5.2, gaps  # about 2.2 points apart, up to 5.2
+assert sum(g > 0 for g in gaps) == 24 and round(sum(gaps) / 40, 1) == 0.4, gaps  # new subscribers above out-of-bag in 24 of 40, 0.4 points on average
 
 SHOWN = range(6)  # subscribers 4001 to 4006
 COLS = ["id", "out", "say yes", "vote", "truth"]

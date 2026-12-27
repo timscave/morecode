@@ -93,7 +93,7 @@ caption = [
     "No question yet: one box, and the answer most gave, stays. The 15 who cancelled are ringed: **15** wrong.",
     "One question, `weeks ≤ 2`: two boxes. The 9 on the right all cancelled. 6 cancels are in the other box: **6** wrong.",
     "A second question, `stars ≤ 2.1`, splits that box. Both parts still answer stays: **6** wrong, purer boxes.",
-    "A third question, `stars ≤ 1.5`: the box of 9 now answers cancels. **5** wrong in four boxes.",
+    "A third question, `stars ≤ 1.5`, splits the box of 13: its upper 9 (5 cancelled) now answer cancels. **5** wrong in four boxes.",
 ]
 for (shown, _, _), say in zip(results, caption):
     step(say, shown)

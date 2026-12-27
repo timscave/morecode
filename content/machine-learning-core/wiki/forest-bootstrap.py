@@ -99,7 +99,8 @@ assert all(sum(cs) == 8 for cs in counts) and different == [5, 5, 5]
 assert round(8 * (7 / 8) ** 8, 2) == 2.75 and round(8 * (1 - (7 / 8) ** 8), 2) == 5.25  # left out, and drawn, on average
 assert round((7 / 8) ** 8, 3) == 0.344 and round((39 / 40) ** 40, 3) == 0.363 and round(math.exp(-1), 3) == 0.368
 
-NEW = (1, 1.5)  # subscriber 4021: 1 week away, 1.5 stars
+NEW = (1, 1.5)  # a new subscriber: 1 week away, 1.5 stars (not one of the 8)
+assert NEW not in [x for x, _ in eight]
 votes = [vote(t, NEW) for t in trees]
 assert votes == [1, 0, 1] and [t[4] for t in trees] == ["weeks ≤ 2", "weeks ≤ 1", "stars ≤ 1.8"]
 
@@ -122,4 +123,4 @@ for t in range(3):
         f"Tree {t + 1} draws 8 times, putting each back: {different[t]} different subscribers, {n - different[t]} left out (faded).",
         table(t + 1, t),
     )
-step("Each tree is grown on its own draw, and asks another first question. For 4021 they say: cancels, stays, cancels.", table(3))
+step("Each tree is grown on its own draw, so the three trees differ. The forest's answer is the vote of the three.", table(3))

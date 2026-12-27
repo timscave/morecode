@@ -115,16 +115,21 @@ def study(s):
     return share, rise, base, len({x[5] for x in X})
 
 
-share, rise, base, minutes = study(0)
+# One forest says little: 30 draws of the data and the forest (the first is the one shown).
+runs = [study(s) for s in range(30)]
+share, rise, base, minutes = runs[0]
 assert [round(100 * v) for v in share] == [25, 29, 6, 18, 3, 19]
 assert [round(100 * v, 1) for v in rise] == [14.1, 9.1, 0.5, -1.0, -0.4, 0.8]
 assert round(100 * base, 1) == 21.8 and minutes == 731  # 731 different minutes among 1,000 subscribers
 
-# One forest says little: 3 other draws.
-others = [study(s) for s in (1, 2, 3)]
-for sh, ri, _, _ in others + [(share, rise, 0, 0)]:
-    assert 0.18 <= round(sh[5], 2) <= 0.20 and abs(ri[5]) <= 0.0081  # signup minute: 18% to 20%, and within 0.8 points
-    assert sh[4] < 0.035 and sh[0] + sh[1] > 0.5 and ri[0] > 0.13 and ri[1] > 0.08  # recipes 3%; weeks and stars lead
+for sh, ri, _, _ in runs:
+    assert sh[4] < 0.031 and sh[0] + sh[1] > 0.5 and ri[0] > 0.11 and ri[1] > 0.07  # recipes about 3%; weeks and stars lead
+spread = lambda c: (sum((100 * ri[c]) ** 2 for _, ri, _, _ in runs) / 30) ** 0.5  # the size of a typical shuffle effect, in points
+top = lambda c: max(abs(100 * ri[c]) for _, ri, _, _ in runs)
+assert round(spread(5), 1) == 0.5 and round(top(5), 1) == 1.5  # signup minute: a typical 0.5 points, at most 1.5
+assert round(spread(3), 1) == 0.6 and round(top(3), 1) == 1.6  # subscribed: the same
+assert round(100 * min(r[0][5] for r in runs)) == 16 and round(100 * max(r[0][5] for r in runs)) == 20  # signup minute's impurity share, 16% to 20%
+assert round(100 * min(r[0][3] for r in runs)) == 15 and round(100 * max(r[0][3] for r in runs)) == 19  # subscribed, 15% to 19%
 
 NAMES_ = ["weeks away", "stars", "late boxes", "subscribed", "recipes", "signup minute"]
 impurity = [[n, f"{round(100 * v)}%"] for n, v in zip(NAMES_, share)]

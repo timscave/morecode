@@ -14,10 +14,10 @@ $$
 
 Here ŷₖ is the prediction after k trees, η the learning rate (0.5 here), x the subscriber's features, and tₖ(x) the answer of tree k, fitted to the gaps y − ŷₖ₋₁ that the first k − 1 trees leave.
 
-- **Round 0**: the mean, 2.5 boxes, and a squared error of 1.833 on these 24 subscribers (boxes squared).
+- **Round 0**: the mean, 2.5 boxes, and a mean squared error of 1.833 on these 24 subscribers (boxes squared).
 - **Each round**: a tree of 4 leaves is fitted to the gaps, and half of it is added.
-- **After 3 rounds**: 0.842, 0.530 and 0.289, all measured on the 24 the trees were fitted to.
-- **Why "gradient"**: for squared error, the gap is the negative slope of the loss. For another loss the tree is fitted to its negative slope, which is no longer the gap.
+- **After 3 rounds**: 0.842, 0.530 and 0.289, all measured on the 24 the trees were fitted to. More than half of the last fall is one subscriber, 1.8 stars with 4 boxes, a noisy point the third tree fits: a first look at overfitting.
+- **Why "gradient"**: for half the squared error, ½(y − ŷ)², the gap is the negative slope of the loss. For another loss the tree is fitted to its negative slope, which is no longer the gap.
 
 > **More detail.**
 >
@@ -32,7 +32,7 @@ A forest grows its trees side by side, each on its own draw, and averages them. 
 
 - **Forest**: three of its trees say 1.16, 1.11 and 1.34 boxes for a subscriber 6 weeks away with 2.0 stars and 1 late box. The mean of 100 is 1.31.
 - **Boosting**: starts at the mean, 2.53, and three trees add −0.49, −0.49 and −0.38 (half of each): 1.17.
-- **Assumed truth**: the made-up rule's mean for this subscriber is 1.05.
+- **One subscriber says little**: the made-up rule's mean for them is 1.05. Over 30 other training sets of 150, three rounds of boosting were 0.40 off on average and the forest 0.27, boosting further in 22 of the 30.
 - **Order**: boosting's trees cannot be grown at once, as each needs the one before.
 
 > **More detail.**
@@ -42,14 +42,14 @@ A forest grows its trees side by side, each on its own draw, and averages them. 
 
 ## Learning rate and number of trees
 
-![Validation error against the number of trees for three learning rates: 0.5 is lowest at 3 trees, 0.1 at 20, 0.02 at 101, and each rises as trees are added while the training error keeps falling](visuals/boost-rate.json)
+![Validation error against the number of trees for three learning rates: 0.5 is lowest at 3 trees, 0.1 at 20, 0.02 at 101, and each rises as trees are added, while the training error of 0.1 keeps falling](visuals/boost-rate.json)
 
 The learning rate η sets how much of each tree is added. A smaller η takes more trees. Too many trees overfit: training error keeps falling, and validation error falls and rises. The number of trees is chosen on validation data.
 
 - **Lowest validation error** (150 subscribers to train, 300 to validate): 0.840 at 3 trees for η = 0.5, 0.805 at 20 for η = 0.1, 0.808 at 101 for η = 0.02.
 - **Run on to 300 trees**: validation 1.429, 1.046 and 0.886, while training for η = 0.1 falls to 0.169.
-- **Test**, 300 other subscribers, at each minimum: 0.809, 0.814 and 0.820. Nothing was picked on them.
-- **On 8 other draws**: lowest at 2 to 7 trees (η = 0.5), 17 to 30 (0.1) and 86 to 155 (0.02), and higher at 300 trees in all 8.
+- **Test**, 300 other subscribers, at each minimum: 0.809, 0.814 and 0.820. Nothing was picked on them. Over 30 other draws the means were 0.812, 0.802 and 0.803: this order is luck.
+- **On those 30 draws**: lowest at 2 to 8 trees (η = 0.5), 14 to 48 (0.1) and 69 to 237 (0.02), and higher at 300 trees in 88 of the 90 runs.
 
 > **More detail.**
 >
@@ -58,17 +58,18 @@ The learning rate η sets how much of each tree is added. A smaller η takes mor
 
 ## What the libraries add
 
-![XGBoost 3.5, LightGBM 4.7 and scikit-learn 1.10: bins of at most 256, 255 and 255 plus one values; missing values learn a side, are handled by default, or learn a side; and a leaf costs γ, a minimum gain, or only L2](visuals/boost-libraries.json)
+![24 subscribers by average stars: a cut tried between every two values, 23 of them, then four bins of values and only 3 cuts left to try](visuals/boost-bins.json)
 
-Libraries speed boosting up and add penalties. They group each column's values into **bins** (a histogram), so a cut is tried between bins, and they handle **missing values** and put a **cost on leaves**.
+Libraries speed boosting up and add penalties. They put each column's values in **bins** (a histogram) and try cuts only between bins. They handle **missing values** and put a **cost on leaves**.
 
-- **Bins**: up to 255 or 256 for each column, so trying cuts costs the number of bins, not the number of rows.
-- **[Missing values](wiki:features#a-missing-value)**: XGBoost and scikit-learn's histogram version learn, at each split, which side rows with no value go to. LightGBM treats NaN as missing by default.
+- **Bins**: at most 255 or 256 for a column, by default, so a column of 50,000 different values costs the same to try as one of 255: the cuts to try are the bins', not the rows'.
+- **[Missing values](wiki:features#a-missing-value)**: XGBoost and scikit-learn's histogram version learn, at each split, which side rows with no value go to. LightGBM has missing values on by default (`use_missing`).
 - **A cost for each leaf**: XGBoost adds γ for every leaf and λ on the leaf values. LightGBM asks a minimum gain for a split and has λ₁ and λ₂. scikit-learn's has an L2 term.
 
 > **More detail.**
 >
 > - In XGBoost 3.5 `tree_method` `auto` is the same as `hist`. LightGBM grows the leaf with the most gain next, with 31 leaves by default.
+> - XGBoost and LightGBM also use the loss's second slope, to choose cuts and to set the leaf values, not only its first.
 > - These are the pages of the day; names and defaults change between versions.
 
 ## Boosted trees on tables

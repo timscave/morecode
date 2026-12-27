@@ -120,14 +120,14 @@ def curve(values):
 
 
 still(
-    "Averaged over 24 training sets of 300: with more trees the variance falls, to 0.0177 at 99, and the share wrong flattens.",
+    "Averaged over 24 training sets of 300: with more trees the variance falls toward a floor, 0.0177 at 99, and the share wrong flattens.",
     column(
-        plot(("trees", 1, 99), ("variance of chance", 0, 0.14), points=[point(99, variance[-1], mark="now")], lines=[line(curve(variance), name="variance", mark="now")]),
+        plot(("trees", 1, 99), ("variance of chance", 0, 0.14), lines=[line(curve(variance), name="variance", mark="now")]),
         title="the answer's variance",
         note="0.137 for one tree, 0.027 for 11, 0.018 for 99.",
     ),
     column(
-        plot(("trees", 1, 99), ("share wrong", 0, 0.3), points=[point(99, share[-1], mark="now")], lines=[line(curve(share), name="wrong", mark="now")]),
+        plot(("trees", 1, 99), ("share wrong", 0, 0.3), lines=[line(curve(share), name="wrong", mark="now")]),
         title="the share wrong, 500 new subscribers",
         note="28.0% for one tree, 22.1% for 11, 20.7% for 99.",
     ),

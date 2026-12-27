@@ -1,8 +1,0 @@
-{
-  "caption": "Bins of a column's values, missing values, and what a leaf costs, in XGBoost 3.5, LightGBM 4.7 and scikit-learn 1.10.",
-  "columns": [
-    {"title": "XGBoost", "pictures": [{"kind": "records", "cols": ["what", "it does"], "rows": [["bins", "≤256"], ["missing", "learns side"], ["leaf cost", "γ, λ, α"]]}]},
-    {"title": "LightGBM", "pictures": [{"kind": "records", "cols": ["what", "it does"], "rows": [["bins", "≤255"], ["missing", "on (NaN)"], ["leaf cost", "gain, λ₁, λ₂"]]}]},
-    {"title": "scikit-learn", "pictures": [{"kind": "records", "cols": ["what", "it does"], "rows": [["bins", "≤255, +1"], ["missing", "learns side"], ["leaf cost", "λ only"]]}]}
-  ]
-}

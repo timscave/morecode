@@ -97,12 +97,12 @@ NONE = {0: (-1, FAR), 1: (-1, FAR)}
 rows = pool(172, 40)
 assert sum(y for _, y in rows) == 15  # a sample picked for the lesson: 15 of 40 cancelled, not 1 in 10
 leaves, cuts = grow(rows, 3, NONE)
-table = [(rule(b), f"{c}/{n}") for b, n, c in leaves]
+table = [(rule(b), f"{c} of {n}") for b, n, c in leaves]
 assert table == [
-    ("weeks≤2, stars≤1.5", "1/4"),
-    ("weeks≤2, 1.5<stars≤2.1", "5/9"),
-    ("weeks≤2, stars>2.1", "0/18"),
-    ("weeks>2", "9/9"),
+    ("weeks≤2, stars≤1.5", "1 of 4"),
+    ("weeks≤2, 1.5<stars≤2.1", "5 of 9"),
+    ("weeks≤2, stars>2.1", "0 of 18"),
+    ("weeks>2", "9 of 9"),
 ]
 assert sum(n for _, n, _ in leaves) == 40
 
@@ -121,11 +121,11 @@ assert scaled_cuts == [(0, 14), (1, 210), (1, 150)] and cuts == [(0, 2), (1, 2.1
 assert all(says(leaves, x) == says(days, (7 * x[0], round(100 * x[1]))) for x, _ in rows)
 fresh = [subscriber(random.Random(4242 + i))[0] for i in range(2000)]
 assert all(says(leaves, x) == says(days, (7 * x[0], round(100 * x[1]))) for x in fresh)
-assert round(says(leaves, (1, 1.8))) == 1  # subscriber 4015 of the opening picture: cancels
+assert says(leaves, (1, 2.0)) == 1  # the new subscriber of the opening picture: cancels
 
-units = [(f"weeks ≤ {a}" if c == 0 else f"stars ≤ {a}", f"days ≤ {b}" if c == 0 else f"points ≤ {b}") for (c, a), (_, b) in zip(cuts, scaled_cuts)]
+units = [(f"weeks ≤ {a}" if c == 0 else f"stars ≤ {a}", f"days ≤ {b}" if c == 0 else f"hundredths ≤ {b}") for (c, a), (_, b) in zip(cuts, scaled_cuts)]
 still(
     "A tree is a list of rules, one for each leaf. Counting weeks in days and stars in hundredths asks the same questions.",
-    column(records(["rule", "cancel"], table, focus="cancel"), title="the rules of the tree of 40"),
+    column(records(["rule", "cancelled"], table, focus="cancelled"), title="the rules of the tree of 40"),
     column(records(["question", "new units"], units), title="same tree, other units"),
 )

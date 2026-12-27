@@ -28,13 +28,14 @@ LINES = [
 ]
 
 
-def picture(n, chance, mark="now"):
-    return plot(*AXES, points=[point(n, chance, mark=mark)], lines=LINES)
+def picture(n, chance, mark="now", also=None):
+    spots = [point(n, chance, mark=mark)] + ([point(*also, mark=mark)] if also else [])
+    return plot(*AXES, points=spots, lines=LINES)
 
 
 step("One voter, right 60% of the time: right with chance 0.6.", picture(1, 0.6))
 step("Three voters who err independently, majority of 2: right with 0.648.", picture(3, majority(3, 0.6)))
-step("Eleven: 0.753. 31: 0.872.", picture(11, majority(11, 0.6)))
+step("Eleven voters: 0.753. Thirty-one: 0.872. Both marked.", picture(11, majority(11, 0.6), also=(31, majority(31, 0.6))))
 step("101 voters: 0.979. Each is no better than before; the vote is.", picture(101, majority(101, 0.6), "done"))
 step("The same 101, each right only 45% of the time: together right with only 0.156.", picture(101, majority(101, 0.45), "bad"))
 step("Voters that make the same mistakes: 101 of them are right 0.6, as one is.", picture(101, 0.6, "bad"))

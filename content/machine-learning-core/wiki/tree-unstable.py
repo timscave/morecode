@@ -72,6 +72,7 @@ def grow(rows, depth):
                     best = (score, column_, a, (a + b) / 2)
     _, c, a, cut = best
     node = Node(f"weeks≤{a}" if c == 0 else f"stars≤{a}")
+    node.column, node.cut = c, cut
     node.left = grow([r for r in rows if r[0][c] < cut], depth - 1)
     node.right = grow([r for r in rows if r[0][c] >= cut], depth - 1)
     return node
@@ -79,6 +80,13 @@ def grow(rows, depth):
 
 def questions(node):
     return [] if not node.left else [node.val] + questions(node.left) + questions(node.right)
+
+
+def says(node, spot):
+    """What a tree answers for a subscriber at `spot`: 1 for cancels."""
+    while node.left:
+        node = node.left if spot[node.column] < node.cut else node.right
+    return int(node.val == "cancels")
 
 
 def drawn(rows):
@@ -92,21 +100,29 @@ rows = pool(172, 40)
 assert sum(y for _, y in rows) == 15  # a sample picked for the lesson: 15 of 40 cancelled, not 1 in 10
 spare = pool(9000, 150)
 first, questions_first = drawn(rows)
+original = grow(rows, 2)
+rng_new = random.Random(4242)
+others = [subscriber(rng_new)[0] for _ in range(2000)]  # 2,000 other subscribers, drawn as in `tree-grown`
+before = [says(original, spot) for spot in others]
 assert questions_first == ["weeks≤2", "stars≤2.1"]
 
 # Swap 4 of the 40 for 4 others, 1,000 times. The one shown is the first whose first question changes.
-rng, changed_first, changed_any, shown = random.Random(5), 0, 0, None
+rng, changed_first, changed_any, shown, differ = random.Random(5), 0, 0, None, []
 for trial in range(1000):
     swapped = list(rows)
     for i, new in zip(rng.sample(range(40), 4), rng.sample(spare, 4)):
         swapped[i] = new
     picture, asked = drawn(swapped)
+    after = grow(swapped, 2)
+    differ.append(sum(says(after, spot) != b for spot, b in zip(others, before)) / 2000)
     changed_first += asked[0] != questions_first[0]
     changed_any += asked != questions_first
     if shown is None and asked[0] != questions_first[0]:
         shown = (picture, asked)
 assert (changed_first, changed_any) == (82, 684) and shown[1] == ["weeks≤4", "stars≤2.2"], (changed_first, changed_any, shown[1])
 
+# A changed cut may change no answer: how much the answers move, on the 2,000 others.
+assert round(100 * sum(differ) / 1000, 1) == 6.3 and sum(d > 0 for d in differ) == 475, (sum(differ) / 1000, sum(d > 0 for d in differ))
 still(
     "Two trees of two questions each: the 40 subscribers, and the same with 4 of them swapped for 4 others.",
     column(first, title="the 40 subscribers"),

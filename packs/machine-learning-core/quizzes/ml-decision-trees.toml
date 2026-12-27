@@ -4,9 +4,9 @@ topic = "Classical models"
 [[questions]]
 question = "A set of 10 Potlark subscribers has 4 who cancelled. A cut sends 5 subscribers to each side: 4 cancels and 1 stay on the left, 5 stays on the right. With Gini = 2p(1 − p), what is the mean Gini of the cut, counting each side by its size?"
 choices = [
-  { text = "0.16", right = true },
   { text = "0.32, the Gini of the left side" },
   { text = "0.48, the Gini of the 10 before the cut" },
+  { text = "0.16", right = true },
   { text = "0.08, as p(1 − p) is the Gini of a side" },
 ]
 why = "The left side has p = 4/5, so its Gini is 2 × 0.8 × 0.2 = 0.32. The right side has p = 0, so 0. Each side holds half of the 10: 0.5 × 0.32 + 0.5 × 0 = 0.16. 0.48 is the Gini with no cut, 2 × 0.4 × 0.6."
@@ -24,33 +24,33 @@ why = "A tree with a leaf for almost each subscriber has learned the luck of its
 part = "decision-trees#a-tree-grown-to-the-end"
 
 [[questions]]
-question = "Trees of depth 2, 3, 5 and 8 are wrong on 22%, 19%, 12% and 6% of 3,000 training subscribers, and on 21%, 18.7%, 19.5% and 22% of 3,000 validation subscribers. You keep depth 3. What does 18.7% tell you about new subscribers?"
+question = "Trees of depth 2, 3, 5 and 8 are wrong on 20.7%, 19.3%, 17.7% and 14.8% of 3,000 training subscribers, and on 20.6%, 18.7%, 20.5% and 21.0% of 3,000 validation subscribers. You keep depth 3. What does 18.7% tell you about other subscribers?"
 choices = [
   { text = "It is the error to expect, as depth 3 was the lowest of the four" },
   { text = "Nothing, as only the training error says how good a tree is" },
-  { text = "The error to expect is 22%, the largest validation error" },
+  { text = "The error to expect is 21.0%, the largest validation error" },
   { text = "A little too good, as depth 3 was picked for it", right = true },
 ]
-why = "The depth was chosen for its low validation error, so that error is a little lower than a new sample would give. Use the test set once, on the tree kept. On the lesson's data the figures were 18.7% on validation and 20.4% on test."
+why = "The depth was chosen for its low validation error, so that error is a little lower than other subscribers would give: on average 0.3 points over 100 draws of the lesson's data. Report the test set, used once on the tree kept."
 part = "decision-trees#how-deep-and-how-small-a-leaf"
 
 [[questions]]
-question = "A depth-2 tree is grown on 40 subscribers, then again after swapping 4 of them for 4 others. Over 1,000 such swaps, the first question changed in 82 and some question in 684. What does this show?"
+question = "A depth-2 tree is grown on 40 subscribers, then again after swapping 4 of them for 4 others. Over 1,000 such swaps, the first question changed in 82 and some cut in 684. What does this show?"
 choices = [
   { text = "The first question is the least stable part of a tree" },
-  { text = "Few rows move the tree: a swap often changes some question", right = true },
+  { text = "Few rows move the tree: a swap often changes some cut", right = true },
   { text = "Fewer than 1 swap in 10 changed anything in the tree" },
   { text = "When the first question stays, the rest of the tree stays too" },
 ]
-why = "684 of 1,000 swaps changed some question, so a small change in the rows often moves the tree. The first question moved in 82, which is fewer than the others: a cut near the top has the most subscribers behind it. The rest below it may still change."
+why = "684 of 1,000 swaps changed some cut, so a small change in the rows often moves the tree, though answers moved much less: for 6.3% of 2,000 other subscribers on average. The first question moved in 82, which is fewer than the others: a cut near the top has the most subscribers behind it. The rest below it may still change."
 part = "decision-trees#a-few-rows-another-tree"
 
 [[questions]]
 question = "A tree is grown on weeks since the last box and on average stars. The weeks are then written in days (× 7) and the stars in hundredths (× 100), and the tree is grown again. What do you expect?"
 choices = [
-  { text = "The tree asks the same questions and gives the same answers", right = true },
   { text = "Stars take over, since their numbers are now larger" },
   { text = "The first question changes, as the Gini of each cut changes" },
+  { text = "The tree asks the same questions and gives the same answers", right = true },
   { text = "The tree must be grown again, as its cuts mean other things now" },
 ]
 why = "A cut compares the values of one column with each other, so only their order matters, and multiplying a column by a positive number keeps it. The Gini of each cut is the same, and so is the tree. Models that add or compare columns, such as a line or distances, are not like that."

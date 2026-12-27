@@ -85,26 +85,30 @@ assert summary == {
 # The training error falls at every round (the first is the mean alone) for each rate.
 assert all(a >= b for rate in RATES for a, b in zip(runs[rate][0], runs[rate][0][1:]))
 
-# One draw says little: 8 other draws of the three sets.
+# One draw says little: 30 other draws of the three sets (train, validate, test), each rate stopped at its lowest validation error.
 usual = {rate: [] for rate in RATES}
-for s in range(10, 18):
+for s in range(10, 40):
     X2, Y2 = draw(s, 150)
+    others = [draw(s + 100, 300), draw(s + 200, 300)]
     for rate in RATES:
-        curve = boost(X2, Y2, rate, [draw(s + 100, 300)])[1]
-        at = min(range(TREES + 1), key=curve.__getitem__)
-        usual[rate].append((at, curve[300] > curve[at] + 0.01))
-assert [(min(a for a, _ in usual[r]), max(a for a, _ in usual[r])) for r in RATES] == [(2, 7), (17, 30), (86, 155)]
-assert all(rose for r in RATES for _, rose in usual[r])  # at 300 trees the validation error is above its lowest, every time
+        _, valid_curve, test_curve = boost(X2, Y2, rate, others)
+        at = min(range(TREES + 1), key=valid_curve.__getitem__)
+        usual[rate].append((at, test_curve[at], valid_curve[300] > valid_curve[at] + 0.01))
+spans = [(min(a for a, _, _ in usual[r]), max(a for a, _, _ in usual[r])) for r in RATES]
+assert spans == [(2, 8), (14, 48), (69, 237)], spans
+means = [sum(t for _, t, _ in usual[r]) / 30 for r in RATES]
+assert [round(m, 3) for m in means] == [0.812, 0.802, 0.803], means  # the largest rate is a little worse, not better
+assert sum(rose for r in RATES for _, _, rose in usual[r]) == 88  # at 300 trees the validation error is above its lowest, in 88 of 90 runs
 
-minima = [point(best[r], runs[r][1][best[r]], mark="now") for r in RATES]
+minima = [point(best[r], runs[r][1][best[r]], label=None if r == 0.5 else f"{r}", mark="now") for r in RATES]
 still(
-    "Validation error at η 0.5, 0.1 (bold) and 0.02, top to bottom at 300 trees. Each is lowest at its own number of trees.",
+    "Validation error at three learning rates (0.5 at the top right, 0.1 and 0.02 at their lowest points). Dashed: the training error for 0.1.",
     column(
         plot(
             ("trees", 0, 300),
             ("squared error", 0, 1.6),
             points=minima,
-            lines=[line(list(enumerate(runs[r][1])), name=None if r == 0.1 else f"{r}", mark="now" if r == 0.1 else None) for r in RATES]
+            lines=[line(list(enumerate(runs[r][1])), name="0.5" if r == 0.5 else None, mark="now" if r == 0.1 else None) for r in RATES]
             + [line(list(enumerate(runs[0.1][0])), name="training", dashed=True)],
         ),
         title="150 subscribers to train, 300 to validate",
