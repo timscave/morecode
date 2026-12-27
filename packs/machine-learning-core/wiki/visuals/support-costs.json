@@ -1,0 +1,7 @@
+{
+  "caption": "Assumed: 8.58¢ of tokens a chat, €4 for a person, €10 for a wrong answer that is believed.",
+  "columns": [
+    {"title": "One conversation", "pictures": [{"kind": "records", "cols": ["outcome", "costs"], "rows": [["answered, right", "8.58¢ of tokens"], ["handed over", "+ €4, a person"], ["answered, wrong", "+ €10"], ["refund not due", "its amount"]], "marks": {"2": "now"}, "focus": 1}]},
+    {"title": "Measured", "pictures": [{"kind": "records", "cols": ["when", "measured"], "rows": [["before", "300 test chats"], ["once used", "people read 200"], ["", "hand-overs, solved"], ["", "refunds, cost"]]}]}
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "caption": "Assumed: 6 files in 10 have a text layer, 1 in 10 is a photo, 1 in 20 an e-invoice: no model.",
+  "columns": [
+    {"title": "What arrives", "pictures": [{"kind": "records", "cols": ["file", "in 100", "read as"], "rows": [["text PDF", "60", "its text"], ["scan", "25", "an image"], ["phone photo", "10", "straightened"], ["e-invoice", "5", "data"]], "marks": {"1": "now"}, "focus": 2}]},
+    {"title": "Within a file", "pictures": [{"kind": "records", "cols": ["also", "so"], "rows": [["several pages", "lines run on"], ["several invoices", "split first"]]}]}
+  ]
+}

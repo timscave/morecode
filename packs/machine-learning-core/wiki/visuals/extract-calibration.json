@@ -1,0 +1,7 @@
+{
+  "caption": "A dot is a band of scores. Own score: 99.4% filled, 1.05% wrong; calibrated: 69%, 0.10% wrong.",
+  "columns": [
+    {"title": "Its own score, month 2 (0 to 10%)", "pictures": [{"kind": "plot", "across": {"name": "chance wrong (%)", "from": 0, "to": 10}, "up": {"name": "share wrong (%)", "from": 0, "to": 10}, "equal": true, "points": [{"x": 0, "y": 0}, {"x": 0, "y": 0.04}, {"x": 0, "y": 0}, {"x": 0, "y": 0.13}, {"x": 0.01, "y": 0.58}, {"x": 0.02, "y": 1.23}, {"x": 0.06, "y": 2.53}, {"x": 0.18, "y": 5.25}, {"x": 0.45, "y": 8.28}], "lines": [{"points": [{"x": 0, "y": 0}, {"x": 10, "y": 10}], "name": "as said", "dashed": true}, {"points": [{"x": 0.5, "y": 0}, {"x": 0.5, "y": 10}], "name": "fill below"}]}]},
+    {"title": "Calibrated on month 1: zoom, 0 to 1%", "pictures": [{"kind": "plot", "across": {"name": "chance wrong (%)", "from": 0, "to": 1}, "up": {"name": "share wrong (%)", "from": 0, "to": 1}, "equal": true, "points": [{"x": 0.043, "y": 0}, {"x": 0, "y": 0.043}, {"x": 0.042, "y": 0}, {"x": 0.128, "y": 0.131}, {"x": 0.261, "y": 0.58}], "lines": [{"points": [{"x": 0, "y": 0}, {"x": 1, "y": 1}], "dashed": true}, {"points": [{"x": 0.5, "y": 0}, {"x": 0.5, "y": 1}], "name": "fill below"}]}]}
+  ]
+}

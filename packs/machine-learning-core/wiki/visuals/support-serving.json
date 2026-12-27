@@ -1,0 +1,6 @@
+{
+  "caption": "Assumed: the first words come after 1.2 seconds; the rest of the answer takes 4.2 seconds more.",
+  "columns": [
+    {"title": "One turn", "pictures": [{"kind": "bars", "bars": [{"name": "orders, search", "value": 0.3, "text": "0.3 s", "icon": "database"}, {"name": "first words", "value": 0.9, "text": "0.9 s", "icon": "server", "mark": "now"}, {"name": "the rest", "value": 4.2, "text": "4.2 s", "icon": "phone"}]}]}
+  ]
+}

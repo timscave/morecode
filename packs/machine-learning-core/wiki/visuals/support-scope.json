@@ -1,0 +1,7 @@
+{
+  "caption": "Assumed: 8,000 chats a day, 6 in 10 about an order, 3 in 10 in the help pages, €4 a person.",
+  "columns": [
+    {"title": "Ask first", "pictures": [{"kind": "records", "cols": ["ask", "Kettlebay"], "rows": [["from where?", "site and app"], ["how many?", "8,000 a day"], ["an order?", "6 in 10"], ["help pages?", "3 in 10"], ["a person?", "€4 a chat"]]}]},
+    {"title": "Say these are out", "pictures": [{"kind": "records", "cols": ["left out", "why"], "rows": [["email", "later, same parts"], ["phone", "voice, its own"], ["selling", "another goal"]]}]}
+  ]
+}
