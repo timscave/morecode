@@ -22,3 +22,5 @@ Each case study is one interview question: here is a business, design the model 
 
 - [Design fraud detection](wiki:design-fraud-detection): one payment in a thousand, 100 ms to answer, and labels that come weeks later.
 - [Design delivery time estimates](wiki:design-delivery-eta): a time that is better early than late, a range that has to hold, and a new city with no past.
+- [Design a support assistant](wiki:design-support-assistant): answers with their source or a person, refunds decided in code, and chats nobody labelled.
+- [Design document extraction](wiki:design-document-extraction): a field better empty than wrong, people where the checks fail, and suppliers never seen before.

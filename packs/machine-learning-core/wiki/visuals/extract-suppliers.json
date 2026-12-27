@@ -1,0 +1,7 @@
+{
+  "caption": "Assumed: the small model gets 99.3 fields in 100 on suppliers it knows and 96.8 on new ones.",
+  "columns": [
+    {"title": "Fields right", "pictures": [{"kind": "records", "cols": ["test split", "small", "large"], "rows": [["at random", "99.3%", "98.9%"], ["by supplier", "96.8%", "98.9%"]], "marks": {"1": "now"}, "focus": 1}]},
+    {"title": "300 kept aside", "pictures": [{"kind": "records", "cols": ["errors, by supplier", "in 100"], "rows": [["3 layouts", "40"], ["the other 297", "60"]]}]}
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "caption": "Assumed: €686 a day becomes €258 in three steps; a small model would save €46 and risk €400.",
+  "columns": [
+    {"title": "The model's bill a day", "pictures": [{"kind": "bars", "bars": [{"name": "first build", "value": 686, "text": "€686", "icon": "server"}, {"name": "cached start", "value": 516, "text": "€516", "icon": "cache"}, {"name": "shorter history", "value": 343, "text": "€343", "icon": "file"}, {"name": "no model: tracking", "value": 258, "text": "€258", "icon": "phone", "mark": "now"}, {"name": "small model too", "value": 212, "text": "€212", "icon": "server", "mark": "bad"}]}]}
+  ]
+}

@@ -1,0 +1,57 @@
+title = "Design document extraction"
+topic = "Case studies"
+
+[[questions]]
+question = "A wrong field costs €20 when it is found later, and a person's look at a field €0.10. A field's calibrated chance of being right is 0.99. Which costs less on average?"
+choices = [
+  { text = "Filling it, as 0.99 is a high chance" },
+  { text = "A person's look: €0.10 against €0.20", right = true },
+  { text = "Leaving it empty, which costs nothing" },
+  { text = "Neither: both cost €0.10" },
+]
+why = "Filling costs 20 × (1 − 0.99) = €0.20 on average, twice a look. Filling pays only from 0.995, where 20 × 0.005 = €0.10. A field left empty is for one that isn't on the invoice; a missing total still has to be read."
+part = "design-document-extraction#metrics"
+
+[[questions]]
+question = "An invoice is read as lines 250 × 0.90, 2 × 60 and 1 × 67.50, net 412.50, tax at 20% 82.50, total 495.00, and the date 31.11. Which field goes to a person?"
+choices = [
+  { text = "The net, as the lines add up to 405.00" },
+  { text = "The total, as 20% of 412.50 is 85.50" },
+  { text = "The date, which is no real date", right = true },
+  { text = "None, as every sum closes" },
+]
+why = "225 + 120 + 67.50 = 412.50, 20% of it is 82.50, and 412.50 + 82.50 = 495.00: the sums close. November has 30 days, so 31.11 fails the check on dates, and only that field goes to a person."
+part = "design-document-extraction#a-field-that-is-wrong-is-worse-than-one-that-is-empty"
+
+[[questions]]
+question = "A reader's own score is too sure, and is to be calibrated on checked fields of month 1 and month 2. How should the two months be used?"
+choices = [
+  { text = "Fit and measure on month 2, the newest" },
+  { text = "Fit on both, as more fields give a better fit" },
+  { text = "Fit on month 1 and measure on month 2", right = true },
+  { text = "Neither: the schema already checks the answer" },
+]
+why = "A calibration measured on the fields it was fitted on looks better than it is. Fitted on month 1 and measured on month 2, the page's made-up reader fills 69 fields in 100, wrong 0.10% of the time. The schema fixes the answer's form, not its truth."
+part = "design-document-extraction#a-field-that-is-wrong-is-worse-than-one-that-is-empty"
+
+[[questions]]
+question = "An invoice has 12 fields, each right 999 times in 1,000, and wrong independently of the others. About how many invoices in 100 have every field right?"
+choices = [
+  { text = "99.9" },
+  { text = "98.8", right = true },
+  { text = "88.6" },
+  { text = "98.0" },
+]
+why = "0.999¹² = 0.988: 98.8 invoices in 100. 88.6 is the answer at 0.99 a field, and 99.9 the chance of one field."
+part = "design-document-extraction#when-a-person-has-to-look"
+
+[[questions]]
+question = "A small reader gets 99.3 fields right in 100 on a random split of invoices, and 96.8 on 300 suppliers kept aside. The large model gets 98.9 on those. Which number says what a new supplier's invoices get from the small reader?"
+choices = [
+  { text = "99.3, from the most invoices" },
+  { text = "98.9, the large model's" },
+  { text = "96.8", right = true },
+  { text = "98.1, the middle of the two splits" },
+]
+why = "A random split puts one supplier's invoices on both sides, so the test holds layouts the reader learned. Suppliers kept aside are like new ones: 96.8."
+part = "design-document-extraction#a-layout-never-seen-before"

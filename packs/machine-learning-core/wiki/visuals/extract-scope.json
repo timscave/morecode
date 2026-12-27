@@ -1,0 +1,7 @@
+{
+  "caption": "Assumed: a million invoices a month, 72 seconds each by hand today: 20,000 hours, 125 people.",
+  "columns": [
+    {"title": "Ask first", "pictures": [{"kind": "records", "cols": ["ask", "Tallyford"], "rows": [["how many?", "1M a month"], ["which fields?", "12, and lines"], ["by hand now?", "72 s each"], ["how fast?", "next morning"], ["worse?", "wrong, not empty"]]}]},
+    {"title": "Say these are out", "pictures": [{"kind": "records", "cols": ["left out", "why"], "rows": [["paying them", "another system"], ["receipts", "other fields"], ["contracts", "other task"]]}]}
+  ]
+}

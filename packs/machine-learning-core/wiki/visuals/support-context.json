@@ -1,0 +1,6 @@
+{
+  "caption": "Assumed: turn 1 reads 3,650 tokens; the first 2,000, instructions and tools, are in every chat.",
+  "columns": [
+    {"title": "Turn 1, in tokens", "pictures": [{"kind": "bars", "bars": [{"name": "instructions", "value": 1500, "text": "1,500", "icon": "file"}, {"name": "tools", "value": 500, "text": "500", "icon": "key"}, {"name": "orders", "value": 400, "text": "400", "icon": "database", "mark": "now"}, {"name": "4 help chunks", "value": 1200, "text": "1,200", "icon": "table"}, {"name": "the message", "value": 50, "text": "50", "icon": "phone"}]}]}
+  ]
+}

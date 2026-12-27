@@ -1,0 +1,6 @@
+{
+  "steps": [
+    {"say": "Its own score puts 99.4% of fields under 0.5% wrong; on month 2, those are wrong 1.05%.", "picture": {"kind": "plot", "across": {"name": "chance wrong (%)", "from": 0, "to": 10}, "up": {"name": "share wrong (%)", "from": 0, "to": 10}, "equal": true, "points": [{"x": 0, "y": 0}, {"x": 0, "y": 0.04}, {"x": 0, "y": 0}, {"x": 0, "y": 0.13}, {"x": 0.01, "y": 0.58}, {"x": 0.02, "y": 1.23}, {"x": 0.06, "y": 2.53}, {"x": 0.18, "y": 5.25}, {"x": 0.45, "y": 8.28}], "lines": [{"points": [{"x": 0, "y": 0}, {"x": 10, "y": 10}], "name": "as said", "dashed": true}, {"points": [{"x": 0.5, "y": 0}, {"x": 0.5, "y": 10}], "name": "fill below"}]}},
+    {"say": "Each bin's score replaced by its share wrong on month 1: on month 2, 69% filled, wrong 0.10%.", "picture": {"kind": "plot", "across": {"name": "chance wrong (%)", "from": 0, "to": 10}, "up": {"name": "share wrong (%)", "from": 0, "to": 10}, "equal": true, "points": [{"x": 0.04, "y": 0}, {"x": 0, "y": 0.04}, {"x": 0.04, "y": 0}, {"x": 0.13, "y": 0.13}, {"x": 0.26, "y": 0.58}, {"x": 0.59, "y": 1.23}, {"x": 2.96, "y": 2.53}, {"x": 5.52, "y": 5.25}, {"x": 9.01, "y": 8.28}], "lines": [{"points": [{"x": 0, "y": 0}, {"x": 10, "y": 10}], "name": "as said", "dashed": true}, {"points": [{"x": 0.5, "y": 0}, {"x": 0.5, "y": 10}], "name": "fill below"}]}}
+  ]
+}
