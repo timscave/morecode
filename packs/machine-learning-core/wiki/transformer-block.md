@@ -14,16 +14,16 @@ $$
 
 Here x is a token's vector coming in, d numbers long, m is x with attention's update added, out is what the block passes to the next one, and Norm divides a vector by the root of the mean of its squares.
 
-- **Residual connection**: each of the block's two parts, attention and feed-forward, adds its update to the vector instead of replacing it.
+- **Residual connection**: each of the block's two parts, attention and feed-forward, adds its update to the vector instead of replacing it, the [road around](wiki:training-deep-networks#a-road-around-the-layers) a layer.
 - **Pre-norm**: the norm is on the input of each part. The sum is passed on as it is, until a last norm after the top block. GPT-2 and many models since.
-- **Post-norm**: the 2017 paper normalised after each add, m = Norm(x + Attention(x)), which needs a warm-up of the learning rate (below).
+- **Post-norm**: the 2017 paper normalised after each add, m = Norm(x + Attention(x)), which needs a [warm-up](wiki:optimizers#warm-up-then-a-cosine) of the learning rate (below).
 - **The picture's block**: d = 4, one head, random weights not shown (seed 2). The sums are real, the block untrained.
 
 > **More detail.**
 >
 > - Training follows the slope of the loss back through the layers. Through the adds it reaches every layer directly, not only through all the layers above it.
 > - "On Layer Normalization in the Transformer Architecture" (2020) found that post-norm needs a learning rate that starts small and rises (a warm-up), and pre-norm trains without one.
-> - This norm is RMSNorm, with a learned gain for each number, 1 here. LayerNorm, the 2017 kind, also subtracts the mean first.
+> - This norm is RMSNorm, with a learned gain for each number, 1 here. [Layer normalisation](wiki:training-deep-networks#normalising-a-layers-numbers), the 2017 kind, also subtracts the mean first and adds a learned shift.
 
 ## Between tokens, then each token
 
