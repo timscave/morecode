@@ -1,0 +1,6 @@
+{
+  "caption": "A score that is too good has a few usual causes. Each sign points to a question about the split or the features.",
+  "columns": [
+    {"pictures": [{"kind": "records", "cols": ["sign", "ask"], "rows": [["one feature wins", "known at use?"], ["random beats date", "later days in?"], ["drops by seller", "same seller in?"], ["an average used", "training only?"], ["best of many", "chosen on test?"]], "focus": 1}]}
+  ]
+}
