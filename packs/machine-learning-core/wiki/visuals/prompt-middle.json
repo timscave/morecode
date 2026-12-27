@@ -1,6 +1,6 @@
 {
   "caption": "Assumed, not measured: answers right when the chunk with the answer is at each of 10 places in the prompt, for a model with a dip in the middle and one without.",
   "columns": [
-    {"title": "10 chunks, 4,000 tokens", "pictures": [{"kind": "plot", "across": {"name": "place of the answer", "from": 1, "to": 10}, "up": {"name": "answered right (%)", "from": 0, "to": 100}, "lines": [{"points": [{"x": 1, "y": 92}, {"x": 2, "y": 86}, {"x": 3, "y": 79}, {"x": 4, "y": 73}, {"x": 5, "y": 68}, {"x": 6, "y": 68}, {"x": 7, "y": 72}, {"x": 8, "y": 79}, {"x": 9, "y": 86}, {"x": 10, "y": 92}], "name": "dips"}, {"points": [{"x": 1, "y": 76}, {"x": 2, "y": 76}, {"x": 3, "y": 76}, {"x": 4, "y": 76}, {"x": 5, "y": 76}, {"x": 6, "y": 76}, {"x": 7, "y": 76}, {"x": 8, "y": 76}, {"x": 9, "y": 76}, {"x": 10, "y": 76}], "name": "flat"}]}]}
+    {"title": "10 chunks, 4,000 tokens", "pictures": [{"kind": "plot", "across": {"name": "place of the answer", "from": 1, "to": 10}, "up": {"name": "answered right (%)", "from": 0, "to": 100}, "lines": [{"points": [{"x": 1, "y": 92}, {"x": 2, "y": 84}, {"x": 3, "y": 75}, {"x": 4, "y": 66}, {"x": 5, "y": 60}, {"x": 6, "y": 60}, {"x": 7, "y": 66}, {"x": 8, "y": 75}, {"x": 9, "y": 84}, {"x": 10, "y": 92}], "name": "dips"}, {"points": [{"x": 1, "y": 70}, {"x": 2, "y": 70}, {"x": 3, "y": 70}, {"x": 4, "y": 70}, {"x": 5, "y": 70}, {"x": 6, "y": 70}, {"x": 7, "y": 70}, {"x": 8, "y": 70}, {"x": 9, "y": 70}, {"x": 10, "y": 70}], "name": "flat"}]}]}
   ]
 }

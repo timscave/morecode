@@ -32,11 +32,11 @@ still(
     column(
         plot(
             ("share right (%)", 0, 100),
-            ("test set", 0, 3),
-            points=[point(100, 1, label="5 of 5", mark="now"), point(85, 2, label="102 of 120", mark="now")],
+            ("questions asked", 0, 130),
+            points=[point(100, 5, mark="now"), point(85, 120, mark="now")],
             lines=[
-                line([(100 * five[1], 1), (100 * five[0], 1)]),
-                line([(100 * whole[1], 2), (100 * whole[0], 2)]),
+                line([(100 * five[1], 5), (100 * five[0], 5)]),
+                line([(100 * whole[1], 120), (100 * whole[0], 120)]),
             ],
         ),
         title="Intervals",

@@ -6,8 +6,8 @@ its own questions."""
 from visuals import column, line, plot, still
 
 PLACES = range(1, 11)  # 10 chunks of 400 tokens: 4,000 tokens
-DIPS = [92, 86, 79, 73, 68, 68, 72, 79, 86, 92]  # assumed: share answered right, in 100
-FLAT = [76] * 10  # assumed
+DIPS = [92, 84, 75, 66, 60, 60, 66, 75, 84, 92]  # assumed: share answered right, in 100
+FLAT = [70] * 10  # assumed
 assert len(DIPS) == len(FLAT) == len(PLACES)
 assert min(DIPS) == DIPS[4] == DIPS[5] and DIPS[0] > DIPS[4] < DIPS[-1]
 
