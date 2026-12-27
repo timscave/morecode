@@ -70,3 +70,105 @@ id = "ml-attn-positions"
 part = "attention"
 question = "Why does attention need positions, and how do absolute and rotary positions differ?"
 answer = "Attention compares tokens by their vectors only, so with full attention a token gets the same output whatever the order of the others. Absolute positions add a vector for each place to the token's vector, learned as in GPT-2, which has 1,024 places and none past them, or fixed waves. Rotary positions (RoPE) turn each pair of numbers of a query and a key by an angle that grows with the place, so a score depends only on how far apart the two tokens are."
+
+[[cards]]
+id = "ml-block-residual"
+part = "transformer-block"
+question = "What does one block of a transformer do to a token's vector, and where does the norm go in a pre-norm block?"
+answer = '''It normalises the vector, lets attention compute an update from the other tokens and adds it to the vector, then normalises again and adds what a feed-forward layer computes from that token alone:
+
+$$
+m = x + \text{Attention}(\text{Norm}(x)) \qquad \text{out} = m + \text{FFN}(\text{Norm}(m))
+$$
+
+The adds are residual connections: each of the two parts adds to the vector instead of replacing it. In pre-norm, used since GPT-2, the norm is on each part's input. The vector that is passed on, the sum, is not normalised, until a last norm after the top block. The 2017 paper's post-norm normalised after each add, m = Norm(x + Attention(x)), which needs a warm-up of the learning rate.'''
+
+[[cards]]
+id = "ml-block-ffn"
+part = "transformer-block"
+question = "How do attention and the feed-forward layer of a block differ in what they read, and how big is the feed-forward layer?"
+answer = "Attention is the only part where tokens exchange anything: each token's update is a weighted mix of the tokens it can see. The feed-forward layer works on each token alone, with the same weights for every token: two matrices with an activation between them, usually 4 times as wide inside as the vector (2,048 → 8,192 → 2,048 in Leafline's model). With d the vector's length, that is 8 d² parameters against attention's 4 d², so about two thirds of a layer."
+
+[[cards]]
+id = "ml-block-kinds"
+part = "transformer-block"
+question = "What do an encoder, a decoder and an encoder-decoder transformer each see, and what is each used for?"
+answer = "An encoder lets each token see the whole text, as BERT does: it sorts texts or makes vectors to search by, and writes no text. A decoder has the causal mask, so each token sees only those up to it and the model can predict the next token: GPT-2 and most chat models. An encoder-decoder, as the 2017 model and T5, reads one text with an encoder and writes another with a decoder, whose cross-attention takes its queries from the text being written and its keys and values from the encoder's tokens: translation, summaries."
+
+[[cards]]
+id = "ml-block-count"
+part = "transformer-block"
+question = "How do you count the parameters of a transformer from its sizes? Take a vocabulary of 32,000, vectors of d = 2,048, 24 layers and a feed-forward layer of 8,192 inside."
+answer = "Attention has 4 matrices of d × d in each layer (queries, keys, values, output): 16.8 million. The feed-forward layer has 2 of d × 8,192: 33.6 million. The embedding table is 32,000 × 2,048 = 65.5 million. With 24 layers and the norms' gains, about 1.27 billion, 63% of it in the feed-forward layers, if the table also scores the next token. At 2 bytes each that is 2.55 GB."
+
+[[cards]]
+id = "ml-block-experts"
+part = "transformer-block"
+question = "In a mixture-of-experts model, what does the router do, and what are the total and the active parameters?"
+answer = "A mixture-of-experts layer replaces one feed-forward layer by several experts. In each such layer, a router scores the experts for each token and sends it to a few, such as 2 of 8, shared by softmax; the others are not used for it. The total parameters are all the experts; the active ones are those a token uses: Mixtral has 47 billion and uses 13 billion for a token. Memory still has to hold all of them, as the next token may need any expert."
+
+[[cards]]
+id = "ml-generate-loop"
+part = "generating-text"
+question = "How does a language model write an answer, and when does it stop?"
+answer = "One token at a time. It gives every token of its vocabulary a score, softmax turns the scores into shares, the chances of the tokens, one token is picked, the likeliest or a random draw, and it is appended to the text. The model then reads the longer text and does it again. It stops when the end token is picked, which it learned in training, or when the app's cap on the number of tokens is reached."
+
+[[cards]]
+id = "ml-generate-temperature"
+part = "generating-text"
+question = "What does the temperature do to the shares of the next tokens, and what is temperature 0?"
+answer = '''It divides every score before softmax:
+
+$$
+p_i = \frac{e^{z_i / T}}{\sum_j e^{z_j / T}}
+$$
+
+Below 1 the shares move apart, so the likeliest token wins more often; above 1 they come together, so unlikely tokens come up more. The order of the tokens doesn't change. T = 0 would divide by 0, so it is taken as the limit: the likeliest token every time, greedy decoding.'''
+
+[[cards]]
+id = "ml-generate-top-p"
+part = "generating-text"
+question = "How do top-k and top-p cut the tail of the next token's shares, and does their order matter?"
+answer = "Top-k keeps a fixed number of the likeliest tokens; top-p keeps the fewest likeliest whose shares add up to a set level or more, so it keeps more tokens where the shares are flat and fewer where one stands out. Either way the tokens kept share 100% again and one is drawn. Used together the order matters, as the second works on the shares the first left: top-k keeping 3, then top-p at 0.8, can keep 2 where the other order keeps 3. Libraries differ."
+
+[[cards]]
+id = "ml-generate-greedy"
+part = "generating-text"
+question = "Why is greedy decoding not the same as the likeliest text, and when do you want greedy?"
+answer = "A text's share is the product of its tokens' shares, and greedy looks one token ahead: Yes (0.5) then a comma (0.4) is 0.20, while Only (0.3) then if (0.9) is 0.27. Beam search, which keeps the few likeliest beginnings, finds more of these. Greedy, or a low temperature, suits tasks with one right answer: a name, JSON for an app, a test. Drawing suits answers to people and ideas."
+
+[[cards]]
+id = "ml-generate-constrained"
+part = "generating-text"
+question = "What does constrained decoding guarantee, and what doesn't it?"
+answer = "Before each pick it rules out every token that would break a required form, a JSON schema or a grammar, by setting its score to −∞, and the allowed tokens share 100% again. So the output has the form, as long as it isn't cut short by the cap on tokens before it closes. It doesn't make the content true: a field set to true is still the model's likely pick, and may be wrong."
+
+[[cards]]
+id = "ml-infer-cache"
+part = "llm-inference"
+question = "What does the KV cache keep, what does it save, and how big is it?"
+answer = "The key and the value of every token read so far, for each layer and each key-value head; with the causal mask they never change. Each new token then has its own worked out instead of the whole text's again, but it still reads all of the cache. Its size is 2 × layers × key-value heads × head size × bytes a number × tokens: 196,608 bytes a token for 24 layers of 16 heads of 128 in 16 bits, 236 MB for 1,200 tokens. Grouped-query attention, with fewer key-value heads, shrinks it."
+
+[[cards]]
+id = "ml-infer-speeds"
+part = "llm-inference"
+question = "Why is the first token of an answer limited by computing and the next ones by memory?"
+answer = "The first token needs the whole prompt worked through: its many tokens go through the model at once, so each weight read is used for many tokens, and the GPU's sums are the limit (the time to first token). Each next token is one token, but all the weights are read from memory again, so the reading is the limit (the time per output token). A step with about 100 tokens or more is limited by computing on such a GPU, one that computes 100 operations in the time it reads a byte. In decoding each answer also reads its own cache, so reading stays the limit."
+
+[[cards]]
+id = "ml-infer-batching"
+part = "llm-inference"
+question = "What is continuous batching, and why does it help a language model's server?"
+answer = "The server decides who is in the batch at every step of writing: a finished answer leaves and a waiting request takes its place at once. A fixed batch starts together and ends with its longest answer, so places freed early stay empty and new requests wait. Answers differ in length, so on six made-up requests the fixed batch ends at step 10 and the continuous one at 7, with less waiting."
+
+[[cards]]
+id = "ml-infer-bits"
+part = "llm-inference"
+question = "What do 8 and 4 bits do to a language model's memory and quality?"
+answer = "Half and a quarter of the memory of 16-bit weights, plus a little for scales: 2.55, 1.27 and 0.64 GB for 1.27 billion parameters. Each next token reads fewer bytes, so it can be faster when the GPU has kernels for those bits. The quality depends on the method and the model, and is measured: in the GPTQ paper, one model, OPT-1.3B, had a perplexity on WikiText2 of 14.63 at 16 bits, 15.47 at 4 bits with GPTQ, and 48.17 with weights rounded plainly to 4 bits."
+
+[[cards]]
+id = "ml-infer-speculative"
+part = "llm-inference"
+question = "How does speculative decoding make a model faster without changing what it writes, and when does it not help?"
+answer = "A small model guesses a few tokens and the large one scores them all in one pass, which takes about as long as one token while reading memory is the limit. A guess is kept if the large model's share p is at least the small one's q, else with chance p ÷ q; at the first one not kept, the large model draws its own token from what is left. The tokens then follow the large model's shares exactly, in exact arithmetic. It saves time only when enough guesses are kept: with each guess kept with a chance of 0.3, it can be slower than the large model alone."
