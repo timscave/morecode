@@ -16,17 +16,14 @@ fail() {
 # Only the archives named here may be used in the place of a download.
 export MORECODE_ARCHIVES="$tmp/archives"
 
-# The real lock pins both components for both architectures.
-for component in python ruff; do
+# The real lock pins every component for both architectures.
+for component in python ruff postgres; do
   for arch in x86_64 aarch64; do
     pattern="^$component +$arch +[^ ]+ +[0-9a-f]{64} +https://[^ ]+$"
     [ "$(grep -cE "$pattern" "$root/runtime.lock")" -eq 1 ] ||
       fail "runtime.lock needs one well-formed '$component $arch' line"
   done
 done
-# Postgres, which is built by scripts/build-postgres.sh, at least for this one.
-grep -qE '^postgres +x86_64 +[^ ]+ +[0-9a-f]{64} +https://[^ ]+$' "$root/runtime.lock" ||
-  fail "runtime.lock needs a well-formed 'postgres x86_64' line"
 # One architecture's Python compiles the other's standard library, so they are the same release.
 [ "$(awk '$1 == "python" {print $3}' "$root/runtime.lock" | sort -u | wc -l)" -eq 1 ] ||
   fail "runtime.lock needs the same python version for both architectures"

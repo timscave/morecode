@@ -99,6 +99,11 @@ const SCREENS = [
       await page.locator(".mc-ws-lesson .mc-lesson-body .mc-md").waitFor();
     },
   ],
+  [
+    "an SQL problem, with its tables",
+    "/problems/big-orders",
+    (page) => page.getByRole("table", { name: "Rows of orders" }).first().waitFor(),
+  ],
   ["a problem", "/problems/longest-substring", (page) => page.locator(".mc-ws-title").waitFor()],
   [
     "a problem with the wiki and the console open",
@@ -1287,10 +1292,7 @@ await step(
 );
 
 /** The subjects the sidebar has to have room for (C9), after the ones the packs teach. */
-const MORE_SUBJECTS = [
-  ["operating-systems", "Operating systems and computer networks"],
-  ["behavioural", "Behavioural"],
-];
+const MORE_SUBJECTS = [["operating-systems", "Operating systems and computer networks"]];
 
 await step("The sidebar has room for six subjects, in the smallest window", async () => {
   const packs = withSystemDesign();
@@ -1338,10 +1340,10 @@ await step("The sidebar has room for six subjects, in the smallest window", asyn
         },
       );
       await page.goto(address);
-      await subjectRow(page, "Behavioural").waitFor();
+      await subjectRow(page, MORE_SUBJECTS[0][1]).waitFor();
       assert.equal(await page.locator(".mc-side-subjects a").count(), 6);
       const settled = (path) => async () => {
-        await subjectRow(page, "Behavioural").waitFor();
+        await subjectRow(page, MORE_SUBJECTS[0][1]).waitFor();
         assert.equal(await page.locator(".mc-sidebar [aria-current]").count(), 1, path);
       };
       await walk(

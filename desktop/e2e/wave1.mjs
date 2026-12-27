@@ -71,10 +71,13 @@ const args = argsFor(profile);
 
 const SLUG = "longest-substring";
 const TITLE = "Longest Substring Without Repeating Characters";
-// Every pack ships, and no two share a slug (morecode-core's catalog tests): each problem's folder.
+// Every pack ships, and no two share a slug (morecode-core's catalog tests): the folder of each of
+// Algorithms' problems. SQL's are on a list of their own.
+const taughtIn = (pack, subject) =>
+  readFileSync(join(repo, "packs", pack, "pack.toml"), "utf8").includes(`subject = "${subject}"`);
 const PROBLEMS = new Map(
   readdirSync(join(repo, "packs"), { withFileTypes: true })
-    .filter((pack) => pack.isDirectory())
+    .filter((pack) => pack.isDirectory() && !taughtIn(pack.name, "sql"))
     .flatMap((pack) => {
       const dir = join(repo, "packs", pack.name, "problems");
       if (!existsSync(dir)) return [];
@@ -811,7 +814,7 @@ try {
     const subjects = JSON.parse(done.stdout);
     // The subjects of the shipped packs of lessons, `packs/<subject>-core/`, in the order of the
     // subjects: System design, then those that came after it.
-    const order = ["system-design", "data-engineering", "machine-learning"];
+    const order = ["system-design", "data-engineering", "machine-learning", "sql"];
     const lessons = readdirSync(join(repo, "packs"))
       .map((name) => readFileSync(join(repo, "packs", name, "pack.toml"), "utf8"))
       .map((manifest) => manifest.match(/^subject = "(.+)"$/m)[1])
@@ -843,8 +846,11 @@ try {
         .find(
           ([, page]) => page.includes(`topics = ["${topic}"]`) && /^overview = /m.test(page),
         )[0];
-      const written = (folder, end) =>
-        readdirSync(join(repo, `packs/${id}-core`, folder)).filter((f) => f.endsWith(end));
+      // A subject with problems may have no quizzes, as SQL.
+      const written = (folder, end) => {
+        const dir = join(repo, `packs/${id}-core`, folder);
+        return existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(end)) : [];
+      };
       const wiki = spawnSync(command, ["--json", "wiki", "--subject", id], {
         env: commandEnv,
         encoding: "utf8",
@@ -881,7 +887,11 @@ try {
       const mcp = new Mcp(command, commandEnv);
       try {
         await mcp.start();
-        const unsolved = { difficulty: ["medium"], status: ["todo", "attempted"] };
+        const unsolved = {
+          subject: "algorithms",
+          difficulty: ["medium"],
+          status: ["todo", "attempted"],
+        };
         const before = await mcp.call("list_problems", unsolved);
         assert(before.length > 0);
         assert(before.every((one) => one.difficulty === "medium" && one.status !== "solved"));
@@ -899,6 +909,17 @@ try {
           before.map((one) => one.slug).filter((slug) => slug !== chosen.slug),
         );
         console.log(`  submitted ${chosen.slug}: accepted`);
+        // An SQL problem, by the same tools. A Run solves nothing.
+        const [query] = await mcp.call("list_problems", { subject: "sql" });
+        const { sql } = await mcp.call("get_problem", { slug: query.slug });
+        assert(sql.tables.length > 0, `${query.slug} has no tables`);
+        const reference = join(repo, "packs/sql-core/problems", query.slug, "reference.sql");
+        const answered = await mcp.call("run_code", {
+          slug: query.slug,
+          code: readFileSync(reference, "utf8"),
+        });
+        assert.equal(answered.finished.verdict, "accepted", JSON.stringify(answered.finished));
+        console.log(`  ran ${query.slug}: accepted`);
         // The same server as the app's, so the app shows it solved.
         assert.equal(serverInfo()?.pid, server.pid);
         const row = await openProblem(chosen.title);
