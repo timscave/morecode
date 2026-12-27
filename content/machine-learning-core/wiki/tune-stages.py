@@ -40,6 +40,6 @@ def card(stage, lines):
     return records(["tuned on", "the model writes"], [[stage if i == 0 else "", line] for i, line in enumerate(lines)], focus="the model writes")
 
 
-step("A base model is given “Why are my courgettes wilting?” and continues the text: more questions, no answer.", card("nothing", BASE))
+step("A base model is given “Why are my courgettes wilting?” and goes on with more questions, no answer.", card("nothing", BASE))
 step("After tuning on instructions, questions with written answers, it answers, but in a general way.", card("answers", INSTRUCTED))
 step("After tuning on preferences, it leans to what gardeners picked: the cause first, then one thing to do.", card("picks", PREFERRED))

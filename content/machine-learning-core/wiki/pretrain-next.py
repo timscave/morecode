@@ -8,20 +8,20 @@ import math
 from visuals import records, step
 
 TOKENS = ["Cover", "␣the", "␣basil", "␣with", "␣fleece", "␣now", "."]
-SHARES = [0.30, 0.10, 0.50, 0.25, 0.40, 0.70]  # made up: the share given to the token that came next
+SHARES = [0.30, 0.10, 0.50, 0.58, 0.40, 0.70]  # made up: the share given to the token that came next
 VOCABULARY = 32_000
 assert len(TOKENS) == 7 and len(SHARES) == len(TOKENS) - 1
 
 # Each printed loss is -ln(share) to 2 digits; the mean and the perplexity follow from the printed ones.
 LOSSES = [round(-math.log(p), 2) for p in SHARES]
-assert LOSSES == [1.20, 2.30, 0.69, 1.39, 0.92, 0.36]
+assert LOSSES == [1.20, 2.30, 0.69, 0.54, 0.92, 0.36]
 TOTAL = round(sum(LOSSES), 2)
 MEAN = round(TOTAL / len(LOSSES), 2)
-assert (TOTAL, MEAN) == (6.86, 1.14)
+assert (TOTAL, MEAN) == (6.01, 1.0)
 exact = sum(-math.log(p) for p in SHARES) / len(SHARES)
 assert round(exact, 2) == MEAN  # the printed losses do not drift from the exact ones
 PERPLEXITY = round(math.exp(MEAN), 1)
-assert PERPLEXITY == round(math.exp(exact), 1) == 3.1
+assert PERPLEXITY == round(math.exp(exact), 1) == 2.7
 
 # A model that knew nothing gives each of the 32,000 tokens the same share.
 NOTHING = 1 / VOCABULARY
@@ -53,7 +53,7 @@ for i in range(len(SHARES)):
         table(i + 1, now=i),
     )
 step(
-    f"The mean loss is {TOTAL} ÷ 6 = {MEAN}; the perplexity is e^{MEAN} = {PERPLEXITY}, as unsure as 3 equal tokens.",
+    f"Mean loss {TOTAL} ÷ 6 = {MEAN:.2f}; perplexity e^{MEAN:.2f} = {PERPLEXITY}, as unsure as a pick among 2 to 3 tokens.",
     table(len(SHARES)),
 )
 step(

@@ -24,5 +24,5 @@ assert 500 + 100 == 600
 still(
     "First: what to try first. Second: Leafline's four variants, all scored on the same 100 kept-apart questions.",
     column(records(["what is wrong", "try first"], TRY, focus="try first"), title="A rule of thumb"),
-    column(records(["variant", "tuned", "notes"], VARIANTS, focus="variant"), title="Four variants, one test"),
+    column(records(["variant", "tuned", "lookup"], VARIANTS, focus="variant"), title="Four variants, one test"),
 )

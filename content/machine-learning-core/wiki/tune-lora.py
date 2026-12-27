@@ -59,6 +59,13 @@ assert snapshots[0][0] == [0.0] * N  # B starts at zero: the layer works as befo
 # The numbers: 36 in W, 12 in B and A.
 assert N * N == 36 and N + N == 12
 
+# This is one seed, one of the best 13 of 100. The same setup over seeds 0 to 99 (the source with
+# `random.Random(3)` replaced by each seed, the loss at step 40 on that seed's 50 + 50 inputs; about
+# 10 seconds, so it is run by hand and not at each build) gave, for the loss at step 40:
+#   median 0.0045 on the training inputs and 0.0067 on the new ones;
+#   10th percentile 0.0004 and 90th percentile 0.086 on the training inputs;
+#   15 of 100 runs above 0.05 on the training inputs, the worst 0.44 (no progress).
+
 BS = max(abs(v) for t in STEPS for v in snapshots[t][0])
 AS = max(abs(v) for t in STEPS for v in snapshots[t][1])
 PS = math.ceil(10 * max(abs(b_ * a_) for t in STEPS for b_ in snapshots[t][0] for a_ in snapshots[t][1])) / 10
@@ -80,7 +87,7 @@ def say(t):
 
 
 step("Step 0: B is zeros and A random, so B × A is zero and the layer still does what W did.", picture(0))
-step(f"After 5 steps: B has moved, A hardly. Loss on the 50 training inputs {say(5)[0]}, from {say(0)[0]}.", picture(5))
+step(f"After 5 steps (seed 3): B has moved, A hardly. Loss on 50 training inputs {say(5)[0]}, from {say(0)[0]}.", picture(5))
 step(f"After 10 steps: B × A starts to show a pattern, and the loss is {say(10)[0]}.", picture(10))
 step(f"After 20 steps, loss {say(20)[0]}: both thin matrices move now, and every row of B × A is a multiple of A.", picture(20))
 step(f"After 40 steps, loss {say(40)[0]} on 50 training inputs and {say(40)[1]} on 50 new ones: 12 numbers for 36.", picture(40))

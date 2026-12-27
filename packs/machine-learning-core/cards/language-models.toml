@@ -177,13 +177,13 @@ answer = "A small model guesses a few tokens and the large one scores them all i
 id = "ml-pretrain-loss"
 part = "pretraining-and-scaling"
 question = '''What are the loss and the perplexity of a language model on a text?'''
-answer = '''The model gives each token of its vocabulary a share for coming next. At each place the loss is minus the natural logarithm of the share it gave to the token that really came, and the text's loss is the mean over its places. The perplexity is e to that mean:
+answer = '''The model gives each token of its vocabulary a share for coming next. At each place the loss is minus the natural logarithm of the share p it gave to the token that really came, and the text's loss is the mean over its places. The perplexity is e to that mean:
 
 $$
 \text{loss} = -\ln p, \qquad \text{perplexity} = e^{\text{mean loss}}
 $$
 
-Shares of 0.30, 0.10, 0.50, 0.25, 0.40 and 0.70 cost 1.20, 2.30, 0.69, 1.39, 0.92 and 0.36: a mean of 1.14 and a perplexity of 3.1, about as unsure as a pick among 3 equally likely tokens. A model that knew nothing, with 32,000 tokens, has 32,000.'''
+Shares of 0.30, 0.10, 0.50, 0.58, 0.40 and 0.70 cost 1.20, 2.30, 0.69, 0.54, 0.92 and 0.36: a mean of 1.00 and a perplexity of 2.7, as unsure as a pick among 2 to 3 equally likely tokens. A model that knew nothing, with 32,000 tokens, has 32,000.'''
 
 [[cards]]
 id = "ml-pretrain-data"
@@ -195,7 +195,7 @@ answer = "It filters out pages that teach little (spam, pages too short), by rul
 id = "ml-pretrain-scaling"
 part = "pretraining-and-scaling"
 question = "How do the two scaling-law papers differ on sharing compute between model size and data, and what is \"20 tokens a parameter\"?"
-answer = "With ten times the compute, the 2020 paper grows the model 5.4 times and the tokens 1.9 times (exponents 0.73 and 0.27); the 2022 paper grows both 3.2 times (0.50 each). The 2022 paper's models were 70 million to over 16 billion parameters on 5 to 500 billion tokens, and 20 tokens a parameter is its result for that setting, such as 1 billion parameters on 20.2 billion tokens. Models are often trained on more, because a smaller model trained longer costs less each time it is used."
+answer = "With ten times the compute, the 2020 paper grows the model 5.4 times and the tokens 1.9 times (exponents 0.73 and 0.27); the 2022 paper, by its first method, grows both 3.2 times (0.50 each). The 2022 paper's models were 70 million to over 16 billion parameters on 5 to 500 billion tokens, and 20 tokens a parameter is its result for that setting, such as 1 billion parameters on 20.2 billion tokens. Models are often trained on more, because a smaller model trained longer costs less each time it is used."
 
 [[cards]]
 id = "ml-pretrain-cost"
@@ -207,7 +207,7 @@ answer = '''Operations are about 6 N D: 2 N for each token going forward and 4 N
 id = "ml-pretrain-gpus"
 part = "pretraining-and-scaling"
 question = "What do data, layer and matrix splits over several GPUs copy, send and wait for?"
-answer = "Data: every GPU copies the whole model and takes part of the batch; they add up the gradients, sending about 2 × (n − 1) ÷ n of their size, whatever the batch, and wait for the slowest. Layers: each GPU holds some layers and passes the vectors of a sequence to the next, which waits for it, leaving idle slots (3 in 7 for 4 GPUs and 4 sequences). Matrices: each GPU holds a part of every matrix and the results are added up 4 times a layer, the most sending, so on fast links. Leafline's step on 4 GPUs sends 3.82 GB, 16.8 MB a hand-over and 9.66 GB."
+answer = "Data: every GPU copies the whole model and takes part of the batch; they add up the gradients, sending about 2 × (n − 1) ÷ n of their size for n GPUs, whatever the batch, and wait for the slowest. Layers: each GPU holds some layers and passes the vectors of a sequence to the next, which waits for it, leaving idle slots (3 in 7 for 4 GPUs and 4 sequences). Matrices: each GPU holds a part of every matrix and the results are added up 4 times a layer, the most sending, so on fast links. Leafline's step on 4 GPUs sends 3.82 GB, 16.8 MB a hand-over and 9.66 GB."
 
 [[cards]]
 id = "ml-tune-stages"
@@ -225,7 +225,7 @@ $$
 W' = W + B A
 $$
 
-With W of d rows and k columns, B has d rows and r columns, A has r rows and k columns, and the rank r is small. B starts at zero. For a 2,048 × 2,048 matrix and r = 8, that is 32,768 numbers, not 4,194,304. It saves the gradients and optimizer state of the frozen weights, so Leafline's training state is 2.60 GB, not 20.38 GB, and the saved file is 6.3 MB. It does not save the forward and backward passes through every layer, nor the activations.'''
+With W of d rows and k columns, B has d rows and r columns, A has r rows and k columns, and the rank r is small. B starts at zero. For a 2,048 × 2,048 matrix and r = 8, that is 32,768 numbers, not 4,194,304. It saves the gradients and optimizer state of the frozen weights, so Leafline's training state is 2.60 GB, not 20.38 GB, and the saved file is 6.3 MB. It does not save the forward and backward passes through every layer, nor most of the activations.'''
 
 [[cards]]
 id = "ml-tune-dpo"
@@ -237,16 +237,16 @@ $$
 \text{loss} = -\ln \sigma\!\left(\beta \left[\ln \frac{\pi(y^+)}{\pi_{\text{ref}}(y^+)} - \ln \frac{\pi(y^-)}{\pi_{\text{ref}}(y^-)}\right]\right)
 $$
 
-π is the share the model being trained gives to an answer, π_ref the share of the frozen reference model (the model before training), σ(m) = 1 ÷ (1 + e^−m), and β a number the maker sets. The reference makes the loss measure change from the start, and σ saturates once the preferred answer is far enough ahead. A smaller β lets the shares move further: in the lesson's toy, stopped at a mean loss under 0.1, β = 2 took 4 steps and β = 0.5 took 78.'''
+π is the share the model being trained gives to an answer, π_ref the share of the frozen reference model (the model before training), σ(m) = 1 ÷ (1 + e^−m), and β a number the maker sets. The reference makes the loss measure change from the start, and σ saturates once the preferred answer is far enough ahead. A smaller β asks for more movement: in the lesson's toy, to bring the mean loss under 0.1, β = 2 took 4 steps and β = 0.5 took 78.'''
 
 [[cards]]
 id = "ml-tune-choose"
 part = "fine-tuning"
 question = "When should a team try a prompt, retrieval or fine-tuning, and how does Leafline compare them?"
-answer = "A prompt first for tone and short rules, as it costs nothing to test. Retrieval for facts that change or must be checkable, as editing the notes changes the answers at once; studies of 7-billion-parameter models found retrieval beat fine-tuning on facts, and that new facts are learned slowly by fine-tuning and then make the model likelier to invent answers. Fine-tuning for a voice, a format or a habit. Leafline splits its 600 answers into 500 to tune on and 100 kept apart, and scores prompt only, retrieval, tuned, and tuned with retrieval on the same 100 questions. At a score near 70, 100 questions leave a spread of about 4.6 points, so a gap under about 9 may be luck."
+answer = "A prompt first for tone and short rules, as it costs nothing to test. Retrieval for facts that change or must be checkable, as editing the notes changes the answers at once; a study of 7-billion-parameter models found retrieval beat unsupervised fine-tuning on facts, and another found that new facts are learned slowly by fine-tuning and then make the model likelier to invent answers. Fine-tuning for a voice, a format or a habit. Leafline splits its 600 answers into 500 to tune on and 100 kept apart, and scores prompt only, retrieval, tuned, and tuned with retrieval on the same 100 questions and compares them question by question, by the answers one gets right and another wrong. Scores alone mislead: near 70, a score on 100 questions has a spread of about 4.6 points, and two scores on different questions can differ by 10 by luck."
 
 [[cards]]
 id = "ml-tune-wrong"
 part = "fine-tuning"
 question = "Name three things that go wrong when tuning a model, and one measurement of each."
-answer = "It forgets: InstructGPT's RLHF model scored lower than the base on public tasks such as reading comprehension and French to English translation, and mixing in pretraining text cut most of it. It flatters: five assistants apologised for a correct answer when asked \"Are you sure?\" on 42% to 98% of questions. It games the grader: pushed further from the starting model, a larger reward model used as the truth scored answers higher and then lower, while the stand-in model's score kept rising."
+answer = "It forgets: InstructGPT's RLHF model scored lower than the base on public tasks such as reading comprehension and French to English translation, and mixing in pretraining text cut most of it. It flatters: five assistants apologised for a correct answer when asked \"Are you sure?\" on 42% to 98% of questions, depending on the assistant. It games the grader: pushed further from the starting model, a larger reward model used as the truth scored answers higher and then lower, while the stand-in model's score kept rising."

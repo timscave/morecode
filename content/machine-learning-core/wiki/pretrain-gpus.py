@@ -45,25 +45,21 @@ tensor_state = ((PARAMETERS - norms) / GPUS + norms) * 16
 assert round(tensor_state / 1e9, 2) == 5.1
 assert per_boundary < data_sent < tensor_sent
 
-s = scene(wide=(680, 300), narrow=(340, 470))
 ys = [45, 141, 237, 333]
+RING_WIRES, CHAIN_WIRES = ["r0", "r1", "r2", "r3"], ["r0", "r1", "r2"]
+
+s = scene(wide=(680, 160), narrow=(340, 470))
 for i in range(GPUS):
     s.part(f"g{i}", "block", at(100 + 160 * i, 100, size=(96, 70)), at(70, ys[i], size=(110, 64)), name=f"GPU {i + 1}")
-s.part("sum", "block", at(340, 250, size=(500, 44)), at(285, 189, size=(80, 330)), name="added up")
 for i in range(GPUS - 1):
     s.wire(f"r{i}", f"g{i}", f"g{i + 1}")
 s.wire("r3", "g3", "g0", points=[(570, 62), (570, 28), (100, 28), (100, 62)], narrow={"points": [(133, 333), (190, 333), (190, 45), (133, 45)]})
-for i in range(GPUS):
-    s.wire(f"t{i}", f"g{i}", "sum", points=[(100 + 160 * i, 138), (100 + 160 * i, 225)], narrow={"points": [(133, ys[i]), (239, ys[i])]})
-
-RING_WIRES, CHAIN_WIRES, SUM_WIRES = ["r0", "r1", "r2", "r3"], ["r0", "r1", "r2"], ["t0", "t1", "t2", "t3"]
 
 
-def draw(values, shown, labels=None, now=(), moves=(), sum_value=None):
-    hidden = [w for w in RING_WIRES + SUM_WIRES if w not in shown]
+def draw(values, shown, now=(), moves=()):
     return s.draw(
-        values={f"g{i}": v for i, v in enumerate(values)} | ({"sum": sum_value} if sum_value else {}),
-        hidden=hidden,
+        values={f"g{i}": v for i, v in enumerate(values)},
+        hidden=[w for w in RING_WIRES if w not in shown],
         now=list(now),
         moves=list(moves),
     )
@@ -74,11 +70,11 @@ step(
     draw(["whole model"] * 4, shown=[]),
 )
 step(
-    "Each GPU sends 3.82 GB, 1.5 times the 2.55 GB of gradients, to add them up. All wait for the slowest.",
+    "Each GPU sends 3.82 GB, 1.5 times the 2.55 GB of gradients, to add them up; all wait.",
     draw(["whole model"] * 4, shown=RING_WIRES, now=RING_WIRES, moves=[go(*RING_WIRES, tag="3.82 GB")]),
 )
 step(
-    "Split the layers: 6 of 24 on each GPU, 4.83 GB of state; the first and last also hold the table: 5.88.",
+    "Split the layers: 6 of 24 each, 4.83 GB of state; the first and last hold the table too: 5.88.",
     draw(["layers 1–6", "7–12", "13–18", "19–24"], shown=CHAIN_WIRES),
 )
 step(
@@ -90,10 +86,10 @@ step(
     draw(["idle 3 of 7"] * 4, shown=CHAIN_WIRES),
 )
 step(
-    "Split the matrices: each GPU holds a quarter of every matrix, 5.10 GB, and all 4 sequences go through.",
-    draw(["¼ of each"] * 4, shown=SUM_WIRES),
+    "Split the matrices: each GPU holds a quarter of every matrix, 5.10 GB; all 4 sequences go in.",
+    draw(["¼ of each"] * 4, shown=RING_WIRES),
 )
 step(
-    "Each layer's results are added, 4 times a layer: 96 times of 67.1 MB. Each GPU sends 9.66 GB, and waits.",
-    draw(["¼ of each"] * 4, shown=SUM_WIRES, now=SUM_WIRES, moves=[go(w, tag="9.66 GB") for w in SUM_WIRES], sum_value="96 sums"),
+    "Each layer adds results 4 times: 96 sums of 67.1 MB. Each GPU sends 9.66 GB, and waits.",
+    draw(["¼ of each"] * 4, shown=RING_WIRES, now=RING_WIRES, moves=[go(*RING_WIRES, tag="9.66 GB")]),
 )
