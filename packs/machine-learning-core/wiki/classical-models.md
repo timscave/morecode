@@ -37,3 +37,6 @@ Classical models learn from tables: a row for each example, a column for each fe
 
 - [Logistic regression](wiki:logistic-regression): the chance of a yes, the log loss that trains it, and what its weights mean.
 - [Regularization](wiki:regularization): penalties on large weights, how strong to make them, and stopping training early.
+- [Decision trees](wiki:decision-trees): questions one at a time, how the first is chosen, and why a tree grown to the end overfits.
+- [Bagging and random forests](wiki:random-forests): many trees that vote, why they must differ, and the rows left out that test them.
+- [Gradient boosting](wiki:gradient-boosting): trees that correct each other, the learning rate, and when to try it first.

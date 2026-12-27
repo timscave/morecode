@@ -1,0 +1,57 @@
+title = "Gradient boosting"
+topic = "Classical models"
+
+[[questions]]
+question = "A subscriber took 4 boxes in four weeks. The model so far says 2.5, and the next tree, fitted to the gaps, says +1.0 for this subscriber. With η = 0.5, what does the model say after adding it?"
+choices = [
+  { text = "3.0", right = true },
+  { text = "3.5, adding the whole tree" },
+  { text = "1.0, the answer of the new tree alone" },
+  { text = "4.0, as the tree is meant to close the gap" },
+]
+why = "Boosting adds η times the tree to the guess: 2.5 + 0.5 × 1.0 = 3.0. The tree only approximates the gap of 1.5, and half of it is added, so each round closes part of the gap and the next trees go on from there."
+part = "gradient-boosting"
+
+[[questions]]
+question = "Squared error is replaced by log loss, with the model's answer a score. What does each new tree fit?"
+choices = [
+  { text = "The same gaps y − ŷ between the label and the score, for any loss" },
+  { text = "The negative slope of the loss, which is no longer the gap", right = true },
+  { text = "Only the subscribers the model has wrong so far, each equally" },
+  { text = "A fresh sample of the rows, as in a forest, and then it is averaged" },
+]
+why = "Each tree is fitted to the negative slope of the loss in the score. For ½(y − ŷ)² that slope is the gap, which is why it is easy to say that way, but for log loss it is the label minus the chance, not the gap in the score."
+part = "gradient-boosting"
+
+[[questions]]
+question = "A boosted model with η = 0.1 has its lowest validation error, 0.805, at 20 trees. You lower η to 0.02 and run to 300 trees. What do you expect?"
+choices = [
+  { text = "Lowest at fewer trees than 20, since steps are smaller" },
+  { text = "Validation error still falling at 300, as small steps cannot overfit" },
+  { text = "A much lower best error than 0.805, as small steps are more exact" },
+  { text = "Lowest at more than 20 trees, about 0.8 again, and rising by 300", right = true },
+]
+why = "A smaller rate needs more trees to get as far: on the lesson's data it was lowest at 101 trees, 0.808, and 0.886 by 300. Trees past the lowest still overfit. A small rate mostly buys a smoother path, at more cost."
+part = "gradient-boosting#learning-rate-and-number-of-trees"
+
+[[questions]]
+question = "Potlark trains a forest and a boosted model, each with 100 trees on the same training subscribers. It then makes each one 1,000 trees. Which is more likely to get worse on validation data?"
+choices = [
+  { text = "The forest, since a thousand trees overfit more" },
+  { text = "The boosted model, as each tree is aimed at the training gaps", right = true },
+  { text = "Both equally, as they are made of the same trees" },
+  { text = "Neither: a model never gets worse from more trees" },
+]
+why = "A forest's extra trees add to an average and change it little. A boosted model's trees each go after what is left, which in the end is the chance of the training rows. This is why its number of trees is chosen on validation data, with early stopping."
+part = "gradient-boosting#side-by-side-or-one-after-the-other"
+
+[[questions]]
+question = "Potlark has a table of 10,000 subscribers with 30 columns, numbers and names mixed, and wants a first model for who cancels. Which start is the best supported?"
+choices = [
+  { text = "A neural network, as tables are what it is best at" },
+  { text = "Boosted trees, then compared with a simple model on validation data", right = true },
+  { text = "Logistic regression alone, as boosted trees need scaled columns" },
+  { text = "A single deep tree, as it is the least work to tune" },
+]
+why = "On medium-sized tables, boosted trees are often hard to beat, and need no scaling. It is a first try, not a rule: compare it on validation data. Networks are for images, sound and text, and a single deep tree overfits."
+part = "gradient-boosting#boosted-trees-on-tables"

@@ -60,3 +60,93 @@ id = "ml-regular-choose"
 part = "regularization"
 question = "When would you choose ridge, lasso or elastic net?"
 answer = "Ridge (L2) when many features each help a little, or several say the same: it keeps them all, smaller. Lasso (L1) when you want a model that uses few features, to explain it or to compute it cheaply: it sets the rest to 0. Elastic net, a mix of both, when you want that and features that say the same kept or dropped together."
+
+[[cards]]
+id = "ml-tree-question"
+part = "decision-trees"
+question = "How does a decision tree answer for a row, and what does a leaf hold?"
+answer = "It asks a question about one column, such as \"weeks since the last box, 2 or fewer?\", sends the row down the yes or the no branch, and asks again until it reaches a leaf. A leaf holds the training rows that ended there and answers with what most of them did: a leaf with 5 cancels of 9 subscribers says cancels, and can give 5/9 as its chance."
+
+[[cards]]
+id = "ml-tree-gini"
+part = "decision-trees"
+question = "What is the Gini of a set of rows, and how does a tree use it to choose a question?"
+answer = '''For a yes-or-no label, $$2p(1 - p)$$ with p the share of yes: 0 for a pure set, 0.5 for half and half. The tree tries every cut of every column, scores each by the Gini of its two sides, each counted by its size, and keeps the lowest. 40 subscribers, 15 of whom cancelled, have a Gini of 0.469; the cut "weeks ≤ 2" leaves a mean of 0.242. Entropy is the other usual measure, on another scale, and mostly picks the same cut.'''
+
+[[cards]]
+id = "ml-tree-overfit"
+part = "decision-trees"
+question = "Why does a tree grown until every leaf is pure overfit, and what holds it back?"
+answer = "Its small leaves, some with one row, fit the chance of the training rows, not a rule: it is wrong on none of them and often more wrong on new rows than a shallower tree. A limit on depth, a smallest leaf size, or pruning (cutting back branches that do not pay for their leaves) holds it back. Each is chosen on a validation set, not on the training rows, whose error always prefers the bigger tree."
+
+[[cards]]
+id = "ml-tree-unstable"
+part = "decision-trees"
+question = "Why is a single decision tree called unstable, and what is done about it?"
+answer = "Each cut is chosen from the few rows near it, so a small change in the data can move a cut and every question under it. Swapping 4 of 40 rows for others changed the first question in 82 of 1,000 tries and some question in 684. Averaging many trees grown on different draws of the rows, a forest, calms this."
+
+[[cards]]
+id = "ml-tree-strengths"
+part = "decision-trees"
+question = "What are decision trees good at, and what are they not?"
+answer = "Good: they read as rules, one for each leaf; they need no scaling, as a cut compares only the order of a column's values; and they take numbers and names. Not good: a boundary at an angle takes a staircase of boxes, a tree cannot answer beyond the values it saw, and a single tree changes much with small changes in its data."
+
+[[cards]]
+id = "ml-forest-voters"
+part = "random-forests"
+question = "Why are many weak voters right together more often than one, and when does that fail?"
+answer = "If each is right more than half the time and they err independently, a majority is right more often with more voters: at 60% each, 3 voters give 64.8%, 11 give 75.3%, 101 give 97.9%. It fails when the voters make the same mistakes (still 60%) or are right less than half the time (45% each gives 15.6% for 101). Trees grown on the same rows are not independent, so a forest works only if its trees differ."
+
+[[cards]]
+id = "ml-forest-bootstrap"
+part = "random-forests"
+question = "What is a bootstrap sample, and how does it give a forest an out-of-bag error?"
+answer = "A draw, with replacement, of as many rows as there are: a row can come twice or not at all. About 37% of the rows are left out of a draw, (1 − 1/n)ⁿ of them, 36.8% for very many rows and 36.3% for 40. A tree is grown on its own draw. Each row is then voted on only by the trees that left it out, and the share of rows these votes get wrong is the out-of-bag error, an estimate with no data held back."
+
+[[cards]]
+id = "ml-forest-columns"
+part = "random-forests"
+question = "What do the random columns at each split do in a random forest?"
+answer = "At each question a tree may choose only among a few columns drawn at random, often about the square root of their number. Without that, the best column starts nearly every tree and the trees are alike. With it, trees start with different columns and agree less (76.0% against 72.4% on 6 training sets here), so more of their mistakes cancel in the vote. Each tree alone is a little weaker."
+
+[[cards]]
+id = "ml-forest-more-trees"
+part = "random-forests"
+question = "What does adding trees do to a random forest, and does it overfit?"
+answer = "It lowers the variance of the forest's answer, the part of the error that comes from which rows were drawn, down to a floor above 0, because the trees share their errors. In one test the variance went from 0.137 for 1 tree to 0.027 for 11 and 0.018 for 99, and the share wrong from 28.0% to 22.1% and 20.7%. More trees do not make a forest overfit more, they only cost time; boosting differs."
+
+[[cards]]
+id = "ml-forest-importance"
+part = "random-forests"
+question = "What are impurity importance and permutation importance, and what fools the first?"
+answer = "Impurity importance adds up what each column took off the Gini as the trees grew, on the training rows. Permutation importance shuffles a column on new rows and measures how much worse the forest gets. Impurity importance favours columns with many values: a made-up column with 731 values and no effect got 19% of it, and shuffling it cost 0.8 points, noise. Neither says what causes the label, and look-alike columns share the credit."
+
+[[cards]]
+id = "ml-boost-rounds"
+part = "gradient-boosting"
+question = "How does gradient boosting build a model, and why is it called gradient?"
+answer = '''It starts from one guess, such as the mean, and adds small trees one at a time: $$ŷ_k = ŷ_{k-1} + η\, t_k(x)$$ Each tree t is fitted to the negative slope of the loss at the current predictions, and only a part η of it is added. For squared error that slope is the gap y − ŷ, so each tree fits what the sum so far still gets wrong; for another loss it is not the gap. Three rounds took a squared error from 1.833 to 0.289 on the 24 subscribers fitted.'''
+
+[[cards]]
+id = "ml-boost-vs-forest"
+part = "gradient-boosting"
+question = "How does boosting differ from a random forest?"
+answer = "A forest grows its trees side by side, each on its own draw of the rows, and averages them, which cuts variance. Boosting grows small trees one after the other, each fitted to what the trees before it still get wrong, and adds them up, which lowers the error step by step. Boosting's trees cannot be grown at once, and boosting can overfit as trees are added."
+
+[[cards]]
+id = "ml-boost-rate"
+part = "gradient-boosting"
+question = "How do the learning rate and the number of trees work together, and how are they chosen?"
+answer = "The learning rate η is the part of each tree that is added. A smaller η takes more trees: validation error was lowest at 3 trees for η = 0.5, 20 for 0.1 and 101 for 0.02. Too many trees overfit, as training error keeps falling while validation error rises. The number of trees is chosen by early stopping on a validation set; a common order is then the size of a tree, its smallest leaf, random rows and columns, penalties, and last a lower η with more trees."
+
+[[cards]]
+id = "ml-boost-libraries"
+part = "gradient-boosting"
+question = "What do XGBoost, LightGBM and scikit-learn's histogram boosting add to the basic algorithm?"
+answer = "Histograms: each column is cut into at most 255 or 256 bins and cuts are tried between bins, which is much faster on many rows. Missing values: XGBoost and scikit-learn's version learn at each split which side rows with no value take; LightGBM handles them by default. A cost for the leaves: XGBoost adds γ for each leaf and a penalty λ on their values, LightGBM a minimum gain to split and λ₁ and λ₂, scikit-learn's an L2 term. Check the version: names and defaults change."
+
+[[cards]]
+id = "ml-boost-tables"
+part = "gradient-boosting"
+question = "When are boosted trees the first thing to try, and when is something else?"
+answer = "On a table of rows and columns of medium size, they are a good first try and often hard to beat: in one study of 45 tables, with about 10,000 rows, tree models stayed ahead of networks even with tuning counted. They need no scaling and take mixed columns. For images, sound and text, a network does better. With very few rows a simple model such as logistic regression may do as well, and for a very large table, compare both on validation data."

@@ -1,0 +1,6 @@
+{
+  "caption": "A common order for the settings of a boosted model: choose each on validation data, test once at the end.",
+  "columns": [
+    {"title": "what to tune, in this order", "pictures": [{"kind": "records", "cols": ["setting", "what it does"], "rows": [["1 trees", "early stopping"], ["2 depth, leaves", "size of one tree"], ["3 smallest leaf", "rows in a leaf"], ["4 sampling", "rows, columns"], ["5 penalties", "λ, cost per leaf"], ["6 rate", "lower, more trees"]], "focus": 0}]}
+  ]
+}
