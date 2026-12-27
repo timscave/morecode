@@ -2,6 +2,36 @@
 # docs/architecture/content.md, "The Machine learning pack". Ids start with `ml-`.
 
 [[cards]]
+id = "ml-prompt-parts"
+part = "prompts-and-context"
+question = "What does a language model actually receive when Tidewell's assistant answers a question?"
+answer = "One text that the application builds from parts, in an order: the instructions, the descriptions of the tools, the chunks the search found, the earlier turns of the chat and the new question. All of it is sent again with every request, and counted in tokens against the window, which the answer shares. What the prompt leaves is the room to write."
+
+[[cards]]
+id = "ml-prompt-measure"
+part = "prompts-and-context"
+question = "A guide or a paper says examples, a role or “think step by step” help. How should you treat that?"
+answer = "As what was measured, on which model and which task. Examples raised scores on many tasks in the GPT-3 paper (2020). A role did not raise accuracy on 2,410 factual questions in a study of 162. “Think step by step” was measured on arithmetic and logic questions, on a 2022 model. Whether one helps your questions is decided by running both prompts on your own test set."
+
+[[cards]]
+id = "ml-prompt-window"
+part = "prompts-and-context"
+question = "A chat's history fills the window. What do cutting, summarising and looking up again each give up?"
+answer = "Cutting drops the oldest turns at no cost and forgets whatever was said in them. Summarising has the model write a shorter version: it costs a call and a detail may not survive. Looking up again keeps all turns outside the prompt, searches them like documents and brings back those that match; the search can miss."
+
+[[cards]]
+id = "ml-prompt-middle"
+part = "prompts-and-context"
+question = "What did the “Lost in the Middle” paper find, and what can't you conclude from it?"
+answer = "It moved the passage with the answer through 10, 20 or 30 documents given to four models of 2023. Answers were often best with the passage first or last and worst in the middle, and one model scored below its rate with no documents. It was measured on those models, and on a plainer lookup one did nearly perfectly. It doesn't say what your model does: move the answer's chunk in your own test and score it."
+
+[[cards]]
+id = "ml-prompt-cache"
+part = "prompts-and-context"
+question = "How does prompt caching cut cost, and what makes a request miss it?"
+answer = "The provider keeps what the model worked out for the start of a prompt. A later request with the same start, up to the end of the cached part, reads it for a fraction of the price: 0.1 of an input token (less on some newer models) in December 2026, against 1.25 to write. A changed token before the end of the start, such as a time stamp in the first line, a cache that has lapsed (minutes after its last use), or a start under the minimum length, means a miss. Put what changes last."
+
+[[cards]]
 id = "ml-vector-exact"
 part = "vector-search"
 question = "What does exact vector search do, and why do large systems use an approximate index instead?"
@@ -41,7 +71,7 @@ answer = "A search finds the chunks of the company's own texts nearest the quest
 id = "ml-rag-chunks"
 part = "retrieval-augmented-generation"
 question = "What goes wrong when chunks are too small, and when they are too large?"
-answer = "Too small, such as one sentence: a chunk loses what it is about. “Up to 3 days carry over” can be found for a question about annual leave when it belongs to time off in lieu. Too large, such as a whole document: it is found for many questions, its vector mixes many topics, and the answer is one line among many in a long prompt, where models use the middle less well. A common start is a few hundred tokens, cut at headings, with each chunk's heading kept."
+answer = "Too small, such as one sentence: a chunk loses what it is about. “Up to 3 days carry over” can be found for a question about annual leave when it belongs to time off in lieu. Too large, such as a whole document: it is found for many questions, its vector mixes many topics, and the answer is one line among many in a long prompt, where some models use the middle less well. A common start is a few hundred tokens, cut at headings, with each chunk's heading kept."
 
 [[cards]]
 id = "ml-rag-rerank"
@@ -60,6 +90,36 @@ id = "ml-rag-wrong"
 part = "retrieval-augmented-generation"
 question = "An answer of a RAG assistant is wrong. In what order do you look for the cause, and what fixes each?"
 answer = "Is the answer in any document? If not, add the text, or have the assistant say it doesn't know. Is it among the chunks found for the question? If not, fix the search: word search, chunk size, a reranker. Was it in the prompt and the answer still wrong, perhaps misled by another chunk? Then fix the prompt or give fewer chunks. Retrieval makes made-up answers rarer and does not end them: a model can still mix up or add to what it read."
+
+[[cards]]
+id = "ml-eval-small"
+part = "llm-evaluation"
+question = "A system gets 5 of 5 test questions right. What does that say about its true rate of right answers?"
+answer = "Little. A system that is right 85% of the time gets all 5 right 44% of the time. A 95% Wilson interval runs from 57% to 100% for 5 of 5, and from 78% to 90% for 102 of 120. Both assume questions drawn like the real ones, each on its own."
+
+[[cards]]
+id = "ml-eval-grader"
+part = "llm-evaluation"
+question = "A model grader agrees with people on 54 of 60 answers. Why isn't 90% enough to trust it?"
+answer = "Most answers are right, so chance alone gives 76.8% agreement, and kappa is 0.57. It can also pass wrong answers: here it let through 4 of 9, so its score read 88.3% for a true 85.0%. Check it on a sample with enough wrong answers, and again when the prompt, the model or the grader changes."
+
+[[cards]]
+id = "ml-eval-fooled"
+part = "llm-evaluation"
+question = "In what ways is a model grader fooled, and what is the fix for order?"
+answer = "It can favour the longer answer (a padded answer won 91.3% of 23 times for two judges in a 2023 paper), the first answer (verdicts survived a swap of two similar answers on 23.8% to 65.0% of 80 pairs) and its own answers, which that paper could not settle. For order, ask both ways and call it a win only if both agree; the rest are ties. It costs twice the calls."
+
+[[cards]]
+id = "ml-eval-paired"
+part = "llm-evaluation"
+question = "A new prompt fixes 10 answers and breaks 4 of 120. Is it better?"
+answer = "Not shown. Only the 14 changed answers count. If the prompts were equal each is a fair coin toss, and a split of 10 and 4 or worse in either direction has an exact two-sided p of 0.18. 13 fixed against 4 broken would give 0.049. Run the old prompt twice first, to see how many answers change by themselves."
+
+[[cards]]
+id = "ml-eval-aside"
+part = "llm-evaluation"
+question = "Why is the best of 20 prompts' score on the test set not a fair test, and what is the fix?"
+answer = "The prompt was picked because it did well on those questions, luck included. If all 20 are really right 85 times in 100, the best scores 91 on 120 questions on average and 85 on new ones. Choose among prompts on one part of the questions and look once, for the one chosen, at the part kept aside. A smaller part gives a wider interval."
 
 [[cards]]
 id = "ml-agent-who"

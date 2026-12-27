@@ -1,0 +1,7 @@
+{
+  "caption": "Before the order, a promise from what is known then; on the way, an update from what has happened.",
+  "columns": [
+    {"title": "On the list and at checkout", "pictures": [{"kind": "records", "cols": ["promise", "before the order"], "rows": [["knows", "the kitchen's queue"], ["", "km, hour, weather"], ["wrong costs", "orders, refunds"]]}]},
+    {"title": "While Nora waits", "pictures": [{"kind": "records", "cols": ["update", "on the way"], "rows": [["knows", "ready, picked up"], ["", "where the courier is"], ["wrong costs", "a wait at the door"]]}]}
+  ]
+}

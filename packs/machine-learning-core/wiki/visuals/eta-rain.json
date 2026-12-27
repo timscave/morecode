@@ -1,0 +1,7 @@
+{
+  "caption": "Without the feature, rain and a match night: about 68 in 100; with it, 81. Bologna: 55.6.",
+  "columns": [
+    {"title": "Rain and football", "pictures": [{"kind": "records", "cols": ["week 5", "without", "with"], "rows": [["rain", "68.3%", "80.8%"], ["match night", "67.3%", "80.9%"]], "focus": 2}]},
+    {"title": "A new city", "pictures": [{"kind": "records", "cols": ["Bologna", "inside"], "rows": [["Bristol's range", "55.6%"], ["2 to 98 in 100", "93.3%"]], "marks": {"0": "now"}, "focus": 1}]}
+  ]
+}

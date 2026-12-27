@@ -1,0 +1,7 @@
+{
+  "caption": "P-58213 is four numbers: one a night old, one a second old. The label comes weeks later.",
+  "columns": [
+    {"title": "One payment", "pictures": [{"kind": "records", "cols": ["feature", "P-58213"], "rows": [["doublings", "1"], ["last 10 min", "1"], ["new device", "yes"], ["other country", "no"], ["fraud?", "not yet known"]], "marks": {"4": "now"}, "focus": 1}]},
+    {"title": "Where it comes from", "pictures": [{"kind": "records", "cols": ["feature", "from"], "rows": [["doublings", "a nightly job"], ["last 10 min", "a stream job"], ["new device", "the payment"], ["other country", "the payment"], ["fraud?", "a dispute"]], "focus": 1}]}
+  ]
+}
