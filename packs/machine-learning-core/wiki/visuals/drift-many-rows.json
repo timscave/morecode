@@ -1,0 +1,7 @@
+{
+  "caption": "A two-sample KS test of the tool value: a week against 4 times as many rentals last month.",
+  "columns": [
+    {"title": "First: is there a difference?", "pictures": [{"kind": "records", "cols": ["week", "rentals", "garden", "p-value"], "rows": [["1st", "70,000", "12%", "<0.000001"], ["2nd", "1,000", "12%", "0.49"], ["3rd", "1,000", "30%", "<0.000001"]], "marks": {"0": "now"}, "focus": 3}]},
+    {"title": "Second: does it matter?", "pictures": [{"kind": "records", "cols": ["week", "PSI", "declined"], "rows": [["1st", "0.003", "3.85→3.88%"], ["2nd", "0.012", "3.85→3.88%"], ["3rd", "0.181", "3.85→4.13%"]], "marks": {"0": "now"}, "focus": 2}], "note": "PSI of that week; declined: of 100 requests"}
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "caption": "40 weeks, 30 samples. Caught of 100 bad rentals: the middle sample, and gaps in the same samples.",
+  "columns": [
+    {"title": "First: what it caught", "pictures": [{"kind": "records", "cols": ["retrain", "runs", "15–40", "31–40"], "rows": [["never", "0", "16.5", "10.7"], ["8 weeks", "3", "18.5", "14.5"], ["signal", "5", "18.9", "15.7"], ["every week", "29", "19.3", "16.3"], ["best", "", "", "18.1"]], "marks": {"3": "now"}, "focus": 3}]},
+    {"title": "Second: the same samples, paired", "pictures": [{"kind": "records", "cols": ["weeks 31–40", "gap", "wins"], "rows": [["8 weeks − never", "4.1", "30/30"], ["signal − 8 weeks", "0.8", "30/30"], ["weekly − 8 weeks", "1.5", "30/30"], ["weekly − signal", "0.6", "29/30"]], "focus": 1}]}
+  ]
+}

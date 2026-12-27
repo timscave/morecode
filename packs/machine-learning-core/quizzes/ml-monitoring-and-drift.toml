@@ -1,0 +1,57 @@
+title = "Monitoring and drift"
+topic = "ML in production"
+
+[[questions]]
+question = "In made-up weeks of 4,000 rentals, every feature's PSI stays under its level and the bad rate is as before, 5.2 in 100. Yet the share of bad rentals the rental check declines falls from 31 in 100 to 11. Which is the most likely cause?"
+choices = [
+  { text = "Spring brought more tools of €250 or more, so the inputs moved and the check did worse" },
+  { text = "An upstream job began to write days in hours" },
+  { text = "The relation changed: the same inputs now mean something else", right = true },
+  { text = "More tools were kept, so how common the label is rose" },
+]
+why = "A move of the inputs or a change of units would show in PSI, and a rise of the bad rate would show in the labels. Inputs that look the same, a bad rate that is the same and a catch that fell make a changed relation. Here only labels show it."
+part = "monitoring-and-drift#three-things-that-change"
+
+[[questions]]
+question = "Nothing changes in the world. For a week of 1,000 rentals, 999 in 1,000 such weeks have a PSI under 0.0357, and the middle is 0.0093. This week's PSI is 0.02. What does that say?"
+choices = [
+  { text = "Nothing yet: quiet weeks of that size reach 0.0357 by chance", right = true },
+  { text = "Drift: it is twice the middle of a quiet week, so the week has moved" },
+  { text = "No drift at all, since it is under the rule of thumb of 0.1" },
+  { text = "Drift: PSI should be exactly 0 when nothing has changed" },
+]
+why = "With nothing changed PSI is still above 0, and half of quiet weeks are above the middle. 0.02 is inside what chance gives at 1,000 rentals. 0.1 would be too high for a week of that size: spring gives about 0.2 there."
+part = "monitoring-and-drift#how-far-it-moves-when-nothing-changed"
+
+[[questions]]
+question = "A two-sample test of the tool's value on a week of 70,000 rentals gives p under one in a million. Garden tools are 12 in 100 requests, not 10, and the check declines 3.88 in 100 where it declined 3.85. What is the best reading?"
+choices = [
+  { text = "The test is wrong: p cannot be that small for so small a gap" },
+  { text = "The check is broken and must be retrained now" },
+  { text = "There is no difference, since the check declines almost the same share" },
+  { text = "A real difference that changes about 3 requests in 10,000", right = true },
+]
+why = "With 70,000 rentals a test finds a very small shift, and the shift is there. What it changes is 0.03 in 100 requests, 3 in 10,000, about 3 a day of 10,400. Whether to act depends on that, and on what claims say."
+part = "monitoring-and-drift#many-rows-find-what-does-not-matter"
+
+[[questions]]
+question = "Owners claim up to 28 days after a return, and weeks are counted from week 1. On the evening of week 24, up to which week of the return are the claims final?"
+choices = [
+  { text = "Week 24, as it just ended" },
+  { text = "Week 20, as claims take 4 weeks", right = true },
+  { text = "Week 23, as only the last week is not final" },
+  { text = "Week 21, as claims take 3 weeks" },
+]
+why = "28 days are 4 weeks. Returns of week 20 ended with it, so their claims are complete 4 weeks later, at the end of week 24. Week 21 is still open until the end of week 25."
+part = "monitoring-and-drift#until-the-claims-come"
+
+[[questions]]
+question = "From Monday a job upstream, which feeds both training and serving, writes each renter's average days late in hours. PSI is 2.81 and the check declines 53 in 100 requests, not 4. Every decile is about 24 times larger. What is it?"
+choices = [
+  { text = "Drift: the world changed, so retrain on the new values" },
+  { text = "Spring: more mowers have raised the values of every renter" },
+  { text = "A bug: fix it upstream, and do not retrain on it", right = true },
+  { text = "Training-serving skew: two paths of today disagree" },
+]
+why = "Drift moves some rows, by different amounts: spring's deciles are 1.1 to 2.0 times larger. One factor for every row is a change of units. The one job feeds both paths, so they agree, and it is not skew. A model trained on it would learn the mistake."
+part = "monitoring-and-drift#a-change-of-units"

@@ -126,3 +126,63 @@ id = "ml-serve-small"
 part = "model-serving"
 question = "What do 8-bit quantization, pruning and distillation each do to a model's size and speed?"
 answer = "Quantization stores each weight in 8 bits, not 32: a quarter of the size. Speed depends on the hardware: faster where it has fast 8-bit arithmetic, slower on some old chips. Pruning sets weights to zero: stored dense, the file and the sums stay as they were unless a kernel or the model's shape uses the zeros. Distillation trains a small student, with a quarter of the weights say, on a large model's probabilities (soft targets), so it is smaller, with fewer sums."
+
+[[cards]]
+id = "ml-drift-kinds"
+part = "monitoring-and-drift"
+question = "The world can change the inputs, how common the label is, or the relation between them. What does each do to a model, and how is drift unlike training-serving skew?"
+answer = "Inputs moved (more mowers in spring): the check was as good as before, 32 of 100 bad rentals caught against 31. How common the label is moved: its ranking still served (29 caught), but its chances were off: it said 5.3 in 100 go bad and 6.9 did. The relation moved (thieves look clean): the inputs looked the same (PSI 0.00) and the check caught 11 where it caught 31; here only the labels showed it. Skew is two programs of today that disagree; drift is the world moving. (Made-up weeks of 4,000 rentals, 1 in 20 bad.)"
+
+[[cards]]
+id = "ml-drift-psi"
+part = "monitoring-and-drift"
+question = "What is PSI, and why is 0.1 a poor alert level for every week?"
+answer = "The population stability index sums over bins (b − a) × ln(b ÷ a), with a the share of last month's rows in a bin and b this week's. With nothing changed it is still above 0: the level that 999 of 1,000 quiet weeks stay under is about 33 divided by the week's rows, for 9 bins and a last month 4 times as large: 0.33 at 100 rentals, 0.036 at 1,000, 0.00047 at 70,000. So 0.1 fires on 38 of 100 quiet weeks of 100 rentals, and a small shift (garden tools 12 in 100 requests, not 10) gives 0.0032 at 70,000 rentals, 7 times its level, and 0.012 at 1,000, under its level. Under 0.1 and over 0.25 are conventions: set the level from past quiet weeks."
+
+[[cards]]
+id = "ml-drift-rows"
+part = "monitoring-and-drift"
+question = "A two-sample test finds a difference with p under one in a million on a week of 70,000 rentals. Does the model need retraining?"
+answer = "Not on that alone. With enough rows a test finds any difference. Here garden tools were 12 in 100 requests, not 10, and the check declined 3.88 in 100 against 3.85: 3 more in 10,000, about 3 a day. The same shift on 1,000 rentals gave p = 0.49 in that draw. A change that matters, spring at 30 in 100, is found even at 1,000 rentals, and the check declines 4.13. Ask what the model does, and what claims say, not only whether something moved."
+
+[[cards]]
+id = "ml-drift-labels"
+part = "monitoring-and-drift"
+question = "Owners claim up to 28 days after a return. What can be watched in the meantime, and what limits it?"
+answer = "On the evening of week 24, final claims reach week 20. Claims of the first week, about 4 in 10 of the bad rentals (assumed), reach week 23: three weeks sooner, and noisier. Alarm when the share caught over the latest 2 weeks falls under a floor, 3 standard errors under the earlier weeks: 24.2 against 23.7 in the example. PSI and the declined share stayed quiet. Claims exist only for approved rentals: with 1 in 10 of the declined approved at random, the same share is known to about ± 5.6 points, not 2.2, so pool more weeks."
+
+[[cards]]
+id = "ml-drift-units"
+part = "monitoring-and-drift"
+question = "A feature's values suddenly look very different. How do you tell a change in the world from a change of units, and what do you do about each?"
+answer = "Drift moves some rows: spring's tool values are 1.1 to 2.0 times last month's, decile by decile, PSI 0.21. A change of units moves every row by one factor: days written in hours are 23 to 24 times larger in every decile, PSI 2.81, and a renter averaging 3 days late has 72, which is not plausible. That is a bug: fix it upstream and do not retrain on it. Check each feature on arrival for type, unit, smallest and largest value."
+
+[[cards]]
+id = "ml-rollout-version"
+part = "retraining-and-rollout"
+question = "What is a model version, and what has to be kept to go back to one?"
+answer = "A name for everything that made its answers: the code, the data weeks, the settings and its limit (the score above which it declines), with its scores and who approved it. In the example v6 is the check fitted on weeks 1 to 8 and v7 the one fitted on weeks 23 to 28. To go back keep the model file, the code of its features, its limit and the weeks it learned from. A limit goes with its model: v6 with v7's limit declined 6.1 in 100 requests of weeks 33 and 34, and 4.3 with its own. Moving a name such as `production` back to v6 is a setting, not a deploy."
+
+[[cards]]
+id = "ml-rollout-shadow"
+part = "retraining-and-rollout"
+question = "In shadow mode a new version answers every request and nobody sees it. What can that tell you, and what can it not?"
+answer = "It shows time, errors, fallbacks and how often it differs from the old version: 134 of 4,000 requests in the example. Of those, 59 only v7 would decline: v6 approved them, so the rentals happened and have labels. 75 only v6 declined: no rental, no label, so no log says whether v7 would have been right about those renters. Shadow cannot say what users would have done."
+
+[[cards]]
+id = "ml-rollout-canary"
+part = "retraining-and-rollout"
+question = "How long does a 1% canary of the rental check need to see a difference, and what is it good for?"
+answer = "The days of the sample-size count, at a 5% risk and 80% power, for 10,400 requests a day: fallbacks from 1 in 100 to 5, 2.2 days at 1%. Declines from 3.8 in 100 to 4.6: 52 days at 1%, 5.7 at 10%, 1.9 at 50%. Bad rentals from 1.0 in 1,000 to 0.8: 1,588 days (4.4 years) at 1%, 179 at 10%, 71 at 50% and then 28 days of claims. A small canary guards time, errors and big jumps in fallbacks; quality needs a large share or offline weeks."
+
+[[cards]]
+id = "ml-rollout-when"
+part = "retraining-and-rollout"
+question = "Retrain never, by the calendar, on a signal or every week: what did 30 paired samples of 40 weeks show?"
+answer = "In weeks 31 to 40 never retraining caught 10.7 of 100 bad rentals in the middle sample. In the same worlds every 8 weeks (3 trainings) beat it in 30 of 30 samples, by 4.1 points in the middle. A signal (first-week claims of the latest 2 weeks under 22 of 100, at least 4 weeks after the last training; 5 trainings) added 0.8 over every 8 weeks, and every week (29 trainings) 1.5. Every week was ahead of the signal by 0.6, in 29 of 30. When training is costly the signal gets close with few trainings. Late claims hold even a weekly model 4 to 11 weeks behind."
+
+[[cards]]
+id = "ml-rollout-loop"
+part = "retraining-and-rollout"
+question = "A ranking trained each day on its own logs never shows a good option. Why, and what fixes it?"
+answer = "It learns only from what it showed. Two drills booked 8 and 12 in 100 when shown, which the old ranking never showed, have no rate, so a ranking that shows its 3 best-rated drills never shows them: 220 bookings per 1,000 searches against 290 for the best 3, in all 100 samples. Answering 5 searches in 100 with 3 drills at random, marked as random in the log, shows drill 8 by day 2 to 10 and reaches about 285. The price is about 5 bookings per 1,000 searches, and the log is a fair sample for later tests."
