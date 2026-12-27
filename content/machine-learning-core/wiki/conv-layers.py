@@ -67,14 +67,14 @@ def picture(shown):
 
 
 step(
-    f"Each neuron of the first convolution sees {FIRST} × {FIRST} pixels of the 64 × 64 photo. A drawing: such a layer tends to find edges.",
+    f"Each neuron of the first convolution sees {FIRST} × {FIRST} pixels of the 64 × 64 photo. A drawing, not to scale: such a layer tends to find edges.",
     picture(1),
 )
 step(
-    f"After pooling and a second convolution, {SECOND} × {SECOND} pixels. A drawing: edges combine into corners and curves.",
+    f"After pooling and a second convolution, {SECOND} × {SECOND} pixels. A drawing, not to scale: edges combine into corners and curves.",
     picture(2),
 )
 step(
-    f"A third sees {THIRD} × {THIRD}, a bit over a quarter of the width. A drawing: parts such as a bruise or a stem.",
+    f"A third sees {THIRD} × {THIRD}, a bit over a quarter of the width. A drawing, not to scale: parts such as a bruise or a stem.",
     picture(3),
 )

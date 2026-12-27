@@ -42,11 +42,12 @@ assert outputs == 65_536
 assert 64 * 64 * 27 * NEURONS == 1_769_472  # multiplications of the convolution
 assert dense_weights == 196_608  # and of the dense layer: one for each weight
 # A dense layer with the same 65,536 outputs:
-same_outputs = PIXELS * outputs
+same_outputs = PIXELS * outputs  # weights of a dense layer with the same outputs, and its multiplications
 assert same_outputs == 805_306_368
+assert same_outputs > 64 * 64 * 27 * NEURONS  # for the same outputs the convolution also does fewer multiplications
 
 still(
-    "On the same photo, a convolution has 432 weights where a dense layer with 16 neurons has 196,608.",
+    "On the same photo, 16 filters have 432 weights, 16 dense neurons 196,608, and a dense layer with the same 65,536 outputs 805,306,368.",
     column(
         matrix(
             grid(FILTER, "filter", scale=(0, 4)),

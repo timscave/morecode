@@ -9,7 +9,7 @@ choices = [
   { text = "2,565", right = true },
   { text = "2,570" },
 ]
-why = "A weight for each of the 512 inputs of each of the 5 neurons, 2,560, and a bias for each neuron, 5: 2,565. 2,560 leaves out the biases, and 2,570 counts a bias for each input of every neuron."
+why = "A weight for each of the 512 inputs of each of the 5 neurons, 2,560, and a bias for each neuron, 5: 2,565. 2,560 leaves out the biases, and 2,570 counts two biases for each neuron."
 part = "transfer-learning"
 
 [[questions]]
@@ -24,14 +24,14 @@ why = "A random head's gradients are large and say little, and with the body tha
 part = "transfer-learning#freeze-train-the-head-thaw"
 
 [[questions]]
-question = "A body is frozen by switching off the gradients of its weights, but the network is left in training mode and trained on batches of 20 photos of the new variety. What happens to its batch normalisation layers?"
+question = "A body is frozen in PyTorch by switching off the gradients of its weights, but the network is left in training mode and trained on batches of 20 photos of the new variety. What happens to its batch normalisation layers?"
 choices = [
   { text = "Nothing: no weight of the body changes" },
   { text = "Their stored mean and variance move toward those of the new photos, though their weights do not", right = true },
   { text = "Their scale and shift are learned anyway" },
   { text = "They are skipped" },
 ]
-why = "A batch normalisation layer updates its running mean and variance from every batch in training mode, whether its weights are frozen or not. Keep those layers in inference mode while the body is frozen."
+why = "In PyTorch a batch normalisation layer updates its running mean and variance from every batch in training mode, whether its weights are frozen or not. Keep those layers in inference mode with eval() while the body is frozen. In Keras, trainable = False already does it."
 part = "transfer-learning#freeze-train-the-head-thaw"
 
 [[questions]]
@@ -42,7 +42,7 @@ choices = [
   { text = "Turning red into green", right = true },
   { text = "A tiny turn of the photo" },
 ]
-why = "Turning the colours changes the very thing the grade depends on: a red apple becomes a green one but keeps its export label. A mirror image, a small shift and a tiny turn leave the red share as it was."
+why = "Turning the hue takes away the very thing the grade depends on: a red apple loses its red but keeps its export label. A mirror image, a small shift and a tiny turn leave the red share as it was."
 part = "transfer-learning#augmentation"
 
 [[questions]]

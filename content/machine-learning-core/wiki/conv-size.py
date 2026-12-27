@@ -36,7 +36,7 @@ assert [r[2] for r in five] == ["60 × 60", "64 × 64", "30 × 30", "32 × 32"]
 # The padding that keeps the size with a step of 1 is (k − 1) / 2, for a k that is odd.
 assert formula(N, 3, 1, 1) == N and formula(N, 5, 2, 1) == N
 # With 64 pixels, a 3-wide filter and a step of 2 and no padding, the last column is never under it:
-# the places start at 0, 2, … 60 and the last covers pixels 60 to 62.
+# the places start at 0, 2, … 60 and the last covers the 61st to the 63rd pixel.
 assert places(N, 3, 0, 2) == 31 and 2 * (31 - 1) + 3 == 63
 
 cols = ["padding", "step", "output"]

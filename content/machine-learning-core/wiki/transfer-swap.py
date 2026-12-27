@@ -11,7 +11,7 @@ body = TOTAL - old_head
 new_head = FEATURES * GRADES + GRADES
 assert (old_head, body, new_head) == (2_049_000, 23_508_032, 6_147)
 share = new_head / (body + new_head)
-assert round(share * 100, 2) == 0.03 and body + new_head == 23_514_179
+assert round(share * 100, 3) == 0.026 and body + new_head == 23_514_179
 
 NODES = [
     {"id": "photo", "text": "photo", "x": 0, "y": 1},
@@ -35,6 +35,6 @@ step(
     g2.draw(done="body", now="new", labels={"old": "cut off", "new": "6,147"}),
 )
 step(
-    "Training the new head on 300 photos changes 6,147 numbers: 0.03% of the network's 23,514,179.",
+    "Training the new head on 200 of the 300 photos changes 6,147 numbers: 0.026% of the network's 23,514,179.",
     g2.draw(done="body", now=["new", ("body", "new")], labels={"old": "cut off", "new": "6,147"}),
 )

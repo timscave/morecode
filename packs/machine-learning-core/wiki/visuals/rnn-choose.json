@@ -1,7 +1,7 @@
 {
   "caption": "Start with a baseline, then lags in a boosted tree; a recurrent network reads a stream step by step, a transformer looks back at all of it.",
   "columns": [
-    {"title": "on a week of readings", "pictures": [{"kind": "records", "cols": ["model", "work"], "rows": [["lags + trees", "the lags you pick"], ["recurrent", "1,008 steps in turn"], ["transformer", "1,016,064 pairs"]], "focus": 1}]},
-    {"title": "where to start", "pictures": [{"kind": "records", "cols": ["model", "when"], "rows": [["lags + trees", "a table, few lags"], ["recurrent", "a stream, in turn"], ["transformer", "long, much data"]], "marks": {"0": "now"}, "focus": 1}]}
+    {"title": "on a week of readings", "pictures": [{"kind": "records", "cols": ["model", "work"], "rows": [["trees", "the lags you pick"], ["recurrent", "1,008 steps in a row"], ["attention", "1,016,064 pairs at once"]], "focus": 1}]},
+    {"title": "where to start", "pictures": [{"kind": "records", "cols": ["model", "when"], "rows": [["trees", "a table"], ["recurrent", "a stream"], ["attention", "much data"]], "marks": {"0": "now"}, "focus": 1}]}
   ]
 }

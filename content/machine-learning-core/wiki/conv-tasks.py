@@ -3,16 +3,16 @@ for the photo, a box around the bruise, or a label for every pixel."""
 
 from visuals import column, grid, matrix, still
 
-# Brightness 0 to 9: skin is 8, the bruise 2 or 3.
+# How brown each pixel is, 0 to 9: skin is 1, the bruise 6 or 7.
 PATCH = [
-    [8, 8, 8, 8, 8, 8],
-    [8, 8, 8, 2, 3, 8],
-    [8, 8, 8, 2, 2, 8],
-    [8, 8, 8, 3, 2, 8],
-    [8, 8, 8, 8, 8, 8],
-    [8, 8, 8, 8, 8, 8],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 7, 6, 1],
+    [1, 1, 1, 7, 7, 1],
+    [1, 1, 1, 6, 7, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
 ]
-bruise = [(i, j) for i, row in enumerate(PATCH) for j, v in enumerate(row) if v <= 3]
+bruise = [(i, j) for i, row in enumerate(PATCH) for j, v in enumerate(row) if v >= 6]
 assert len(bruise) == 6
 top, bottom = min(i for i, _ in bruise), max(i for i, _ in bruise)
 left, right = min(j for _, j in bruise), max(j for _, j in bruise)
@@ -24,7 +24,7 @@ assert 64 * 64 == 4096
 
 
 def photo(**how):
-    return matrix(grid(PATCH, "photo patch", scale=(0, 9), numbers=False, **how))
+    return matrix(grid(PATCH, "how brown", scale=(0, 9), numbers=False, **how))
 
 
 still(

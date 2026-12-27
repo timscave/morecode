@@ -4,36 +4,36 @@ topics = ["Deep learning"]
 order = 5
 +++
 
-![A 3 × 3 filter slides over a 5 × 5 patch of a photo, and at each place the nine products add up: 16 or 17 where the skin meets the bruise](visuals/conv-slide.json)
+![A 3 × 3 filter slides over a 5 × 5 patch of a photo, where each number says how brown a pixel is, and at each place the nine products add up: 16 or 17 where the skin meets the bruise](visuals/conv-slide.json)
 
 A **convolutional layer** slides a small grid of weights, a **filter**, over a photo, and at each place adds up the products of the numbers under it and the filter's. [Pomwick](wiki:deep-learning#the-company-in-these-lessons)'s photos are 64 × 64 pixels in 3 colours.
 
-- **This filter** is 1, 0 and −1 in every row: it adds up how much brighter the left of its window is than the right.
+- **This filter** is −1, 0 and 1 in every row: it adds up how much browner the right of its window is than the left.
 - **Its output** is 16 or 17 where the skin meets the bruise, and 1 or 2 elsewhere: the filter found an edge.
 - **In a network** the filter's numbers are weights found by training, so the network picks the edges and colours worth finding.
 - **The name**: libraries do not flip the filter, which strictly makes this a cross-correlation. Flipped, this filter gives the same numbers with their signs changed.
 
 > **More detail.**
 >
-> - The patch is made up: 5 × 5 brightness values from 0 to 9. With no padding, the output is 3 × 3.
+> - The patch is made up: 5 × 5 numbers for how brown each pixel is, from 0 for clean skin to 9. With no padding, the output is 3 × 3.
 > - Shift the photo one pixel and the output shifts with it, with the same numbers (for a step of 1, away from the edges): a convolution is **translation equivariant**.
 > - Each filter is followed by an activation such as ReLU, as in [Neural networks](wiki:neural-networks).
 
 ## The same weights everywhere
 
-![On a 3 × 3 photo a dense layer has 36 weights, the same 4 numbers in 4 places and 0 elsewhere; on Pomwick's photo, 196,608 weights against 432](visuals/conv-weights.json)
+![On a 3 × 3 photo a dense layer has 36 weights, a 2 × 2 filter's 4 numbers in 4 places and 0 elsewhere; on Pomwick's photo, 196,608 weights against 432](visuals/conv-weights.json)
 
-A [dense layer](wiki:neural-networks#counting-the-parameters) gives every pixel its own weight for every neuron. A convolution is such a layer with nearly all weights 0 and the rest one filter, repeated at each place. It has far fewer weights, which work anywhere on the photo.
+A [dense layer](wiki:neural-networks#counting-the-parameters) gives every pixel its own weight for every neuron. A convolution is such a layer with most weights 0 and the rest one filter, repeated at each place. It has far fewer weights, which work anywhere on the photo.
 
-- **A 3 × 3 photo**: the dense layer for four outputs has 36 weights, 16 of them not 0, and those 16 are only 4 different numbers: the filter's.
+- **A 3 × 3 photo** and a 2 × 2 filter: the dense layer for four outputs has 36 weights, 16 not 0, and those 16 are only 4 different numbers: the filter's.
 - **Pomwick's photo**: 16 dense neurons have 12,288 × 16 = 196,608 weights.
 - **16 filters** of 3 × 3 over 3 colours have 16 × 27 = 432: each is used at every place.
 - **Biases**: 16 more for each layer, so 196,624 and 448.
 
 > **More detail.**
 >
-> - With padding of 1, the 16 filters write 16 maps of 64 × 64 = 65,536 numbers. A dense layer with that many outputs would have 805,306,368 weights.
-> - The convolution saves weights, not arithmetic: it does 1,769,472 multiplications on this photo, the dense layer 196,608.
+> - With padding of 1, the 16 filters write 16 maps of 64 × 64 = 4,096 numbers each, 65,536 in all. A dense layer with that many outputs would have 805,306,368 weights, and do as many multiplications.
+> - The 16-neuron dense layer has only 16 outputs, so it does fewer multiplications than the convolution: 196,608 against 1,769,472. For the same outputs, the convolution does fewer.
 > - A layer has (k × k × channels in + 1) × filters parameters: (3 × 3 × 3 + 1) × 16 = 448.
 
 ## Padding, stride and the size that comes out
@@ -55,7 +55,7 @@ Here n is the photo's width in pixels, p the padding on each side, k the filter'
 
 > **More detail.**
 >
-> - Without padding, the places of a 3-wide filter at stride 2 start at pixel 0, 2, … 60, and the last covers pixels 60 to 62 of the 64.
+> - Without padding, the places of a 3-wide filter at stride 2 start at the 1st pixel, the 3rd, … the 61st, and the last covers the 61st to the 63rd of the 64.
 > - The source counts the places by sliding, and checks each with the formula.
 
 ## Pooling
@@ -67,7 +67,7 @@ Here n is the photo's width in pixels, p the padding on each side, k the filter'
 - **A quarter of the numbers**: 6 × 6 = 36 become 3 × 3 = 9.
 - **The convolution before it** is equivariant: move the photo and its map moves too.
 - **Pooling adds some invariance**: the pooled map is the same when the strongest number moves inside its block, and changes when it crosses into the next.
-- **Small shifts only**, and not every one.
+- **It holds for small shifts only**, and not for every one.
 
 > **More detail.**
 >
@@ -80,7 +80,7 @@ Here n is the photo's width in pixels, p the padding on each side, k the filter'
 
 Each neuron sees only a window of the photo, its **receptive field**. It grows with depth, because a later neuron combines what earlier ones found.
 
-- **Conv 1** sees 3 × 3 pixels of the 64 × 64 photo. After pooling and a second convolution, 8 × 8. After pooling again and a third, 18 × 18.
+- **Conv 1** sees 3 × 3 pixels of the 64 × 64 photo. After pooling and a second convolution, 8 × 8. After pooling again and a third, 18 × 18. The drawings are not to scale.
 - **The patterns are a drawing**, not what Pomwick's layers show: in networks trained on photos, early layers often respond to edges and colours, and later ones to parts.
 - **A tendency**, not a rule: what a layer responds to depends on the network and its data.
 
@@ -107,16 +107,16 @@ The layers up to the last, the **body**, can feed different ends. What changes i
 
 ## A convolutional network or a vision transformer
 
-![The vision transformer's paper: pre-trained on 303 million images it reaches 87.76% on ImageNet against 87.54% for a ResNet; on 14 million, 85.30%](visuals/conv-vit.json)
+![The vision transformer's paper: pre-trained on 303 million images it reaches 87.76% on ImageNet against 87.54% for BiT-L, a ResNet152x4; on 14 million, 85.30%](visuals/conv-vit.json)
 
 A **vision transformer** cuts the photo into patches and reads them as a sequence with [attention](wiki:attention). It has no built-in sense of nearby pixels and of one filter at every place, which a convolution has, so it needs more data to learn them.
 
 - **Patches**: a 64 × 64 photo in 16 × 16 pixel patches is 16 patches of 768 numbers each.
 - **Less data**: on ImageNet alone, 1.3 million photos, the paper found them a few points below ResNets of comparable size.
-- **More data**: pre-trained on 14 to 303 million images they caught up, and at 303 million passed them: 87.76% against 87.54%.
+- **More data**: pre-trained on 303 million images, its ViT-L/16 got 87.76% on ImageNet against 87.54% for BiT-L, a ResNet152x4. On 14 million: 85.30%.
 - **Pomwick** has 60,000 labelled photos, and 300 of a new variety: a convolutional network is the usual start.
 
 > **More detail.**
 >
 > - The paper is "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale". Its 303 million images (JFT-300M) are not public.
-> - The accuracies are ImageNet top-1 after fine-tuning on ImageNet, its Table 2. The patches also get position numbers, as attention alone has no order.
+> - The accuracies are ImageNet top-1 after fine-tuning on ImageNet, its Table 2, which has no ResNet pre-trained on 14 million. The patches also get position numbers, as attention alone has no order.

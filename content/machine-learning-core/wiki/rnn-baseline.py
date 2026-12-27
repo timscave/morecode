@@ -1,6 +1,7 @@
 """Four baselines and a small recurrent network on the 21 days after those it was trained on, in the mean
 absolute error of tomorrow's highest reading. The series and the network are those of `rnn-forecast`;
-the network is trained from 10 starts."""
+the network is fitted from 40 starts, whose results are kept below, and one start is
+run again here to check them."""
 
 import math
 import random
@@ -31,9 +32,21 @@ mx = readings()
 assert len(mx) == 140 and 1.2 < min(mx) and max(mx) < 3.0
 MEAN, SD = 1.6, 0.4  # to give the network numbers near −1 to 1
 z = [(v - MEAN) / SD for v in mx]
-fit = [(z[i - WINDOW : i], z[i]) for i in range(WINDOW, FIT)]
-later = [(z[i - WINDOW : i], z[i]) for i in range(FIT, DAYS)]
-H, EPOCHS, RATE, START = 3, 400, 0.5, 1  # chosen for run time, not for the later days' score
+windows = lambda lo, hi: [(z[i - WINDOW : i], z[i]) for i in range(lo, hi)]  # targets: days lo + 1 to hi
+early, fit = windows(WINDOW, 98), windows(WINDOW, FIT)  # targets days 8 to 98; days 8 to 119
+# No later day chose anything. The size (H units) and the number of steps were chosen on days 99 to 119,
+# from networks fitted on the windows before them (targets days 8 to 98): 5 starts for each of 3 sizes and
+# 3 step counts, the lowest median error on days 99 to 119 wins. The chosen network is then fitted again on
+# days 1 to 119 and scored once, on days 120 to 140. Median error (°C) on days 99 to 119 for H 2/3/4 units,
+# with 100/200/400 steps:
+CHOSEN_ON_DAYS_99_TO_119 = {
+    (2, 100): 0.192, (2, 200): 0.183, (2, 400): 0.191,
+    (3, 100): 0.178, (3, 200): 0.165, (3, 400): 0.190,
+    (4, 100): 0.158, (4, 200): 0.171, (4, 400): 0.179,
+}
+H, EPOCHS = min(CHOSEN_ON_DAYS_99_TO_119, key=CHOSEN_ON_DAYS_99_TO_119.get)
+assert (H, EPOCHS) == (4, 100)
+RATE, START = 0.5, 0  # the learning rate was not tuned; START is the first start, not the best one
 
 
 def forward(P, xs):
@@ -44,7 +57,7 @@ def forward(P, xs):
     return sum(v * t for v, t in zip(P["v"], h)) + P["c"], states
 
 
-def train(seed):
+def train(seed, fit=fit):
     r = random.Random(seed)
     P = {
         "x": [r.gauss(0, 0.5) for _ in range(H)],
@@ -105,16 +118,22 @@ assert saturdays == [125, 132, 139]
 miss = {name: sum(abs(mx[d - back] - mx[d - 1]) for d in saturdays) / 3 for name, back in (("yesterday", 2), ("last week", 8))}
 assert round(miss["yesterday"], 2) == 0.54 and round(miss["last week"], 2) == 0.03
 
-nets = []
-for seed in range(10):
-    P = train(seed)
-    nets.append(mean_error(lambda d: forward(P, z[d - 1 - WINDOW : d - 1])[0] * SD + MEAN))
-assert [round(v, 3) for v in nets] == [0.26, 0.22, 0.219, 0.247, 0.208, 0.195, 0.251, 0.22, 0.283, 0.3]
-median = sorted(nets)[4:6]
-median = sum(median) / 2
-assert round(median, 2) == 0.23 and 0.19 < min(nets) < 0.2 and round(max(nets), 2) == 0.3
-shown = nets[START]
-assert round(shown, 2) == 0.22
+# The error on days 120 to 140 of the network (H, EPOCHS, RATE above; fitted on days 1 to 119) from 40 starts,
+# seeds 0 to 39, run once with this script's settings. Training all 40 takes about 40 seconds, so they are kept
+# here, and the first start is run again to check them.
+nets = [
+    0.208, 0.204, 0.208, 0.238, 0.192, 0.204, 0.220, 0.208, 0.224, 0.195,
+    0.203, 0.207, 0.244, 0.192, 0.231, 0.197, 0.198, 0.226, 0.214, 0.212,
+    0.231, 0.251, 0.195, 0.208, 0.221, 0.258, 0.196, 0.214, 0.227, 0.213,
+    0.188, 0.203, 0.209, 0.194, 0.231, 0.211, 0.229, 0.176, 0.185, 0.209,
+]  # fmt: skip
+assert len(nets) == 40
+P = train(START)
+shown = mean_error(lambda d: forward(P, z[d - 1 - WINDOW : d - 1])[0] * SD + MEAN)
+assert round(shown, 3) == nets[START]
+ordered = sorted(nets)
+median = (ordered[19] + ordered[20]) / 2
+assert round(median, 2) == 0.21 and round(min(nets), 2) == 0.18 and round(max(nets), 2) == 0.26
 
 
 def bar(name, value, mark=None):
@@ -122,16 +141,17 @@ def bar(name, value, mark=None):
 
 
 still(
-    "Mean error, 21 later days: last week's 0.21 °C beats yesterday's 0.26; the network's 0.22 does not beat it.",
+    "Mean error, on these 21 days: last week's 0.21 °C beats yesterday's 0.26. The network's median over 40 starts, 0.21, "
+    "does not beat last week's, and the last 4 weeks' 0.19 does better still.",
     column(
         bars(
             bar("the average", scores["average"]),
             bar("yesterday's", scores["yesterday"]),
             bar("last week's", scores["last week"], "now"),
             bar("last 4 weeks", scores["4 weeks"]),
-            bar("the network", shown),
+            bar("the network", median),
         ),
         title="Error of tomorrow's highest reading, in °C",
-        note="days 120 to 140; the network: one of 10 starts, 0.2 to 0.3",
+        note="days 120 to 140; the network: median of 40 starts, 0.18 to 0.26",
     ),
 )

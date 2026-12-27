@@ -42,6 +42,17 @@ assert 0.5 < values[1] < 1.0 and values[30] < 1e-3
 assert all(values[a] > values[b] for a, b in zip(CHECKS, CHECKS[1:]))
 
 
+# Most of the fall is tanh's slope: the weight alone, 0.9 at each of the 29 later steps, leaves 0.047;
+# and with these readings the slope is far below 1. With 0 for each reading after the first the slope
+# stays near 1, and 30 readings leave 0.0059.
+assert round(WH**29, 3) == 0.047
+quiet = states([X[0]] + [0.0] * 29)
+spare = WX * (1 - quiet[0] ** 2)
+for t in range(1, 30):
+    spare *= WH * (1 - quiet[t] ** 2)
+assert round(spare, 4) == 0.0059
+
+
 def text(v):
     """Two significant digits, written out without an exponent."""
     return f"{v:.{1 - math.floor(math.log10(v))}f}"
@@ -61,4 +72,4 @@ step(f"After 1 reading, a change of 1 in the first reading changes the state by 
 step(f"After 5 readings, by {text(v[5])}. Each step multiplies it by the weight and by 1 − h².", picture(5))
 step(f"After 10 readings, by {text(v[10])}.", picture(10))
 step(f"After 20 readings, 3 hours 20 minutes later, by {text(v[20])}.", picture(20))
-step(f"After 30 readings, 5 hours later, by {text(v[30])}. The state hardly knows the door opened.", picture(30))
+step(f"After 30 readings, 5 hours later, by {text(v[30])}, about 10⁻¹⁰ with these readings. The state hardly knows the door opened.", picture(30))

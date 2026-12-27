@@ -27,14 +27,14 @@ step(
     g.draw(open="head", labels={"body": "pretrained", "head": "random"}),
 )
 step(
-    "Stage 1: the body is frozen, and only the head trains, with η = 0.01.",
+    "Stage 1: the body is frozen, and only the head trains, with η = 0.01 (assumed).",
     g.draw(now="head", labels={"body": "frozen", "head": "η = 0.01"}),
 )
 step(
-    "Frozen weights do not stop batch normalisation from moving its mean: keep those layers in inference mode.",
+    "In PyTorch frozen weights do not stop batch norm moving its mean: call eval() on those layers.",
     g.draw(now="head", open="body", labels={"body": "BN: inference", "head": "η = 0.01"}),
 )
 step(
-    "Stage 2, once the head has converged: thaw the body, with η = 0.001, 10 times smaller.",
+    "Stage 2, once the head has converged: thaw the body, η = 0.001 (assumed), 10 times smaller.",
     g.draw(now=["body", "head"], labels={"body": "η = 0.001", "head": "η = 0.01"}),
 )

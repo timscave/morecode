@@ -71,13 +71,13 @@ answer = "The forward pass of a batch, giving ŷ; the loss of ŷ against the lab
 id = "ml-conv-filter"
 part = "convolutional-networks"
 question = "What does a convolutional layer compute, and which numbers does it learn?"
-answer = "It slides a small grid of weights, a filter, over the image. At each place it multiplies the numbers under the filter by the filter's and adds them up, and the sums make a map. The filter's numbers are weights, learned in training. A filter of 1, 0, −1 in every row over a window of 8, 8, 3 in every row gives 3 × (8 − 3) = 15. Libraries do not flip the filter, so strictly this is a cross-correlation."
+answer = "It slides a small grid of weights, a filter, over the image. At each place it multiplies the numbers under the filter by the filter's and adds them up, and the sums make a map. The filter's numbers are weights, learned in training. A filter of −1, 0, 1 in every row over a window of 1, 1, 6 in every row gives 3 × (6 − 1) = 15. Libraries do not flip the filter, so strictly this is a cross-correlation."
 
 [[cards]]
 id = "ml-conv-parameters"
 part = "convolutional-networks"
 question = "How many parameters do 16 filters of 3 × 3 have on a photo of 3 colours, and why so few?"
-answer = '''Each filter has 3 × 3 × 3 = 27 weights and a bias: (27 + 1) × 16 = 448. A dense layer of 16 neurons on a 64 × 64 × 3 photo has 12,288 × 16 + 16 = 196,624. A convolution is a dense layer in which one filter's weights are repeated at every place and all other weights are 0, so it learns little, and what it learns works anywhere on the photo. It does not save arithmetic: 1,769,472 multiplications on this photo with padding 1, against 196,608.'''
+answer = '''Each filter has 3 × 3 × 3 = 27 weights and a bias: (27 + 1) × 16 = 448. A dense layer of 16 neurons on a 64 × 64 × 3 photo has 12,288 × 16 + 16 = 196,624. A convolution is a dense layer in which one filter's weights are repeated at every place and all other weights are 0, so it has few weights to learn, and what it learns works anywhere on the photo. It makes 16 maps of 64 × 64 with padding 1, 65,536 numbers, in 1,769,472 multiplications; a dense layer with those outputs would have 805,306,368 weights and as many multiplications.'''
 
 [[cards]]
 id = "ml-conv-size"
@@ -105,25 +105,25 @@ answer = "Classification gives one answer for the whole photo, such as one of 3 
 id = "ml-transfer-idea"
 part = "transfer-learning"
 question = "What is transfer learning, and what is trained when 300 photos are all there is?"
-answer = "Start from a network trained on a large set, cut off its head, and add a new head for your classes. A body that gives 2,048 numbers for a photo and 3 grades need a head of 2,048 × 3 + 3 = 6,147 numbers, a tiny part of the network. Training only those on 300 photos can work where training the whole body from scratch overfits. Whether it works is checked on validation photos."
+answer = "Start from a network trained on a large set, cut off its head, and add a new head for your classes. A body that gives 2,048 numbers for a photo and 3 grades need a head of 2,048 × 3 + 3 = 6,147 numbers, a tiny part of the network. Training only those on 200 of the 300 photos (the rest are for validation and test) can work where training the whole body from scratch overfits. Whether it works is checked on validation photos."
 
 [[cards]]
 id = "ml-transfer-head-first"
 part = "transfer-learning"
 question = "Why train a new head with the body frozen before thawing the body, and which learning rates?"
-answer = "A random head gives large, meaningless gradients, which would flow back and damage the body's pretrained features. So freeze the body and train the head until it gives sensible answers. Then, if validation photos improve, thaw the body (or its last blocks) and train with a much smaller rate than the head's, such as 0.001 against 0.01, since its weights are already good."
+answer = "A random head gives large, meaningless gradients, which would flow back and damage the body's pretrained features. So freeze the body and train the head until it gives sensible answers. Then, if validation photos improve, thaw the body (or its last blocks) and train with a much smaller rate than the head's, such as 0.001 against 0.01 (assumed values), since its weights are already good."
 
 [[cards]]
 id = "ml-transfer-batchnorm"
 part = "transfer-learning"
 question = "What does freezing a body do to its batch normalisation layers, and what should you do?"
-answer = "Freezing stops the weights from changing, but a batch normalisation layer also stores a running mean and variance, which move in training mode: with a momentum of 0.1, ten batches bring a stored mean 65% of the way to the new photos' mean. Keep those layers in inference mode while the body is frozen, and the usual advice is to keep them there after thawing too, so the stored numbers keep the values the other weights were found for."
+answer = "Freezing stops the weights from changing, but a batch normalisation layer also stores a running mean and variance, which in PyTorch move in training mode even when the layer is frozen: with a momentum of 0.1 (new = 0.9 × old + 0.1 × batch), ten batches bring a stored mean 65% of the way to the new photos' mean. Call eval() on those layers while the body is frozen; in Keras, trainable = False already puts the layer in inference mode, and its momentum is counted the other way round (0.9 there is the same step). The usual advice is to keep them in inference mode after thawing too."
 
 [[cards]]
 id = "ml-transfer-augment"
 part = "transfer-learning"
 question = "Which changes to a training photo are safe for augmentation, and which are not?"
-answer = "A change is safe when the label stays true for the changed photo. For apples graded by their red share, a mirror image is safe: 24 of 36 red pixels before and after. Turning the colours is not: 12 red pixels, a shop apple labelled export. A crop that cuts out the bruise behind a label is not either. Augment training photos only, not validation or test photos."
+answer = "A change is safe when the label stays true for the changed photo. For apples graded by their red share, a mirror image is safe, since the grade does not depend on left or right: 18 of the apple's 24 pixels are red before and after. Turning the hue is not: no pixel is red, a shop apple labelled export under the assumed rule (export from 0.6 red). A crop that cuts out the bruise behind a label is not either. Augment training photos only, not validation or test photos."
 
 [[cards]]
 id = "ml-transfer-choose"
@@ -147,7 +147,7 @@ Here x is the input at step t, h the state after it, and w_x and w_h two weights
 id = "ml-rnn-vanishing"
 part = "recurrent-networks"
 question = "What is the vanishing gradient in a recurrent network, and why does it happen?"
-answer = "The effect of an early input on a late state, and the gradient that goes back to it, is a product with one factor w_h × (1 − h²) for each step in between, and with w_h below 1, as here, each factor is below 1 (tanh's slope is at most 1). So it shrinks with the number of steps: in one example 0.54 after 1 reading, 0.0013 after 10, and 0.00000000013 after 30. The network can hardly learn from what is far back. With factors above 1 (a large w_h and tanh near 0) it explodes instead."
+answer = "The effect of an early input on a late state, and the gradient that goes back to it, is a product with one factor w_h × (1 − h²) for each step in between, and with w_h below 1, as here, each factor is below 1 (tanh's slope is at most 1). So it shrinks with the number of steps: in one example 0.54 after 1 reading, 0.0013 after 10, and 0.00000000013 (about 10⁻¹⁰) after 30 with those made-up readings. Most of the fall is tanh's slope: 0.9²⁹ alone is 0.047. The network can hardly learn from what is far back. With factors above 1 (a large w_h and tanh near 0) it explodes instead."
 
 [[cards]]
 id = "ml-rnn-lstm"
@@ -165,10 +165,10 @@ With f = 0.9, c = 2.0, i = 0.2 and g = 0.5 the new memory is 1.9. Back through t
 id = "ml-rnn-forecast"
 part = "recurrent-networks"
 question = "How is a forecast set up, and how must it be tested?"
-answer = "Cut the past into windows: the last 7 days in, the next day as the label, so 119 days give 112 windows. Fit on the earlier days and score on later days that were neither fitted on nor used to choose anything. Do not shuffle days into training and test, since a random split puts days after a test day into training and lets the model see the future."
+answer = "Cut the past into windows: the last 7 days in, the next day as the label, so 119 days give 112 windows. Fit on the earlier days, choose the size and the steps on the last of them (days 99 to 119), fit again on days 1 to 119, and score once on later days (120 to 140) that nothing was fitted on or chosen on. Do not shuffle days into training and test, since a random split puts days after a test day into training and lets the model see the future."
 
 [[cards]]
 id = "ml-rnn-baseline"
 part = "recurrent-networks"
 question = "What should you try before a recurrent network for a forecast, and which model when?"
-answer = "A baseline from numbers you have: yesterday's value, last week's, or the mean of the last few weeks at the same time. Keep a model only if it beats them on later days: in one example last week's gave 0.21 °C, yesterday's 0.26, and a small recurrent network 0.2 to 0.3 over 10 starts. Next try lags in a boosted tree. A recurrent network reads a stream one step at a time, in turn. A transformer compares all steps, 1,016,064 pairs for 1,008, and usually wants more data."
+answer = "A baseline from numbers you have: yesterday's value, last week's, or the mean of the last few weeks at the same time. A model has to beat them on later days to earn its place: on 21 days in one example last week's gave 0.21 °C, yesterday's 0.26 and the mean of four weeks 0.19, and a small recurrent network a median of 0.21 over 40 starts (0.18 to 0.26). Next try lags in a boosted tree. A recurrent network reads a stream one step at a time, 1,008 steps in a row for a week of readings. A transformer looks at all steps at once, 1,016,064 pairs for 1,008, and usually wants more data."

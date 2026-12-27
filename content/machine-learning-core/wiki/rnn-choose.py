@@ -9,11 +9,11 @@ assert WEEK == 1008 and WEEK * WEEK == 1_016_064
 still(
     "Start with a baseline, then lags in a boosted tree; a recurrent network reads a stream step by step, a transformer looks back at all of it.",
     column(
-        records(["model", "work"], [["lags + trees", "the lags you pick"], ["recurrent", "1,008 steps in turn"], ["transformer", "1,016,064 pairs"]], focus="work"),
+        records(["model", "work"], [["trees", "the lags you pick"], ["recurrent", "1,008 steps in a row"], ["attention", "1,016,064 pairs at once"]], focus="work"),
         title="on a week of readings",
     ),
     column(
-        records(["model", "when"], [["lags + trees", "a table, few lags"], ["recurrent", "a stream, in turn"], ["transformer", "long, much data"]], focus="when", now=0),
+        records(["model", "when"], [["trees", "a table"], ["recurrent", "a stream"], ["attention", "much data"]], focus="when", now=0),
         title="where to start",
     ),
 )

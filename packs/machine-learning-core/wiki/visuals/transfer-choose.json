@@ -1,7 +1,7 @@
 {
   "caption": "A rule of thumb to start from, then check on validation photos: the fewer photos, or the less alike, the less to train.",
   "columns": [
-    {"title": "photos like the old ones", "pictures": [{"kind": "records", "cols": ["photos", "train"], "rows": [["300", "head only"], ["60,000", "head, then body"]], "marks": {"0": "now"}, "focus": 1}]},
+    {"title": "photos like the old ones", "pictures": [{"kind": "records", "cols": ["photos", "train"], "rows": [["300", "head (last blocks maybe)"], ["60,000", "head, then body"]], "marks": {"0": "now"}, "focus": 1}]},
     {"title": "photos unlike them", "pictures": [{"kind": "records", "cols": ["photos", "train"], "rows": [["300", "earlier layer's features"], ["60,000", "all layers"]], "focus": 1}]}
   ]
 }

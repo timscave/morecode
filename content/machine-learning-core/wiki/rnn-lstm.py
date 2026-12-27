@@ -27,13 +27,13 @@ left = {fv: fv**29 for fv in (0.99, 0.9)}
 assert round(left[0.99], 2) == 0.75 and round(left[0.9], 3) == 0.047
 
 still(
-    "Gates are numbers from 0 to 1 that scale: the forget gate keeps 0.90 of the memory 2.0, the write gate lets in 0.20 of the new 0.50.",
+    "Made-up sums behind the gates: forget keeps 0.90 of the memory 2.0, write lets in 0.20 of the new 0.50, read shows 0.80 of the memory 1.90.",
     column(
         records(["gate", "scales", "here"], [["forget", "old memory", "0.90"], ["write", "new content", "0.20"], ["read", "memory shown", "0.80"]], focus="here"),
         title="three gates",
     ),
     column(
-        records(["step", "number"], [["0.90 × 2.0", "1.80"], ["0.20 × 0.50", "0.10"], ["new memory", "1.90"], ["0.80 × tanh(1.9)", "0.77"]], focus="number", now=2),
+        records(["step", "number"], [["0.90 × 2.0", "1.80"], ["0.20 × 0.50", "0.10"], ["new memory", "1.90"], ["h = 0.80 × tanh(1.9)", "0.77"]], focus="number", now=2),
         title="one step, memory 2.0 before",
     ),
 )
