@@ -10,7 +10,7 @@ use std::path::Path;
 use catalog_common::{Spec, TOPICS, WORDS, World, spec, write, write_pack, write_problem};
 use morecode_core::catalog::{
     Catalog, CatalogError, Diagnostic, Difficulty, PackDirs, ProblemSummary, SearchQuery, Sort,
-    Status,
+    Status, Subject,
 };
 use morecode_core::store::BLIND_SETTING;
 use morecode_judge::pack;

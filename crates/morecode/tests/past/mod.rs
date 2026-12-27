@@ -4,6 +4,7 @@ use std::path::Path;
 use std::sync::Arc;
 use std::time::{SystemTime, UNIX_EPOCH};
 
+use morecode_core::catalog::Language;
 use morecode_core::progress;
 use morecode_core::store::{DataDir, ManualClock, Mode, NewSubmission, Store};
 
@@ -30,6 +31,6 @@ pub fn solved(home: &Path, days_ago: &[(&str, i64)], draft: &str) {
             elapsed_seconds: (*slug == "two-sum").then_some(1120),
         };
         progress::record_submission(&store, &new, &[]).unwrap();
-        progress::save_draft(&store, "two-sum", draft).unwrap();
+        progress::save_draft(&store, "two-sum", Language::Python, draft).unwrap();
     }
 }
