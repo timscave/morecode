@@ -1,0 +1,10 @@
+{
+  "args": [
+    [],
+    []
+  ],
+  "expected": {
+    "columns": ["place", "name", "solved"],
+    "rows": []
+  }
+}

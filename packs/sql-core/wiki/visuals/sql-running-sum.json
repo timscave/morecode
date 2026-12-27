@@ -1,0 +1,8 @@
+{
+  "steps": [
+    {"say": "The first movement: 20.00 is put on the card. The sum so far is 20.00.", "picture": {"kind": "records", "cols": ["moved_at", "amount", "balance"], "rows": [["1 March", "+20.00", "20.00"], ["2 March", "-6.90", ""], ["6 March", "-5.00", ""], ["7 March", "+10.00", ""]], "marks": {"0": "now"}, "focus": 1}},
+    {"say": "The window grows by one row. It holds +20.00 and −6.90: 13.10.", "picture": {"kind": "records", "cols": ["moved_at", "amount", "balance"], "rows": [["1 March", "+20.00", "20.00"], ["2 March", "-6.90", "13.10"], ["6 March", "-5.00", ""], ["7 March", "+10.00", ""]], "marks": {"0": "open", "1": "now"}, "focus": 1}},
+    {"say": "It still starts at the first row. The last movement counts, and all before it: 8.10.", "picture": {"kind": "records", "cols": ["moved_at", "amount", "balance"], "rows": [["1 March", "+20.00", "20.00"], ["2 March", "-6.90", "13.10"], ["6 March", "-5.00", "8.10"], ["7 March", "+10.00", ""]], "marks": {"0": "open", "1": "open", "2": "now"}, "focus": 1}},
+    {"say": "At the last row the window holds everything, so this is what is on the card: 18.10.", "picture": {"kind": "records", "cols": ["moved_at", "amount", "balance"], "rows": [["1 March", "+20.00", "20.00"], ["2 March", "-6.90", "13.10"], ["6 March", "-5.00", "8.10"], ["7 March", "+10.00", "18.10"]], "marks": {"0": "open", "1": "open", "2": "open", "3": "now"}, "focus": 1}}
+  ]
+}

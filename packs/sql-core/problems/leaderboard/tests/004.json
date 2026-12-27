@@ -1,0 +1,14 @@
+{
+  "args": [
+    [
+      [1, "Uma"]
+    ],
+    [
+      [1, 1, 5, "time limit"]
+    ]
+  ],
+  "expected": {
+    "columns": ["place", "name", "solved"],
+    "rows": []
+  }
+}

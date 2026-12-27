@@ -1,0 +1,32 @@
+{
+  "args": [
+    [
+      [1, 7, "accepted", 250],
+      [4, 4, "accepted", null],
+      [7, 7, null, null],
+      [10, 4, "accepted", 180],
+      [12, 4, "time limit", null],
+      [14, 1, "time limit", null],
+      [15, 1, "time limit", null],
+      [17, 4, "accepted", null],
+      [18, 7, null, null],
+      [20, 4, "wrong answer", 170],
+      [22, 1, "time limit", null],
+      [25, 1, "accepted", 70],
+      [28, 4, "wrong answer", 220],
+      [30, 1, "time limit", null],
+      [33, 1, "wrong answer", 230],
+      [35, 1, "accepted", 6400],
+      [38, 4, "accepted", 330],
+      [39, 7, "time limit", null]
+    ]
+  ],
+  "expected": {
+    "columns": ["problem_id", "median_ms"],
+    "rows": [
+      [1, 3235.0],
+      [4, 255.0],
+      [7, 250.0]
+    ]
+  }
+}

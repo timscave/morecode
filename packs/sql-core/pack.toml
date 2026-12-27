@@ -33,6 +33,15 @@ problems = [
   "above-average-spenders",
   "invitation-chain",
   "what-is-in-the-box",
+  "leaderboard",
+  "top-three-wages",
+  "gift-card-balance",
+  "seven-day-average",
+  "day-over-day",
+  "first-and-last-order",
+  "share-of-the-total",
+  "practice-quartiles",
+  "median-runtime",
 ]
 
 [[sources]]

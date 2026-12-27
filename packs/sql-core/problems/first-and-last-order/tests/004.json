@@ -1,0 +1,11 @@
+{
+  "args": [
+    [
+      [1, null, "3.80", "2026-03-03 08:05:00"]
+    ]
+  ],
+  "expected": {
+    "columns": ["customer_id", "first_total", "last_total"],
+    "rows": []
+  }
+}
