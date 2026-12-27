@@ -72,4 +72,4 @@ def picture(test=None):
 step("A 5-year-old city bike sold once a day for 40 days, and its price: it drifts with the market.", picture())
 step(f"Split at random: 10 days are held out. Their neighbours are in training, and the model is off by €{by_random:.0f}.", picture(RANDOM))
 step(f"Split by date: the last 10 days are held out. Off by €{by_date:.0f}: a model used 10 days without retraining.", picture(date_test()))
-step(f"Over 300 such months the average is €{mean_random:.0f} for a random split and €{mean_date:.0f} by date. Ten untrained days look like the second.", picture(date_test()))
+step(f"Over 300 such months the average is €{mean_random:.0f} for a random split and €{mean_date:.0f} by date. Ten days without retraining go like the second.", picture(date_test()))
