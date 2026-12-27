@@ -55,7 +55,9 @@ def picture(upto_plain, upto_residual):
         spots = [(min(k, upto), round(math.log10(values[min(k, upto)]), 3)) for k in range(L + 1)]
         return line(spots, name=name if upto else None)
 
-    return plot(("layers back", 0, L), ("log₁₀ of the size", -14.5, 1), lines=[drawn(plain, upto_plain, "plain"), drawn(residual, upto_residual, "residual")])
+    # A gradient of the last layer's size, dashed, with a hook up at the right, where its name has room.
+    same = line([(0, 0.0), (L, 0.0), (L, 2.4)], dashed=True, name="unchanged")
+    return plot(("layers back", 0, L), ("log₁₀ of the size", -14.5, 3), lines=[drawn(plain, upto_plain, "plain"), drawn(residual, upto_residual, "residual"), same])
 
 
 def sci(v):
@@ -64,7 +66,7 @@ def sci(v):
 
 
 p = lambda k: sci(plain[k])  # noqa: E731
-step("A plain stack: each layer is h ← σ(Wh), and the gradient is times σ's slope and the weights on each way back.", picture(0, 0))
+step(f"A plain stack: each layer is h ← σ(Wh), and the gradient is times σ's slope and the weights on each way back. 5 layers back it is **{p(5)}** of the last layer's.", picture(5, 0))
 step(f"Plain, one apple: 10 layers back **{p(10)}** of the last layer's, 20 back **{p(20)}**.", picture(L, 0))
-step("A residual layer is h ← h + σ(Wh): the gradient goes back through the layer **and** around it, and the two add.", picture(L, 0))
-step(f"With residual connections: 10 layers back **{residual[10]:.2f}**, and 20 back **{residual[20]:.2f}**: no shrinking.", picture(L, L))
+step(f"A residual layer is h ← h + σ(Wh): the gradient goes back through the layer **and** around it, and the two add. 10 layers back it is **{residual[10]:.2f}**.", picture(L, 10))
+step(f"With residual connections, 20 layers back it is **{residual[20]:.2f}**: no shrinking.", picture(L, L))

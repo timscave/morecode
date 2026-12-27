@@ -1,7 +1,7 @@
 {
-  "caption": "A bigger batch gives a steadier gradient: 4 times the apples, about half the spread. It takes fewer steps over the 48,000 photos and keeps more numbers in memory.",
+  "caption": "A bigger batch gives a steadier gradient: 4 times the apples, about half the spread. It takes fewer steps over the 48,000 apples and keeps more numbers in memory.",
   "columns": [
-    {"title": "One epoch, 48,000 photos", "pictures": [{"kind": "records", "cols": ["batch", "steps", "kept"], "rows": [["16", "3,000", "688"], ["64", "750", "2,752"], ["256", "188", "11,008"], ["1,024", "47", "44,032"]], "focus": 1}], "note": "kept: numbers kept in a training step, 43 a photo"},
+    {"title": "One epoch, 48,000 apples", "pictures": [{"kind": "records", "cols": ["batch", "steps", "kept"], "rows": [["16", "3,000", "688"], ["64", "750", "2,752"], ["256", "188", "11,008"], ["1,024", "47", "44,032"]], "focus": 1}], "note": "kept: numbers kept in a training step, 43 an apple"},
     {"title": "How much one gradient varies", "pictures": [{"kind": "bars", "bars": [{"name": "batch 16", "value": 0.148, "text": "0.148"}, {"name": "batch 64", "value": 0.078, "text": "0.078"}, {"name": "batch 256", "value": 0.037, "text": "0.037"}, {"name": "batch 1,024", "value": 0.019, "text": "0.019"}]}], "note": "the output bias's gradient, 1,000 batches of each size"}
   ]
 }

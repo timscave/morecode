@@ -83,6 +83,7 @@ train(0, 20, 200)
 assert train.neurons_on == 0
 train(0, 0.5, 200)
 assert train.neurons_on > 0
+assert (sum(f > 2.2 for f in KEPT[20][1]), sum(f < 1 for f in KEPT[20][1])) == (11, 6)  # above 2.2 in 11 starts, below 1 in 6
 spread = {r: (min(KEPT[r][1]), statistics.median(KEPT[r][1]), max(KEPT[r][1])) for r in KEPT}
 assert [round(v, 2) for v in spread[0.005]] == [0.14, 0.22, 0.36]
 assert [round(v, 3) for v in spread[0.5]] == [0.001, 0.001, 0.002]
@@ -95,7 +96,10 @@ still(
         plot(
             ("step", 0, 2_000),
             ("log₁₀ of the loss", -3.5, 0.6),
-            lines=[line([(100 * i, round(math.log10(v), 3)) for i, v in enumerate(KEPT[r][0])], name=f"η = {r:g}") for r in KEPT],
+            lines=[
+                line([(100 * i, round(math.log10(v), 3)) for i, v in enumerate(KEPT[r][0])], name=f"η = {r:g}") for r in KEPT
+            ]
+            + [line([(0, 0.0), (1_000, 0.0)], dashed=True, name="loss 1")],
         ),
         title="Start 0",
     ),

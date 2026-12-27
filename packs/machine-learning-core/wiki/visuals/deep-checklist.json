@@ -1,7 +1,7 @@
 {
-  "caption": "A loss that won't go down: check these in order. The first loss tells whether the start is sane: 1.10 if every grade gets a third, 0.90 if it knows the shares.",
+  "caption": "A training loss that won't go down: check these in order. The first loss tells whether the start is sane: 1.10 if every grade gets a third, 0.90 if it knows the shares.",
   "columns": [
-    {"title": "In this order", "pictures": [{"kind": "records", "cols": ["step", "check"], "rows": [["1", "the data, and the labels"], ["2", "the first loss"], ["3", "one small batch: to 0"], ["4", "η, up and down by 10"], ["5", "gradients: 0, NaN, huge"], ["6", "then size, dropout, data"]], "marks": {"1": "now"}}]},
+    {"title": "In this order", "pictures": [{"kind": "records", "cols": ["#", "check"], "rows": [["1", "the data, and the labels"], ["2", "the first loss"], ["3", "one small batch: to 0"], ["4", "η, up and down by 10"], ["5", "gradients: 0, NaN, huge"], ["6", "then size, steps, less dropout"]], "marks": {"1": "now"}}]},
     {"title": "What the first loss is", "pictures": [{"kind": "records", "cols": ["3 grades, first loss", "value"], "rows": [["a third each", "1.10"], ["6, 3, 1 in 10", "0.90"]], "focus": 1}], "note": "log loss, natural log, on apples graded 6, 3 and 1 in 10"}
   ]
 }

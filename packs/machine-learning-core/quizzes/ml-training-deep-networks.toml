@@ -20,7 +20,7 @@ choices = [
   { text = "2 / 64 = 0.031" },
   { text = "√(2 / (64 + 64)) = 0.125, as for tanh" },
 ]
-why = "He's spread is √(2 / inputs) for ReLU: √(2 / 64) = 0.177. The last choice is Xavier's rule for 64 outputs, which is for σ and tanh. The others leave out the root."
+why = "He's spread is √(2 / inputs) for ReLU: √(2 / 64) = 0.177. The last choice is Xavier's rule for 64 outputs, which is for tanh. The others leave out the root."
 part = "training-deep-networks#starting-weights"
 
 [[questions]]

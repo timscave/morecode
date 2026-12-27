@@ -22,17 +22,17 @@ B_MOMENTUM, B_RMS, B1, B2, EPS = 0.9, 0.9, 0.9, 0.999, 1e-8
 
 
 def run(kind, eta, steps, scale=1.0, corrected=True):
-    """Plain: w ← w − η g. Momentum: v ← 0.9 v + g, w ← w − η v. RMSProp: v ← 0.9 v + 0.1 g², w ← w − η g / (√v + ε).
+    """Plain: w ← w − η g. Momentum: u ← 0.9 u + g, w ← w − η u. RMSProp: v ← 0.9 v + 0.1 g², w ← w − η g / (√v + ε).
     Adam: the moving averages m and v of g and g², each divided by 1 − β to the t, and w ← w − η m̂ / (√v̂ + ε)."""
-    w, v, m, path = list(START), [0.0, 0.0], [0.0, 0.0], [tuple(START)]
+    w, v, m, u, path = list(START), [0.0, 0.0], [0.0, 0.0], [0.0, 0.0], [tuple(START)]
     for t in range(1, steps + 1):
         g = gradient(w, scale)
         for i in range(2):
             if kind == "plain":
                 move = g[i]
             elif kind == "momentum":
-                v[i] = B_MOMENTUM * v[i] + g[i]
-                move = v[i]
+                u[i] = B_MOMENTUM * u[i] + g[i]
+                move = u[i]
             elif kind == "rmsprop":
                 v[i] = B_RMS * v[i] + (1 - B_RMS) * g[i] ** 2
                 move = g[i] / (math.sqrt(v[i]) + EPS)
@@ -57,9 +57,11 @@ first = {}
 for kind, _ in KINDS:
     p = run(kind, 0.5, 1)
     first[kind] = tuple(round(b - a, 3) for a, b in zip(p[0], p[1]))
-assert first["plain"] == first["momentum"] == (0.505, 0.245)  # 0.5 × 1.01 and 0.5 × 0.49: momentum's first v is the gradient
+assert first["plain"] == first["momentum"] == (0.505, 0.245)  # 0.5 × 1.01 and 0.5 × 0.49: momentum's first u is the gradient
 assert first["rmsprop"] == (1.581, 1.581)  # 0.5 × g / √(0.1 g²) = 0.5 × 3.162: the same for both weights
 assert first["adam"] == (0.5, 0.5)  # m̂ = g and v̂ = g², so m̂ / √v̂ is 1 whatever g is: η for both weights
+# With PyTorch's default decay of 0.99 RMSProp's first step would be 10 η: 0.5 × g / √(0.01 g²) = 5 (with the decay 0.9 it is 3.16 η).
+assert abs(0.5 * 1.01 / math.sqrt(0.01 * 1.01**2) - 5) < 1e-9
 # Without the bias correction Adam's first step would be 3.16 η: m = 0.1 g and v = 0.001 g².
 raw = run("adam", 0.5, 1, corrected=False)
 assert [round(b - a, 3) for a, b in zip(raw[0], raw[1])] == [1.581, 1.581]
@@ -87,8 +89,8 @@ assert abs((run("plain", 0.01, 1, scale=100.0)[1][0] - START[0]) / (run("plain",
 
 
 still(
-    "From the same start on the same loss. Left: the first step with η = 0.5 for all. Right: each one at its best η of "
-    "0.001, 0.002, 0.005, 0.01 … 10 after 100 steps, which says nothing yet about a network.",
+    "From the same start on the same loss. First table: the first step with η = 0.5 for all. Second: each one at its best η "
+    "of 0.001, 0.002, 0.005, 0.01 … 10 after 100 steps, which says nothing yet about a network.",
     column(
         records(
             ["step", "w₁ moves", "w₂ moves"],

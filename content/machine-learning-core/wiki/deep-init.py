@@ -24,6 +24,29 @@ def sizes(act, sd, seed=1):
     return found
 
 
+def sizes_deep(act, sd, layers, seed=1):
+    """`sizes` for any number of layers."""
+    global LAYERS
+    keep, LAYERS = LAYERS, layers
+    try:
+        return sizes(act, sd, seed)
+    finally:
+        LAYERS = keep
+
+
+def default_linear(seed, with_bias):
+    """The size after 10 ReLU layers of 32 with nn.Linear's default start: uniform in ±1/√32, the biases too if `with_bias`."""
+    r = random.Random(seed)
+    X = [[r.gauss(0, 1) for _ in range(N)] for _ in range(BATCH)]
+    a = 1 / math.sqrt(N)
+    for _ in range(LAYERS):
+        W = [[r.uniform(-a, a) for _ in range(N)] for _ in range(N)]
+        b = [r.uniform(-a, a) if with_bias else 0.0 for _ in range(N)]
+        X = [[max(z + bb, 0) for z, bb in zip((sum(w * x for w, x in zip(row, xs)) for row in W), b)] for xs in X]
+    values = [h for xs in X for h in xs]
+    return math.sqrt(sum(h * h for h in values) / len(values))
+
+
 HE, XAVIER = math.sqrt(2 / N), math.sqrt(2 / (N + N))  # the spread of weights: 2 / inputs for ReLU, 2 / (inputs + outputs) for tanh
 assert (round(HE, 3), round(XAVIER, 3)) == (0.25, 0.177)
 CASES = {
@@ -50,18 +73,31 @@ for act, runs in found.items():
         assert low <= sized[-1] <= high, (act, name, sized[-1])  # start 1 is within what 100 starts give
 
 
+# Xavier's size falls slowly with depth: start 1 after 30 layers, and the lowest, median and highest of 100 starts (run once).
+XAVIER_30 = (0.059, 0.106, 0.176)
+assert round(sizes_deep("tanh", XAVIER, 30)[-1], 2) == 0.10 and XAVIER_30[0] <= sizes_deep("tanh", XAVIER, 30)[-1] <= XAVIER_30[2]
+# PyTorch's nn.Linear starts weights and biases uniformly in ±1/√inputs: a weight spread of 1/√(3 × 32) = 0.102. Ten ReLU layers of 32,
+# the size after layer 10: weights alone, and with the biases too (lowest, median and highest of 100 starts, run once).
+LINEAR = {False: (3.2e-5, 1.1e-4, 2.7e-4), True: (0.050, 0.075, 0.109)}
+for with_bias, (low, middle, high) in LINEAR.items():
+    assert low <= default_linear(1, with_bias) <= high, with_bias
+assert round(1 / math.sqrt(3 * N), 3) == 0.102
+
+
 def log10(v):
     return round(math.log10(v), 3)
 
 
-def drawn(act, top, floor):
+def drawn(act, top, floor, hook):
     lines = [line([(k, max(log10(v), floor)) for k, v in enumerate(sized)], name=name) for name, _, sized in found[act]]
+    # Size 1, the input's: dashed, with a hook up at the left, on the axis, where its name has room.
+    lines.append(line([(LAYERS, 0.0), (0, 0.0), (0, hook)], dashed=True, name="input's size"))
     return plot(("layer", 0, LAYERS), ("log₁₀ of the size", floor, top), lines=lines)
 
 
 still(
     "How big the numbers a layer passes on are, after each layer, from an input of size 1. Too small: they fade to nothing. "
     "Too large: ReLU's grow, and tanh's sit at the top of the curve.",
-    column(drawn("relu", 4, -8), title="ReLU, std 0.05, 0.25 (He), 0.6"),
-    column(drawn("tanh", 0.5, -10), title="tanh, std 0.02, 0.177 (Xavier), 1"),
+    column(drawn("relu", 4, -8, 2.6), title="ReLU, std 0.05, 0.25 (He), 0.6"),
+    column(drawn("tanh", 1.5, -10, 1.0), title="tanh, std 0.02, 0.177 (Xavier), 1"),
 )

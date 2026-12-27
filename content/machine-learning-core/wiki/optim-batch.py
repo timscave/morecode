@@ -1,4 +1,4 @@
-"""Batch size: steps in an epoch of 48,000 photos, the numbers kept for a training step, and how much one weight's
+"""Batch size: steps in an epoch of 48,000 apples, the numbers kept for a training step, and how much one weight's
 gradient varies from batch to batch (measured: 1,000 random batches of each size)."""
 
 import math
@@ -7,16 +7,16 @@ import statistics
 
 from visuals import bars, column, records, still
 
-PHOTOS, PER_PHOTO = 48_000, 43  # the grading network keeps 43 numbers for each photo of a batch (`backprop-memory`)
+APPLES, PER_APPLE = 48_000, 43  # the grading network keeps 43 numbers for each apple (8 measures) of a batch (`backprop-memory`)
 SIZES = [16, 64, 256, 1024]
-steps = [math.ceil(PHOTOS / b) for b in SIZES]
-kept = [PER_PHOTO * b for b in SIZES]
+steps = [math.ceil(APPLES / b) for b in SIZES]
+kept = [PER_APPLE * b for b in SIZES]
 assert steps == [3_000, 750, 188, 47] and kept == [688, 2_752, 11_008, 44_032]
 
 # 48,000 apples (assumed: half kept well, half went bad, as in `net-rings`), and a network with 8 ReLU neurons from its start 0.
 rng = random.Random(5)
 apples = []
-for i in range(PHOTOS):
+for i in range(APPLES):
     far = rng.uniform(0.0, 0.95) if i % 2 == 0 else rng.uniform(1.45, 2.3)
     angle = rng.uniform(0, 2 * math.pi)
     apples.append((far * math.cos(angle), far * math.sin(angle), i % 2 == 0))
@@ -46,7 +46,7 @@ assert all(1.8 < spread[a] / spread[b] < 2.2 for a, b in zip(SIZES, SIZES[1:]))
 assert [round(spread[b], 3) for b in SIZES] == [0.148, 0.078, 0.037, 0.019]
 
 still(
-    "A bigger batch gives a steadier gradient: 4 times the apples, about half the spread. It takes fewer steps over the 48,000 photos "
+    "A bigger batch gives a steadier gradient: 4 times the apples, about half the spread. It takes fewer steps over the 48,000 apples "
     "and keeps more numbers in memory.",
     column(
         records(
@@ -54,8 +54,8 @@ still(
             [[f"{b:,}", f"{s:,}", f"{k:,}"] for b, s, k in zip(SIZES, steps, kept)],
             focus="steps",
         ),
-        title="One epoch, 48,000 photos",
-        note="kept: numbers kept in a training step, 43 a photo",
+        title="One epoch, 48,000 apples",
+        note="kept: numbers kept in a training step, 43 an apple",
     ),
     column(
         bars(*[(f"batch {b:,}", round(spread[b], 3), f"{spread[b]:.3f}") for b in SIZES]),

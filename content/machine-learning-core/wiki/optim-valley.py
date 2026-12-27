@@ -28,12 +28,12 @@ def plain(eta, steps):
 
 
 def momentum(eta, steps):
-    """v ← β v + gradient, then w ← w − η v: the form of PyTorch's SGD, with no 1 − β."""
-    w, v, path = START, (0.0, 0.0), [START]
+    """u ← β u + gradient, then w ← w − η u (u is the velocity): the form of PyTorch's SGD, with no 1 − β."""
+    w, u, path = START, (0.0, 0.0), [START]
     for _ in range(steps):
         g = gradient(*w)
-        v = (BETA * v[0] + g[0], BETA * v[1] + g[1])
-        w = (w[0] - eta * v[0], w[1] - eta * v[1])
+        u = (BETA * u[0] + g[0], BETA * u[1] + g[1])
+        w = (w[0] - eta * u[0], w[1] - eta * u[1])
         path.append(w)
     return path
 
@@ -47,7 +47,7 @@ assert round(loss(*START), 2) == 0.52 and [round(g, 2) for g in gradient(*START)
 fast, slow, heavy = plain(1.5, 100), plain(0.2, 100), momentum(0.5, 100)
 assert [round(x, 3) for x in fast[1]] == [0.515, 3.735]  # 1.5 × 1.01 = 1.515 up, 1.5 × 0.49 = 0.735 up
 assert [round(x, 3) for x in slow[1]] == [-0.798, 3.098] and [round(x, 3) for x in heavy[1]] == [-0.495, 3.245]
-# The first step of momentum is the plain step of its rate (v is the gradient); the second adds 0.9 of the first.
+# The first step of momentum is the plain step of its rate (u is the gradient); the second adds 0.9 of the first.
 assert [round(x, 3) for x in heavy[2]] == [round(heavy[1][0] - 0.5 * (0.9 * -1.01 + gradient(*heavy[1])[0]), 3), round(heavy[1][1] - 0.5 * (0.9 * -0.49 + gradient(*heavy[1])[1]), 3)]
 # Plain steps at 1.5 bounce: the part of w across the valley changes sign at each of 12 steps.
 across = [(w[0] - TARGET[0]) * 0.8955 + (w[1] - TARGET[1]) * 0.4451 for w in fast]  # along the steep direction
@@ -68,9 +68,17 @@ def picture(runs=(), named=False):
     points = [point(*TARGET, mark="done")]
     lines = []
     for n, (name, path, count) in enumerate(runs):
-        lines.append(line(path[: count + 1], name=name if named else None, mark=None if named or n < len(runs) - 1 else "now"))
+        named_here = named and name != "η = 0.2"  # the creeping run is named by a short line to a free place: see below
+        lines.append(line(path[: count + 1], name=name if named_here else None, mark=None if named or n < len(runs) - 1 else "now"))
     # A fixed count of lines and points, so that they slide: runs not begun yet are at the start.
     while len(lines) < 3:
+        lines.append(line([START, START]))
+    # The name of η = 0.2 is written at the end of a short line from its last place to the left of the scribble of η = 1.5.
+    creeping = [(n, path, count) for n, (name, path, count) in enumerate(runs) if name == "η = 0.2"]
+    if named and creeping:
+        _, path, count = creeping[0]
+        lines.append(line([path[count], (-0.95, 2.55)], name="η = 0.2"))
+    else:
         lines.append(line([START, START]))
     points += [point(*path[count], mark=None if named else "now") for _, path, count in runs]
     points += [point(*START)] * (4 - len(points))

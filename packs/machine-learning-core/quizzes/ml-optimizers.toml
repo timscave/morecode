@@ -9,7 +9,7 @@ choices = [
   { text = "20, which is the velocity itself" },
   { text = "0.02, because momentum slows the steps down" },
 ]
-why = "The velocity v ← 0.9 v + 2 grows towards 2 / (1 − 0.9) = 20, and the step is η v = 0.1 × 20 = 2. A plain step would be 0.1 × 2 = 0.2."
+why = "The velocity u ← 0.9 u + 2 grows towards 2 / (1 − 0.9) = 20, and the step is η u = 0.1 × 20 = 2. A plain step would be 0.1 × 2 = 0.2."
 part = "optimizers"
 
 [[questions]]
@@ -24,14 +24,14 @@ why = "m̂ is 100 times as large and √v̂ is 100 times as large, so the 100 ca
 part = "optimizers#adam-a-step-for-each-weight"
 
 [[questions]]
-question = "Adam gets λ as an L2 term added to the gradient. A weight starts at 1, and the loss gives it no gradient. With η = 0.01, what is the weight after 100 steps for λ = 0.1 and for λ = 0.01?"
+question = "Adam, with its defaults 0.9 and 0.999, gets λ as an L2 term added to the gradient. A weight starts at 1, and the loss gives it no gradient. With η = 0.01, what is the weight after 100 steps for λ = 0.1 and for λ = 0.01?"
 choices = [
-  { text = "About 0.22 in both, as each step is about η whatever λ is", right = true },
+  { text = "About 0.22 in both: the first step is η and later ones shorter, whatever λ is", right = true },
   { text = "0.905 and 0.990, as each step multiplies it by 1 − ηλ" },
   { text = "1 in both, as the loss gives it no gradient, so nothing moves" },
   { text = "0.1 and 0.01, where each weight stops at its own λ" },
 ]
-why = "The gradient is λw alone, and m̂ / √v̂ is about 1 for it, so the weight moves about η each step: 0.224 after 100 steps for both. 0.905 and 0.990 are what AdamW's decay, apart from the gradient, gives."
+why = "The gradient is λw alone, and m̂ / √v̂ is 1 for it on the first step, then a little less: steps of 0.0099 at step 10 and 0.0052 at step 90. λ cancels, so both end at 0.224. 0.905 and 0.990 are what AdamW's decay, apart from the gradient, gives."
 part = "optimizers#weight-decay-in-adam-and-adamw"
 
 [[questions]]
@@ -46,12 +46,12 @@ why = "Step 7,750 is 7,250 steps into the 14,500, halfway. The cosine of π / 2 
 part = "optimizers#warm-up-then-a-cosine"
 
 [[questions]]
-question = "A network trains on 48,000 photos, and the batch goes from 64 to 256 with η unchanged. Which is true?"
+question = "A network trains on 48,000 apples, and the batch goes from 64 to 256 with η unchanged. Which is true?"
 choices = [
-  { text = "An epoch takes 188 steps, and a step's gradient varies a quarter as much" },
-  { text = "An epoch still takes 750 steps, as there are as many photos" },
+  { text = "An epoch takes 188 steps, and the spread of a step's gradient is a quarter as large" },
+  { text = "An epoch still takes 750 steps, as there are as many apples" },
   { text = "An epoch takes 3,000 steps, as the batch is 4 times as large" },
-  { text = "An epoch takes 188 steps instead of 750, and a step's gradient varies about half as much", right = true },
+  { text = "An epoch takes 188 steps instead of 750, and the spread of a step's gradient is about half as large", right = true },
 ]
-why = "An epoch is the photos divided by the batch, rounded up: 48,000 / 256 = 187.5, so 188. A mean over 4 times the photos varies about 1 / √4 = half as much, not a quarter."
+why = "An epoch is the apples divided by the batch, rounded up: 48,000 / 256 = 187.5, so 188. The variance of a mean over 4 times the apples is a quarter, so its spread, the root of that, is 1 / √4 = about half, not a quarter."
 part = "optimizers#a-bigger-batch"

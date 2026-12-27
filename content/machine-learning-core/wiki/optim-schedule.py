@@ -29,11 +29,11 @@ assert all(rate(t) >= rate(t + 250) for t in range(WARM, TOTAL, 250))  # never r
 XS = list(range(0, TOTAL + 1, 250))  # 61 points: 250 steps apart, so that 500 and 7,750 are among them
 
 
-def picture(upto, flat=False):
-    """The schedule up to a step; the points after it sit on the last one, so that the line keeps its points and slides."""
+def picture(upto):
+    """The schedule up to a step; the points after it sit on the last one, so that the line keeps its points and slides.
+    The dashed line is a constant η = 0.001, there from the start to compare with."""
     spots = [(min(x, upto), round(rate(min(x, upto)) * 1000, 4)) for x in XS]
-    lines = [line(spots, name="η")]
-    lines.append(line([(0, 1.0), (TOTAL, 1.0)] if flat else [(0, 1.0), (0, 1.0)], dashed=True, name="constant" if flat else None))
+    lines = [line(spots, name="η"), line([(0, 1.0), (TOTAL, 1.0)], dashed=True, name="constant")]
     return plot(
         ("step", 0, TOTAL),
         ("η, in 0.001s", 0, 1.1),
@@ -42,9 +42,9 @@ def picture(upto, flat=False):
     )
 
 
-step("A schedule changes η as training goes. This one starts at 0 on step 0, with η in thousandths: 1 is 0.001.", picture(0))
+step("A schedule changes η as training goes. The dashed line is a constant η = 0.001, in thousandths: 1 is 0.001. This one starts at 0 on step 0.", picture(0))
 step("Warm-up: η rises in a straight line to **0.001** in 500 steps, so on step 250 it is 0.0005.", picture(WARM))
 step("Then a cosine takes it down. On step 7,750, halfway through the rest, η is **0.0005** again.", picture(half_way))
 step("On step 10,000 it is **0.000266**: 0.001 × (1 + cos(π × 9,500 / 14,500)) / 2.", picture(10_000))
 step("On step 15,000, the end of 20 epochs of 750 steps, η is **0**.", picture(TOTAL))
-step("A constant η = 0.001 for all 15,000 steps is the dashed line: the same top, with no warm-up and no taper.", picture(TOTAL, flat=True))
+step("Against the dashed constant η = 0.001 for all 15,000 steps, it has the same top, but a warm-up and a taper.", picture(TOTAL))

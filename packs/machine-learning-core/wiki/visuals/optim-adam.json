@@ -1,5 +1,5 @@
 {
-  "caption": "From the same start on the same loss. Left: the first step with η = 0.5 for all. Right: each one at its best η of 0.001, 0.002, 0.005, 0.01 … 10 after 100 steps, which says nothing yet about a network.",
+  "caption": "From the same start on the same loss. First table: the first step with η = 0.5 for all. Second: each one at its best η of 0.001, 0.002, 0.005, 0.01 … 10 after 100 steps, which says nothing yet about a network.",
   "columns": [
     {"title": "The first step, η = 0.5", "pictures": [{"kind": "records", "cols": ["step", "w₁ moves", "w₂ moves"], "rows": [["plain", "0.505", "0.245"], ["momentum", "0.505", "0.245"], ["RMSProp", "1.581", "1.581"], ["Adam", "0.500", "0.500"]], "marks": {"3": "now"}}]},
     {"title": "After 100 steps, each at its best η", "pictures": [{"kind": "records", "cols": ["optimizer", "best η", "loss"], "rows": [["plain", "1", "0.0064"], ["momentum", "2", "0.0000042"], ["RMSProp", "0.05", "0.0034"], ["Adam", "1", "0.000055"]], "focus": 2}]}
