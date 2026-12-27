@@ -18,7 +18,8 @@ resolution and the comparison with the reference. It knows nothing of HTTP or SQ
 
 ## The bundled runtime
 
-MoreCode ships its own CPython 3.12 and ruff and never uses the host's (D4).
+MoreCode ships its own CPython 3.12 and ruff and never uses the host's (D4). For [SQL](#sql) it ships
+PostgreSQL 19 too.
 
 [`runtime.lock`](../../runtime.lock) pins them, one line per component and architecture:
 `component arch version sha256 url`. CPython is a python-build-standalone `install_only` build
@@ -36,7 +37,15 @@ the script.
 runtime/
   python/bin/python3
   ruff/ruff
+  postgres/bin/postgres        only SQL problems need it
 ```
+
+PostgreSQL has no small portable build, so `scripts/build-postgres.sh` makes ours, in Docker on Ubuntu
+22.04 from the official source: no ICU, OpenSSL, zlib or extensions, so it needs only libc. The
+archive also holds `database.tar`, an empty database made on the same architecture, and Postgres's
+`COPYRIGHT`. `fetch-runtime.sh` takes an archive from `.cache/archives/` (or `$MORECODE_ARCHIVES`) when
+one there has the pinned checksum, and downloads it otherwise. An architecture with no `postgres` line
+does without: its SQL problems say so when they are run.
 
 To move to a new release, change the version, checksum and URL of all the component's lines. Both
 `python` lines name the same version.
@@ -69,6 +78,9 @@ depend on the architecture.
 2. `runtime/` next to the binary, which is how an installed app ships it
 3. `runtime/` of the checkout the binary was built from, in debug builds only, so a release binary
    never looks in or names the build machine's paths
+
+`Runtime::postgres()` is the bundled PostgreSQL, or `None` where it is missing, which `morecode doctor`
+says. It never makes a place be passed over.
 
 A place that lacks either program is passed over, except `$MORECODE_RUNTIME`: when it is set and
 names no runtime, resolution fails there rather than quietly using another Python. `source()` says which one
@@ -446,6 +458,40 @@ problem's optional `expected(args, after, returned)` (`content.md`): `args` are 
 `{"args": [...], "after": [...], "returned": ...}` and the line is
 `{"verdict": "expected", "value": ...}`, or `error` when `expected` raised or returned something
 strict JSON cannot hold. Non-finite floats arrive as floats, as for `check`.
+
+## SQL
+
+An SQL problem's answer is one query ([format](content.md#sql-problems)). `pack::Language` says which
+harness judges a problem; the sandbox, the scheduler, the events and the verdicts are the same. The
+design and what was tried are in [`docs/design/sql.md`](../design/sql.md).
+
+- **A PostgreSQL per run.** The box gets `harness_sql.py`, `solution.sql`, `tables.json`, `cases.json`
+  and, read-only, the runtime's `postgres/`. The harness unpacks `database.tar`, starts Postgres on a
+  socket in its own folder with no network address, and logs in as `student`, who owns the database
+  `practice` and is no administrator; nobody else can log in. Descriptor 3 is closed before Postgres
+  starts, so only the harness can write a result. The database goes with the run's folder.
+- **The query is prepared once** on empty tables. An error there is the run's `syntax_error`, with its
+  line and Postgres's hint. Anything that returns no rows, or more than one statement, is refused.
+- **Each case is a transaction**: insert the rows, run the query, read the rows, roll back. The rows
+  are inserted shuffled, by a seed that is the case's own (`MORECODE_SQL_SEED` changes it), so a query
+  that leans on the order of insertion fails here and not for its next reader. A query that ends the
+  transaction or the session ends the run with an error.
+- **Limits.** 10,000 rows and 1 MiB an answer; the sandbox's time and memory limits stop the rest,
+  from outside. The harness exits with 70 when it is itself what failed, which is an internal error
+  and never the user's.
+- **Comparing** (`check/rows.rs`): columns by name, in any order; rows as a multiset, or in order with
+  `ordered = true`. Numbers compare by value whatever their type, with a tolerance for floats, a
+  timestamp at midnight is its date, and `NULL` is only `NULL`. A wrong answer always has a reason:
+  "expected 3 rows, got 2; missing (4, NULL, 50.00)", "missing column `total`".
+- **A Submit is judged on being right.** The reference does not run beside it, and there is no ratio
+  and no memory: what would be measured is Postgres. The time shown is the query's, on the wall clock.
+- **Lint** (`Judge::check_query`): `POST /api/lint` with an SQL problem's `slug` prepares the query in a
+  sandbox of its own and answers with Postgres's one error, code `sql`. A query that is only comments
+  has none. There is no formatter for SQL.
+
+`tests/sql.rs` holds it in the sandbox: the reference and wrong answers, errors and their places, a
+runaway query and one with too many rows, and what a query may not do (become an administrator, read a
+file, run a program). It has not been tried in Docker, on ARM or under Ubuntu's AppArmor profiles yet.
 
 ## Sandbox
 

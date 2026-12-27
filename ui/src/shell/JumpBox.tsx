@@ -48,7 +48,7 @@ import {
   type SectionsRead,
 } from "./jump";
 import { listenKeys } from "./shortcuts";
-import { useSubjects } from "./subjects";
+import { useSubjectName, useSubjects } from "./subjects";
 import "./JumpBox.css";
 
 type Problem = Schemas["ProblemSummary"];
@@ -479,6 +479,8 @@ function JumpDialog({ opener, onClose }: { opener?: HTMLElement; onClose: () => 
 
 function ProblemRow({ problem }: { problem: Problem }) {
   const [main] = problem.topics;
+  // Most problems are Algorithms': another subject's says whose it is.
+  const name = useSubjectName(problem.subject);
   return (
     <>
       <StatusDot status={STATUS[problem.status]} />
@@ -489,6 +491,7 @@ function ProblemRow({ problem }: { problem: Problem }) {
         <span className={`mc-jump-pill mc-jump-difficulty-${problem.difficulty}`}>
           {DIFFICULTIES[problem.difficulty]}
         </span>
+        {problem.subject !== ALGORITHMS && <span className="mc-jump-pill">{name}</span>}
         {!problem.topics_hidden && main && (
           <span className="mc-jump-pill mc-jump-topic">{main}</span>
         )}

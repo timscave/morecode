@@ -237,6 +237,9 @@ their answers too, and the server's instructions tell an agent not to name one.
   the column in characters) are worked out from the code sent (`position.rs`, which the MCP's
   `lint_code` uses too), with lines and columns as ruff counts them: a lone `\r` ends a line, and a
   leading byte order mark is not a column. Finding something is still exit code 0.
+- `lint --problem <slug>` says which problem the code is for: an SQL problem's is a query, which
+  [Postgres checks](judge.md#sql) against the problem's tables. Without it the code is Python. The MCP
+  tool takes `slug` for the same.
 
 ### Tests
 

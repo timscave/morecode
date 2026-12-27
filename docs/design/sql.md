@@ -24,7 +24,8 @@ like Algorithms.
 ## What was tried
 
 Prototypes on the maintainer's laptop, 2026-12-27, in a bubblewrap box with the judge's isolation, on
-one core. They have not run inside the judge itself.
+one core. The judge itself has since run them in its full sandbox: a Run of 2 cases or a Submit of 11
+takes about 0.2 s in the app.
 
 | Question | Answer |
 |---|---|
@@ -36,7 +37,7 @@ one core. They have not run inside the judge itself.
 | Is a missing `ORDER BY` caught? | Yes, when the judge shuffles the rows it inserts. |
 | Does `sqlformat` (Rust) format it? | Not safely: it turned `E'\n'` into `E' \ n '`. See "Format". |
 
-Not tried yet: the cgroup's memory limit, the Docker image, AppArmor on Ubuntu 24.04, and ARM.
+Not tried yet: the Docker image, AppArmor on Ubuntu 24.04, and ARM.
 
 ## A problem
 

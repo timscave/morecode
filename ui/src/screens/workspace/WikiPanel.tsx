@@ -57,7 +57,7 @@ function PanelPage({
  */
 export function ProblemColumn(props: ColumnProps) {
   return (
-    <ProblemPathProvider>
+    <ProblemPathProvider subject={props.problem.subject}>
       <Column {...props} />
     </ProblemPathProvider>
   );
@@ -228,7 +228,8 @@ function Column({
               onClick={() =>
                 page &&
                 void navigate(
-                  (topics && lessonOf(topics, page.slug)?.address) || wikiPath(page.slug),
+                  (topics && lessonOf(topics, page.slug, problem.subject)?.address) ||
+                    wikiPath(page.slug),
                 )
               }
             >

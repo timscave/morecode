@@ -545,13 +545,13 @@
         "tags": [
           "drafts"
         ],
-        "summary": "Lint Python code with ruff: its diagnostics, and the fixes ruff offers",
+        "summary": "Lint code: Python with ruff, with the fixes it offers; an SQL problem's with Postgres",
         "operationId": "lintCode",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Code"
+                "$ref": "#/components/schemas/LintedCode"
               }
             }
           },
@@ -559,7 +559,7 @@
         },
         "responses": {
           "200": {
-            "description": "What ruff found",
+            "description": "What was found",
             "content": {
               "application/json": {
                 "schema": {
@@ -783,6 +783,23 @@
         "operationId": "pickProblem",
         "parameters": [
           {
+            "name": "subject",
+            "in": "query",
+            "description": "Only this subject's problems; any subject's when left out.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "What a pack teaches (`pack.toml`'s `subject`): `algorithms`, the problems and their lessons,\n`system-design`, `data-engineering`, `machine-learning` or `sql`. A route that takes it answers for `algorithms` when it is\nleft out.",
+              "enum": [
+                "algorithms",
+                "system-design",
+                "data-engineering",
+                "machine-learning",
+                "sql"
+              ]
+            }
+          },
+          {
             "name": "text",
             "in": "query",
             "description": "Words of the title, or part of the slug.",
@@ -869,6 +886,23 @@
         "summary": "List, search and filter problems",
         "operationId": "listProblems",
         "parameters": [
+          {
+            "name": "subject",
+            "in": "query",
+            "description": "Only this subject's problems; every subject's when left out.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "What a pack teaches (`pack.toml`'s `subject`): `algorithms`, the problems and their lessons,\n`system-design`, `data-engineering`, `machine-learning` or `sql`. A route that takes it answers for `algorithms` when it is\nleft out.",
+              "enum": [
+                "algorithms",
+                "system-design",
+                "data-engineering",
+                "machine-learning",
+                "sql"
+              ]
+            }
+          },
           {
             "name": "text",
             "in": "query",
@@ -3341,7 +3375,7 @@
       },
       "Diagnostic": {
         "type": "object",
-        "description": "One thing ruff found.",
+        "description": "One thing ruff, or Postgres, found.",
         "required": [
           "code",
           "message",
@@ -3351,7 +3385,7 @@
         "properties": {
           "code": {
             "type": "string",
-            "description": "The rule, such as `F401`; `invalid-syntax` for code that does not parse."
+            "description": "The rule, such as `F401`; `invalid-syntax` for code that does not parse; `sql` for what\nPostgres refuses."
           },
           "fix": {
             "oneOf": [
@@ -3810,6 +3844,14 @@
         ],
         "description": "What a right answer today gives a card: it comes back after `days` (1, 3, 7 or 30), or it is\nmastered."
       },
+      "Language": {
+        "type": "string",
+        "description": "What a problem is solved in.",
+        "enum": [
+          "python",
+          "sql"
+        ]
+      },
       "LastUse": {
         "type": "object",
         "description": "The last call of a tool by an agent.",
@@ -3913,9 +3955,28 @@
             "items": {
               "$ref": "#/components/schemas/Diagnostic"
             },
-            "description": "Everything ruff found, in its order."
+            "description": "Everything ruff found, in its order; Postgres stops at the first thing."
           }
         }
+      },
+      "LintedCode": {
+        "type": "object",
+        "required": [
+          "code"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "slug": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The problem the code is for. An SQL problem's is checked by Postgres against its tables;\nany other's, and code with no problem, is Python."
+          }
+        },
+        "additionalProperties": false
       },
       "Load": {
         "type": "object",
@@ -5377,6 +5438,7 @@
               "signature",
               "design",
               "round_trip",
+              "sql",
               "checker",
               "limits",
               "video",
@@ -5451,6 +5513,17 @@
               "solution": {
                 "type": "string",
                 "description": "Markdown."
+              },
+              "sql": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/Sql",
+                    "description": "An SQL problem's tables; `null` for any other."
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               },
               "starter": {
                 "type": "string",
@@ -5587,6 +5660,8 @@
         "required": [
           "slug",
           "pack",
+          "subject",
+          "language",
           "title",
           "difficulty",
           "topics",
@@ -5608,6 +5683,9 @@
           "difficulty": {
             "$ref": "#/components/schemas/Difficulty"
           },
+          "language": {
+            "$ref": "#/components/schemas/Language"
+          },
           "pack": {
             "type": "string"
           },
@@ -5619,6 +5697,10 @@
           },
           "status": {
             "$ref": "#/components/schemas/Status"
+          },
+          "subject": {
+            "$ref": "#/components/schemas/Subject",
+            "description": "What its pack teaches."
           },
           "title": {
             "type": "string"
@@ -6187,7 +6269,7 @@
             "items": {
               "$ref": "#/components/schemas/Review"
             },
-            "description": "In the review queue's order; only Algorithms' area has problems. Never empty together with\n`decks`."
+            "description": "The area's problems, in the review queue's order. Never empty together with\n`decks`."
           }
         }
       },
@@ -7328,7 +7410,7 @@
       },
       "Signature": {
         "type": "object",
-        "description": "The method the user writes, and what a case's input holds.",
+        "description": "The method the user writes, and what a case's input holds. An SQL problem has no method: its\n`method` is empty and its `params` are its tables, each of type `table`.",
         "required": [
           "class",
           "method",
@@ -7458,6 +7540,69 @@
           "y": {
             "type": "number",
             "format": "double"
+          }
+        }
+      },
+      "Sql": {
+        "type": "object",
+        "description": "An SQL problem: the answer is one query. A case's input has the rows of each table, in the order\nof `tables`, and its expected value is `{\"columns\": […], \"rows\": [[…], …]}`, as is an output.",
+        "required": [
+          "tables",
+          "ordered"
+        ],
+        "properties": {
+          "ordered": {
+            "type": "boolean",
+            "description": "Whether the order of the answer's rows counts."
+          },
+          "tables": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SqlTable"
+            }
+          }
+        }
+      },
+      "SqlColumn": {
+        "type": "object",
+        "description": "A column of a table, with its type as Postgres writes it: `integer`, `numeric(10,2)`.",
+        "required": [
+          "name",
+          "type"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        }
+      },
+      "SqlTable": {
+        "type": "object",
+        "description": "A table an SQL problem's query reads.",
+        "required": [
+          "name",
+          "columns",
+          "key"
+        ],
+        "properties": {
+          "columns": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SqlColumn"
+            }
+          },
+          "key": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The columns of its primary key; empty when it has none."
+          },
+          "name": {
+            "type": "string"
           }
         }
       },
@@ -7776,12 +7921,13 @@
       },
       "Subject": {
         "type": "string",
-        "description": "What a pack teaches (`pack.toml`'s `subject`): `algorithms`, the problems and their lessons,\n`system-design`, `data-engineering` or `machine-learning`. A route that takes it answers for `algorithms` when it is\nleft out.",
+        "description": "What a pack teaches (`pack.toml`'s `subject`): `algorithms`, the problems and their lessons,\n`system-design`, `data-engineering`, `machine-learning` or `sql`. A route that takes it answers for `algorithms` when it is\nleft out.",
         "enum": [
           "algorithms",
           "system-design",
           "data-engineering",
-          "machine-learning"
+          "machine-learning",
+          "sql"
         ]
       },
       "SubjectSummary": {
@@ -7805,7 +7951,7 @@
           },
           "name": {
             "type": "string",
-            "description": "Its name as the app shows it: \"Algorithms\", \"System design\", \"Data engineering\", \"Machine learning\"."
+            "description": "Its name as the app shows it: \"Algorithms\", \"System design\", \"Data engineering\", \"Machine\nlearning\", \"SQL\"."
           },
           "packs": {
             "type": "array",
@@ -8167,7 +8313,7 @@
             "items": {
               "$ref": "#/components/schemas/Area"
             },
-            "description": "One per subject an installed pack teaches, Algorithms first and always there. Every\nproblem is Algorithms': another subject's area has its decks and no problems."
+            "description": "One per subject an installed pack teaches, Algorithms first and always there. Each has its\nown problems: a subject whose packs have none has its decks alone."
           }
         }
       },

@@ -1228,6 +1228,7 @@ and a test keeps it valid.
     solution.md                the solution article
     reference.py               the reference solution
     starter.py                 what the editor starts with
+    reference.sql, starter.sql in place of the two in an SQL problem (see SQL problems)
     check.py                   only with the `custom` checker
     tests/001.json, 002.jsonâ€¦  one case per file
     tree.png, images/walk.svg  optional: the images the Markdown shows (see Images)
@@ -1255,7 +1256,7 @@ format = 1                     # the pack format; this build reads 1
 name = "example"               # a slug, equal to the directory name
 version = "0.1.0"              # MAJOR.MINOR.PATCH
 licence = "AGPL-3.0-only"      # SPDX, for the pack's own content
-subject = "algorithms"         # optional: `algorithms`, `system-design`, `data-engineering` or `machine-learning`
+subject = "algorithms"         # optional: `algorithms`, `system-design`, `data-engineering`, `machine-learning` or `sql`
 problems = ["two-sum"]         # optional: the display order, by slug
 
 [[sources]]                    # optional, one per upstream source; feeds NOTICE
@@ -1266,7 +1267,8 @@ provides = "tests"             # optional: what the pack took from it
 ```
 
 `subject` is what the pack teaches (`pack::Subject`): `algorithms`, problems and the lessons on
-their patterns, `system-design`, `data-engineering` or `machine-learning`. A pack that names none is `algorithms`, as every pack made
+their patterns, `sql`, [SQL problems](#sql-problems) and their lessons, `system-design`,
+`data-engineering` or `machine-learning`. A pack that names none is `algorithms`, as every pack made
 before 0.7.0 is; any other value is an error. Packs of a subject are listed together, each subject
 with its own learning path ([catalog](catalog.md#subjects)), whose topics may be named as another
 subject's are; a subject shows only when an installed
@@ -1528,6 +1530,39 @@ them (`parameter `graph` of `add` is `GraphNode`, which carries node identity: â
 `TreeNode` are fine (Serialize and Deserialize Binary Tree is a round trip of a `TreeNode`).
 
 The example pack has one of each: `min-stack` and `encode-and-decode-strings`.
+
+### SQL problems
+
+A pack whose `subject` is `sql` holds SQL problems only, and no other pack may hold one. `[sql]` in
+`meta.toml` makes a problem one; it then has no `[signature]`, `[design]`, `[round_trip]` or
+`[checker]`, and `reference.sql` and `starter.sql` in place of the `.py` files.
+
+```toml
+title = "Top Salaries"
+difficulty = "Medium"
+topics = ["Window functions"]
+
+[sql]
+ordered = true              # the statement asks for an order, and it is checked; false when left out
+
+[[sql.tables]]
+name = "employees"
+key = ["id"]                # the primary key; may be left out
+columns = [{ name = "id", type = "integer" }, { name = "salary", type = "numeric(10,2)" }]
+```
+
+A name is lowercase letters, digits and `_`. A type is `smallint`, `integer`, `bigint`, `numeric`,
+`numeric(p,s)`, `double precision`, `text`, `boolean`, `date`, `timestamp`, `timestamptz`, `time` or
+`interval`.
+
+A case's `args` has the rows of each table, in the order of `[[sql.tables]]`, and `expected` is
+`{"columns": ["id"], "rows": [[1]]}`. An integer and a `double precision` are JSON numbers, a `numeric` is
+a string (`"5200.00"`), a boolean and `null` are themselves, and the rest is the text Postgres prints.
+`expected` is what the [harness](judge.md#sql) answers for the reference.
+
+`starter.sql` holds only comments, such as `-- Write your query here.`. The app draws the tables and the
+examples under the statement, so `problem.md` does not repeat them. The example is
+[`top-salaries`](../../crates/morecode-judge/tests/fixtures/sql-example/problems/top-salaries/).
 
 ### Markdown and Python files
 

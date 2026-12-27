@@ -104,6 +104,7 @@ fn doctor(json: bool) -> ExitCode {
     let sandbox = Sandbox::detect();
     let detection = sandbox.detection();
     let level = detection.level();
+    let postgres = Runtime::resolve().is_ok_and(|runtime| runtime.postgres().is_some());
     if json {
         let level = match level {
             Level::Full => "full",
@@ -112,10 +113,13 @@ fn doctor(json: bool) -> ExitCode {
         };
         commands::out(format_args!(
             "{:#}\n",
-            json!({"level": level, "report": detection.to_string()})
+            json!({"level": level, "report": detection.to_string(), "sql": postgres})
         ));
     } else {
         commands::out(detection);
+        if !postgres {
+            commands::out("SQL problems cannot run: PostgreSQL is missing from the runtime\n");
+        }
     }
     if level == Level::Degraded {
         ExitCode::FAILURE

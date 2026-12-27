@@ -11,7 +11,7 @@ use crate::error::{ApiError, Failures};
 use crate::state::AppState;
 
 /// What a pack teaches (`pack.toml`'s `subject`): `algorithms`, the problems and their lessons,
-/// `system-design`, `data-engineering` or `machine-learning`. A route that takes it answers for `algorithms` when it is
+/// `system-design`, `data-engineering`, `machine-learning` or `sql`. A route that takes it answers for `algorithms` when it is
 /// left out.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "kebab-case")]

@@ -9,6 +9,8 @@ const problem = (slug: string, days: number): Schemas["Review"] => ({
     slug,
     title: slug,
     pack: "starter",
+    subject: "algorithms",
+    language: "python",
     difficulty: "easy",
     topics: [],
     status: "solved",

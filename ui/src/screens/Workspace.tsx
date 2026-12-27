@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Navigate, useLocation, useNavigate, useParams } from "react-router";
-import { PROBLEMS } from "../addresses";
+import { PROBLEMS, type SubjectId } from "../addresses";
 import { type Api, type Schemas, unwrap } from "../api/client";
 import { useApi } from "../api/context";
 import { blindSettled, onBlindChange } from "../blind";
@@ -47,7 +47,9 @@ function ProblemWorkspace({ slug }: { slug: string }) {
     () => (setParam === null ? readOrigin(new URLSearchParams(search)) : null),
     [search, setParam],
   );
-  const { nav, back, refresh: refreshSet } = useProblemSetNav(api, slug, setParam, origin);
+  /** The problem's subject, once it is read: its list is what the back leads to. */
+  const [subject, setSubject] = useState<SubjectId>();
+  const { nav, back, refresh: refreshSet } = useProblemSetNav(api, slug, setParam, origin, subject);
   // The bar's one back, from the first paint and also while the problem loads or cannot be opened.
   useBarBack(back);
   const go = useCallback(
@@ -104,6 +106,8 @@ function ProblemWorkspace({ slug }: { slug: string }) {
   );
   const result = useLoad(load);
   const title = result.status === "ready" ? result.data.problem.title : undefined;
+  const read = result.status === "ready" ? result.data.problem.subject : undefined;
+  useEffect(() => setSubject(read), [read]);
 
   // The paused bar of Learn and a lesson, and Today's Continue, name the problem they lead back to.
   useEffect(() => {

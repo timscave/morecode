@@ -42,6 +42,8 @@ const summary = (title: string, over: Partial<Schemas["ProblemSummary"]> = {}) =
   ({
     slug: title.toLowerCase().replaceAll(" ", "-"),
     pack: "starter",
+    subject: "algorithms",
+    language: "python",
     title,
     difficulty: "medium",
     topics: ["Hash maps"],

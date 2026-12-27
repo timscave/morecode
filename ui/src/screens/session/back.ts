@@ -36,6 +36,9 @@ const PLACES: Readonly<Record<string, string>> = {
   [SETTINGS]: "Settings",
 };
 
+/** What the back calls a subject's places. */
+const PLACE_NAMES = { learn: "Learn", problems: "Problems", cards: "Cards & quizzes" } as const;
+
 /** A lesson part the back leads to, by its address or by the page it shows. */
 type Lesson =
   | {
@@ -57,8 +60,8 @@ function lessonAt(place: Place): Lesson | null {
 function named(place: Place): ProblemBack | null {
   const at = readSubjectAddress(place.pathname);
   let name = PLACES[place.pathname.replace(/\/$/, "")];
-  // A subject's places: its Learn and its Cards & quizzes. A lesson of it is not named here.
-  if (at && at.topic === undefined) name = at.place === "cards" ? "Cards & quizzes" : "Learn";
+  // A subject's places: its Learn, its Problems and its Cards & quizzes. A lesson of it is not named here.
+  if (at && at.topic === undefined) name = PLACE_NAMES[at.place];
   return name === undefined ? null : { name, title: `Back to ${name}`, to: place };
 }
 

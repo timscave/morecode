@@ -1,6 +1,7 @@
 import { EyeOff, List, Search, Star } from "lucide-react";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { useLocation, useNavigate } from "react-router";
+import { ALGORITHMS, problemsPath, type SubjectId } from "../addresses";
 import { type Schemas, unwrap } from "../api/client";
 import { useApi } from "../api/context";
 import { blindSettled, onBlindChange, orderHidden } from "../blind";
@@ -35,12 +36,13 @@ import "./problems/problems.css";
 type Problem = Schemas["ProblemSummary"];
 
 /**
- * `#/problems`: the second tab of Algorithms' page (C9; `SubjectPage.tsx`, which has the title and the
- * tabs): every problem in the learning path's order, with the search, the Set, Topic,
+ * `#/problems` and `#/subjects/<id>/problems`: the second tab of the page of a subject that has
+ * problems (C9; `SubjectPage.tsx`, which has the title and the tabs): each of its problems in the
+ * learning path's order, with the search, the Set, Topic,
  * Difficulty and Status filters and Starred only, all kept in the address (docs/architecture/ui.md,
  * "Problems").
  */
-export function Problems() {
+export function Problems({ subject = ALGORITHMS }: { subject?: SubjectId }) {
   const api = useApi();
   const load = useCallback(
     async (signal: AbortSignal) => {
@@ -48,13 +50,14 @@ export function Problems() {
       await blindSettled(api);
       const [problems, sets] = await Promise.all([
         api.client
-          .GET("/api/problems", { params: { query: { sort: "path" } }, signal })
+          .GET("/api/problems", { params: { query: { sort: "path", subject } }, signal })
           .then(unwrap),
-        fetchSets(api, signal),
+        // The packs' sets are Algorithms': none lists another subject's problems.
+        subject === ALGORITHMS ? fetchSets(api, signal) : [],
       ]);
       return { problems, sets, blind: await orderHidden(api, problems, signal) };
     },
-    [api],
+    [api, subject],
   );
   const result = useLoad(load);
   const { refresh } = result;
@@ -79,15 +82,26 @@ export function Problems() {
     );
   }
   const { problems, sets, blind } = result.data;
-  return <ProblemsScreen loaded={problems} listed={sets} blind={blind} onStale={refresh} />;
+  return (
+    <ProblemsScreen
+      list={problemsPath(subject)}
+      loaded={problems}
+      listed={sets}
+      blind={blind}
+      onStale={refresh}
+    />
+  );
 }
 
 function ProblemsScreen({
+  list,
   loaded,
   listed,
   blind,
   onStale,
 }: {
+  /** The list's pathname, which its place is kept under. */
+  list: string;
   loaded: readonly Problem[];
   listed: readonly SetSummary[];
   /** Topics are hidden until a problem is solved: nothing here may give one away. */
@@ -110,18 +124,18 @@ function ProblemsScreen({
   // the list's scroll.
   const { search: query } = useLocation();
   const key = listKey(query);
-  const restoreScroll = listScroll(api, key);
+  const restoreScroll = listScroll(api, key, list);
   const at = useRef(restoreScroll);
   const remember = useCallback(
     (scrollTop: number) => {
       at.current = scrollTop;
-      rememberPractice(api, { list: { key, scrollTop } });
+      rememberPractice(api, { list: { key, scrollTop } }, list);
     },
-    [api, key],
+    [api, key, list],
   );
   useLayoutEffect(() => {
-    rememberPractice(api, { search: query, list: { key, scrollTop: at.current } });
-  }, [api, query, key]);
+    rememberPractice(api, { search: query, list: { key, scrollTop: at.current } }, list);
+  }, [api, query, key, list]);
 
   const indexed = useMemo(() => loaded.map(index), [loaded]);
   const current = useMemo(

@@ -1,5 +1,5 @@
 /*
- * The packs of the mock that teach a subject with no problems: what `mock.ts` makes a path, pages,
+ * The packs of the mock that teach a subject other than Algorithms: what `mock.ts` makes a path, pages,
  * decks and quizzes of. System design's is the sample pack, put together from `mock.ts`,
  * `mockDecks.ts` and `mockQuizzes.ts`; the two here are the server tests' packs whose paths have
  * topics of the same names (`testdata/same-topics/`).
@@ -16,6 +16,7 @@ export const SUBJECT_NAMES: Readonly<Record<Subject, string>> = {
   "system-design": "System design",
   "data-engineering": "Data engineering",
   "machine-learning": "Machine learning",
+  sql: "SQL",
 };
 
 export interface MockPackPage {
@@ -40,7 +41,7 @@ export interface MockPack {
   readonly quizzes: readonly MockQuiz[];
 }
 
-/** The packs of the installed subjects that have no problems. */
+/** The packs of the installed subjects but Algorithms. */
 export type MockPacks = Partial<Record<Subject, MockPack>>;
 
 /**

@@ -13,6 +13,9 @@ fail() {
   exit 1
 }
 
+# Only the archives named here may be used in the place of a download.
+export MORECODE_ARCHIVES="$tmp/archives"
+
 # The real lock pins both components for both architectures.
 for component in python ruff; do
   for arch in x86_64 aarch64; do
@@ -21,6 +24,9 @@ for component in python ruff; do
       fail "runtime.lock needs one well-formed '$component $arch' line"
   done
 done
+# Postgres, which is built by scripts/build-postgres.sh, at least for this one.
+grep -qE '^postgres +x86_64 +[^ ]+ +[0-9a-f]{64} +https://[^ ]+$' "$root/runtime.lock" ||
+  fail "runtime.lock needs a well-formed 'postgres x86_64' line"
 # One architecture's Python compiles the other's standard library, so they are the same release.
 [ "$(awk '$1 == "python" {print $3}' "$root/runtime.lock" | sort -u | wc -l)" -eq 1 ] ||
   fail "runtime.lock needs the same python version for both architectures"
@@ -90,6 +96,20 @@ run --lock "$tmp/good.lock" --dest "$tmp/good" || fail "a second run was not a n
 rm "$tmp/good/python/.morecode-pyc"
 run --lock "$tmp/good.lock" --dest "$tmp/good" || fail "an uncompiled install was not compiled"
 [ "$(compiles)" -eq 3 ] || fail "an uncompiled install was not compiled"
+
+# With Postgres pinned it is installed too, from the archives kept here when the checksum is right.
+mkdir -p "$tmp/src/postgres-1/bin" "$MORECODE_ARCHIVES"
+printf '#!/bin/sh\necho "postgres 0"\n' >"$tmp/src/postgres-1/bin/postgres"
+chmod +x "$tmp/src/postgres-1/bin/postgres"
+tar -czf "$MORECODE_ARCHIVES/postgres-1.tar.gz" -C "$tmp/src" postgres-1
+postgres_sha="$(sha256sum "$MORECODE_ARCHIVES/postgres-1.tar.gz" | cut -d' ' -f1)"
+cp "$tmp/good.lock" "$tmp/sql.lock"
+echo "postgres $(uname -m) 1 $postgres_sha file://$tmp/nowhere/postgres-1.tar.gz" >>"$tmp/sql.lock"
+run --lock "$tmp/sql.lock" --dest "$tmp/good" || fail "Postgres was not installed from the archives kept"
+[ -x "$tmp/good/postgres/bin/postgres" ] || fail "Postgres is missing"
+echo changed >"$MORECODE_ARCHIVES/postgres-1.tar.gz"
+rm -r "$tmp/good/postgres"
+run --lock "$tmp/sql.lock" --dest "$tmp/good" && fail "a kept archive with a wrong checksum was used"
 
 # It never deletes a directory it did not make.
 mkdir -p "$tmp/other/python"

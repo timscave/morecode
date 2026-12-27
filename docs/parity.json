@@ -46,7 +46,7 @@
     },
     {
       "id": "lint",
-      "what": "Lint Python code, with quick fixes",
+      "what": "Lint Python code, with quick fixes, or check an SQL problem's query against its tables",
       "status": "done",
       "rest": ["POST /api/lint"],
       "cli": ["lint"],

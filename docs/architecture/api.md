@@ -86,7 +86,7 @@ at `/api/openapi.json`. What is worth saying beyond it:
 - `GET /api/subjects`: the [subjects](catalog.md#subjects) the installed packs teach, Algorithms
   first, each `{ id, name, packs, topics, topics_done, pages, pages_read, problems, solved }`. A
   subject's `id`, what every `subject` below takes, is `algorithms`, `system-design`,
-  `data-engineering` or `machine-learning`, and two subjects may have a topic of the same name: a
+  `data-engineering`, `machine-learning` or `sql`, and two subjects may have a topic of the same name: a
   topic is read with its subject. The bundled packs teach Algorithms, System design (`system-design-core`), Data engineering
   (`data-engineering-core`) and Machine learning (`machine-learning-core`); a debug build also loads the sample pack from `testdata/dev-packs/`.
 - `GET /api/quizzes`: the [quizzes](core.md#quizzes), of `subject` (every subject's when left out;
@@ -317,6 +317,8 @@ at `/api/openapi.json`. What is worth saying beyond it:
     session}`, the card as it stands now. A wrong card stays in `left`, after the others; a right
     one leaves it. A card that is not left is 422 `card_not_left`, and an over session 422
     `session_over`.
+- `POST /api/lint` also takes `slug`: the code of an SQL problem is checked by Postgres against its tables
+  ([judge.md](judge.md#sql)), and any other is Python.
 - `POST /api/lint` and `POST /api/format` take `{code}` and run the bundled ruff
   ([judge.md](judge.md#lint-and-format)). Lint answers the diagnostics with UTF-16 spans, which is
   what the editor counts; format answers the formatted code, or 422 `syntax_error`.

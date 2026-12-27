@@ -9,7 +9,7 @@
 import { EyeOff } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
-import { lessonPath } from "../../addresses";
+import { lessonPath, type SubjectId } from "../../addresses";
 import type { Schemas } from "../../api/client";
 import { ErrorState, Loading } from "../../shell/states";
 import { Facts } from "../learn/LessonFacts";
@@ -30,9 +30,11 @@ export interface AskedPart {
 function Lesson({
   topic,
   part: asked,
+  subject,
   onChange,
 }: {
   topic: Topic;
+  subject: SubjectId;
   part: AskedPart | undefined;
   onChange: () => Promise<void>;
 }) {
@@ -55,7 +57,9 @@ function Lesson({
     return (
       <p className="mc-ws-empty">
         {topic.name} has no lesson to read yet.{" "}
-        <Link to={lessonPath(topic.slug)}>See the topic on the learning path.</Link>
+        <Link to={lessonPath(topic.slug, undefined, subject)}>
+          See the topic on the learning path.
+        </Link>
       </p>
     );
   }
@@ -81,10 +85,10 @@ function Lesson({
         <h2 className="mc-ws-lesson-title" ref={heading} tabIndex={-1}>
           {page ? page.part.title : topic.name}
         </h2>
-        <Link to={partPath(topic, part.slug)}>Open the lesson</Link>
-        <Facts topic={topic} part={part} />
+        <Link to={partPath(topic, part.slug, subject)}>Open the lesson</Link>
+        <Facts topic={topic} part={part} subject={subject} />
       </div>
-      <Parts topic={topic} current={part} form="folded" onPick={show} />
+      <Parts topic={topic} current={part} form="folded" onPick={show} subject={subject} />
       <LessonPart key={part.slug} slug={part.slug} />
       <div className="mc-ws-lesson-end">
         <LessonRead topic={topic} onChange={onChange} />
@@ -105,7 +109,7 @@ function TopicLesson({ problem, part }: { problem: Problem; part: AskedPart | un
   const topic = result.data.topics.find((one) => one.name === main);
   if (!topic)
     return <p className="mc-ws-empty">This problem is on no topic of the learning path.</p>;
-  return <Lesson topic={topic} part={part} onChange={result.refresh} />;
+  return <Lesson topic={topic} part={part} subject={problem.subject} onChange={result.refresh} />;
 }
 
 /**

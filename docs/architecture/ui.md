@@ -36,10 +36,10 @@ The routes are in the URL hash, so one build works from `morecode serve` and fro
 ### Addresses
 
 `src/addresses.ts` names the places, `lessonPath(topic, part?, subject?)` and `learnPath(subject?)`
-(a subject's Learn: `/learn` for Algorithms, `/sd/learn` for System design, `/subjects/<id>/learn` for another), `cardsPath(subject)` in the same way, `studyAddress(subject, topic, { all? })`
+(a subject's Learn: `/learn` for Algorithms, `/sd/learn` for System design, `/subjects/<id>/learn` for another), `cardsPath(subject)` and `problemsPath(subject)` in the same way, `studyAddress(subject, topic, { all? })`
 and `quizAddress(slug)` (the two screens that other screens open), and `routes.tsx` maps
 them to screens. A link to a place uses the constant, never the string. `readSubjectAddress` reads
-a subject's addresses back, and `hasProblems` says which subject has problems: only Algorithms. A
+a subject's addresses back, and `hasProblems` says which subjects have problems: Algorithms and SQL. A
 screen asks that, never whether the subject is System design.
 
 | Address | Screen | Lit in the sidebar |
@@ -54,6 +54,7 @@ screen asks that, never whether the subject is System design.
 | `#/sd/learn/<topic>`, `#/sd/learn/<topic>/<part>` | [a lesson](#a-lesson) of System design | System design |
 | `#/cards` | [Cards & quizzes](#cards--quizzes) of System design: its decks and quizzes, on [its page](#a-subjects-page); with `?topic=<slug>`, opened at that topic (`cardsAt`) | System design |
 | `#/subjects/<subject>/learn`, `#/subjects/<subject>/learn/<topic>/<part>`, `#/subjects/<subject>/cards` | the same three of any other subject a pack teaches, by its id | that subject |
+| `#/subjects/sql/problems?…` | [Problems](#problems) of SQL, the same list and query, on [its page](#a-subjects-page) | SQL |
 | `#/study/<subject>/<topic>`, with `?all=1` for every card and `?part=<slug>` (P5) for one lesson part's; `#/study/<subject>`, every due card of the subject; `#/quiz/<slug>` | a card session and a quiz, full screen (`studyAddress`, `studyDueAddress`, `quizAddress` in `addresses.ts`); opened from Cards & quizzes with `?from=cards`, from a lesson with `?from=wiki&page=<part>`, from a deck row of Today or Review with `?from=review` | none |
 | `#/wiki/<slug>#section` | the lesson or part that shows the page ([`learn/redirects.tsx`](#a-lesson)), or the page alone when no lesson does | the page's subject |
 | `#/settings`, `#/settings?section=agents\|machine\|practice\|text\|timer\|blind` | the [Settings page](#settings), with Advanced open at that part (`blind`: the Hide topics switch, in Appearance) | Settings, at the foot |
@@ -207,7 +208,7 @@ there is Algorithms' row alone, so there is always a way to the problems.
 
 - **The row** is the subject's icon and its name, the server's. The icon is the one thing the UI knows
   by the subject's id (`LOOKS` in `shell/subjects.tsx`): Lucide `code` for Algorithms, `network` for
-  System design, `database` for `data-engineering`, `chart-line` for `machine-learning`, and
+  System design, `database` for `data-engineering`, `chart-line` for `machine-learning`, `table-2` for `sql`, and
   `book-open` for any other. It says no count: what is due is on Review's badge and on the tab.
 - **It is lit** (`aria-current="page"`) on the subject's page and on every lesson of it (`subjectAt` in
   `shell/places.ts`, by the address), so one item at most is lit. A wiki page's address says no
@@ -259,7 +260,7 @@ the sidebar does not scroll and has Settings in view at 1280 × 460.
 subject's name as the page's one `h1`, its places as tabs, and the screen of the one that is open.
 
 - **The places** are in `shell/places.ts`: `placesOf(subject)` is Learn, then Problems for Algorithms
-  and Cards & quizzes for every other subject. Each keeps the address it had: `#/learn`,
+  and SQL and Cards & quizzes for every other subject. Each keeps the address it had: `#/learn`,
   `#/problems`, `#/sd/learn`, `#/cards`; `placeAt` says which one an address is.
 - **It is a layout route** (`routes.tsx`): the places are its children, drawn in its `<Outlet />`, so
   from one tab to the other the title, the tabs and the focus stay, and only the screen changes. The
@@ -542,7 +543,7 @@ announces a change.
 |---|---|
 | `GET /api/reviews` | today's queue (`queue`: the problems due and the decks with cards due, S11) |
 | `GET /api/path` | Pick up and Start here (the `current` topic, its group and read time) |
-| `GET /api/path?subject=…` | for each installed subject with no problems, its Pick up card (S13) |
+| `GET /api/path?subject=…` | for each installed subject but Algorithms, its Pick up card (S13) |
 | `GET /api/problems/<slug>`, `GET /api/drafts/<slug>` | Pick up's problem [left half done](#problems), when there is one |
 | `GET /api/activity?weeks=53` | the year of the activity map, and the streak (`current`, `longest`, `today_done`) |
 | `GET /api/today` | the solved and total counts and the cards known (summed over its areas, one per subject) and the time estimate of the review step |
@@ -619,12 +620,13 @@ From the top:
     (`firstStart`), nothing read or solved. The card is headed "Start here", says "Foundations · 2 min read" (the topic's `group` and the lesson's `minutes`, each left out when it
     has none) and has one button, a primary **Read <topic>** to its lesson. A topic with no lesson
     gets **Solve <first problem>** in its place.
-  - **The other subjects' cards** (S13, `subjectCard`): for each installed subject with no problems
-    (System design, Data engineering) whose path's current topic is in progress, a card under the
+  - **The other subjects' cards** (S13, `subjectCard`): for each installed subject but Algorithms
+    whose path's current topic is in progress, a card under the
     first, 8 px apart (`.mc-today-pick-list`), in the sidebar's order: no tile (their topics have no
     drawing), "Continue Caching", "System design · 1 of 4 lesson parts read · 6 of 14 cards known",
     **Open lesson** (`#/sd/learn/<topic>`) and **Study 3 cards** (`studyAddress`; **Study cards**,
-    every card, when none is due). A subject with nothing started there has no card, nor has one
+    every card, when none is due). SQL's says "SQL · lesson read · 2 of 7 problems solved" and has **Solve
+    <next problem>**. A problem of SQL left half done is SQL's card, and the first. A subject with nothing started there has no card, nor has one
     whose path cannot be read, and with Algorithms alone none is read.
   - **One primary button** on the page: Start review while something is due. `Today` passes
     `primary={false}` to the card then, so its Solve or Continue is an ordinary button; with
@@ -649,7 +651,9 @@ List | Roadmap switch, and its own-lists menu, set sections, Pick one, "To revie
 and runtime column went with #398. It is the second tab of [Algorithms' page](#a-subjects-page), with
 no title of its own (C9): its count; **one row of filters** (a search, then **Set**, **Topic**, **Difficulty** and **Status**, selects that name
 themselves, and **Starred only**, a star that toggles), a rule under it; and the
-table. `GET /api/problems?sort=path` is asked once, with no other filter (and
+table. SQL has the same list at `#/subjects/sql/problems`, without the Set select, as every set is
+Algorithms'. Each list has a place of its own (`practice/place.ts`), and only Algorithms' is
+[kept after a restart](#where-you-left-off). `GET /api/problems?sort=path&subject=…` is asked once, with no other filter (and
 `GET /api/sets` for the Set select), and the list filters in the page, so a keystroke needs no
 request. `problems/filters.ts` repeats the [server's search](catalog.md#search) rules, text
 included: change them together.
@@ -1262,6 +1266,25 @@ beside its progress. Pressed before the server has answered with an id, it is se
 `POST /api/problems/{slug}/cases` with `{submission, index}`, or with the values for a run that is
 not in the history. The next Run includes it. `customCases.ts` holds the list for the console and the
 Submissions tab.
+
+### An SQL problem
+
+`problem.sql` is there when the answer is a query ([judge](judge.md#sql)). The screen is the same, with
+these parts of its own; `screens/Sql.test.tsx` holds them, and `mockSql.ts` is their mock.
+
+- **Under the statement** (`SqlTables.tsx`): each table's columns, types and key, then the examples as
+  tables, drawn from the problem's cases, so they are never out of step with what Run tries.
+- **The editor** has CodeMirror's PostgreSQL mode, without the words that name this problem's tables and
+  columns (`dialectOf`: it lists `id` and `name` as keywords). `sqlCompletion.ts` completes tables, columns, an
+  alias's columns after its dot, functions, and keywords in the case they are typed in. The errors as
+  you type are Postgres's. There is no Format, and Ctrl+S only saves.
+- **A case** (`CaseView.tsx`, `SqlCase`): the judge's reason, **Your answer** beside **Expected**, and the
+  tables. In a wrong answer the rows that differ are marked with a sign, a word for a screen reader and
+  a colour (`difference` in `rows.ts`, which repeats the judge's rules: change them together; the verdict
+  is always the judge's). A table draws 200 rows at most.
+- **Test cases** are edited as rows (`RowsEditor.tsx`), starting from the first example's. An empty cell
+  is NULL and `''` an empty text; the reference gives the expected rows.
+- **No memory and no comparison**, and the time is the query's.
 
 ### The Submissions tab
 

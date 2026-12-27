@@ -249,6 +249,14 @@ fn a_topics_state_and_the_current_topic_are_counted_in_its_subject() {
 
 /// The subjects whose topics have the same names, each with the prefix of its slugs and how many
 /// cards its Foundations has.
+/// What the packs of these tests teach: every subject but SQL, whose problems have tests of their own.
+const INSTALLED: [Subject; 4] = [
+    Subject::Algorithms,
+    Subject::SystemDesign,
+    Subject::DataEngineering,
+    Subject::MachineLearning,
+];
+
 const TWINS: [(Subject, &str, usize); 3] = [
     (Subject::SystemDesign, "sd", 2),
     (Subject::DataEngineering, "de", 3),
@@ -313,7 +321,7 @@ fn two_topics_of_the_same_name_hold_only_what_is_their_subjects() {
     let world = World::new();
     starter(&world);
     let catalog = with_same_topics(&world);
-    assert_eq!(subjects(&catalog, &world), Subject::ALL);
+    assert_eq!(subjects(&catalog, &world), INSTALLED);
 
     for (subject, prefix, count) in TWINS {
         let of = |slug: &str| slug.starts_with(prefix);
@@ -469,7 +477,7 @@ fn progress_in_system_design_survives_packs_of_other_subjects() {
     assert!(world.store.open_report().index_recreated);
     let both = world.load();
     assert_eq!(both.diagnostics(), []);
-    assert_eq!(subjects(&both, &world), Subject::ALL);
+    assert_eq!(subjects(&both, &world), INSTALLED);
     assert_eq!(seen(&world, &both, Subject::SystemDesign), before);
     assert_eq!(
         both.path(&world.store, Subject::Algorithms).unwrap(),

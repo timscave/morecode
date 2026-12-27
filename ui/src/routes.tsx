@@ -67,6 +67,10 @@ export const routes: RouteObject[] = [
             element: <NamedSubject>{(subject) => <Learn subject={subject} />}</NamedSubject>,
           },
           {
+            path: "problems",
+            element: <NamedSubject>{(subject) => <Problems subject={subject} />}</NamedSubject>,
+          },
+          {
             path: "cards",
             element: <NamedSubject>{(subject) => <Cards subject={subject} />}</NamedSubject>,
           },

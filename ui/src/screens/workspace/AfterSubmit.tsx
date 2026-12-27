@@ -1,10 +1,10 @@
 import { ChevronLeft } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
+import { problemsPath, type SubjectId } from "../../addresses";
 import type { Api } from "../../api/client";
 import { useApi } from "../../api/context";
 import { readReviews } from "../../reviews";
-import { PROBLEMS } from "../practice/address";
 import {
   readTopicProgress,
   type Streak,
@@ -35,6 +35,7 @@ async function nextToday(api: Api, slug: string): Promise<NextReview> {
  */
 export function AfterSubmit({
   slug,
+  subject,
   solve,
   inReview,
   setProgress,
@@ -42,6 +43,7 @@ export function AfterSubmit({
   onNavigate,
 }: {
   slug: string;
+  subject: SubjectId;
   solve: number | null;
   /** It was a review. */
   inReview: boolean;
@@ -60,7 +62,7 @@ export function AfterSubmit({
   useEffect(() => {
     const controller = new AbortController();
     const { signal } = controller;
-    readTopicProgress(api, slug, signal).then(
+    readTopicProgress(api, slug, subject, signal).then(
       (found) => !signal.aborted && setTopic(found),
       () => !signal.aborted && setTopic(null),
     );
@@ -72,7 +74,7 @@ export function AfterSubmit({
       );
     }
     return () => controller.abort();
-  }, [api, slug, inReview, solve]);
+  }, [api, slug, subject, inReview, solve]);
 
   // What the problem was opened from (a set, a topic's list, all problems) is what is worked
   // through; opened from anywhere else, it is the problem's own topic.
@@ -120,7 +122,7 @@ export function AfterSubmit({
           </button>
         )}
         <Link
-          to={back?.to ?? { pathname: PROBLEMS, search: "" }}
+          to={back?.to ?? { pathname: problemsPath(subject), search: "" }}
           className="mc-button mc-after-back"
         >
           <ChevronLeft aria-hidden="true" />
