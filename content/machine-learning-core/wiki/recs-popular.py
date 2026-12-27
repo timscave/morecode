@@ -115,7 +115,7 @@ assert SHOWN == {
 # to 0.65, its hit 0.27.
 
 still(
-    "In a batch of 1,000, a hit is there 50 times: subtract log 50. The tiny model, corrected: 0.62.",
+    "A batch of 1,000: a hit is there 50 times, subtract log 50. Tiny model (batches of 16): 0.62.",
     column(
         records(["watched", "in 1,000", "subtract"], [[name, f"{1000 * s:g}", f"{d:.1f}".replace("-", "−")] for (name, s), d in zip(COUNTS, SUBTRACT)], now=0),
         title="A batch of 1,000 watches",

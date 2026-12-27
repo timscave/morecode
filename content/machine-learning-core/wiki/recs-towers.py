@@ -20,5 +20,5 @@ s.wire("ask", "utower", "index", points=[(252, 70), (420, 70), (420, 173)], narr
 s.wire("found", "index", "top")
 still(
     "The user tower runs at 20:14; the video tower ran ahead for 20 million. Score: the dot product.",
-    column(s.draw(now=["ask", "found", "top"])),
+    column(s.draw(now=["ask", "found", "top"], values={"top": "of 20 million"})),
 )

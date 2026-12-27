@@ -77,7 +77,7 @@ $$
 \text{loss}_i = -\log \frac{e^{u_i \cdot v_i}}{\sum_{j} e^{u_i \cdot v_j}}
 $$
 
-Here u is the user tower's vector and v the video tower's. A hit is in nearly every batch, so it is a wrong answer far more often than it should be, and gets pushed down. In training, subtract from each video's score the log of how many times it is expected in a batch: log 50 = 3.9 for a video in 5 watches in 100 and a batch of 1,000.'''
+Here u is the user tower's vector and v the video tower's. A hit is in nearly every batch, so it is a wrong answer far more often than it should be, and gets pushed down. In training only, subtract from each video's score the log of how many times it is expected in a batch: log 50 = 3.9 for a video in 5 watches in 100 and a batch of 1,000. At serving, the index uses the plain dot product.'''
 
 [[cards]]
 id = "ml-recs-objectives"
@@ -95,13 +95,13 @@ answer = "The towers take more than ids: a new user has a country, a language, a
 id = "ml-recs-loop"
 part = "design-recommendations"
 question = "A recommender learns from logs of what it showed. What do the logs miss, and how do you get a fair sample?"
-answer = "A video never shown has no clicks, so the next model doesn't show it either, and the videos lucky early keep the page: the popular gets more popular. The first place is also clicked more for being first. Show a small share of pages at random, each video with the same known chance, and mark them in the log: their click rates are a fair sample. Give the model the place as a feature in training, and the same place for every video when scoring."
+answer = "A video never shown has no clicks, so the next model doesn't show it either, and the videos lucky early keep the page: the popular gets more popular. The first place is also clicked more for being first. Show a small share of pages at random, from one pool such as the day's new videos, each video with the same known chance, and mark them in the log: their click rates are a fair sample. Over all 20 million videos it couldn't work: 0.2 showings a day each. Give the model the place as a feature in training, and the first place for every video when scoring, which assumes the place changes every video's odds by one factor."
 
 [[cards]]
 id = "ml-adclick-money"
 part = "design-ad-click-prediction"
-question = "In an ad auction ranked by bid × chance of a click, why must the chance be calibrated, not just rank well?"
-answer = "The chance is money: it decides who wins and what the winner pays. With bids of €0.50 and €0.80 a click and real chances of 2.2 and 1.25 in 100, the first is worth €11.00 for 1,000 views and wins. If the model says 1.5 for the second, 20% too high, the second wins at €12.00 and pays more a click, while readers click 12.5 times for 1,000 views instead of 22, and the network earns €9.17 instead of €10.00. Check the expected over the real clicks overall and by ad, page and position."
+question = "In a second-price ad auction ranked by bid × chance of a click, when does a chance that is off cost money, and when does its true size matter?"
+answer = "The winner pays for each click the least bid that still wins. With bids of €0.50 and €0.80 a click and real chances of 2.2 and 1.25 in 100, the first is worth €11.00 for 1,000 views, wins and pays €0.45 a click: €10.00 for 1,000 views. If the model says 1.5 for the second, 20% too high, the second wins: readers click 12.5 times for 1,000 views instead of 22, and the network earns €9.17. The winner 20% too high still wins but pays less, €8.33; all chances 20% too high change nothing, as only their sizes against each other count. The true size matters for a floor price or a forecast of what a budget buys, so check expected over real clicks overall and by ad, page and position."
 
 [[cards]]
 id = "ml-adclick-log-loss"
@@ -131,10 +131,10 @@ $$
 \text{estimate} = \frac{c + n \, p_0}{v + n}
 $$
 
-Here c is its clicks and v its views. With p₀ = 1.2 in 100 and n = 2,000, 3 clicks in 500 views give 27 ÷ 2,500 = 1.08 in 100. The estimate moves to the ad's own rate as views come, and jumps about less than the rate of its few views. Choose n on past new ads, not on the ad being scored.'''
+Here c is its clicks and v its views. With p₀ = 1.2 in 100 and n = 2,000, 3 clicks in 500 views give 27 ÷ 2,500 = 1.08 in 100. As views come, the estimate moves to the ad's own rate, and it jumps about less than that rate does on a few views. Choose n on past new ads, not on the ad being scored. Only ads that win get views, so give ads with few views a small share of the places, marked in the log.'''
 
 [[cards]]
 id = "ml-adclick-position"
 part = "design-ad-click-prediction"
 question = "Ads at the top of a page are clicked more. How does a click model handle the position, and what does each way assume?"
-answer = "The logs mix two things, as the auction puts better ads at the top: in the page's example the top gets 1.84 times the middle's clicks, and the position itself is worth 1.65. Either give the model the position as a feature in training and the same position for every ad when scoring, which assumes it multiplies every ad's odds by one factor; or multiply a model of being seen by a model of a click once seen, which assumes being seen depends on the place and the device, not on the ad."
+answer = "With one place on a page, every ad of an auction is scored at the position being sold. Top places sell for more and better ads win them, so the logs mix the two: in the page's example the top gets 1.84 times the middle's clicks, and the position itself is worth 1.65. Either give the model the position as a feature, in training and when scoring, which assumes it multiplies every ad's odds by one factor and that the features hold why an ad won the top; or multiply a model of being seen by a model of a click once seen, which assumes being seen depends on the position and the device, not on the ad. Both need the same ads seen in several places."

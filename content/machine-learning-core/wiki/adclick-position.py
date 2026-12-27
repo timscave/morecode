@@ -1,5 +1,5 @@
 """Clicks by position in Bidnook's logs, and what the model learns of the position when it is a feature: the logs make
-the top look better than it is, as the auction puts better ads there."""
+the top look better than it is, as better ads win the top places, which sell for more."""
 
 import math
 import random
@@ -39,7 +39,8 @@ def real_logit(a, k, d, p):
 
 
 # Where views go: an ad on pages that fit it 3 times as often, phones 6 in 10, and the better an ad the more of its
-# views at the top (the auction puts it there): 20 in 100 at the top for the worst ad, 60 for the best.
+# views at the top (a page sells one place; top places sell for more, and the better ads win them): 20 in 100 at the
+# top for the worst ad, 60 for the best.
 ORDER = {a: i / (ADS - 1) for i, a in enumerate(sorted(range(ADS), key=lambda a: AD_EFFECT[a]))}
 SHARES = []
 for a in range(ADS):
@@ -49,6 +50,7 @@ for a in range(ADS):
             for p, s in enumerate([top, 0.4, 0.6 - top]):
                 SHARES.append(((a, k, d, p), s * (0.3 if a % 8 == k else 0.1) * (0.6 if d == 0 else 0.4)))
 TOTAL = sum(s for _, s in SHARES)
+assert (round(0.2 + 0.4 * min(ORDER.values()), 2), round(0.2 + 0.4 * max(ORDER.values()), 2)) == (0.2, 0.6)  # same ads in several places
 
 
 def a_day(rng):

@@ -1,5 +1,5 @@
-"""A chance of a click is money in the auction: three ads for one place, ranked by bid × chance × 1,000. A chance 20%
-too high for cookware changes who wins, what is paid, and how many readers click."""
+"""A chance of a click is money in the auction: three ads for one place, ranked by bid × chance × 1,000. Which chance
+is 20% too high decides what it costs: cookware's changes the winner, the winner's lowers the price, all three nothing."""
 
 from visuals import column, records, still
 
@@ -23,20 +23,22 @@ assert (wrong[1], round(wrong[2], 2), round(wrong[3], 2), wrong[4]) == ("cookwar
 # Had all three been 20% too high, the order and the price of a click would be the same: both sides grow by 1.2.
 everyone = auction({ad: p * 1.2 for ad, p in REAL.items()})
 assert everyone[1] == right[1] and round(everyone[2], 4) == round(right[2], 4)
+# Only the chances' sizes against each other count here. The winner 20% too high still wins, and pays less a click:
+# €10.00 ÷ 26.4 = €0.379, so 22 real clicks bring €8.33.
+winner = auction(REAL | {"spice box": REAL["spice box"] * 1.2})
+assert (winner[1], round(winner[2], 3), round(winner[3], 2)) == ("spice box", 0.379, 8.33)
 
 
-def table(said, worth):
-    return [[ad, f"€{BIDS[ad]:.2f}", f"{100 * said[ad]:g}", f"€{worth[ad]:.2f}"] for ad in BIDS]
-
+CASES = [("none", right), ("cookware", wrong), ("spice box", winner), ("all three", everyone)]
+ADS = [[ad, f"€{BIDS[ad]:.2f}", f"{100 * REAL[ad]:g}", f"€{right[0][ad]:.2f}"] for ad in BIDS]
+assert [round(case[3], 2) for _, case in CASES] == [10.0, 9.17, 8.33, 10.0]
 
 still(
-    "Real: spice box wins at €0.45 a click. Cookware 20% too high: it wins at €0.73, €9.17 a 1,000.",
+    "Spice box wins at €0.45 a click. Which ad is 20% too high decides: €9.17, €8.33 or no change.",
     column(
-        records(["ad", "bid", "in 100", "€/1,000"], table(REAL, right[0]), now=0, focus="€/1,000"),
-        title="Real chances: 22 clicks, €10.00",
-    ),
-    column(
-        records(["ad", "bid", "in 100", "€/1,000"], table(HIGH, wrong[0]), now=1, focus="€/1,000"),
-        title="One too high: 12.5 clicks, €9.17",
+        records(["ad", "bid", "in 100", "€/1,000"], ADS, now=0, focus="€/1,000"),
+        records(["20% high", "wins", "earns"], [[name, case[1], f"€{case[3]:.2f}"] for name, case in CASES], now=1, focus="earns"),
+        title="Three ads for one place",
+        note="Earns: € for 1,000 views",
     ),
 )

@@ -98,7 +98,7 @@ FIRST = CHANCES[0][0]
 assert (FIRST, LOSSES[0]) == (0.82, 0.2)  # the loss from the chance as printed
 
 still(
-    f"Chances over the batch's 4 videos; the diagonal is right. Row 1: {FIRST}, loss {LOSSES[0]:.2f}.",
+    f"The batch's videos are each topic's hit; the diagonal is right. Row 1: {FIRST}, loss {LOSSES[0]:.2f}.",
     column(
         matrix(
             grid(
@@ -111,6 +111,6 @@ still(
                 key=True,
             )
         ),
-        title="Users (rows), the batch's videos",
+        title="Users (rows), each topic's hit",
     ),
 )

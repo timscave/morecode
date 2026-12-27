@@ -22,5 +22,5 @@ s.wire("learn", "log", "train", points=[(450, 178), (450, 140), (620, 140), (620
 s.wire("ship", "train", "rank", narrow={"points": [(288, 400), (335, 400), (335, 160), (294, 160)]})
 still(
     "Sources and a ranking answer in 200 ms; the log of what was shown, and surveys, train the next.",
-    column(s.draw(now=["ask", "find", "score"], values={"log": "place, random?"})),
+    column(s.draw(now=["ask", "find", "score"], values={"sources": "800 videos", "log": "place, random?"})),
 )

@@ -55,6 +55,9 @@ def kept(shows):
 
 
 assert (kept(by_clicks), kept(exploring)) == (1, 2)
+# Over the whole catalog random pages would be too few: 40 million pages a day, 1 in 10 at random with one random
+# place each, spread over 20 million videos, is 0.2 showings a day for each. So they draw from one pool, here 20 new.
+assert 40_000_000 / 10 / 20_000_000 == 0.2
 assert (clicks_a, clicks_b, best_clicks) == (223, 237, 263)  # clicks per 1,000 home pages, and with the best 3 always
 # Over the seeds 0 to 99 (the same code with SEED changed): of the 3 shown most, 0.83 of the real best 3 on average by
 # clicks and 1.96 exploring; the most shown is one of the best 3 in 29 seeds by clicks and 78 exploring; clicks per
@@ -66,7 +69,7 @@ def share(shows):
 
 
 still(
-    "By past clicks, the 3 shown most hold 1 of the real best 3; with 1 page in 10 at random, 2.",
+    "Real best 3: furthest right. By past clicks the 3 shown most hold 1 of them; at random, 2.",
     column(
         plot(
             ("chance of a click", 0.02, 0.1),

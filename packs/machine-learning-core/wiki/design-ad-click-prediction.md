@@ -6,32 +6,32 @@ order = 4
 
 ![A reader opens a recipe at 12:30; Bidnook finds 25 ads, the model gives each a chance of a click, and the spice box wins the auction at €0.45 a click](visuals/adclick-request.json)
 
-**Bidnook** is a made-up ad network: it shows 200 million ads a day on 30,000 sites and apps, and advertisers pay for each click. About 1 view in 100 is clicked. Its numbers are assumptions.
+**Bidnook** is a made-up ad network: 200 million ads a day on 30,000 sites and apps, paid for each click. About 1 view in 100 is clicked. Its numbers are assumptions.
 
 ## Problem framing
 
 ![What to ask about Bidnook's click model, and three things to leave out](visuals/adclick-scope.json)
 
-Ask how the chance is used: here it sets who wins the auction and what is paid.
+Ask how the chance is used: here it sets who wins and what is paid.
 
 - **The prediction**: the chance this reader clicks this ad, here, now.
 - **The decision**: the auction's, from bid × chance.
-- **Out of scope**: counting clicks for the bills, setting bids, and reviewing ads.
+- **Out of scope**: counting clicks for bills, setting bids, reviewing ads.
 
 > **More detail.**
 >
-> - The auction is assumed: one place on a page, a second price paid per click. Ask which one is used; a first-price auction changes what is paid, not why the chance must be right.
+> - The auction is assumed: one place on a page, a second price paid per click. Ask which one is used. In a first-price auction the winner pays its bid whatever the chance, so the chances set only the order.
 > - Counting the clicks for the bills is [an ad click counter](wiki:design-ad-click-counter), a design of its own. Here clicks are labels.
 
 ## Metrics
 
 ![On day 8 a constant 0.98 in 100 and the model are both right on 99.03% of views; their log losses are 0.0544 and 0.0517](visuals/adclick-accuracy.json)
 
-At 1 click in 100, a model that never says over 1 in 2 is as accurate as a guess. Score the chances.
+At 1 click in 100, always saying no click is right 99% of the time. Score the chances.
 
-- **[Log loss](wiki:logistic-regression#log-loss)** on a day that trained nothing, over that of a constant guess at the training rate: 0.0517 ÷ 0.0544 = 0.950.
-- **Calibration**: the clicks the model expects over those there were, overall and by ad, page and position.
-- **Once it is used**: revenue and clicks for 1,000 views, in an [A/B test](wiki:offline-and-online-evaluation).
+- **[Log loss](wiki:logistic-regression#log-loss)** on a later day, over a constant guess's at the training rate: 0.0517 ÷ 0.0544 = 0.950.
+- **Calibration**: expected over real clicks, overall and by ad, page and position.
+- **Once used**: revenue and clicks for 1,000 views, in an [A/B test](wiki:offline-and-online-evaluation).
 
 > **More detail.**
 >
@@ -42,12 +42,12 @@ At 1 click in 100, a model that never says over 1 in 2 is as accurate as a guess
 
 ![Assumed: a click is known within minutes; purchases 40 in 100 within a day, 75 within 7 and 95 within 30](visuals/adclick-late.json)
 
-One row is one view: 200 million a day. A click comes in seconds; a purchase, which some advertisers pay for, in days.
+One row is one view, 200 million a day. Clicks come in seconds, purchases in days.
 
-- **The ad**: its id, campaign, advertiser, and the words of its text.
-- **The page**: its id, kind and words, the position of the place, and the device.
-- **The reader**: the topics of the pages they read in the last 30 days.
-- **The label**: a click within 10 minutes. A purchase model trained on last week's views sees 56 in 100 of their purchases, and says too few.
+- **The ad**: its id, campaign, advertiser, text words.
+- **The page**: its id, kind and words, the place's position, the device.
+- **The reader**: topics read in the last 30 days.
+- **The label**: a click within 10 minutes; later ones count as none. Only 56 in 100 of last week's purchases are in (assumed), so a purchase model says too few.
 
 > **More detail.**
 >
@@ -60,22 +60,23 @@ One row is one view: 200 million a day. A click comes in seconds; a purchase, wh
 
 First, a [logistic regression](wiki:logistic-regression): one weight for each value, fast on billions of rows.
 
-- **Trained** on days 1 to 6 with log loss, on every click and 1 view without a click in 10. Scored on day 8.
+- **Trained** on days 1 to 6 with log loss, on every click and 1 in 10 views without one; scored on day 8.
 - **Crosses** add a weight for each ad on each kind of page: a cookware ad on a recipe.
-- **Next**: a network with an embedding for each value, or [boosted trees](wiki:gradient-boosting#boosted-trees-on-tables), kept if they win on a later day.
 
 > **More detail.**
 >
-> - The views are made up: 100 ads, 8 kinds of page, a sample of 2 million views a day. The model is really trained on them. Over 20 other draws of the days, the ratios are 0.961 to 0.963 and 0.947 to 0.951.
-> - Facebook's paper of 2014 on predicting ad clicks reports the same measure, its log loss over that of always saying the average rate, which it calls normalized entropy.
+> - Next, a network with an embedding for each value, or [boosted trees](wiki:gradient-boosting#boosted-trees-on-tables), kept if better on a later day.
+> - The views are made up: 100 ads, 8 kinds of page, 2 million a day. The model is really trained on them. The made-up rule gives an ad on a page it fits +0.8, so the crosses show what a cross can do, not that it will on real logs.
+> - Over 20 other draws, the ratios stay at 0.961 to 0.963 and 0.947 to 0.951.
+> - Facebook's paper of 2014 on predicting ad clicks uses the same idea, log loss over that of always saying the average rate, which it calls normalized entropy.
 
 ## Serving and monitoring
 
 ![Bidnook's 100 ms: 40 of network, 15 for targeting, 15 for features, 10 for the model, 10 for the auction and the log, and 10 to spare](visuals/adclick-budget.json)
 
-At the busiest, 4,000 pages a second each have 25 ads left after targeting: 100,000 chances a second.
+At the peak, 4,000 pages a second with 25 ads each: 100,000 chances a second.
 
-- **Machines**: at 20,000 chances a second each (assumed), 5 are busy; run 10 at half load.
+- **Machines**: 5 carry the peak at 20,000 a second each (assumed); run 10 at half load, so some can fail.
 - **Trained again every few hours** on views whose 10 minutes are over.
 - **Watched**: expected over real clicks by hour, ad and site.
 
@@ -88,34 +89,34 @@ At the busiest, 4,000 pages a second each have 25 ads left after targeting: 100,
 
 ### A chance that is money
 
-![Real chances: the spice box wins at €0.45 a click; with the cookware ad's chance 20% too high, it wins at €0.73, and Bidnook earns €9.17 for 1,000 views instead of €10.00](visuals/adclick-auction.json)
+![Three ads for one place: the spice box wins at €0.45 a click and Bidnook earns €10.00 for 1,000 views; cookware's chance 20% too high gives €9.17, the spice box's €8.33, all three no change](visuals/adclick-auction.json)
 
-1,000 views of an ad are worth bid × chance × 1,000. The winner pays, for each click, the least bid that would still win.
+An ad's 1,000 views are worth bid × chance × 1,000. The winner pays for each click the least bid that still wins.
 
-- **Real chances**: the spice box, €11.00 for 1,000 views, beats the cookware ad's €10.00, and pays €10.00 ÷ its 22 clicks = €0.45 a click.
-- **The cookware ad 20% too high**, 1.5 in 100: €12.00, so it wins and pays €11.00 ÷ 15 = €0.73 a click.
-- **What that costs**: 12.5 real clicks for 1,000 views, not 22, and €9.17, not €10.00.
+- **Real chances**: the spice box, worth €11.00, beats cookware's €10.00 and pays €0.45 a click.
+- **Cookware's chance 20% too high** (1.5 in 100): it wins at €0.73 a click, and 12.5 clicks for 1,000 views, not 22, bring €9.17.
+- **Only the sizes against each other count here**: the winner 20% too high gives €8.33, all three nothing. The true size counts for floor prices and budget forecasts.
 
 ![Trained on 1 view without a click in 10, the model says q, 8.82 times the clicks of day 7; corrected back, p expects 1.006 times, and near in each band](visuals/adclick-calibration.json)
 
-[Keeping 1 view without a click in 10](wiki:design-fraud-detection#one-fraud-in-a-thousand) makes the odds of a click 10 times too high. Correct them back before the auction reads them.
+[Keeping 1 view without a click in 10](wiki:design-fraud-detection#one-fraud-in-a-thousand) makes the odds of a click 10 times too high. Correct them before the auction reads them.
 
 $$
 p = \frac{q}{q + 10(1 - q)}
 $$
 
-Here q is what the model trained on the sample says, and p the chance for a real view: 0.0917 becomes 0.0100.
+Here q is what the sample's model says, and p the chance for a real view: 0.0917 becomes 0.0100.
 
-- **Check it on a day it didn't train on**: on day 7, 19,573 clicks expected and 19,452 there.
+- **Checked on day 7**: 19,573 clicks expected, 19,452 there.
 
 ### Values in the millions
 
 ![8 million pages hashed into tables of 4 to 268 million rows: with 67 million, 11.2% share their row and the table weighs 4.29 GB](visuals/adclick-hashing.json)
 
-A list of every page, 8 million in 30 days, grows without end. Hash each page to a row of a fixed table, and a new page has a row at once.
+Pages keep coming, 8 million in 30 days. Hash each to a row of a fixed table: a new page has a row at once.
 
-- **With 67 million rows**, 11.2% of pages share their row with another page.
-- **An embedding for each row**: 16 numbers of 4 bytes, 4.29 GB, which fits in memory.
+- **With 67 million rows**, 11.2% of pages share their row with another.
+- **An embedding for each row**: 16 numbers of 4 bytes, 4.29 GB, in memory.
 
 > **More detail.**
 >
@@ -125,37 +126,39 @@ A list of every page, 8 million in 30 days, grows without end. Hash each page to
 
 ### An ad an hour old
 
-![An hour and 1,000 views in, a new ad's own rate says 1.00 in 100 and the estimate, starting from 1.2, says 1.13; at 10,000 views 1.53 and 1.47, against a real 1.5](visuals/adclick-new.json)
+![An hour and 1,000 views in, a new ad's own rate says 1.00 in 100 and the estimate, starting from 1.2, says 1.13; at 10,000 views 1.53 and 1.475, against a real 1.5](visuals/adclick-new.json)
 
-A new ad has words, a campaign and an advertiser: a model of those gives a first chance p₀. Its own clicks then take over.
+A new ad has words, a campaign and an advertiser: a model of those gives a start p₀. Its own clicks then take over.
 
 $$
 \text{estimate} = \frac{c + n \, p_0}{v + n}
 $$
 
-Here c is the ad's clicks, v its views, and the start p₀ counts as n views (2,000): with 3 clicks in 500 views, 27 ÷ 2,500 = 1.08 in 100.
+Here c is the ad's clicks, v its views, and the start counts as n views (2,000): 3 clicks in 500 views give 27 ÷ 2,500 = 1.08 in 100.
 
-- **At an hour**, 10 clicks in 1,000 views: its own rate says 1.00 in 100, the estimate 1.13. The real chance is 1.5.
+- **At an hour**, 10 clicks in 1,000 views: own rate 1.00 in 100, estimate 1.13, real 1.5.
 
 > **More detail.**
 >
-> - Over 1,000 runs, after an hour the own rate is off by 0.31 in 100 on average and the estimate by 0.21; at 10,000 views by 0.10 and 0.09.
+> - Over 1,000 runs, an hour in, the own rate is off by 0.31 in 100, the estimate by 0.21.
 > - n is a setting: chosen on last month's new ads (assumed), never on the ad being scored.
+> - Only ads that win are shown, so only they get clicks: a new ad whose start is too low may never win, and its estimate never moves, as in [what it chose to show](wiki:design-recommendations#what-it-chose-to-show). Give ads under 2,000 views a share of 1 view in 100, marked in the log; if those earn 8 in 10 of the usual (assumed), that costs 2 in 1,000.
 
 ### Clicks that depend on the position
 
-![In the logs the top place gets 1.84 times the middle's clicks; with the ad a feature too, the model finds 1.65, the made-up truth](visuals/adclick-position.json)
+![In the logs the top place gets 1.84 times the middle's clicks, as better ads win it; with the ad a feature too, the model finds 1.65, the made-up truth](visuals/adclick-position.json)
 
-The auction puts better ads at the top, so the logs make the top look better than it is. Two ways out:
+A page sells one place, and every ad of its auction is scored there. Top places sell for more and better ads win them, so the logs flatter the top, and its clicks go into those ads' weights.
 
-- **The position as a feature** in training, and the top for every ad when scoring. This assumes the position multiplies every ad's odds by one factor.
-- **Or a model of being seen** times a model of a click once seen. This assumes being seen depends on the position and the device, not on the ad.
+- **The position as a feature**, in training and scoring. This assumes it multiplies every ad's odds by one factor, and that the features hold why an ad won the top.
+- **Or a model of being seen** times one of a click once seen, assuming being seen depends on the position and device, not the ad.
+- **Both need the same ads in several places**: 20 to 60 in 100 of an ad's views are at the top.
 
 ### The whole design
 
 ![The whole design: sites ask the auction, the model scores 25 ads, a log keeps each view, and clicks and purchases joined to it train the next model, checked for calibration](visuals/adclick-design.json)
 
-A chance right on average and in every slice, from hashed features, new ads that start from their words, and labels that wait.
+A chance right on average and in every slice, with hashed features, new ads started from their words, and labels that wait.
 
 > **More detail.**
 >

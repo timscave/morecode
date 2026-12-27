@@ -1,5 +1,5 @@
 {
-  "caption": "In a batch of 1,000, a hit is there 50 times: subtract log 50. The tiny model, corrected: 0.62.",
+  "caption": "A batch of 1,000: a hit is there 50 times, subtract log 50. Tiny model (batches of 16): 0.62.",
   "columns": [
     {"title": "A batch of 1,000 watches", "pictures": [{"kind": "records", "cols": ["watched", "in 1,000", "subtract"], "rows": [["5 in 100", "50", "3.9"], ["1 in 1,000", "1", "0.0"], ["1 in 10,000", "0.1", "−2.3"]], "marks": {"0": "now"}}]},
     {"title": "Scored on the next day", "pictures": [{"kind": "records", "cols": ["tiny model", "recall@5", "hit"], "rows": [["most watched", "0.39", "—"], ["no correction", "0.42", "0.09"], ["corrected", "0.62", "0.26"], ["the truth", "0.63", "0.27"]], "marks": {"2": "now"}}]}
