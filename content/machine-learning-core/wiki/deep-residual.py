@@ -46,7 +46,7 @@ for r, one in ((False, plain), (True, residual)):  # start 0 is a usual start: w
     for k in (5, 10, 20):
         assert 0.25 < one[k] / statistics.median(run[k] for run in many[r]) < 4, (r, k)
 assert [f"{max(run[20] for run in many[False]):.0e}", f"{min(run[20] for run in many[False]):.0e}"] == ["7e-13", "2e-14"]
-assert 0.85 < min(run[20] for run in many[True]) and max(run[20] for run in many[True]) < 1.7
+assert [round(f(run[20] for run in many[True]), 2) for f in (min, max)] == [0.89, 1.6]
 assert plain[20] < 1e-12 and 0.8 < residual[20] < 1.7
 
 

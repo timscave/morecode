@@ -60,6 +60,7 @@ def train(seed, rate, rounds, every=100):
             B[j] -= rate * gB[j] / n
         V = [v - rate * g / n for v, g in zip(V, gV)]
         c -= rate * gc / n
+    train.neurons_on = sum(any(w1 * x1 + w2 * x2 + b > 0 for x1, x2, _ in DATA) for (w1, w2), b in zip(W, B))
     return curve
 
 
@@ -75,6 +76,13 @@ for rate, (curve, finals, rises) in KEPT.items():
     assert round(train(0, rate, 200)[1], 3) == curve[1] and round(train(0, rate, 200)[2], 3) == curve[2]  # the first steps, run again
     assert curve[-1] == finals[0]
 assert [KEPT[r][2] for r in KEPT] == [0, 0, 16]
+# With η = 20 the loss is 2.471 from step 100 to step 2,000 in start 0, and after 200 steps no neuron is on for any of the 40 apples,
+# so no gradient reaches a weight. With η = 0.5 some are on.
+assert set(KEPT[20][0][1:]) == {2.471}
+train(0, 20, 200)
+assert train.neurons_on == 0
+train(0, 0.5, 200)
+assert train.neurons_on > 0
 spread = {r: (min(KEPT[r][1]), statistics.median(KEPT[r][1]), max(KEPT[r][1])) for r in KEPT}
 assert [round(v, 2) for v in spread[0.005]] == [0.14, 0.22, 0.36]
 assert [round(v, 3) for v in spread[0.5]] == [0.001, 0.001, 0.002]
@@ -82,7 +90,7 @@ assert [round(v, 2) for v in spread[20]] == [0.42, 2.33, 2.75]
 
 still(
     "Training loss of one network, 8 ReLU neurons on the 40 apples, from the same start (start 0, loss 2.26). "
-    "η = 0.005 is slow, 0.5 reaches 0.001, and 20 jumps up to 2.47 and stays: all neurons are off.",
+    "η = 0.005 is slow, 0.5 reaches 0.001, and 20 jumps up to 2.47 and stays: every neuron is off. The axis is log₁₀ of the loss.",
     column(
         plot(
             ("step", 0, 2_000),

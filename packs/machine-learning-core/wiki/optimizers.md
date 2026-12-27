@@ -35,15 +35,15 @@ $$
 
 Here m̂ is a running average of the gradient, v̂ one of its square, both corrected for the first steps, and ε a tiny number (10⁻⁸) that keeps the division safe.
 
-- **First step**: m̂ = g and v̂ = g², so each weight moves η, 0.5 and 0.5, though their gradients are −1.01 and −0.49.
+- **First step**: m̂ = g and v̂ = g², so each weight moves η, which is 0.5 above, though their gradients are −1.01 and −0.49.
 - **RMSProp's first step**: 1.58 for both, 3.16 η, as it has no correction.
 - **The size of η**: the units of the weight. A loss 100 times as large gives Adam the same path, and plain steps 100 times as long.
-- **Which is best**: each rate came from the same list by the same rule. On this bowl momentum and Adam win; a two-weight loss does not say which does on a network.
+- **Which is best**: each rate came from the same list by the same rule. On this bowl momentum and Adam end far lower than the others; a two-weight loss does not say which is best on a network.
 
 > **More detail.**
 >
 > - m ← 0.9 m + 0.1 g and v ← 0.999 v + 0.001 g². Both start at 0, so they are too small at first: m̂ = m / (1 − 0.9ᵗ) and v̂ = v / (1 − 0.999ᵗ) on step t. On step 1 that gives m̂ = g and v̂ = g².
-> - Adam's step is about η or less. Its paper bounds it by 3.16 η, for its default 0.9 and 0.999, in rare cases.
+> - Adam's step is about η or less. Its paper bounds it by η, or by 3.16 η for the default 0.9 and 0.999 when a gradient was 0 until now.
 > - RMSProp here has a decay of 0.9, momentum 0.9 and Adam 0.9 and 0.999; the rates tried are 0.001, 0.002, 0.005, 0.01 up to 5 and 10.
 
 ## Weight decay in Adam and AdamW
@@ -54,7 +54,7 @@ Here m̂ is a running average of the gradient, v̂ one of its square, both corre
 
 - **No gradient from the loss (a)**: with L2 each step is about η, so a is 0.224 after 100 steps for λ = 0.1 and 0.01 alike.
 - **AdamW (a)**: each step multiplies by 1 − ηλ: 0.905 and 0.990.
-- **A large gradient (b)**: L2's pull is divided by about 5, so b loses 0.02 in 100 steps, and 0.1 with AdamW.
+- **A large gradient (b)**: L2's pull is divided by about 5: b ends at 0.998, against 1.018 with no decay, and at 0.921 with AdamW.
 - **In PyTorch**: `Adam(weight_decay=λ)` is the L2 kind, 0 by default; `AdamW(weight_decay=λ)` is the other, 0.01 by default.
 
 > **More detail.**
@@ -87,12 +87,12 @@ The first thing to read about η is the training loss against the step. Too low,
 
 - **η = 0.005**: from 2.26 to 0.201 after 2,000 steps, still falling. From 20 starts, 0.14 to 0.36.
 - **η = 0.5**: 0.001. From 20 starts, 0.001 to 0.002.
-- **η = 20**: the first steps push the loss up to 2.47, with every neuron off and no gradient left. The loss rose in 16 of 20 starts.
+- **η = 20**: the first steps push the loss up to 2.47, with every neuron off for all 40 apples, so no gradient is left. The loss rose in 16 of 20 starts.
 
 > **More detail.**
 >
 > - These are losses on the training apples, so they say how fast the optimizer works, not how well the network does on other apples. η is chosen on validation data.
-> - 0.5 is one rate that works, not the only one. The gap between 0.005 and 20 is a factor of 4,000.
+> - From 0.005 to 20 is a factor of 4,000: rates between them were not drawn.
 
 ## A bigger batch
 

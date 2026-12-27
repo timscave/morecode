@@ -5,11 +5,11 @@ topic = "Deep learning"
 question = "A network grades apples into 3 grades, 6, 3 and 1 in 10. Before any step its log loss on a first batch is 4.8, where a network that gave every grade a third would have 1.10. What does this say?"
 choices = [
   { text = "The learning rate is too high" },
-  { text = "Its starting outputs are confident and mostly wrong: look at the weights' start and the scale of the inputs", right = true },
+  { text = "Its starting outputs are confident and mostly wrong", right = true },
   { text = "Nothing: a loss on the first batch is always high" },
   { text = "The labels are wrong" },
 ]
-why = "No step has been taken yet, so η has not acted. A loss above ln 3 = 1.10 means the outputs are more confident than a guess, and wrong. Starting weights that are too large or unscaled inputs give that. A first loss is not always high, and it cannot show labels wrong by itself."
+why = "No step has been taken yet, so η has not acted. A loss above ln 3 = 1.10 means the outputs are more confident than a guess, and wrong. Starting weights that are too large, or inputs that were not scaled, give that. A first loss is not always high, and it cannot show labels wrong by itself."
 part = "training-deep-networks#a-loss-that-wont-go-down"
 
 [[questions]]
@@ -28,8 +28,8 @@ question = "A network with batch normalisation is trained with batches of 64 app
 choices = [
   { text = "The apple's own numbers in that layer, as layer normalisation does" },
   { text = "The mean and variance of the last batch of training" },
-  { text = "Those of the apple and the batch before it" },
-  { text = "Running averages stored during training, so the answer for an apple doesn't depend on others", right = true },
+  { text = "Running averages stored during training", right = true },
+  { text = "Those of the apple and of the batch before it" },
 ]
 why = "In training, batch normalisation uses the batch's own mean and variance and updates running averages. When predicting it uses the stored ones. A single apple has no batch variance, and layer normalisation is a different layer."
 part = "training-deep-networks#normalising-a-layers-numbers"
@@ -37,10 +37,10 @@ part = "training-deep-networks#normalising-a-layers-numbers"
 [[questions]]
 question = "A hidden layer uses dropout with p = 0.2 in training. A kept neuron's number is multiplied by what in training, and what happens when predicting?"
 choices = [
-  { text = "0.8 in training, and nothing when predicting" },
-  { text = "1.25 in training, and nothing when predicting: none are off", right = true },
-  { text = "Nothing in training, and 0.8 when predicting" },
   { text = "1.25 in training, and 0.8 when predicting" },
+  { text = "0.8 in training, and nothing when predicting" },
+  { text = "Nothing in training, and 0.8 when predicting" },
+  { text = "1.25 in training, and nothing when predicting: none are off", right = true },
 ]
 why = "Each neuron is kept with chance 0.8, so the kept numbers are times 1 / 0.8 = 1.25 to keep the average. Then predicting needs no change. Scaling by 0.8 when predicting is the older form, with no scaling in training: not both."
 part = "training-deep-networks#dropout"
@@ -48,10 +48,10 @@ part = "training-deep-networks#dropout"
 [[questions]]
 question = "In a stack of 30 σ layers, the first layers learn very slowly. Why do residual connections help them?"
 choices = [
-  { text = "They make each layer's weights larger at the start" },
-  { text = "They replace σ with ReLU in every layer" },
-  { text = "They give the gradient a road around each layer, with a slope of 1, so it is not multiplied by σ's slope of at most 0.25 at every layer", right = true },
-  { text = "They give the first layers a larger learning rate" },
+  { text = "They give the gradient a road around each layer, with a slope of 1, so σ's 0.25 is not multiplied in at every layer", right = true },
+  { text = "They make each layer's weights larger at the start, so the gradient is larger" },
+  { text = "They replace σ with ReLU in every layer of the stack" },
+  { text = "They give the first layers a larger learning rate than the later ones" },
 ]
 why = "With out = h + f(h), the gradient goes back through f and around it, and the two add. The way around has a slope of 1, so the product of many small factors is not all that reaches the first layers."
 part = "training-deep-networks#a-road-around-the-layers"

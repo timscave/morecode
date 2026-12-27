@@ -89,13 +89,13 @@ $$
 w ← w - η \frac{\hat{m}}{\sqrt{\hat{v}} + ε}
 $$
 
-Both averages are corrected for starting at 0, so the first step is η for every weight, whatever its gradient: 0.5 and 0.5 for gradients −1.01 and −0.49. η is in the units of the weight: a step is about η or less, and a loss 100 times as large gives the same steps. RMSProp is the same without momentum and without the correction.'''
+Both averages are corrected for starting at 0, so the first step is η for every weight, whatever its gradient: 0.5 and 0.5 for gradients −1.01 and −0.49. η is in the units of the weight: a step is about η or less, and a loss 100 times as large gives the same steps. RMSProp is the division alone: no momentum and no correction.'''
 
 [[cards]]
 id = "ml-optim-weight-decay"
 part = "optimizers"
 question = "How does weight decay in AdamW differ from L2 in the loss with Adam?"
-answer = "L2 adds λw to the gradient, and Adam divides the sum by the gradient's size, so a weight with a large gradient is hardly pulled and one with none moves about η a step whatever λ is: 0.224 after 100 steps for λ = 0.1 and 0.01, from 1. AdamW takes the share ηλ off the weight apart from the gradient, so each weight shrinks alike: 0.905 and 0.990. In plain gradient descent the two are the same rule."
+answer = "L2 adds λw to the gradient, and Adam divides the sum by the gradient's size, so a weight with a large gradient is hardly pulled, and one that the loss gives no gradient moves about η a step whatever λ is: 0.224 after 100 steps for λ = 0.1 and 0.01, from 1. AdamW takes the share ηλ off the weight apart from the gradient, so each weight shrinks alike: 0.905 and 0.990. In plain gradient descent the two are the same rule."
 
 [[cards]]
 id = "ml-optim-schedule"
@@ -113,13 +113,13 @@ answer = "The gradient is a mean over more photos, so it varies about half as mu
 id = "ml-deep-vanishing"
 part = "training-deep-networks"
 question = "What are vanishing and exploding gradients, and what helps against each?"
-answer = '''Going back, a gradient is multiplied at each layer by its activation's slope and its weights. With factors below 1 the product shrinks and the first layers barely learn: σ's slope is at most 0.25, so 20 layers shrink a gradient to 0.25²⁰ = 9.1 × 10⁻¹³ at most, with weights of 1. With factors above 1 it grows: 4²⁰ = 1.1 × 10¹². Against fading: ReLU (slope 1 where on), He or Xavier weights, normalisation and residual connections (h + f(h), which add a road around the layer). Against growth: clipping by norm, g × min(1, c / norm of g), which keeps the direction.'''
+answer = '''Going back, a gradient is multiplied at each layer by its activation's slope and its weights. With factors below 1 the product shrinks and the first layers barely learn: σ's slope is at most 0.25, so the slopes alone shrink a gradient over 20 layers to at most 0.25²⁰ = 9.1 × 10⁻¹³ of its size, with weights of 1. With factors above 1 it grows: 4²⁰ = 1.1 × 10¹². Against fading: ReLU (slope 1 where on), He or Xavier weights, normalisation and residual connections (h + f(h), which add a road around the layer). Against growth: clipping by norm, g × min(1, c / norm of g), which keeps the direction.'''
 
 [[cards]]
 id = "ml-deep-init"
 part = "training-deep-networks"
 question = "How are starting weights chosen for ReLU and for tanh layers, and why not small or large ones?"
-answer = "Weights start random, with a spread chosen so that the numbers a layer passes on keep their size. He: spread √(2 / inputs), for ReLU. Xavier: √(2 / (inputs + outputs)), for σ and tanh. In 10 layers of 32, ReLU numbers fade to 7 × 10⁻⁸ with a spread of 0.05, stay near 0.7 with He's 0.25, and reach 4,600 with 0.6; the gradient fades or grows alike. Too large weights also push tanh to ±1, where its slope is 0.15 instead of 0.95."
+answer = "Weights start random, with a spread chosen so that the numbers a layer passes on keep their size. He: spread √(2 / inputs), for ReLU. Xavier: √(2 / (inputs + outputs)), for tanh and, usually, σ. In 10 layers of 32, ReLU numbers fade to 7 × 10⁻⁸ with a spread of 0.05, stay near 0.7 with He's 0.25, and reach about 4,500 with 0.6; the gradient fades or grows alike. Too large weights also push tanh to ±1, where its slope is 0.15 instead of 0.95."
 
 [[cards]]
 id = "ml-deep-norm"
@@ -139,6 +139,7 @@ part = "training-deep-networks"
 question = "Your loss doesn't go down. What do you check, in order?"
 answer = "The data and labels, by looking at a batch. The first loss: for 3 grades it should be about 1.10, which is ln 3 (0.90 with the shares 6, 3, 1 in 10); far above means confident wrong outputs from the start. One small batch of 16: the loss should fall near 0, or the code, the rate or the network is broken. The learning rate, ten times up and down. The gradients per layer: all 0, NaN or huge. Only then size, regularisation or more data."
 
+[[cards]]
 id = "ml-conv-filter"
 part = "convolutional-networks"
 question = "What does a convolutional layer compute, and which numbers does it learn?"

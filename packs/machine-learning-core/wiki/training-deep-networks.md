@@ -6,7 +6,7 @@ order = 4
 
 ![A gradient shrinks by 0.25 for each layer of σ it goes back through: 0.0156 three layers back and 9.1 × 10⁻¹³ twenty back; a real stack of 20 sigmoid layers gives 1.9 × 10⁻¹³, and with ReLU and He weights 0.18](visuals/deep-vanish.json)
 
-Going back, a gradient is multiplied at each layer by the slope of its activation and by its weights. With many layers the product can **vanish**, so the first layers barely learn, or **explode**. σ's slope is at most 0.25, so a gradient shrinks by about that for each σ layer.
+Going back, a gradient is multiplied at each layer by the slope of its activation and by its weights. With many layers the product can **vanish**, so the first layers barely learn, or **explode**. σ's slope is at most 0.25, so each σ layer multiplies it by at most 0.25 from the slope alone, and then by its weights.
 
 - **The bound**: with weights of 1 and σ at its steepest, 0.25 a layer: 0.0156 after 3, 9.1 × 10⁻¹³ after 20.
 - **A real stack**: 20 layers of 16 neurons, σ, Xavier weights: 5.6 × 10⁻⁷ after 10, 1.9 × 10⁻¹³ after 20. From 50 starts, 20 back: 4 × 10⁻¹⁴ to 6 × 10⁻¹³.
@@ -23,18 +23,18 @@ Going back, a gradient is multiplied at each layer by the slope of its activatio
 
 ![The size of the numbers a layer passes on, over 10 layers: with weights too small they fade, with He's for ReLU they stay near 0.7, too large they grow 4,000-fold; tanh's fade, stay near 0.2 with Xavier's, or sit at the top of the curve](visuals/deep-init.json)
 
-Training starts from random weights. Their spread decides whether the numbers a layer passes on stay about the size of its inputs. **He** sets the spread to √(2 / inputs), for ReLU. **Xavier** sets it to √(2 / (inputs + outputs)), for σ and tanh.
+Training starts from random weights. Their spread decides whether the numbers a layer passes on stay about the size of its inputs. **He** sets the spread to √(2 / inputs), for ReLU. **Xavier** sets it to √(2 / (inputs + outputs)), for tanh and, usually, σ.
 
 - **Too small**: after 10 layers of 32, ReLU's numbers are 7 × 10⁻⁸ of the input's, tanh's 3 × 10⁻¹⁰. The gradient fades the same way.
-- **He, for ReLU**: spread 0.25. Size 0.72 after 10; from 100 starts 0.23 to 3.7.
-- **Xavier, for tanh**: 0.177. Size 0.22 after 10, from 0.17 to 0.31.
+- **He, for ReLU**: spread 0.25. Size 0.72 after 10 here, and 0.23 to 3.7 over 100 starts.
+- **Xavier, for tanh**: 0.177. Size 0.22 after 10, and 0.17 to 0.31 over 100 starts.
 - **Too large**: ReLU's reach 4,500; tanh's sit near 1, with a slope of 0.15 there instead of 0.95.
 
 > **More detail.**
 >
 > - ReLU's numbers are 0 on one side, so half the squared size is lost at each layer, which is the 2 in He's rule.
 > - The inputs have spread 1, and a batch of 20 goes through 10 layers of 32 neurons. The pictured start is one of 100; the numbers given are its median or its range.
-> - A bias starts at 0 as a rule. These weights are for a plain stack of dense layers.
+> - A bias usually starts at 0. These weights are for a plain stack of dense layers.
 
 ## Normalising a layer's numbers
 
@@ -55,7 +55,7 @@ Here x is a number, mean and variance are those of its group, ε a tiny number t
 > **More detail.**
 >
 > - So in training an apple's numbers depend on the other apples in its batch; when predicting they don't. With a batch of 1, a column has variance 0, which leaves batch normalisation in training nothing to work with.
-> - Variance here is the mean squared distance from the mean, as in training. The stored numbers 4.2, 2.9, 3.1 and 2.1, 2.3, 1.8 are made up.
+> - Variance here is the mean squared distance from the mean, as in training. The stored numbers 4.2, 2.9, 3.1 and 2.1, 2.3, 1.8 are made up, and the picture leaves out ε, γ and β.
 > - What freezing a network does to its batch normalisation layers is in [Transfer learning](wiki:transfer-learning). Layer normalisation is what the transformer of a later lesson uses.
 
 ## A road around the layers
@@ -72,7 +72,7 @@ Here h is the layer's input and f(h) what the layer computes; out and h need the
 
 - **The same 20 layers**, with and without the road around: 3.9 × 10⁻¹⁴ against 1.40 for one apple.
 - **From 50 starts**, 20 layers back: plain 2 × 10⁻¹⁴ to 7 × 10⁻¹³, residual 0.89 to 1.6.
-- **It can grow** too: here it passes 1, so real networks add normalising.
+- **It can grow** too: here it passes 1, so real networks pair it with normalising.
 
 > **More detail.**
 >
@@ -124,19 +124,19 @@ A rare batch can give a gradient far larger than usual, and one step on it can u
 
 > **More detail.**
 >
-> - The rule is g ← g × min(1, c / norm of g), with c the limit. The gradient is in the same units as the loss, so c is found by looking at the norms of real batches.
-> - Clipping bounds one step. It does not fix a network whose gradients are large at every step.
+> - The rule is g ← g × min(1, c / norm of g), with c the limit. Find c by looking at the norms of real batches.
+> - Clipping bounds one step. It does not fix a network whose gradients are large at every step. It is the usual remedy for the explosion in [recurrent networks](wiki:recurrent-networks).
 
 ## A loss that won't go down
 
 ![A loss that won't go down: check the data, the first loss, one small batch, the rate, the gradients, in that order; the first loss for 3 grades is 1.10 with a third each and 0.90 with the shares 6, 3 and 1 in 10](visuals/deep-checklist.json)
 
-Check the cheap causes first, one by one. Most are a bug in the data or the code, or a rate that is far off, not a network that is too small.
+Check the cheap causes first, one by one. Many are a bug in the data or the code, or a rate that is far off, rather than a network that is too small.
 
 - **The data and labels**: look at a batch with its labels. A photo and a label that don't belong together can't be learned.
 - **The first loss**: for 3 grades, 1.10 if each gets a third, 0.90 if it knows the shares. A first loss far above 1.10 means confident, wrong outputs at the start.
-- **One small batch**: train on 16 photos only. The loss should fall close to 0. If not, the code, the rate or the network is broken.
-- **The rate and the gradients**: try η ten times up and down, and print the gradient norm of each layer: all 0, NaN or huge say what to fix.
+- **One small batch**: train on 16 photos only. The loss should fall close to 0. If not, suspect the code, the rate or a network too small.
+- **The rate and the gradients**: try η ten times up and down, and print each layer's gradient norm: 0, NaN or very large points to dead neurons, a bad rate or a bug.
 
 > **More detail.**
 >
