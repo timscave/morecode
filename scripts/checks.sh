@@ -26,6 +26,8 @@ python=runtime/python/bin/python3
 step "$python" -I -B scripts/test_starter_tools.py
 step "$python" -I -B scripts/content/test_content_tools.py
 step "$python" -I -B scripts/content/test_visuals.py
+step "$python" -I -B scripts/content/test_build_sql.py
+step "$python" -I -B scripts/content/build_sql.py --check
 step "$python" -I -B scripts/content/build_visuals.py --check
 step "$python" -I -B scripts/test_release.py
 
