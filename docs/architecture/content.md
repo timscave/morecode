@@ -704,6 +704,27 @@ those), and add their rows below:
 | Twelve recipes, for `regularization` | stars by cooking time (seed 66), twelve more for validation; a curve of degree 9: MSE 0.001 with no penalty, λ = 0.1 kept (validation 0.079), flat at 3.86 stars with λ = 10; gradient descent with η = 0.1 is lowest on validation at step 45 (0.078) |
 | The cancel model's five features | weeks away, stars, late boxes, weeks subscribed, recipes in a box (no effect), on 600 subscribers (seed 7, 86 cancelled). At λ = 0.03 ridge keeps 5, elastic net (half of each) 3, lasso 2 |
 
+**The example of Deep learning is Pomwick**, a made-up packhouse that washes, sorts and packs
+apples, with no link to Cranklet: photos to grade (and a new variety with few labelled ones), a few
+measures of each apple, and cold rooms whose temperature is a sequence in time. `deep-learning.md`
+introduces it, and its numbers are assumptions. The section's seven lessons go on using it, stay
+away from finding products by their photo (a later case study), and add their rows below:
+
+| What | How much |
+|---|---|
+| Apples | 1 million a day in season, each with one photo of 64 × 64 pixels in 3 colours (12,288 numbers) |
+| Grades | export, shop and juice: 6, 3 and 1 apple in 10, so 600,000 export a day |
+| Labelled photos | 60,000 graded by people; a new variety comes with 300 |
+| Measures | 8 of each apple: weight, width, height, red share, spots, bruised area, sugar and firmness. Buyers' target for long storage: 13 °Brix and 7 kg |
+| Cold rooms | 12, kept near 1 °C, each reading its temperature every 10 minutes: 144 readings a day |
+| One neuron, for `neural-networks` | weights 0.5 and −1, bias −1, ReLU. Apple 118 (15 °Brix, 6 kg: x = 2, −1) gives z = 1, h = 1; apple 205 (12 °Brix, 8 kg: −1, 1) gives z = −2.5, h = 0 |
+| 40 apples in store | seed 3: 20 kept well within 0.95 units of the target (1.5 °Brix and 1 kg a unit), 20 went bad 1.45 to 2.3 units away. Logistic regression: 13 wrong. Three ReLU neurons, 4,000 steps, η = 0.5, start 0: 0 wrong; starts 0 to 9: 0, 0, 3, 2, 2, 0, 0, 13, 3, 0 wrong |
+| No activation | h₁ = 2x − 2, h₂ = −x − 1, ŷ = h₁ + h₂ + 2 = x − 1; with ReLU, 2 from x = −1 to 1, 4 at −3 and 6 at 3 |
+| The grading network | 8 → 16 → 16 → 3: 144 + 272 + 51 = 467 parameters (432 weights, 35 biases) |
+| The network of `backpropagation` | apple 118, y = 0 (went soft). Into h₁: 0.5, −1, b −1; into h₂: 1, 1, b 1; into ŷ: 1, −1, b 1. Forward: h = 1, 2; z = 0, ŷ = 0.5, log loss 0.693. Gradients: z 0.5; output weights 0.5, 1, bias 0.5; h₁ 0.5, h₂ −0.5; into h₁ 1, −0.5, 0.5; into h₂ −1, 0.5, −0.5; x₁ −0.25. One step, η = 0.1: h = 0.7, 2.3, ŷ = 0.286, loss 0.337 |
+| A weight used twice | cold room 3 read 2 °C and 4 °C, then 4 °C; ŷ = 0.5 × 2 + 0.5 × 4 = 3, squared error 1; gradients −4 and −8, sum −12 |
+| Memory, a batch of 1,000 apples | the grading network: 467 weights and 467 gradients; activations 43,000 in training, 32,000 when predicting; with 20 hidden layers of 16, 331,000 against 32,000 |
+
 **The example of ML in production is Borrowbench**, a made-up platform where people rent tools from
 their neighbours, with no link to Cranklet. It has late labels, labels people disagree on, outcomes
 seen only for what was approved, a rare bad class, live requests with a time limit and a world that
