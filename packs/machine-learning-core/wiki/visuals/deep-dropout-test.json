@@ -1,0 +1,6 @@
+{
+  "caption": "Wrong answers of one network, median of 20 starts. p was picked on 300 validation apples, and the 3,000 test apples were used once: 22.3% without dropout, 21.0% with p = 0.2, lower in 15 of the 20 starts.",
+  "columns": [
+    {"title": "Share wrong, 30 apples to train on", "pictures": [{"kind": "records", "cols": ["dropout p", "validation", "test"], "rows": [["none", "21.5%", "22.3%"], ["0.2", "20.5%", "21.0%"], ["0.5", "21.2%", "not used"]], "marks": {"1": "now"}}], "note": "even a perfect rule is wrong on 10%"}
+  ]
+}

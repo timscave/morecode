@@ -1,0 +1,57 @@
+title = "Optimizers and learning rates"
+topic = "Deep learning"
+
+[[questions]]
+question = "PyTorch's SGD has η = 0.1 and momentum 0.9, with no dampening. It sees the same gradient, 2, at every step for a long time. About how long is each step?"
+choices = [
+  { text = "0.2, the same as without momentum" },
+  { text = "20, the velocity itself" },
+  { text = "2, ten times the plain step", right = true },
+  { text = "0.02, as momentum slows the steps" },
+]
+why = "The velocity v ← 0.9 v + 2 grows towards 2 / (1 − 0.9) = 20, and the step is η v = 0.1 × 20 = 2. A plain step would be 0.1 × 2 = 0.2."
+part = "optimizers"
+
+[[questions]]
+question = "Two copies of a network start from the same weights and train with Adam, η = 0.001. The loss of the second is 100 times that of the first, so each of its gradients is 100 times as large. How do their steps compare?"
+choices = [
+  { text = "The second's are 100 times as long" },
+  { text = "The second's are 10 times as long, as √100 = 10" },
+  { text = "The same, up to the tiny ε: the 100 cancels between m̂ and √v̂", right = true },
+  { text = "The second diverges, as its gradients are large" },
+]
+why = "m̂ is 100 times as large and √v̂ is 100 times as large, so m̂ / (√v̂ + ε) is the same, and so are the steps. Plain gradient descent would take steps 100 times as long."
+part = "optimizers#adam-a-step-for-each-weight"
+
+[[questions]]
+question = "Adam gets λ as an L2 term added to the gradient. A weight starts at 1, and the loss gives it no gradient. With η = 0.01, what is the weight after 100 steps for λ = 0.1 and for λ = 0.01?"
+choices = [
+  { text = "0.905 and 0.990, as each step multiplies it by 1 − ηλ" },
+  { text = "1 in both, as the loss gives it no gradient" },
+  { text = "About 0.22 in both: Adam divides λw by its own size, so each step is about η whatever λ is", right = true },
+  { text = "0.1 and 0.01, where each weight stops at λ" },
+]
+why = "The gradient is λw alone, and m̂ / √v̂ is about 1 for it, so the weight moves about η each step: 0.224 after 100 steps for both. 0.905 and 0.990 are what AdamW's decay, apart from the gradient, gives."
+part = "optimizers#weight-decay-in-adam-and-adamw"
+
+[[questions]]
+question = "A schedule warms up to η = 0.001 in 500 steps, then follows 0.001 × (1 + cos(π × (step − 500) / 14,500)) / 2 until step 15,000. What is η on step 7,750?"
+choices = [
+  { text = "0.001, as cos(0) is 1" },
+  { text = "0.00075, three quarters of the top" },
+  { text = "0.0005", right = true },
+  { text = "0.00025" },
+]
+why = "Step 7,750 is 7,250 steps into the 14,500, halfway. The cosine of π / 2 is 0, so η = 0.001 × (1 + 0) / 2 = 0.0005."
+part = "optimizers#warm-up-then-a-cosine"
+
+[[questions]]
+question = "A network trains on 48,000 photos, and the batch goes from 64 to 256 with η unchanged. Which is true?"
+choices = [
+  { text = "An epoch takes 188 steps instead of 750, and a step's gradient varies about half as much", right = true },
+  { text = "An epoch takes 188 steps, and a step's gradient varies a quarter as much" },
+  { text = "An epoch still takes 750 steps, as there are as many photos" },
+  { text = "An epoch takes 3,000 steps, as the batch is 4 times as large" },
+]
+why = "An epoch is the photos divided by the batch, rounded up: 48,000 / 256 = 187.5, so 188. A mean over 4 times the photos varies about 1 / √4 = half as much, not a quarter."
+part = "optimizers#a-bigger-batch"
