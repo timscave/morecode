@@ -1,0 +1,7 @@
+{
+  "caption": "Each way shares one thing between training and serving. What it does not share stays yours.",
+  "columns": [
+    {"title": "What it shares", "pictures": [{"kind": "records", "cols": ["way out", "shared"], "rows": [["one code", "the function"], ["a store", "the definition"], ["a log", "the numbers seen"]], "focus": 1}]},
+    {"title": "What stays with you", "pictures": [{"kind": "records", "cols": ["way out", "still yours"], "rows": [["one code", "history it reads"], ["a store", "its code and ages"], ["a log", "weeks of logging"]], "focus": 1}]}
+  ]
+}

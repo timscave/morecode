@@ -1,0 +1,7 @@
+{
+  "caption": "Borrowbench runs models three ways. The input and when the answer is needed decide, and each way gives something up.",
+  "columns": [
+    {"title": "Where each runs", "pictures": [{"kind": "records", "cols": ["way", "for"], "rows": [["ahead of time", "day's photos"], ["on request", "rental check"], ["on the device", "photo on phone"]], "focus": 1}]},
+    {"title": "What it costs", "pictures": [{"kind": "records", "cols": ["way", "gives up"], "rows": [["ahead of time", "newer facts"], ["on request", "time: 50 ms"], ["on the device", "size, fast updates"]], "focus": 1}]}
+  ]
+}

@@ -1,0 +1,57 @@
+title = "Serving models"
+topic = "ML in production"
+
+[[questions]]
+question = "On a day, 104 requests of the rental check have no model answer in time: 100 ordinary, and 4 of the kind the check declines. Late requests are like all requests. An ordinary request goes bad 1 time in 1,000 and costs €150 when it does; the other kind 10 times in 1,000 and €650. Declining a request loses its €3 fee. The rule declines the 4 and approves the rest. Which answer costs least, and how much?"
+choices = [
+  { text = "Approve all: €41" },
+  { text = "The rule: €27", right = true },
+  { text = "The rule: €15" },
+  { text = "Decline all: €300" },
+]
+why = "The rule: claims of the 100 ordinary requests, 100 × 1 in 1,000 × €150 = €15, and the fee of the 4 it declines, 4 × €3 = €12: €27. Approve all adds 4 × 10 in 1,000 × €650 = €26 to the €15: €41. Decline all loses the fee of all 104, €312, and not of 100. €15 leaves out the fees of the 4."
+part = "model-serving#what-the-fallback-costs"
+
+[[questions]]
+question = "A request has two parts that vary independently. Part A has a p99 of 30 ms, and part B has a p99 of 20 ms. What can you say for certain about the p99 of their total?"
+choices = [
+  { text = "It is 50 ms, as percentiles add up" },
+  { text = "It is at most 50 ms, as both are slow at once only rarely" },
+  { text = "It is 30 ms, the slower part" },
+  { text = "It cannot be worked out from those two numbers alone", right = true },
+]
+why = "Percentiles of parts do not add up. The total's p99 depends on how the parts vary, and on how they vary together. It is not at most 50 either: a part that is very slow in 0.6% of requests leaves its p99 as it was, and two such parts make 1.2% of the requests slow, so the total's p99 can be far above 50. In the page's simulation four parts with p99 of 16.1, 24.5, 4.8 and 10.2 ms, 55.6 in all, gave a total p99 of 43.2."
+part = "model-serving#a-requests-50-ms"
+
+[[questions]]
+question = "A call to a model takes 6 ms plus 1 ms for each request in it. Requests come every 10 ms, and the server waits for 4 of them and sends them together. The first request of a batch arrives at 0 ms. How long does it wait plus compute, and how long the 4th?"
+choices = [
+  { text = "40 ms for the first, 10 ms for the fourth", right = true },
+  { text = "10 ms for both, as the call is 10 ms" },
+  { text = "7 ms for both, as when each goes alone" },
+  { text = "30 ms for the first, 0 ms for the fourth" },
+]
+why = "The 4th arrives at 30 ms, so the call starts then and takes 6 + 4 = 10 ms: it ends at 40. The first arrived at 0, so it took 40 ms; the 4th took 10. Alone, each would take 7 ms."
+part = "model-serving#one-at-a-time-or-in-batches"
+
+[[questions]]
+question = "A cheap model keeps 400 of 4,000 tools, and a big model orders those 400. The booked tool is among the 400 in 70 searches of 100. The big model on all 4,000 puts it in the top 5 in 90 of 100. What is the most the two together can put in the top 5?"
+choices = [
+  { text = "90 of 100, as the big model decides the order" },
+  { text = "63 of 100, 70% of 90%" },
+  { text = "70 of 100, the share the first stage keeps", right = true },
+  { text = "80 of 100, the mean of the two" },
+]
+why = "A tool the cheap model drops is never shown to the big one, so the pair cannot find it. At best the big model puts every one of the 70 kept tools in the top 5: 70 of 100. It may do less."
+part = "model-serving#a-cheap-model-first"
+
+[[questions]]
+question = "A model of 20 million weights takes 80 MB, each weight in 32 bits. Which result is certain?"
+choices = [
+  { text = "Setting half the weights to zero, in the same matrices, makes it 40 MB" },
+  { text = "Storing each weight in 8 bits, the weights take 20 MB", right = true },
+  { text = "8 bits make it run faster" },
+  { text = "Setting half the weights to zero halves its time" },
+]
+why = "20 million weights at 1 byte each are 20 MB. Zeros stored in full matrices take as much space and do the same sums, unless a kernel uses them. Speed with 8 bits depends on the hardware and the model: faster on some chips, and slower on some old ones."
+part = "model-serving#smaller-models"
