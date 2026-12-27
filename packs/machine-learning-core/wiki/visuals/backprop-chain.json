@@ -1,0 +1,6 @@
+{
+  "caption": "w₁₁'s gradient is the steps' own slopes multiplied: 0.5 × 1 × 1 × 2 = 1. A nudge gives 1.0000.",
+  "columns": [
+    {"title": "From the loss back to w₁₁", "pictures": [{"kind": "records", "cols": ["step", "own slope", "so far"], "rows": [["L from z", "0.5", "0.5"], ["z from h₁", "1", "0.5"], ["h₁ from its sum", "1", "0.5"], ["sum from w₁₁", "2", "1"], ["nudged w₁₁", "±0.001", "1.0000"]], "marks": {"4": "now"}, "focus": 2}]}
+  ]
+}

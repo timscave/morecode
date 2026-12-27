@@ -679,6 +679,51 @@ introduces it, and its numbers are assumptions. A lesson adds the rows of its ow
 | Their line | ŷ = 640 − 45x (x the age, ŷ the price): mean squared error 1,890, MAE €36, RMSE €43, R² 0.91 on these ten. The flat line at €415: 21,330, MAE €120, RMSE €146. ŷ = 590 − 35x and ŷ = 690 − 55x: 2,850 each |
 | A bike far off | 10 years old, sold for €760: least squares gives ŷ = 573 − 23x, least absolute error ŷ = 612 − 41x |
 | Model year | 2026 minus the age. Weights of age and model year, and bias: (−45, 0, 640), (0, 45, −90,530) and (55, 100, −201,960) all give the line above |
+| Scam checks, for `learning-from-data` | People can check 500 listings a day (assumed), 2.5% of 20,000: the 500 highest scores wait for a person, 19,500 go live. A hand rule on `wire transfer`; a month later scams say `gift card`. Always saying `not a scam` is right on 19,900 of 20,000, 99.5%, and finds 0 of 100 scams |
+| Descent on the ten bikes, for `gradient-descent` | With b kept at 640 the loss of w is a curve with its bottom at −45, 1,890; at w = 0 it is 71,955 with slope +3,114. Rates 0.001, 0.01 and 0.03 (above about 0.029 it diverges). Two weights: from (0, 0) the loss is 193,555; ages as they are, η = 0.025: 9,101 after 100 steps; ages standardised (mean 5, spread 3.10), η = 0.4: 1,890 after 10 |
+| A day's sample, for `gradient-descent` | 60 sold city bikes (assumed): 30 ages from the ten's, each twice, as far above the line ŷ = 640 − 45x as below it, so the best line is again −45 and 640, with mean squared error 1,431. An epoch: 2 steps at 32 (32 and 28 bikes); a day's 6,000 sales at 32: 188 steps, the last with 16 |
+| For `features` | 50,000 bike models; a seller's earlier sales (6 sellers: 0, 2, 5, 12, 40, 4,000, assumed); eight of the bikes with two listed without an age (3.5 is the mean of the other six); the ten ages have mean 5 and spread 3.10, and an 8-year-old bike becomes 0.97 |
+
+**The example of Classical models is Potlark**, a made-up meal-kit subscription, with no link to
+Cranklet: a yes or no to predict (a subscriber who cancels), columns of numbers and of names (the
+box, the people, weeks, stars), groups of subscribers who cook alike, and 50 columns to reduce.
+`classical-models.md` introduces it, and its numbers are assumptions. The section's lessons go on
+using it, stay away from lending, fraud and moderated posts (ML in production and Case studies have
+those), and add their rows below:
+
+| What | How much |
+|---|---|
+| Subscribers | 200,000; 3 in 4 take a box in a week, the others skip it: 150,000 boxes a week |
+| Boxes | Classic, Veggie and Quick, for 1, 2 or 4 people; each recipe gets 1 to 5 stars |
+| Cancels | 1 subscriber in 10 cancels within four weeks: 20,000 |
+| A subscriber's row | 50 columns: 10 about the account and its boxes, and the stars given to 40 recipes of the menu |
+| The cancel model | gives every subscriber a chance to cancel each week; those above a threshold get an offer |
+| Ten subscribers, for `logistic-regression` | weeks since the last box 0, 1, 2, 3, 4, 6 (stayed) and 3, 5, 6, 8 (cancelled). Least squares: ŷ = 0.12x − 0.06, 1.40 at 12 weeks. Logistic: ŷ = σ(0.71x − 3.3), 50% at 4.7 weeks, 0.72 at 6, log loss 0.47 on the ten; e^0.706 = 2.03; the odds table uses σ(0.706x − 3.298) |
+| Two features | 24 subscribers (seed 5), weeks since the last box and average stars: w₁ = 1.57, w₂ = −2.54, b = 1.3, 2 on the wrong side. 30 subscribers by weeks subscribed and stars (seed 4): 11 wrong with a straight line, 2 with (weeks − 6)², as the first boxes' discount ends after week 6 |
+| Three boxes for softmax | scores 1.2, 2.0, 0.4 for Classic, Veggie, Quick: chances 0.27, 0.61, 0.12 |
+| Twelve recipes, for `regularization` | stars by cooking time (seed 66), twelve more for validation; a curve of degree 9: MSE 0.001 with no penalty, λ = 0.1 kept (validation 0.079), flat at 3.86 stars with λ = 10; gradient descent with η = 0.1 is lowest on validation at step 45 (0.078) |
+| The cancel model's five features | weeks away, stars, late boxes, weeks subscribed, recipes in a box (no effect), on 600 subscribers (seed 7, 86 cancelled). At λ = 0.03 ridge keeps 5, elastic net (half of each) 3, lasso 2 |
+
+**The example of Deep learning is Pomwick**, a made-up packhouse that washes, sorts and packs
+apples, with no link to Cranklet: photos to grade (and a new variety with few labelled ones), a few
+measures of each apple, and cold rooms whose temperature is a sequence in time. `deep-learning.md`
+introduces it, and its numbers are assumptions. The section's seven lessons go on using it, stay
+away from finding products by their photo (a later case study), and add their rows below:
+
+| What | How much |
+|---|---|
+| Apples | 1 million a day in season, each with one photo of 64 × 64 pixels in 3 colours (12,288 numbers) |
+| Grades | export, shop and juice: 6, 3 and 1 apple in 10, so 600,000 export a day |
+| Labelled photos | 60,000 graded by people; a new variety comes with 300 |
+| Measures | 8 of each apple: weight, width, height, red share, spots, bruised area, sugar and firmness. Buyers' target for long storage: 13 °Brix and 7 kg |
+| Cold rooms | 12, kept near 1 °C, each reading its temperature every 10 minutes: 144 readings a day |
+| One neuron, for `neural-networks` | weights 0.5 and −1, bias −1, ReLU. Apple 118 (15 °Brix, 6 kg: x = 2, −1) gives z = 1, h = 1; apple 205 (12 °Brix, 8 kg: −1, 1) gives z = −2.5, h = 0 |
+| 40 apples in store | seed 3: 20 kept well within 0.95 units of the target (1.5 °Brix and 1 kg a unit), 20 went bad 1.45 to 2.3 units away. Logistic regression: 13 wrong. Three ReLU neurons, 4,000 steps, η = 0.5, start 0: 0 wrong; starts 0 to 9: 0, 0, 3, 2, 2, 0, 0, 13, 3, 0 wrong |
+| No activation | h₁ = 2x − 2, h₂ = −x − 1, ŷ = h₁ + h₂ + 2 = x − 1; with ReLU, 2 from x = −1 to 1, 4 at −3 and 6 at 3 |
+| The grading network | 8 → 16 → 16 → 3: 144 + 272 + 51 = 467 parameters (432 weights, 35 biases) |
+| The network of `backpropagation` | apple 118, y = 0 (went soft). Into h₁: 0.5, −1, b −1; into h₂: 1, 1, b 1; into ŷ: 1, −1, b 1. Forward: h = 1, 2; z = 0, ŷ = 0.5, log loss 0.693. Gradients: z 0.5; output weights 0.5, 1, bias 0.5; h₁ 0.5, h₂ −0.5; into h₁ 1, −0.5, 0.5; into h₂ −1, 0.5, −0.5; x₁ −0.25. One step, η = 0.1: h = 0.7, 2.3, ŷ = 0.286, loss 0.337 |
+| A weight used twice | cold room 3 read 2 °C and 4 °C, then 4 °C; ŷ = 0.5 × 2 + 0.5 × 4 = 3, squared error 1; gradients −4 and −8, sum −12 |
+| Memory, a batch of 1,000 apples | the grading network: 467 weights and 467 gradients; activations 43,000 in training, 32,000 when predicting; with 20 hidden layers of 16, 331,000 against 32,000 |
 
 **The example of Language models is Leafline**, a made-up app where gardeners ask about their plants
 and a language model writes the answer, with no link to Cranklet. It has short questions sent with

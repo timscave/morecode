@@ -1,0 +1,7 @@
+{
+  "caption": "Standardised, A to E are within 0.03 of each other; as log₁₀(1 + sales) they run 0 to 1.61, F at 3.60.",
+  "columns": [
+    {"title": "Earlier sales", "pictures": [{"kind": "bars", "bars": [{"name": "seller A", "value": 0, "text": "0"}, {"name": "seller B", "value": 2, "text": "2"}, {"name": "seller C", "value": 5, "text": "5"}, {"name": "seller D", "value": 12, "text": "12"}, {"name": "seller E", "value": 40, "text": "40"}, {"name": "seller F", "value": 4000, "text": "4,000"}]}]},
+    {"title": "log₁₀(1 + sales)", "pictures": [{"kind": "bars", "bars": [{"name": "seller A", "value": 0.0, "text": "0.00"}, {"name": "seller B", "value": 0.47712125471966244, "text": "0.48"}, {"name": "seller C", "value": 0.7781512503836436, "text": "0.78"}, {"name": "seller D", "value": 1.1139433523068367, "text": "1.11"}, {"name": "seller E", "value": 1.6127838567197355, "text": "1.61"}, {"name": "seller F", "value": 3.602168551378997, "text": "3.60"}]}]}
+  ]
+}

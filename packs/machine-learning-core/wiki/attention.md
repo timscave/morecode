@@ -31,7 +31,7 @@ Each token sends a **query**, and each token answers with a **key**: a query tim
 > **More detail.**
 >
 > - The scores here are made up. A trained model learns its own, and what “it” means is spread over many heads and layers.
-> - Softmax is the one of logistic regression with several classes, a lesson of Classical models: e to the power of each score, divided by their sum.
+> - Softmax is the one of [logistic regression with several classes](wiki:logistic-regression#more-than-two-classes): e to the power of each score, divided by their sum.
 
 ## Query, key and value
 

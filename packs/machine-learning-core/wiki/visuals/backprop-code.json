@@ -1,0 +1,6 @@
+{
+  "caption": "One batch: forward, the loss, backward, a step down, and the gradients cleared for the next.",
+  "columns": [
+    {"title": "One training step", "pictures": [{"kind": "records", "cols": ["line", "does"], "rows": [["ŷ = model(x)", "forward"], ["loss = loss_fn(ŷ, y)", "the loss"], ["loss.backward()", "gradients"], ["opt.step()", "descend"], ["opt.zero_grad()", "clear them"]], "marks": {"2": "now"}, "focus": 0}]}
+  ]
+}

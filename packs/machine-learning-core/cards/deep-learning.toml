@@ -1,0 +1,68 @@
+# The deck of Deep learning: five cards for each lesson, in the order of the table in
+# docs/architecture/content.md, "The Machine learning pack". Ids start with `ml-`.
+
+[[cards]]
+id = "ml-net-neuron"
+part = "neural-networks"
+question = "What does one neuron of a neural network compute?"
+answer = "It multiplies each input by its weight, adds the products and a bias, and passes the sum through an activation. With ReLU, the activation keeps a sum above 0 and turns one below 0 into 0: weights 0.5 and −1, bias −1 and inputs 2 and −1 give 1 + 1 − 1 = 1."
+
+[[cards]]
+id = "ml-net-hidden-layer"
+part = "neural-networks"
+question = "What does a hidden layer let a network do that one straight boundary can't, and what does the universal approximation theorem say?"
+answer = "Each hidden neuron is 0 on one side of its own straight line and grows on the other, and the output weighs them, so the boundary can bend and close around a group. The theorem says one hidden layer with enough neurons can come as close as you like to any continuous function on a closed, bounded range. It says nothing about how many neurons that takes, nor whether training finds the weights."
+
+[[cards]]
+id = "ml-net-activation"
+part = "neural-networks"
+question = "Why does a network need an activation between its layers, and which ones are common?"
+answer = "Without one, each layer only multiplies and adds, so any number of layers works out to one straight line: h = 2x − 2 followed by ŷ = 3h + 1 is ŷ = 6x − 5. ReLU and GELU are common in hidden layers; σ (0 to 1) and tanh (−1 to 1) squash the sum, which suits a chance or a gate."
+
+[[cards]]
+id = "ml-net-parameters"
+part = "neural-networks"
+question = "How many parameters does a dense layer with 16 inputs and 3 neurons have?"
+answer = "51: a weight for every input of every neuron, 16 × 3 = 48, and a bias for each neuron, 3. A whole network's count is the sum over its layers: 8 → 16 → 16 → 3 has 144 + 272 + 51 = 467."
+
+[[cards]]
+id = "ml-net-last-layer"
+part = "neural-networks"
+question = "Which last layer and loss does a network use for a number, a yes or no, and one class out of several?"
+answer = "A number: one neuron with no activation, and the mean squared error. A yes or no: one neuron through σ, and the log loss. One class out of k: k neurons through softmax, and the log loss of the true class. The hidden layers can be the same for all three."
+
+[[cards]]
+id = "ml-backprop-passes"
+part = "backpropagation"
+question = "What do the forward and the backward pass of backpropagation each do?"
+answer = "The forward pass takes the examples through the network to the loss, and keeps the value of every step. The backward pass goes from the loss to the inputs: at each step it multiplies the slope that came in by that step's own slope, so one pass gives the gradient of every weight. Gradient descent then moves each weight a little against its gradient."
+
+[[cards]]
+id = "ml-backprop-chain-rule"
+part = "backpropagation"
+question = "What is the chain rule, and how does backpropagation use it?"
+answer = '''When steps follow each other, their slopes multiply:
+
+$$
+\frac{∂L}{∂w} = \frac{∂L}{∂z} \cdot \frac{∂z}{∂h} \cdot \frac{∂h}{∂a} \cdot \frac{∂a}{∂w}
+$$
+
+Here L is the loss, z the output's sum, h a hidden neuron's output, a its sum before ReLU, and w one of its weights. Backpropagation multiplies from the loss backwards. With slopes 0.5, 1 and 1 and an input of 2, the weight's gradient is 0.5 × 1 × 1 × 2 = 1.'''
+
+[[cards]]
+id = "ml-backprop-twice"
+part = "backpropagation"
+question = "A weight is used in two places of a network. What is its gradient?"
+answer = "The sum of the gradients of its two uses: each use sends its own back, and they add up. Uses that get −4 and −8 give −12. Convolutional and recurrent networks share weights across places or time steps, so their gradients are such sums; an input that feeds two neurons gets a sum too."
+
+[[cards]]
+id = "ml-backprop-memory"
+part = "backpropagation"
+question = "Why does training a network take much more memory than using it to predict?"
+answer = "Going back needs the values of the forward pass, so training keeps every layer's activations for each example of the batch, plus a gradient for each weight. Predicting can drop a layer's values once the next is worked out. So training memory grows with the batch size and the number of layers."
+
+[[cards]]
+id = "ml-backprop-step"
+part = "backpropagation"
+question = "What does one training step of a network do, in order?"
+answer = "The forward pass of a batch, giving ŷ; the loss of ŷ against the labels; the backward pass, giving a gradient for every weight; a step of the optimizer, which for plain gradient descent is w ← w − η × gradient; and, in PyTorch, clearing the gradients, which would otherwise add up from batch to batch."
