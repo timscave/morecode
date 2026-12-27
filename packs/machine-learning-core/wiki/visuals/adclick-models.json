@@ -1,0 +1,6 @@
+{
+  "caption": "Day 8: a weight for each ad, page, device and position, 0.963; with ad × page added, 0.950.",
+  "columns": [
+    {"title": "Logistic regression, days 1 to 6", "pictures": [{"kind": "records", "cols": ["model", "log loss", "÷ constant"], "rows": [["0.98 in 100", "0.0544", "1.000"], ["4 kinds", "0.0524", "0.963"], ["+ ad × page", "0.0517", "0.950"]], "marks": {"2": "now"}, "focus": 2}]}
+  ]
+}

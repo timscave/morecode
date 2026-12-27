@@ -1,0 +1,7 @@
+{
+  "caption": "A row is a video shown: the features of that moment and what happened after. 800 million a day.",
+  "columns": [
+    {"title": "Features", "pictures": [{"kind": "records", "cols": ["features", "Dalia, sourdough"], "rows": [["last 50 videos", "cooking, football"], ["the video", "11 min, 2 days"], ["the moment", "20:14, phone, 3rd"]]}]},
+    {"title": "Labels", "pictures": [{"kind": "records", "cols": ["after", "label"], "rows": [["a click", "yes, 20:14"], ["minutes watched", "9 of 11"], ["“worth your time?”", "not asked"]], "marks": {"2": "now"}}]}
+  ]
+}
