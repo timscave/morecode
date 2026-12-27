@@ -1,0 +1,7 @@
+{
+  "caption": "Each task keeps two of the three. With one cut, a planted text can't read and send out the data.",
+  "columns": [
+    {"title": "The three, for each task", "pictures": [{"kind": "records", "cols": ["task", "data", "text", "exit"], "rows": [["summary", "yes", "yes", "cut"], ["leave", "yes", "cut", "yes"], ["manuals", "cut", "yes", "yes"]]}], "note": "data: private; text: untrusted; exit: a way out"},
+    {"title": "What Tidewell cuts", "pictures": [{"kind": "records", "cols": ["task", "what is cut"], "rows": [["summary", "no images or links out"], ["leave", "only the person's words"], ["manuals", "no job notes, no guide"]], "focus": 1}]}
+  ]
+}

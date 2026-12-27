@@ -1,0 +1,7 @@
+{
+  "caption": "A workflow's code fixes each next step. In an agent the model picks it, from the last result.",
+  "columns": [
+    {"title": "Workflow: Monday's digest", "pictures": [{"kind": "records", "cols": ["step", "next"], "rows": [["list new", "summarise"], ["summarise", "post digest"], ["post digest", "stop"]], "focus": 1}], "note": "the same order every time"},
+    {"title": "Agent: E-417 on a job", "pictures": [{"kind": "records", "cols": ["last result", "next step"], "rows": [["job: Aurora 9", "search E-417"], ["bulletin 31", "check TW-30418"], ["in stock", "order it"]], "focus": 1}], "note": "the model picks each one"}
+  ]
+}
