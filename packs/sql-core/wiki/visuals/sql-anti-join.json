@@ -1,0 +1,7 @@
+{
+  "steps": [
+    {"say": "Five customers. Who of them has never ordered?", "picture": {"kind": "records", "cols": ["id", "name", "orders found"], "rows": [["1", "Rosa", ""], ["2", "Bram", ""], ["3", "Ilse", ""], ["4", "Dario", ""], ["5", "Rosa", ""]]}},
+    {"say": "`LEFT JOIN orders` looks up the orders of each. Dario and the second Rosa find none, and get NULL.", "picture": {"kind": "records", "cols": ["id", "name", "orders found"], "rows": [["1", "Rosa", "1, 5, 9"], ["2", "Bram", "2"], ["3", "Ilse", "6"], ["4", "Dario", "NULL"], ["5", "Rosa", "NULL"]], "marks": {"3": "open", "4": "open"}, "focus": 2}},
+    {"say": "`WHERE o.id IS NULL` drops everybody who found something. What is left is the answer.", "picture": {"kind": "records", "cols": ["id", "name", "orders found"], "rows": [["1", "Rosa", "1, 5, 9"], ["2", "Bram", "2"], ["3", "Ilse", "6"], ["4", "Dario", "NULL"], ["5", "Rosa", "NULL"]], "marks": {"0": "bad", "1": "bad", "2": "bad", "3": "done", "4": "done"}}}
+  ]
+}

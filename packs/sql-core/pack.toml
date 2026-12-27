@@ -19,6 +19,14 @@ problems = [
   "average-basket",
   "solved-them-all",
   "acceptance-rate",
+  "orders-with-names",
+  "customers-who-never-ordered",
+  "paid-more-than-the-manager",
+  "unsold-in-march",
+  "revenue-per-category",
+  "the-doubled-total",
+  "study-partners",
+  "bought-together",
 ]
 
 [[sources]]

@@ -1,0 +1,15 @@
+{
+  "args": [
+    [
+      [1, "paid"]
+    ],
+    [],
+    []
+  ],
+  "expected": {
+    "columns": ["order_id", "billed", "paid"],
+    "rows": [
+      [1, "0", "0"]
+    ]
+  }
+}

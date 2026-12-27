@@ -1,0 +1,18 @@
+{
+  "args": [
+    [
+      [1, "Hana", null, null],
+      [2, "Otis", 1, "19.00"],
+      [3, "Uma", 2, "21.50"],
+      [4, "Uma", 2, "20.00"],
+      [5, "Kaia", 3, null]
+    ]
+  ],
+  "expected": {
+    "columns": ["name", "manager"],
+    "rows": [
+      ["Uma", "Otis"],
+      ["Uma", "Otis"]
+    ]
+  }
+}

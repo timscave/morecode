@@ -1,0 +1,16 @@
+title = "Study Partners"
+difficulty = "Easy"
+topics = ["Joins"]
+examples = [1, 2]
+
+[sql]
+ordered = true
+
+[[sql.tables]]
+name = "learners"
+key = ["id"]
+columns = [
+  { name = "id", type = "integer" },
+  { name = "name", type = "text" },
+  { name = "city", type = "text" },
+]

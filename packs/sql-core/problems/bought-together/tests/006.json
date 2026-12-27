@@ -1,0 +1,26 @@
+{
+  "args": [
+    [
+      [2, "Iced Mug"],
+      [5, "Iced Flat White"],
+      [7, "Blue Croissant"]
+    ],
+    [
+      [3, 7],
+      [4, 5],
+      [4, 2],
+      [4, 7],
+      [5, 7],
+      [7, 2],
+      [7, 5],
+      [8, 5],
+      [8, 2]
+    ]
+  ],
+  "expected": {
+    "columns": ["product", "with_product", "orders"],
+    "rows": [
+      ["Iced Mug", "Iced Flat White", 3]
+    ]
+  }
+}

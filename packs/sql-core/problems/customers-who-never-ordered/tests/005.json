@@ -1,0 +1,16 @@
+{
+  "args": [
+    [
+      [1, "Rosa", "rosa@mail.test"]
+    ],
+    [
+      [1, null]
+    ]
+  ],
+  "expected": {
+    "columns": ["id", "name", "email"],
+    "rows": [
+      [1, "Rosa", "rosa@mail.test"]
+    ]
+  }
+}

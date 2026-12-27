@@ -1,0 +1,17 @@
+{
+  "args": [
+    [
+      [1, "tea"],
+      [2, "coffee"]
+    ],
+    [],
+    []
+  ],
+  "expected": {
+    "columns": ["category", "revenue"],
+    "rows": [
+      ["coffee", "0"],
+      ["tea", "0"]
+    ]
+  }
+}
