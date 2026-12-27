@@ -117,8 +117,8 @@ Put a price on each mistake, and the lowest total cost gives the threshold. The 
 - **At 0.5, on the first ten days**: 192 scams get through, €19.2k, and 2,383 listings are looked at, €4.8k: €24.0k.
 - **At 0.42**: the lowest, €20.3k. Sending nothing to a person costs €100k, and sending everything, 200,000 looks, €400k.
 - **On the next ten days**, 0.42 costs €20.2k. That is the number to expect: the €20.3k was measured on the days that chose the threshold.
-- **A listing is worth sending** when its chance of being a scam is above 2 / 100, 2 in 100: a look costs €2 whatever it finds, and approving costs the chance times €100. On the first days, listings scored 0.4 to 0.5 are scams 2.6 times in 100, those scored 0.3 to 0.4 only 0.5 times.
-- **At €500 for a missed scam**, the break-even is 2 / 500, 0.4 in 100, and the first days choose 0.34. The next ten days cost €48.6k there, against €57.4k at 0.42.
+- **A listing is worth sending** when its chance of being a scam is above 2 / 100, or 2 in 100: a look costs €2 whatever it finds, and approving costs the chance times €100. On the first days, listings scored 0.4 to 0.5 are scams 2.6 times in 100, those scored 0.3 to 0.4 only 0.5 times.
+- **At €500 for a missed scam**, the break-even is 2 / 500, or 0.4 in 100, and the first days choose 0.34. The next ten days cost €48.6k there, against €57.4k at 0.42.
 
 > **More detail.**
 >

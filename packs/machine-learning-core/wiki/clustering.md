@@ -24,6 +24,7 @@ Here xᵢ is subscriber i's row, g(i) the group they are in, c the group's cente
 >
 > - These 48 subscribers are made up: 3 kinds of cooks, 16 of each, in two columns, the share of veggie dishes and the minutes spent cooking. Real rows have more columns.
 > - k is our choice. The next sections are about choosing it and about when k-means is the wrong tool.
+> - k-means also makes the lists of an approximate [vector index](wiki:vector-search#searching-a-few-lists).
 
 ## A good start and a bad start
 
@@ -91,7 +92,7 @@ k-means assumes groups that are round and of about the same size, and returns k 
 > **More detail.**
 >
 > - There is no k to choose, and DBSCAN says which subscribers are odd, but the two settings are as hard to choose.
-> - eps is a distance, so the columns are scaled first, and a value from one table does not carry over to another.
+> - eps is a distance, so the columns are [scaled](wiki:features#which-models-need-scaling) first, and a value from one table does not carry over to another.
 
 ## Is a clustering useful?
 

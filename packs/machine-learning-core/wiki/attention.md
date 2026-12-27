@@ -106,13 +106,11 @@ One head gives each token one weighted average. Several heads, each with its own
 
 ![Curves against the number of tokens: the attention weights grow 4 times from 1,000 to 2,000 tokens, the keys and values twice, and the parameters stay flat](visuals/attn-cost.json)
 
-Each head has a weight for every pair of tokens, so twice as many tokens make four times as many. These weights are worked out for each text, not learned.
-
-The keys and values only [double](wiki:llm-inference#how-big-the-cache-gets), and the matrices the model learned stay the same size.
+Each head has a weight for every pair of tokens, so twice as many tokens make four times as many. These weights are worked out for each text, not learned. The keys and values only double, and the matrices the model learned stay the same size.
 
 - **1,000 tokens**, a question with its notes: 16 million weights in one layer of Leafline's model.
 - **2,000 tokens**: 64 million weights, 4 times as many.
-- **Keys and values**: 4.1 million numbers, then 8.2 million: twice.
+- **Keys and values**: 4.1 million numbers, then 8.2 million: twice. They are what the [cache](wiki:llm-inference#how-big-the-cache-gets) keeps.
 - **Parameters**: 16.8 million in a layer's attention, at any length.
 
 > **More detail.**

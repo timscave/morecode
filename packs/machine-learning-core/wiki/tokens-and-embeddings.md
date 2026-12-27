@@ -96,7 +96,7 @@ Here u and v are two vectors, u · v is their dot product (24 for tomato and pep
 
 - **Cosine**: 1 for the same direction, 0 at a right angle, −1 for opposite ones. tomato and pepper: 0.96.
 - **Dot product**: grows with the lengths. With a pepper twice as long it is 48, and the cosine is still 0.96.
-- **Where each is used**: search by meaning often uses the cosine. Attention, the next lesson, uses the dot product.
+- **Where each is used**: search by meaning often uses the cosine. [Attention](wiki:attention), the next lesson, uses the dot product.
 
 > **More detail.**
 >

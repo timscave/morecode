@@ -21,7 +21,7 @@ A model reads numbers. A **feature** is one number, or a short list of them, mad
 
 ![The ten ages have the mean 5 taken off and are divided by the spread 3.10; a later bike of 8 years gets the same two numbers and becomes 0.97](visuals/features-scale.json)
 
-To **standardise** a number is to take off the mean and divide by the spread, so that it has mean 0 and spread 1. Features then have comparable sizes, and gradient descent runs straight, as the last lesson showed.
+To **standardise** a number is to take off the mean and divide by the spread, so that it has mean 0 and spread 1. Features then have comparable sizes, and gradient descent runs straight, as [the last lesson](wiki:gradient-descent) showed.
 
 - **The mean and spread** are worked out on the [training rows only](wiki:data-splits-and-leakage#learned-from-the-training-rows-only), then kept.
 - **Any other row**, such as a bike that arrives tomorrow, is changed with those same two numbers.

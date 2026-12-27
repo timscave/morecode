@@ -73,6 +73,7 @@ Squaring makes a big error count for very much, so one bike far from the rest pu
 
 > **More detail.**
 >
+> - A miss on one side can cost more: a late delivery is worse than an early one, and the [pinball loss](wiki:design-delivery-eta#late-is-worse-than-early) counts it so.
 > - For each age, least squares aims at the mean price of such bikes, and least absolute error at their median. A few rare, expensive bikes move a mean, not a median.
 > - The **Huber loss** is squared for small gaps and absolute for big ones. It is a common choice between the two.
 

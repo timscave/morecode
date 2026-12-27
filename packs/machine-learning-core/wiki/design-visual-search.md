@@ -52,9 +52,9 @@ A pair is two photos of one product: the model puts them close, and other produc
 
 ![A batch of 4 pairs: cosines, then a softmax of each row; at τ = 1 the right one gets 0.35 and the mean loss is 1.01, at τ = 0.1 it is 0.15, most of it the two oak chairs, and 0.02 once training pushes them apart](visuals/visual-loss.json)
 
-First, a [pretrained network](wiki:transfer-learning)'s features and exact search on a sample of the products.
+First, use a [pretrained network](wiki:transfer-learning)'s features with exact search on a sample of the products.
 
-Then that network trained on Settlewood's pairs with a **contrastive loss**: each photo of a batch should pick its partner, as in [two towers](wiki:design-recommendations#candidates-first-then-ranking).
+Then train that network on Settlewood's pairs with a **contrastive loss**: each photo of a batch should pick its partner, as in [two towers](wiki:design-recommendations#candidates-first-then-ranking).
 
 $$
 L = -\log \frac{e^{s_{+} / τ}}{\sum_{j} e^{s_{j} / τ}}

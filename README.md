@@ -205,9 +205,9 @@ shop, and each comes with five cards and a quiz. You need no product or cloud ac
 Machine learning is the fourth subject, on a page of its own too. It has seven topics:
 **Foundations**, **Classical models**, **Deep learning**, **Language models**, **LLM applications**,
 **ML in production**, and **Case studies**, which design whole systems, from fraud detection to a
-support assistant. Its 49 lessons are told in pictures, each topic about one made-up company, and a
-picture of an algorithm runs it, so its numbers are those of what is drawn. Each lesson comes with
-five cards and a quiz, and needs no GPU, no API key and no account.
+support assistant. Its 49 lessons are told in pictures, the first six topics each about one made-up
+company, and a picture of an algorithm runs it, so its numbers are those of what is drawn. Each
+lesson comes with five cards and a quiz, and needs no GPU, no API key and no account.
 
 <p align="center">
   <picture>

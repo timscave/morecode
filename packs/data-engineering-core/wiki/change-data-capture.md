@@ -103,6 +103,6 @@ Triggers find every change as well: the database runs a bit of code at each writ
 > **More detail.**
 >
 > - A trigger runs in the same transaction as the write. If the trigger fails, the customer's order fails too.
-> - A language model's search index is kept fresh the same way: [keeping the index fresh](wiki:retrieval-augmented-generation#keeping-the-index-fresh).
+> - A language model's search index can follow changes the same way: each change replaces that document's pieces ([keeping the index fresh](wiki:retrieval-augmented-generation#keeping-the-index-fresh)).
 > - In an interview, start from what is needed. "Yesterday's sales at 8:00" doesn't need CDC. "Stock on the site within a minute" may well.
 > - CDC only brings the changes. Putting them [into the warehouse's table](wiki:loading-data#updates-and-deletes-keep-the-last) is a step of its own. The whole way is in [Design an orders pipeline with CDC](wiki:design-orders-pipeline).

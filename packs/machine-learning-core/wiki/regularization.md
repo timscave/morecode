@@ -8,7 +8,7 @@ order = 2
 
 **Regularization** keeps a model simple by making large weights cost something in training.
 
-A curve of degree 9 through the stars that twelve [Potlark](wiki:classical-models#the-company-in-these-lessons) recipes got swings wildly, [overfitting](wiki:overfitting); a penalty on its weights calms it.
+A curve of degree 9 through the stars that twelve [Potlark](wiki:classical-models#the-company-in-these-lessons) recipes got swings wildly: it [overfits](wiki:overfitting). A penalty on its weights calms it.
 
 - **No penalty**: the curve misses the twelve by 0.001 (mean squared error, in stars squared), and swings off the chart.
 - **λ**, the strength of the penalty: the larger it is, the more a weight costs.

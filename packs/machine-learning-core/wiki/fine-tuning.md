@@ -104,7 +104,8 @@ Here π(y) is the share the model being trained gives to the answer y, as an ans
 
 DPO is one way to use preferences. The papers describe three.
 
-- **RLHF**, reinforcement learning from human feedback, as in InstructGPT: people rank answers; a **reward model** is trained to give the higher score to the answer people picked; then the model is trained to write answers that the reward model scores high, using the PPO method, with a penalty for moving from the supervised model. Labellers preferred the answers of its 1.3-billion-parameter model to those of the 175-billion-parameter base model.
+- **RLHF**, reinforcement learning from human feedback, as in InstructGPT: people rank answers, and a **reward model** is trained to give the higher score to the answer they picked.
+- **The last step of RLHF**, by the PPO method: the model learns to write answers that the reward model scores high, with a penalty for moving from the supervised model.
 - **DPO**: pairs and a reference, no reward model, no sampling. On sentiment, summarisation and dialogue the paper found it matched or improved PPO-based RLHF.
 - **A checkable reward**, as in Tulu 3 (2024): a program says right or wrong, as for a sum, and a right answer earns a fixed reward, 10 in that paper, a wrong one 0. The model is trained by PPO with a penalty for moving from the reference, on maths and on instructions that a program can check.
 - **What this needs**: ranked pairs cost people's time, a checkable reward needs a program that can really check, and a reward model is a model that can be wrong.
@@ -113,6 +114,7 @@ DPO is one way to use preferences. The papers describe three.
 >
 > - The papers differ in many ways beyond what the table shows: the data, the sizes and the stages around each method.
 > - A reward model is often started from the supervised model, with its last layer changed to give one number.
+> - In the InstructGPT paper, labellers preferred the answers of its 1.3-billion-parameter model to those of the 175-billion-parameter base model.
 
 ## Prompt, retrieval or fine-tuning
 

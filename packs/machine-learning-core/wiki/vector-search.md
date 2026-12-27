@@ -17,6 +17,7 @@ order = 2
 >
 > - The pictures use made-up vectors of 2 numbers and the plain distance between points. For vectors of length 1, which many embedding models give, the nearest by distance are the nearest by cosine too.
 > - Tidewell's 10 million vectors of 768 numbers take 30.7 GB as 4-byte numbers. Exact search reads all of them for every question.
+> - Photos have vectors too: [Design visual search](wiki:design-visual-search) finds a product from a photo.
 
 ## Exact and approximate search
 

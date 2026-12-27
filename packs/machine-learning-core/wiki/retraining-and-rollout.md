@@ -8,7 +8,7 @@ order = 6
 
 [Monitoring](wiki:monitoring-and-drift) says the rental check got worse. The answer is a new model, and a new model is a change to a live system, so it goes out in steps and can come back.
 
-- **A sample, not Borrowbench**: the weeks are the made-up ones of the monitoring lesson, 4,000 rentals, 1 in 20 of them bad. Borrowbench's rate is 1 in 1,000.
+- **A sample, not Borrowbench**: the weeks are the made-up ones of the [monitoring lesson](wiki:monitoring-and-drift), 4,000 rentals, 1 in 20 of them bad. Borrowbench's rate is 1 in 1,000.
 - **A version** is a name for everything that made the answers: the code, the data weeks, the settings and its **limit**, the score above which it declines (1 request in 26 here).
 - **v6** is the check of weeks 1 to 8. **v7** is fitted on weeks 23 to 28, after the change began in week 15, and approved by the claims lead.
 - **Scored on weeks 29 and 30**, which neither has seen and whose claims are in: v6 catches 11 of 100 bad rentals and v7 16.
@@ -85,7 +85,7 @@ A step back needs the old version still there. A canary sends 10 in 100 requests
 
 > **More detail.**
 >
-> - Assumed: 54 in 100 fall back, as in the serving lesson where the model is twice as slow. 43 an hour is 10,400 × 10% ÷ 24.
+> - Assumed: 54 in 100 fall back, as in [the serving lesson](wiki:model-serving#when-the-model-is-late) where the model is twice as slow. 43 an hour is 10,400 × 10% ÷ 24.
 > - A version nobody can run again is a deletion. Keep the last good one for as long as claims on the newest one are still to come.
 
 ## When to train again

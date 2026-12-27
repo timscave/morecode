@@ -54,7 +54,7 @@ The simplest first: a template for each large supplier, reading fields at fixed 
 > **More detail.**
 >
 > - A photo is straightened, a scan read as an image; an e-invoice is data already and needs no model.
-> - Both providers' structured-output pages (checked December 2026) say a reply follows your JSON schema. OpenAI's: business rules the schema can't express are still yours to check. Anthropic's: a refusal or the token limit can end a reply early, and rarely a reply may not match.
+> - Both providers' structured-output pages (checked December 2026) say a reply follows your JSON schema. OpenAI's: business rules the schema can't express are still yours to check. Anthropic's: a refusal or the token limit can end a reply early, and a reply may, rarely, not match.
 > - A field that may stay empty must allow `null` in the schema, or the model has to invent a due date.
 
 ## Serving and monitoring

@@ -16,7 +16,7 @@ A model can answer before it is asked, when it is asked, or on the device that h
 >
 > - The 60,000 tools are assumed. Answers made ahead of time are as old as the last run.
 > - KServe, for one, wraps a model as a service on Kubernetes that scales with its traffic.
-> - Tokens and caches of language models are in [Making LLMs fast](wiki:llm-inference), with [fewer bits](wiki:llm-inference#fewer-bits) for them.
+> - Tokens and caches of language models are in [Making LLMs fast](wiki:llm-inference), which also covers [storing weights in fewer bits](wiki:llm-inference#fewer-bits).
 
 ## A request's 50 ms
 

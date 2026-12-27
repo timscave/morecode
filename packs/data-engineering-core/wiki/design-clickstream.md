@@ -22,7 +22,7 @@ These answers steer the shop, and nobody is paid by them. So a figure may be a l
 >
 > - Ask what "leave" means. Here it is the last step that a visit reached, so somebody who comes back tomorrow is a new visit.
 > - Clicks can't be complete. Some browsers block the script that sends them, and some visitors refuse to be measured.
-> - Clicks are also labels for models, and only of what was shown: [training data and labels](wiki:training-data-and-labels).
+> - Clicks are also labels for models, and only of what was shown: [a model that learns from what it showed](wiki:retraining-and-rollout#a-model-that-learns-from-what-it-showed).
 > - A visitor's id can be [personal data](wiki:privacy-and-access#what-counts-as-personal-data), even as a random number: the GDPR names online identifiers. Settle early what may be collected and for how long, with whoever answers for that.
 
 ## Sources and scale

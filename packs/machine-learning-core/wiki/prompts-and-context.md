@@ -10,7 +10,7 @@ A language model never gets just "a question". The application builds one text f
 
 - **Instructions**: how to answer: from the chunks only, naming the chunk, and “not known” when they don't say.
 - **Tools**: the names and descriptions of what the model [may call](wiki:ai-agents).
-- **Chunks**: what the [search](wiki:retrieval-augmented-generation) found for this question, 5 of 400 tokens.
+- **Chunks**: pieces of the company's texts that the [search](wiki:retrieval-augmented-generation) found for this question, 5 of 400 tokens each.
 - **History and question**: the earlier turns of the chat, then the new question.
 - **The window**: how many tokens one request can hold, the answer included. Here an assumed 8,000.
 

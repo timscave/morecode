@@ -29,7 +29,7 @@ answer = "The outcomes of every request the old model declined: they were never 
 id = "ml-labels-rare"
 part = "training-data-and-labels"
 question = "With 1 positive in 1,000, what do class weights, sampling and a threshold each do to the probabilities a model gives?"
-answer = "Weighting the positives 10 times, or keeping 1 negative in 10, makes the model see 10 times the positives' share, so its probabilities come out too high: 0.09 for a real 0.01. They have to be corrected back where they are used as probabilities. A threshold leaves the probabilities as they are and moves only which of them lead to a decision."
+answer = "Weighting the positives 10 times, or keeping 1 negative in 10, makes the model see 10 times the positives' share, so its chances come out too high: 0.09 for a real 0.01. They have to be corrected back where they are used as chances. A threshold leaves the chances as they are and moves only which of them lead to a decision."
 
 [[cards]]
 id = "ml-abtest-offline-online"

@@ -27,7 +27,7 @@ A model **overfits** when it learns its training examples, noise included, and d
 Make the model bigger and its error on the bikes it was fitted to falls at every step. Its error on bikes it has not seen, the **validation error**, falls and then rises. The size to keep is where the second one is lowest.
 
 - **Training error**: €47 for a straight line, €28 at degree 2, €10 at degree 9.
-- **Validation error**: €52, €36, then lowest at degree 3, €35, and up to €125 at degree 9.
+- **Validation error**: €52, €36, then lowest at degree 3, €35, and €125 at degree 9, mostly from the few new bikes younger or older than any of the twelve.
 - **The floor**: every price is off its rule by about €30, so no curve is expected to do better than that on new bikes.
 - **Each point is typical**: the median of 100 sets of twelve bikes, measured on 2,000 new ones.
 
@@ -67,7 +67,7 @@ Here the error is on a new bike of one age, bias is the average fit minus the ru
 A **learning curve** gives the training and validation error as the examples to fit grow. Its two lines say whether more examples would help.
 
 - **A straight line**: €47 on training and €52 on validation with 12 bikes, €50 and €51 with 200. The two are close and stay at €50: a line fitted to more bikes is nearly the same line.
-- **A curve of degree 9**: €10 and €125 with 12 bikes, a gap of €115. With 100 bikes €28 and €31, and the gap is closed.
+- **A curve of degree 9**: €10 and €125 with 12 bikes, a gap of €115, on the same 2,000 new bikes as above. With 100 bikes €28 and €31, and the gap is closed.
 - **A wide gap** is variance, which more examples can shrink. **Two close, high lines** are bias, which more examples do not remove.
 
 > **More detail.**
