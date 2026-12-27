@@ -98,7 +98,7 @@ Try 20 prompts on the 120, keep the best, and its score is no longer a test: it 
 
 ## From a thumb down to a test question
 
-![An answer gets a thumb down and is logged; a person reads it, writes it as a question with its right answer, a second person checks it, and it joins the questions prompts are tuned on, 120 becoming 121](visuals/eval-loop.json)
+![An answer gets a thumb down and is logged; a person reads it, writes it as a question with its right answer, a second person checks it, and it joins the questions prompts are tuned on, 60 becoming 61](visuals/eval-loop.json)
 
 A test set made once ages: about 30 of Tidewell's documents change a day, and its questions with them. Real questions that went wrong are good new ones.
 

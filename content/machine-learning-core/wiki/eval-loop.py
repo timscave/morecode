@@ -1,5 +1,6 @@
 """From a thumb down in production to a new test question: log it, read it, write it down with its
-right answer, check it, add it. The questions prompts are tuned on go from 120 to 121; the part kept aside is not touched."""
+right answer, check it, add it. The questions prompts are tuned on go from 60 to 61; the 60 kept
+aside are not touched."""
 
 from visuals import at, go, scene, step
 
@@ -14,8 +15,8 @@ s.wire("open", "log", "read")
 s.wire("write", "read", "set")
 s.wire("score", "set", "run")
 
-step("An engineer gives an answer a thumb down. It is logged with the question, the 5 chunks and the prompt version.", s.draw(now="keep", moves=[go("keep", tag="log")], values={"set": "120"}))
-step("A person reads it. Was the answer wrong? If so, where: not there, not found or not used?", s.draw(now="open", moves=[go("open", tag="read")], values={"set": "120"}))
-step("The question is cleaned of names and addresses, and written with its right answer and the chunks that hold it.", s.draw(now="write", moves=[go("write", tag="new")], values={"set": "120"}))
-step("A second person checks it. It joins the questions prompts are tuned on, not the ones kept aside: 121.", s.draw(now="set", values={"set": ("121", "done")}))
-step("New prompts now run on the 121; the part kept aside is not touched.", s.draw(now="score", moves=[go("score", tag="121")], values={"set": "121"}))
+step("An engineer gives an answer a thumb down. It is logged with the question, the 5 chunks and the prompt version.", s.draw(now="keep", moves=[go("keep", tag="log")], values={"set": "60"}))
+step("A person reads it. Was the answer wrong? If so, where: not there, not found or not used?", s.draw(now="open", moves=[go("open", tag="read")], values={"set": "60"}))
+step("The question is cleaned of names and addresses, and written with its right answer and the chunks that hold it.", s.draw(now="write", moves=[go("write", tag="new")], values={"set": "60"}))
+step("A second person checks it. It joins the questions prompts are tuned on, not the ones kept aside: 61.", s.draw(now="set", values={"set": ("61", "done")}))
+step("New prompts now run on the 61; the 60 kept aside are not touched.", s.draw(now="score", moves=[go("score", tag="61")], values={"set": "61"}))
