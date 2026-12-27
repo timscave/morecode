@@ -41,7 +41,7 @@ A new head starts at random, so its first gradients are large and say little. Tr
 A body trained from scratch on 200 photos has millions of numbers to find and few photos to find them with. It fits those photos and does worse on others. A pretrained body starts with features that already work on photos.
 
 - **Assumed numbers**: the curves are drawn from formulas to show the usual shapes. They are not a measurement, and real runs differ.
-- **From scratch**: the error on training photos reaches 0 while the validation error stays near 36% to 40%.
+- **From scratch**: the error on training photos falls to about 0 while the validation error stays near 36% to 40%.
 - **Pretrained**: training error 6% and validation error 13% at the end: a smaller gap and a lower error.
 - **Validation photos** are 50 of the 300, kept out of fitting. If you stop or choose by them, the final number needs 50 more that did neither.
 
@@ -58,7 +58,7 @@ A body trained from scratch on 200 photos has millions of numbers to find and fe
 
 - **Keeps it**: a mirror image. The camera looks down on the apple, so a mirrored apple has the same red share, 24 of 36 pixels, and grade.
 - **Breaks it**: turning the colours. It has 12 red pixels, 0.33, a shop apple, but the label says export.
-- **Also breaks it**: a crop that cuts out the only bruise leaves a clean apple labelled bruised.
+- **Also breaks it**: a crop that cuts out the bruise that made it a shop apple leaves a clean-looking one with that label.
 - **Training photos only**: validation and test photos are left as the camera took them.
 
 > **More detail.**

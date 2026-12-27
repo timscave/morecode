@@ -36,8 +36,4 @@ still(
         records(["step", "number"], [["0.90 × 2.0", "1.80"], ["0.20 × 0.50", "0.10"], ["new memory", "1.90"], ["0.80 × tanh(1.9)", "0.77"]], focus="number", now=2),
         title="one step, memory 2.0 before",
     ),
-    column(
-        records(["forget", "left after 29"], [["0.99", "0.75"], ["0.90", "0.047"]], focus="left after 29"),
-        title="gradient through memory",
-    ),
 )

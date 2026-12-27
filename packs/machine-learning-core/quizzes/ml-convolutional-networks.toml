@@ -53,5 +53,5 @@ choices = [
   { text = "A convolutional network has more parameters, so it learns more from few photos" },
   { text = "A vision transformer cannot give a grade for the whole photo" },
 ]
-why = "The vision transformer's paper found that, trained on ImageNet's 1.3 million photos, its models fell a few points below ResNets of comparable size, because they lack that built-in sense of locality and sharing; it passed them with 14 to 303 million pre-training images. It reads colour patches fine, and it can classify."
+why = "The vision transformer's paper found that, trained on ImageNet's 1.3 million photos, its models fell a few points below ResNets of comparable size, because they lack that built-in sense of locality and sharing; with 14 to 303 million pre-training images it caught up, and passed them at 303 million. It reads colour patches fine, and it can classify."
 part = "convolutional-networks#a-convolutional-network-or-a-vision-transformer"

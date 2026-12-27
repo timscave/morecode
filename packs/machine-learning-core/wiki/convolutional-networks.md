@@ -25,7 +25,7 @@ A **convolutional layer** slides a small grid of weights, a **filter**, over a p
 
 A [dense layer](wiki:neural-networks#counting-the-parameters) gives every pixel its own weight for every neuron. A convolution is such a layer with nearly all weights 0 and the rest one filter, repeated at each place. It has far fewer weights, which work anywhere on the photo.
 
-- **A 3 × 3 photo**: the dense layer for four outputs has 36 weights, 16 of them not 0, and only 4 different numbers: the filter's.
+- **A 3 × 3 photo**: the dense layer for four outputs has 36 weights, 16 of them not 0, and those 16 are only 4 different numbers: the filter's.
 - **Pomwick's photo**: 16 dense neurons have 12,288 × 16 = 196,608 weights.
 - **16 filters** of 3 × 3 over 3 colours have 16 × 27 = 432: each is used at every place.
 - **Biases**: 16 more for each layer, so 196,624 and 448.
@@ -113,7 +113,7 @@ A **vision transformer** cuts the photo into patches and reads them as a sequenc
 
 - **Patches**: a 64 × 64 photo in 16 × 16 pixel patches is 16 patches of 768 numbers each.
 - **Less data**: on ImageNet alone, 1.3 million photos, the paper found them a few points below ResNets of comparable size.
-- **More data**: pre-trained on 14 to 303 million images they caught up and passed them: 87.76% against 87.54% at 303 million.
+- **More data**: pre-trained on 14 to 303 million images they caught up, and at 303 million passed them: 87.76% against 87.54%.
 - **Pomwick** has 60,000 labelled photos, and 300 of a new variety: a convolutional network is the usual start.
 
 > **More detail.**

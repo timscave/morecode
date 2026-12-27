@@ -123,7 +123,7 @@ answer = "Freezing stops the weights from changing, but a batch normalisation la
 id = "ml-transfer-augment"
 part = "transfer-learning"
 question = "Which changes to a training photo are safe for augmentation, and which are not?"
-answer = "A change is safe when the label stays true for the changed photo. For apples graded by their red share, a mirror image is safe: 24 of 36 red pixels before and after. Turning the colours is not: 12 red pixels, a shop apple labelled export. A crop that cuts out the only bruise is not either. Augment training photos only, not validation or test photos."
+answer = "A change is safe when the label stays true for the changed photo. For apples graded by their red share, a mirror image is safe: 24 of 36 red pixels before and after. Turning the colours is not: 12 red pixels, a shop apple labelled export. A crop that cuts out the bruise behind a label is not either. Augment training photos only, not validation or test photos."
 
 [[cards]]
 id = "ml-transfer-choose"

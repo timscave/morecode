@@ -1,5 +1,5 @@
 {
-  "caption": "Mean error on the 21 later days: last week's number, 0.21 °C, beats yesterday's, 0.26. The network, 0.22, did not beat it.",
+  "caption": "Mean error, 21 later days: last week's 0.21 °C beats yesterday's 0.26; the network's 0.22 does not beat it.",
   "columns": [
     {"title": "Error of tomorrow's highest reading, in °C", "pictures": [{"kind": "bars", "bars": [{"name": "the average", "value": 0.2745098039215686, "text": "0.27"}, {"name": "yesterday's", "value": 0.25857142857142856, "text": "0.26"}, {"name": "last week's", "value": 0.2076190476190476, "text": "0.21", "mark": "now"}, {"name": "last 4 weeks", "value": 0.18726190476190477, "text": "0.19"}, {"name": "the network", "value": 0.2199752501138073, "text": "0.22"}]}], "note": "days 120 to 140; the network: one of 10 starts, 0.2 to 0.3"}
   ]

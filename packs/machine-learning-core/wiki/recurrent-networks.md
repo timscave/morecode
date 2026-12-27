@@ -107,4 +107,4 @@ Three families can read a series. They differ in what they are handed, how the w
 
 > **More detail.**
 >
-> - A paper of May 2022, "Are Transformers Effective for Time Series Forecasting?", found a one-layer linear model ahead of the Transformer-based forecasters of its day on nine datasets. Later designs may differ: check on your own series.
+> - A paper of May 2022, "Are Transformers Effective for Time Series Forecasting?", found a one-layer linear model ahead of the Transformer-based forecasters of its day, for long-term forecasting on nine datasets. Later designs may differ: check on your own series.

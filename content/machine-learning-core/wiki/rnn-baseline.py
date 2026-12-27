@@ -122,7 +122,7 @@ def bar(name, value, mark=None):
 
 
 still(
-    "Mean error on the 21 later days: last week's number, 0.21 °C, beats yesterday's, 0.26. The network, 0.22, did not beat it.",
+    "Mean error, 21 later days: last week's 0.21 °C beats yesterday's 0.26; the network's 0.22 does not beat it.",
     column(
         bars(
             bar("the average", scores["average"]),
