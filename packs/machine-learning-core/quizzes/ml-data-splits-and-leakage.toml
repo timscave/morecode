@@ -9,29 +9,29 @@ choices = [
   { text = "Less than 74%: picking the best of 40 on one set keeps part of its luck", right = true },
   { text = "74%, if the 200 listings were chosen at random" },
 ]
-why = "With 40 versions of about the same quality, the one that scores highest on a set is partly the luckiest on it. Fifty versions that guess at random, on a test of 100 listings, gave 66% for the best and 50% on new ones. Choose on the validation set and look at the test set once."
+why = "With 40 versions of about the same quality, the one that scores highest on a set is partly the luckiest on it. Fifty versions that guess at random, on a test of 100 listings, gave 66% for the best in one run, and 50% on new ones. Choose on the validation set and look at the test set once."
 part = "data-splits-and-leakage#the-test-set-used-again-and-again"
 
 [[questions]]
-question = "Five-fold cross-validation on Cranklet's 10 city bikes gives mean absolute errors of €20, €47, €56, €49 and €50. The line fitted to all 10 bikes has an MAE of €36 on those same 10. Which is the better guess of the error on new bikes?"
+question = "Five-fold cross-validation on Cranklet's 10 city bikes gives mean absolute errors of €20.31, €47.22, €56.24, €48.64 and €50.40. The line fitted to all 10 bikes has an MAE of €36 on those same 10. Which is the better guess of the error on new bikes?"
 choices = [
   { text = "€36, as that line uses all ten bikes" },
   { text = "€20, the best of the five, as the line is the best of the five" },
   { text = "€56, the worst of the five, to be careful" },
-  { text = "€45, the mean of five scores, each on two bikes the line was not fitted to", right = true },
+  { text = "About €45, the mean of five scores, each on two bikes the line was not fitted to", right = true },
 ]
-why = "Each of the five scores is on bikes left out of the fit, and their mean is the cross-validation score, €45. The €36 is on the bikes the line was fitted to, so it is too kind."
+why = "Each of the five scores is on bikes left out of the fit, and their mean is the cross-validation score, €44.56, about €45. The €36 is on the bikes the line was fitted to, so it is too kind."
 part = "data-splits-and-leakage#cross-validation"
 
 [[questions]]
-question = "Cranklet's price model gets a mean absolute error of €14 when 10 of 40 days of one bike's sales are held out at random, and €29 when the last 10 days are. It will price the bikes listed tomorrow. Which number is closer to what it will do?"
+question = "Cranklet's price model gets a mean absolute error of €14 when 10 of 40 days of one bike's sales are held out at random, and €29 when the last 10 days are. It will price the bikes listed over the next 10 days, without being trained again. Which number is closer to what it will do?"
 choices = [
   { text = "€14: held-out days chosen at random are a fair sample of the 40" },
-  { text = "€29: the last days have no training days after them, as at launch", right = true },
+  { text = "€29: the last 10 days have no training days after them, as in use", right = true },
   { text = "Between them, €21, as each split is a part of the truth" },
   { text = "Neither: a price model can't be tested on the sales it will predict" },
 ]
-why = "A random split puts days on both sides of a held-out day in training, so the model has seen the market around it. By date, nothing after the held-out days is known, which is what a model has when it prices tomorrow's bikes."
+why = "A random split puts days on both sides of a held-out day in training, so the model has seen the market around it. By date, nothing after the held-out days is known, which is what a model has when it is used for 10 days without being trained again."
 part = "data-splits-and-leakage#a-random-split-lets-the-future-in"
 
 [[questions]]

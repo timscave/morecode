@@ -1,4 +1,4 @@
-"""Which measures of the scam check ten times as many harmless listings leave alone, and which they change."""
+"""Which measures of the scam check ten times as many harmless listings change: accuracy up, precision and AP down, and the false positive rate, AUC and recall not at all."""
 
 import bisect
 import random
@@ -91,6 +91,6 @@ def picture(now=None):
 
 
 step("The same scam check, and the same scores, with ten times as many harmless listings: 1,990,000 instead of 199,000.", picture())
-step("Accuracy, the false positive rate and AUC hardly move: they count the harmless listings left alone, and look as good.", picture([0, 1, 2]))
-step("Recall is the same: 80.8% of 1,000 scams. It never looks at a harmless listing.", picture(3))
+step("Accuracy goes up, 99.1% to 99.2%: the harmless listings left alone count as right.", picture(0))
+step("The false positive rate, AUC and recall do not move: each is a share within the harmless listings, or within the scams.", picture([1, 2, 3]))
 step("Precision falls from 33.9% to 4.9%, and AP from 0.720 to 0.499: now far more harmless listings are sent than scams.", picture([4, 5]))

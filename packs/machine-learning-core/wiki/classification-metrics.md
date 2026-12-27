@@ -8,7 +8,7 @@ order = 7
 
 A **classifier** answers yes or no. [Cranklet](wiki:ml-foundations#the-marketplace-in-these-lessons)'s scam check scores each listing from 0 to 1, and one at or above a threshold goes to a person. Its **accuracy**, the share right, hides what matters when scams are rare.
 
-- **Ten days of listings**: 200,000, of which 1,000 are scams, 1 in 200.
+- **The first ten days of listings**: 200,000, of which 1,000 are scams, 1 in 200. The numbers are from these days, until the threshold and the scores are chosen: those are tried on ten more.
 - **A check that approves everything**: right on 199,000 listings, 99.5%, and it finds no scam.
 - **The real check**, sending a score of 0.5 or more to a person: right on 198,233, 99.1%, and it finds 808 of the 1,000 scams.
 - **Accuracy ranks the check that finds nothing first.** The pictures that follow use these same scores.
@@ -81,7 +81,7 @@ The threshold is a choice, not part of the model. Lower, and more listings go to
 
 ## ROC and precision-recall curves
 
-![The ROC curve and the precision-recall curve of the same scam check, with rings at the thresholds 0.3, 0.5 and 0.7](visuals/metrics-curves.json)
+![The ROC curve and the precision-recall curve of the same scam check, on the first ten days, with rings at the thresholds 0.3, 0.5 and 0.7](visuals/metrics-curves.json)
 
 Each curve joins one point for every threshold. The **ROC curve** has the false positive rate (FP / (FP + TN)) across and recall up. The **precision-recall curve** has recall across and precision up. The **AUC** is the area under the ROC curve.
 
@@ -93,15 +93,15 @@ Each curve joins one point for every threshold. The **ROC curve** has the false 
 > - The dashed line of the ROC curve is a check that scores at random: an AUC of 0.5. The dashed line of the other curve is the share of scams, 1 in 200: the precision of sending everything.
 > - A curve and a number say little by themselves: look at the threshold you will use.
 
-## What many harmless listings flatter
+## What many harmless listings change
 
-![A table of six measures at the threshold 0.5, for ten days and for ten times as many harmless listings with the same scores](visuals/metrics-flatter.json)
+![A table of six measures at the threshold 0.5, for the first ten days and for ten times as many harmless listings with the same scores](visuals/metrics-flatter.json)
 
-Add harmless listings with the same scores as the ones already there: 1,990,000 instead of 199,000, and the same 1,000 scams. Some measures don't notice.
+Add harmless listings with the same scores as the ones already there: 1,990,000 instead of 199,000, and the same 1,000 scams. The measures react in three ways.
 
-- **Flattered**: accuracy (99.1% to 99.2%), the false positive rate (0.8% both) and so the ROC curve and the AUC (0.989 both). They count the harmless listings that were left alone, and ten times as many of those looks as good, or better.
-- **Not flattered**: precision falls to 4.9%, and the average precision (AP) to 0.499. They count the harmless listings that were sent, and there are ten times as many.
-- **Recall** is 80.8% both times. It looks at the scams only, so the harmless listings don't change it.
+- **Accuracy goes up**, 99.1% to 99.2%: more harmless listings left alone count as right. It is flattered.
+- **Not affected**: the false positive rate (0.8% both times), so the ROC curve and the AUC (0.989 both), and recall (80.8%). Each is a share within the harmless listings or within the scams, and ten times as many of the same listings leave a share where it was.
+- **Precision and AP see it**: precision falls to 4.9% and the average precision (AP) to 0.499. They count the harmless listings that were sent, and there are ten times as many.
 
 > **More detail.**
 >
@@ -110,33 +110,36 @@ Add harmless listings with the same scores as the ones already there: 1,990,000 
 
 ## Choosing the threshold from the costs
 
-![The cost of ten days as the threshold goes from 0.02 to 0.98, with a lowest point at 0.42, and where it moves if a missed scam costs €500](visuals/metrics-cost.json)
+![The cost of ten days as the threshold goes from 0.02 to 0.98: lowest at 0.42 on the first ten days, its cost on the next ten days, and where it moves if a missed scam costs €500](visuals/metrics-cost.json)
 
-Put a price on each mistake, and the lowest total cost gives the threshold. The prices are assumptions here: €100 for a scam that gets through, €2 for a listing that a person has to look at.
+Put a price on each mistake, and the lowest total cost gives the threshold. The prices are assumptions: €100 for a scam that gets through, €2 for every listing a person looks at. The threshold is chosen on the first ten days, and its cost given on ten more.
 
-- **At 0.5**: 192 scams get through and 1,575 harmless listings are looked at: €22.4k in ten days.
-- **At 0.42**: the lowest, €18.5k. Sending nothing to a person costs €100k, and sending everything €398k.
-- **A listing is worth sending** when its chance of being a scam is above 2 / (2 + 100), 2 in 100. Listings scored 0.4 to 0.5 are scams 2.6 times in 100, those scored 0.3 to 0.4 only 0.5 times.
-- **At €500 for a missed scam**, the lowest point moves down to 0.3: €49.1k, against €56.9k at 0.42.
+- **At 0.5, on the first ten days**: 192 scams get through, €19.2k, and 2,383 listings are looked at, €4.8k: €24.0k.
+- **At 0.42**: the lowest, €20.3k. Sending nothing to a person costs €100k, and sending everything, 200,000 looks, €400k.
+- **On the next ten days**, 0.42 costs €20.2k. That is the number to expect: the €20.3k was measured on the days that chose the threshold.
+- **A listing is worth sending** when its chance of being a scam is above 2 / 100, 2 in 100: a look costs €2 whatever it finds, and approving costs the chance times €100. On the first days, listings scored 0.4 to 0.5 are scams 2.6 times in 100, those scored 0.3 to 0.4 only 0.5 times.
+- **At €500 for a missed scam**, the break-even is 2 / 500, 0.4 in 100, and the first days choose 0.34. The next ten days cost €48.6k there, against €57.4k at 0.42.
 
 > **More detail.**
 >
 > - The costs are guesses: a refund, a lost buyer, a minute of a person's time. Ask the people who pay them. The point is that the threshold follows from them, not from 0.5.
 > - The 2 in 100 rule assumes the score is a chance. The scores here are not, as the next section shows, so the best threshold was found by trying them.
+> - Choosing the threshold and measuring it on the same days would flatter it, as for a test set used to choose ([the lesson on splits](wiki:data-splits-and-leakage#the-test-set-used-again-and-again)).
 
 ## Calibration
 
-![Ten bins of score and the share of each that were scams: 2.6 in 100 for 0.4 to 0.5 and 99 in 100 for 0.8 to 0.9, and the scores replaced by those shares](visuals/metrics-calibration.json)
+![Ten bins of score and the share of each that were scams on the first ten days, and the scores replaced by those shares, tried on the next ten days](visuals/metrics-calibration.json)
 
 A score is **calibrated** when, of the listings scored 0.8, about 80 in 100 are scams. This check's scores are not: they rank the listings well, but they are not chances.
 
-- **Scored 0.4 to 0.5**: 4,197 listings, 109 of them scams: 2.6 in 100, not 45.
+- **Scored 0.4 to 0.5, first ten days**: 4,197 listings, 109 of them scams: 2.6 in 100, not 45.
 - **Scored 0.8 to 0.9**: 171 listings, 170 scams: 99 in 100, not 85.
-- **Calibrating** replaces each score by the share of its bin that were scams, learned on listings kept for it. 0.4 to 0.5 now reads 0.026.
+- **Calibrating** replaces each score by the share of its bin that were scams, learned on the first ten days. 0.4 to 0.5 now reads 0.026.
+- **On the next ten days** the shares are near, not equal: 107 of 4,216 listings, 2.5 in 100, for 0.4 to 0.5. Tried on the days that taught them, they would lie exactly on the line.
 - **The ranking and the threshold don't need it**, but a price, a promise or the rule of the section above does.
 
 > **More detail.**
 >
-> - A model trained with the scams counted more, or with fewer harmless examples, gives chances that are too high by a known amount. A threshold changes the decision without touching them.
+> - A model fitted with weights on the scams, or with fewer harmless examples, gives chances that are too high by a known amount (see [one in a thousand](wiki:training-data-and-labels#one-in-a-thousand)). A threshold changes the decision without touching them.
 > - A model trained to give chances, such as [logistic regression](wiki:logistic-regression), may be closer to calibrated than one trained only to rank, but check it in the same way.
-> - In scikit-learn, `calibration_curve` gives the bins of this picture. A calibration step is fitted on data the model was not trained on.
+> - In scikit-learn, `calibration_curve` with `n_bins=10` gives the bins of this picture. A calibration step is fitted on data the model was not trained on.

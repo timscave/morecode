@@ -24,14 +24,14 @@ why = "Precision is TP / (TP + FP), the scams among the listings sent: 808 / 2,3
 part = "classification-metrics#precision-and-recall"
 
 [[questions]]
-question = "The review team can look at 600 listings in ten days. A threshold of 0.3 sends 17,532, 0.5 sends 2,383, 0.7 sends 502 and 0.8 sends 263. Which threshold finds the most scams within the limit?"
+question = "The review team can look at 600 listings in ten days. A threshold of 0.3 sends 17,532, 0.5 sends 2,383, 0.7 sends 502 and 0.8 sends 263. Which of these thresholds finds the most scams within the limit?"
 choices = [
   { text = "0.3: it finds 96.8% of the scams" },
   { text = "0.8: the fewest listings, so the most careful" },
   { text = "0.5: it is the usual threshold, and finds 80.8% of the scams" },
-  { text = "0.7: the lowest threshold that stays within 600", right = true },
+  { text = "0.7: the lowest of these four that stays within 600", right = true },
 ]
-why = "A lower threshold finds more scams and sends more listings. 0.3 and 0.5 are over the limit, and 0.7 sends 502, so it is the lowest that fits and finds 45.8% of the scams. 0.8 sends fewer and finds less."
+why = "A lower threshold finds more scams and sends more listings. 0.3 and 0.5 are over the limit, and 0.7 sends 502, so it is the lowest of these four that fits and finds 45.8% of the scams. 0.8 sends fewer and finds less."
 part = "classification-metrics#moving-the-threshold"
 
 [[questions]]
@@ -46,12 +46,12 @@ why = "The AUC is the chance that a scam outscores a harmless listing, and does 
 part = "classification-metrics#roc-and-precision-recall-curves"
 
 [[questions]]
-question = "A person looking at a listing costs €2. A scam that gets through costs €100. A calibrated score says a listing has a 3 in 100 chance of being a scam. Do you send it to a person?"
+question = "Every listing a person looks at costs €2, a scam or not. A scam that gets through costs €100. A calibrated score says a listing has a 3 in 100 chance of being a scam. Do you send it to a person?"
 choices = [
   { text = "No: 3 in 100 is a low chance" },
   { text = "Only above 50 in 100, as a threshold is 0.5" },
   { text = "Yes: approving it costs 3 in 100 of €100, €3, against €2 for a look", right = true },
   { text = "No: a calibrated score can't be used for a decision" },
 ]
-why = "Approving a listing with a 3 in 100 chance loses €3 on average, and a look costs €2, so send it. The break-even chance is 2 / (2 + 100), about 2 in 100, which is why the best threshold is far from 0.5."
+why = "Approving a listing with a 3 in 100 chance loses €3 on average, and a look costs €2, so send it. The break-even chance is 2 / 100, 2 in 100, which is why the best threshold is far from 0.5."
 part = "classification-metrics#choosing-the-threshold-from-the-costs"

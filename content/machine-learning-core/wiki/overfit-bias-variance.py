@@ -5,7 +5,7 @@ import statistics
 
 from visuals import column, line, plot, still
 
-AXES = ("age (years)", 0, 13), ("price (€)", 0, 600)
+AXES = ("age (years)", 0, 15), ("price (€)", 0, 600)
 
 
 def rule(age):
@@ -65,7 +65,7 @@ VALID = sold(random.Random(0), 2_000)  # 2,000 new bikes, to measure what a fit 
 
 
 SETS = sets(12, 200)  # 200 sets of twelve bikes: the same method is fitted to each
-AGES = [1 + i / 4 for i in range(45)]  # 1 to 12 years
+AGES = [1 + i / 4 for i in range(33)]  # 1 to 9 years: every line ends where its name has room, to the right of the plot
 
 
 def spread(degree, age):
@@ -76,11 +76,12 @@ def spread(degree, age):
 
 def column_of(degree, title):
     weights = [fit(s, degree) for s in SETS]
-    average = [(a, statistics.mean(predict(w, a) for w in weights)) for a in AGES if a <= 9]  # drawn up to 9 years, where its name does not run into the rule's
+    average = [(a, statistics.mean(predict(w, a) for w in weights)) for a in AGES]
     fits = [line([(a, predict(w, a)) for a in AGES], dashed=True) for w in weights[:5]]
     truth, mean, sd = spread(degree, 2)
     note = f"At 2 years: the rule is €{truth:.0f}, the 200 fits average €{mean:.0f} and differ by €{sd:.0f}."
-    picture = plot(*AXES, lines=[*fits, line([(a, rule(a)) for a in AGES], name="rule"), line(average, name="average", mark="now")])
+    # The rule goes on to 12 years, past the fits and their mean, so that the two names stand apart at the right.
+    picture = plot(*AXES, lines=[*fits, line([(a, rule(a)) for a in AGES + [10, 11, 12]], name="rule"), line(average, name="mean", mark="now")])
     return column(picture, title=title, note=note)
 
 
@@ -90,7 +91,7 @@ assert (round(line_rule), round(line_mean), round(line_sd)) == (355, 309, 17)
 assert (round(wild_rule), round(wild_mean), round(wild_sd)) == (355, 350, 116)
 
 still(
-    "The same method on 200 different sets of twelve bikes, five fits drawn each. The straight line is biased; the curve of degree 9 varies.",
+    "The same method on 200 different sets of twelve bikes: five fits (dashed), their mean and the rule. The line is biased; degree 9 varies.",
     column_of(1, "A straight line"),
     column_of(9, "A curve of degree 9"),
 )

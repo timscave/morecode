@@ -81,7 +81,7 @@ roc_marks = [point(rates(t)[0], rates(t)[1], label="0.5" if t == 0.5 else None, 
 pr_marks = [point(rates(t)[1], rates(t)[2], label="0.5" if t == 0.5 else None, mark="now") for t in MARKED]
 
 still(
-    f"One scam check, ten days; rings at 0.3, 0.5 and 0.7. The ROC curve hugs its corner (AUC {auc():.3f}); the other shows the cost.",
+    f"First ten days, rings at 0.3, 0.5 and 0.7. The ROC curve hugs its corner (AUC {auc():.3f}); the other plots precision against recall.",
     column(
         plot(
             ("false positive rate", 0, 1),

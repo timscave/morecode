@@ -32,6 +32,7 @@ def rmse(guess):
 
 
 assert (round(rmse(leaky)), round(rmse(honest))) == (38, 58)
+assert all(s in by_train for s, _, _ in valid)  # every kept-aside bike has a seller with a bike in training
 
 # Scaling the age with the mean and the spread of all 900 rows, rather than the 840 of training, moves it hardly at all.
 ages_all, ages_train = [a for _, a, _ in rows], [a for _, a, _ in train]
@@ -49,4 +50,4 @@ def picture(guess):
 
 step("60 bikes kept aside. The feature is the average price of each bike's seller, and the guess ŷ is that average.", picture(honest))
 step(f"Worked out over all 900 bikes, the seller's average includes the bike's own price: off by €{rmse(leaky):.0f}.", picture(leaky))
-step(f"Worked out over the 840 training bikes only, as it must be in use: off by €{rmse(honest):.0f}. That is the true score.", picture(honest))
+step(f"Over the 840 training bikes only, as in use: off by €{rmse(honest):.0f}, for bikes of sellers already in training.", picture(honest))

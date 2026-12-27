@@ -42,14 +42,14 @@ choices = [
   { text = "Both about the same, as more examples help every model equally" },
   { text = "Neither: a training error under the validation error is normal, so nothing is wrong" },
 ]
-why = "The curve's gap between €10 and €125 comes from variance, which more bikes shrink. The line's two errors are close and high: it is too stiff, and more bikes give it the same line, near €50."
+why = "The curve's gap between €10 and €125 comes from variance, which more bikes shrink. The line's two errors are close and high: it is too stiff, and more bikes give it nearly the same line, near €50."
 part = "overfitting#what-more-data-can-fix"
 
 [[questions]]
 question = "A price model fitted to 20 listings has 6 weights and €72 on new listings, 20 weights and €372, 50 weights and €120. Which statement does this support?"
 choices = [
-  { text = "More weights are never better, as 20 is worse than 6" },
-  { text = "More weights always help, as 50 is better than 20" },
+  { text = "The error rose with every weight added, as 20 is worse than 6" },
+  { text = "The error fell with every weight added, as 50 is better than 20" },
   { text = "Past 20 weights, the error fell again, but stayed above that of 6 weights", right = true },
   { text = "The best model is the one with as many weights as listings, as it has no training error" },
 ]

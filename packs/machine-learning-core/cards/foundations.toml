@@ -41,7 +41,7 @@ answer = "The training set is for fitting the weights, and is looked at at every
 id = "ml-splits-test-reuse"
 part = "data-splits-and-leakage"
 question = "Why does the best of many versions tried on one test set score too well, and what do you do instead?"
-answer = "Among many versions, the one that scores best on a set is partly the luckiest on it, and the fewer examples the set has, the more luck there is. Fifty versions that each guess at random, tried on a test of 100 listings, give 66% for the best; on new listings it gets 50%. Choose on the validation set, and look at the test set once."
+answer = "Among many versions, the one that scores best on a set is partly the luckiest on it, and the fewer examples the set has, the more luck there is. Fifty versions that each guess at random, tried on a test of 100 listings, give 66% for the best in one run, about 61% in a typical one; on new listings it gets 50%. Choose on the validation set, and look at the test set once."
 
 [[cards]]
 id = "ml-splits-cross-validation"
@@ -59,13 +59,13 @@ answer = "Split by what must be new when the model is used. If it will predict l
 id = "ml-splits-leakage"
 part = "data-splits-and-leakage"
 question = "What is leakage, and where do you look for it when a score is too good?"
-answer = "Leakage is information in the training or validation rows that will not exist when the model is used. Look for a feature known only after the answer, such as the days a bike took to sell; later days or the same seller on both sides of a split; a mean, an encoding or a scale worked out on all rows instead of the training rows; and a test set used to choose. Learn everything from the training rows, then apply it to the others."
+answer = "Leakage is information in the rows a model learns from or is tuned on that will not exist when it is used, or a score that was tuned on the same data it is measured on. Look for a feature known only after the answer, such as the days a bike took to sell; later days or the same seller on both sides of a split; a mean, an encoding or a scale worked out on all rows instead of the training rows; and a test set used to choose. Learn everything from the training rows, then apply it to the others."
 
 [[cards]]
 id = "ml-overfit-what"
 part = "overfitting"
 question = "What is overfitting, and how do you see it?"
-answer = "The model has learned its training examples, noise included, and does worse on new ones: the training error is low and the validation error much higher. A curve of degree 9 fitted to 12 bikes was off by €3 on them and by €918 on 12 new ones. Underfitting is the other way round: both errors are high and close, as with a straight line through bikes whose prices bend."
+answer = "The model has learned its training examples, noise included, and does worse on new ones: the training error is low and the validation error much higher. A curve of degree 9 fitted to 12 bikes was off by €10 on them and by €50 on 12 new ones, inside their ages; a curve of degree 3 was off by €26 and €33. Underfitting is the other way round: both errors are high and close, as with a straight line through bikes whose prices bend."
 
 [[cards]]
 id = "ml-overfit-curves"
@@ -107,13 +107,13 @@ answer = "Precision is TP / (TP + FP): of the listings the check sent to a perso
 id = "ml-metrics-threshold"
 part = "classification-metrics"
 question = "What does moving the threshold do, and how can you choose it?"
-answer = "A lower threshold sends more listings to a person, so more scams are found (recall up) and more harmless listings are sent too, which usually lowers precision. Choose it from what each mistake costs: a listing is worth sending when its chance of being a scam is above the cost of a look divided by the cost of a look plus the cost of a miss, such as 2 / (2 + 100), 2 in 100."
+answer = "A lower threshold sends more listings to a person, so more scams are found (recall up) and more harmless listings are sent too, which usually lowers precision. Choose it from what each mistake costs: a listing is worth sending when its chance of being a scam is above the cost of a look divided by the cost of a miss, such as 2 / 100, 2 in 100: a look costs the same whatever it finds. Choose the threshold on one set of days, and measure its cost on others."
 
 [[cards]]
 id = "ml-metrics-auc-pr"
 part = "classification-metrics"
-question = "What is the AUC, and which measures do many harmless examples flatter?"
-answer = "The AUC is the area under the ROC curve: the chance that a random positive gets a higher score than a random negative, a tie counting half. Accuracy and the false positive rate, and so the ROC curve and the AUC, count the many true negatives: with 10 times the harmless listings and the same scores, the AUC stays 0.989 while precision falls from 33.9% to 4.9%. Precision, recall and the precision-recall curve don't use the true negatives."
+question = "What is the AUC, and what do many harmless examples do to accuracy, the AUC and precision?"
+answer = "The AUC is the area under the ROC curve: the chance that a random positive gets a higher score than a random negative, a tie counting half. With 10 times the harmless listings and the same scores, accuracy goes up a little (99.1% to 99.2%), as the harmless listings left alone count as right. The false positive rate, and so the ROC curve and the AUC, don't notice them: the AUC stays 0.989, and recall stays too. Precision sees them: it falls from 33.9% to 4.9%, and the average precision with it."
 
 [[cards]]
 id = "ml-metrics-calibration"

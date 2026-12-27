@@ -4,19 +4,20 @@ topics = ["Foundations"]
 order = 6
 +++
 
-![Twelve road bikes, fitted by a straight line, a curve of degree 3 and a curve of degree 9; twelve new bikes show which was too stiff and which learned its twelve by heart](visuals/overfit-fits.json)
+![Twelve road bikes, fitted by a straight line, a curve of degree 3 and a curve of degree 9; twelve new bikes, inside the same ages, show which was too stiff and which learned its twelve](visuals/overfit-fits.json)
 
 A model **overfits** when it learns its training examples, noise included, and does worse on new ones. [Cranklet](wiki:ml-foundations#the-marketplace-in-these-lessons)'s price model overfits once its curve is freer than twelve bikes allow. Too little freedom is **underfitting**.
 
-- **Too stiff**: a straight line is off by €41 on the twelve bikes it was fitted to, and by €67 on twelve new ones.
-- **Too loose**: a curve of degree 9, with 10 weights for 12 bikes, is off by €3 on its own twelve and by €918 on the new ones.
-- **About right**: a curve of degree 3, with 4 weights, gets €29 and €39.
+- **Too stiff**: a straight line is off by €48 on the twelve bikes it was fitted to, and by €51 on twelve new ones: both high.
+- **Too loose**: a curve of degree 9, with 10 weights for 12 bikes, is off by €10 on its own twelve and by €50 on the new ones, which lie inside their ages. About the line's error, and worse than degree 3.
+- **About right**: a curve of degree 3, with 4 weights, gets €26 and €33.
+- **A typical draw**: the new bikes are between the youngest and the oldest of the twelve, and each of these numbers is within the middle half of over 800 such draws.
 - **Why new bikes**: the error on the bikes a model was fitted to says what it has seen, not how it will do.
 
 > **More detail.**
 >
 > - These road bikes are made up: the price follows 100 + 520 × 0.7 to the power of the age, plus a random miss of about €30 on each bike. The error is the RMSE of [linear regression](wiki:linear-regression#how-good-the-line-is), in euros.
-> - A curve of degree 3 is still linear regression, with x, x² and x³ as three features. How new bikes are kept aside is [the next lesson](wiki:data-splits-and-leakage).
+> - A curve of degree 3 is still linear regression, with x, x² and x³ as three features. How new bikes are kept aside is in [the lesson before](wiki:data-splits-and-leakage).
 > - The degree is a choice made before fitting, not a weight. Penalties on the weights are in [Regularization](wiki:regularization#the-loss-with-its-penalty).
 
 ## Training and validation error as the model grows
@@ -27,13 +28,14 @@ Make the model bigger and its error on the bikes it was fitted to falls at every
 
 - **Training error**: €47 for a straight line, €28 at degree 2, €10 at degree 9.
 - **Validation error**: €52, €36, then lowest at degree 3, €35, and up to €125 at degree 9.
-- **The floor**: every price is off its rule by about €30, so no curve can do better than that on new bikes.
+- **The floor**: every price is off its rule by about €30, so no curve is expected to do better than that on new bikes.
 - **Each point is typical**: the median of 100 sets of twelve bikes, measured on 2,000 new ones.
 
 > **More detail.**
 >
-> - A curve of degree 9 has 10 weights, nearly as many as the 12 bikes. With bikes of different ages, a curve with as many weights as bikes passes through every one of them, so its training error is 0.
+> - A curve of degree 9 has 10 weights, nearly as many as the 12 bikes. With bikes of different ages, a curve of degree 11, with 12 weights, passes through all 12, so its training error is 0.
 > - A training error below €30 is no cause for joy: a curve bends towards the noise of the very bikes it is fitted to.
+> - The 2,000 new bikes are 1 to 12 years old, so a few are younger or older than every bike of a set, and a curve of degree 9 is far off there. Measured only on new bikes of 2 to 11 years, the medians are €44, €33 and €44 for degrees 1, 3 and 9.
 > - Choosing the size by the validation error uses up that data a little. A test set that was never used to choose measures the choice ([Data splits and leakage](wiki:data-splits-and-leakage)).
 
 ## Bias and variance
@@ -64,7 +66,7 @@ Here the error is on a new bike of one age, bias is the average fit minus the ru
 
 A **learning curve** gives the training and validation error as the examples to fit grow. Its two lines say whether more examples would help.
 
-- **A straight line**: €47 on training and €52 on validation with 12 bikes, €50 and €51 with 200. The two are close and stay at €50: a line fitted to more bikes is the same line.
+- **A straight line**: €47 on training and €52 on validation with 12 bikes, €50 and €51 with 200. The two are close and stay at €50: a line fitted to more bikes is nearly the same line.
 - **A curve of degree 9**: €10 and €125 with 12 bikes, a gap of €115. With 100 bikes €28 and €31, and the gap is closed.
 - **A wide gap** is variance, which more examples can shrink. **Two close, high lines** are bias, which more examples do not remove.
 

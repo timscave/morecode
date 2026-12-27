@@ -49,6 +49,11 @@ for seed in range(300):
     p = market(r)
     months.append((score(p, random_test(r))[0], score(p, date_test())[0]))
 mean_random, mean_date = statistics.mean(m[0] for m in months), statistics.mean(m[1] for m in months)
+# What the split by date is: a model fitted to the first 30 days and used, untrained, for the next 10.
+# Its error grows with the days since training: the first day ahead, then the tenth.
+train_30 = list(range(DAYS - TESTED))
+ahead = [statistics.mean(abs(guess(train_30, p, DAYS - TESTED + h) - p[DAYS - TESTED + h]) for p in (market(random.Random(1000 + s)) for s in range(300))) for h in range(TESTED)]
+assert (round(ahead[0]), round(ahead[-1])) == (18, 33) and abs(statistics.mean(ahead) - mean_date) < 1e-9  # the 10 days average to the "by date" score
 assert (round(by_random, 1), round(by_date, 1)) == (13.6, 29.4)
 assert (round(mean_random), round(mean_date)) == (14, 25) and sum(a < b for a, b in months) > 240
 
@@ -66,5 +71,5 @@ def picture(test=None):
 
 step("A 5-year-old city bike sold once a day for 40 days, and its price: it drifts with the market.", picture())
 step(f"Split at random: 10 days are held out. Their neighbours are in training, and the model is off by €{by_random:.0f}.", picture(RANDOM))
-step(f"Split by date: the last 10 days are held out, with no neighbour after them. It is off by €{by_date:.0f}.", picture(date_test()))
-step(f"Over 300 such months the average is €{mean_random:.0f} for a random split and €{mean_date:.0f} by date. Launch looks like the second.", picture(date_test()))
+step(f"Split by date: the last 10 days are held out. Off by €{by_date:.0f}: a model used 10 days without retraining.", picture(date_test()))
+step(f"Over 300 such months the average is €{mean_random:.0f} for a random split and €{mean_date:.0f} by date. Ten untrained days look like the second.", picture(date_test()))

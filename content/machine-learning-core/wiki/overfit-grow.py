@@ -3,7 +3,7 @@
 import random
 import statistics
 
-from visuals import column, curves, still
+from visuals import column, line, plot, point, still
 
 
 def rule(age):
@@ -73,23 +73,28 @@ for d in DEGREES:
 
 assert [round(train[d]) for d in DEGREES] == [47, 28, 23, 21, 20, 18, 16, 13, 10]
 assert [round(valid[d]) for d in DEGREES] == [52, 36, 35, 36, 38, 41, 47, 73, 125]
+# The 2,000 new bikes have ages from 1 to 12, so a few are younger or older than every bike of a set, and a curve of high degree
+# is far off there. With new bikes only from 2 to 11 years, inside the ages of every set, the same fits give much less at degree 9.
+INSIDE = [(age, price) for age, price in zip(*VALID) if 2 <= age <= 11]
+INSIDE = ([a for a, _ in INSIDE], [p for _, p in INSIDE])
+inside_valid = {d: statistics.median(rmse(fit(s, d), INSIDE) for s in SETS) for d in (1, 3, 9)}
+assert all(min(s[0]) < 2 and max(s[0]) > 11 for s in SETS)
+assert [round(inside_valid[d]) for d in (1, 3, 9)] == [44, 33, 44]
 assert min(DEGREES, key=lambda d: valid[d]) == 3 and all(train[d] > train[d + 1] for d in range(1, 9))
 
 
-def between(values):
-    """A line through the value of each degree, straight between two of them."""
-    return lambda d: values[int(d)] + (d - int(d)) * (values[min(int(d) + 1, 9)] - values[int(d)])
-
-
 still(
-    "Curves of degree 1 to 9 on twelve bikes, the median of 100 sets: training error only falls; validation error is lowest at degree 3.",
+    "Curves of degree 1 to 9 on twelve bikes, the median of 100 sets: training error only falls; validation error is lowest at degree 3 (ringed).",
     column(
-        curves(
-            ("degree", 9),
-            ("RMSE (€)", 150),
-            {"training": between(train), "validation": between(valid), "floor": lambda d: 30},
-            begin=1,
-            now="validation",
+        plot(
+            ("degree", 1, 9),
+            ("RMSE (€)", 0, 150),
+            points=[point(3, valid[3], label="3", mark="now")],
+            lines=[
+                line([(d, train[d]) for d in DEGREES], name="training"),
+                line([(d, valid[d]) for d in DEGREES], name="validation", mark="now"),
+                line([(1, 30), (9, 30)], name="floor", dashed=True),
+            ],
         ),
         title="Error against the degree",
     ),

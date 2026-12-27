@@ -20,13 +20,13 @@ A model's score on the rows it was fitted to says little about new ones. [Crankl
 
 ## The test set, used again and again
 
-![Fifty versions of a scam check built to guess at random, tried on one test of 100 listings: the best scores 66%, and 50% on 10,000 new listings](visuals/splits-reuse.json)
+![Fifty versions of a scam check built to guess at random, tried on one test of 100 listings: the best scores 66% in this run, and 50% on 10,000 new listings](visuals/splits-reuse.json)
 
 Each time a score on the test set decides something, the set stops being a test. Try enough versions of a model on one test set and the best of them looks good only by luck.
 
 - **A made-up case**: 50 versions of the scam check, each built to guess at random, so each is right 50% of the time. The test is 100 listings, half of them scams.
 - **One version**: 51% on the test.
-- **The best of 10**: 62%. **The best of 50**, version 38: 66%.
+- **The best of 10**: 62%. **The best of 50**, version 38: 66%. This run is a lucky draw: over 2,000 runs the best of 10 averages about 58% and the best of 50 about 61%.
 - **On 10,000 new listings**: 50%. The 66% came from choosing among 50 on a small set, not from the version.
 
 > **More detail.**
@@ -41,27 +41,28 @@ Each time a score on the test set decides something, the set stops being a test.
 With ten bikes there is no room for a validation set of its own. **Cross-validation** cuts the examples into folds, holds one out in turn, fits to the rest, and averages the scores.
 
 - **Five folds of two bikes**: each bike is held out exactly once.
-- **Five scores**, mean absolute error on the two held out: €20, €47, €56, €49 and €50.
-- **Their mean**, €45, is the cross-validation score. It is a score for choosing between models, and the five scores show how much it varies.
+- **Five scores**, mean absolute error on the two held out: €20.31, €47.22, €56.24, €48.64 and €50.40.
+- **Their mean**, €44.56, about €45, is the cross-validation score. It is a score for choosing between models, and the five scores show how much it varies.
 - **The line fitted to all ten**: €36 on the same ten bikes. That is kinder, as they are the bikes it was fitted to.
 
 > **More detail.**
 >
 > - After the choice, the model to use is fitted to all ten bikes, and a test set that was never used says how good it is.
 > - The five scores differ a lot: €20 for the fold with the 2 and the 5 year old bikes, €56 for the one with the 4 and the 11 year old. With so few bikes, a fold is noisy.
+> - When the positives are rare, as scams are, cut the folds so that each keeps the share of positives of the whole (stratified folds). A fold with no scam at all has no recall to measure.
 > - Folds must follow how the model will be used. In scikit-learn, `GroupKFold` keeps a group's rows together, and `TimeSeriesSplit` keeps the order of time.
 
 ## A random split lets the future in
 
-![A bike sold once a day for 40 days: a random split puts days around each held-out day in training; a split by date has none after it](visuals/splits-date.json)
+![A bike sold once a day for 40 days: a random split puts days around each held-out day in training; a split by date has none after it, as for a model used for 10 days without retraining](visuals/splits-date.json)
 
 Cranklet prices tomorrow's bikes from yesterday's. A random split puts days after a held-out day in training, so the model has seen what the market was doing around it. A split by date does not.
 
 - **A made-up month**: a 5-year-old city bike sold once a day for 40 days, its price drifting with the market.
 - **The model**: the mean price of the three training days nearest to a day.
 - **Random split**: 10 days held out, neighbours on both sides in training, off by €14.
-- **By date**: the last 10 days held out, off by €29, which is what the launch will look like.
-- **Over 300 such months**: €14 and €25 on average, and the random split scored better in 250 of them.
+- **By date**: the last 10 days held out, off by €29: what a model used for 10 days without retraining does.
+- **Over 300 such months**: €14 and €25 on average, and the random split scored better in 250 of them. By date, the first day ahead is off by about €18 and the tenth by €33.
 
 > **More detail.**
 >
@@ -104,13 +105,13 @@ A feature has to exist when the model is asked. One that is only known after the
 
 ## Learned from the training rows only
 
-![60 bikes kept aside: with the seller's average price worked out over all rows the error is €38, from the training rows only €58](visuals/splits-fit.json)
+![60 bikes kept aside: with the seller's average price worked out over all rows the error is €38, from the training rows only €58, for sellers already in training](visuals/splits-fit.json)
 
 What a pipeline learns from data, such as a mean and a spread for scaling, a code for each category, an average per seller or the choice of features, is learned from the training rows, then applied to the rest. Learned from all rows, the rows kept aside are in it.
 
 - **Seller's average price as a feature**: 300 sellers, 3 bikes each, 60 bikes kept aside.
 - **Over all 900 bikes**: the average includes the bike's own price. Off by €38.
-- **Over the 840 training bikes**: off by €58, the score you will really get.
+- **Over the 840 training bikes**: off by €58, the score you will really get for bikes of sellers already in training. A new seller has no average yet.
 - **Scaling the age**: with the mean and spread of all 900 bikes instead of the 840, a scaled age moves by less than 0.03. A habit that costs little here, and a lot with an average of the label.
 
 > **More detail.**
