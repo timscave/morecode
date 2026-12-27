@@ -1,0 +1,7 @@
+{
+  "caption": "The logs give the top 1.84 times the middle's clicks; with the ad known, the model finds 1.65.",
+  "columns": [
+    {"title": "Clicks by position in the logs", "pictures": [{"kind": "records", "cols": ["day 7", "views", "clicks", "in 100"], "rows": [["top", "800,000", "11,792", "1.47"], ["middle", "800,000", "6,417", "0.80"], ["bottom", "400,000", "1,243", "0.31"]], "marks": {"0": "now"}}]},
+    {"title": "With the ad as a feature", "pictures": [{"kind": "records", "cols": ["÷ middle", "logs", "model"], "rows": [["top", "1.84", "1.65"], ["middle", "1.00", "1.00"], ["bottom", "0.39", "0.55"]], "marks": {"0": "now"}, "focus": 2}]}
+  ]
+}
