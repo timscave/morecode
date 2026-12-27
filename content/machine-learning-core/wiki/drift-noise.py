@@ -91,11 +91,11 @@ still(
     ),
     column(
         records(
-            ["rentals", "middle", "level", "12/100"],
-            [[f"{n:,}", two(t), two(l), two(s)] for n, t, l, s in zip(SIZES, typical, limit, small)],
+            ["rentals", "level", "shifted"],
+            [[f"{n:,}", two(l), two(s)] for n, l, s in zip(SIZES, limit, small)],
             focus="level",
         ),
-        title="Quiet week; 12/100 is garden tools",
-        note="12 in 100 garden tools, not 10: PSI of the median week",
+        title="The level, and a small shift",
+        note="shifted: 12 in 100 garden tools, not 10, the middle week",
     ),
 )
