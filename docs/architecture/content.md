@@ -679,6 +679,10 @@ introduces it, and its numbers are assumptions. A lesson adds the rows of its ow
 | Their line | ŷ = 640 − 45x (x the age, ŷ the price): mean squared error 1,890, MAE €36, RMSE €43, R² 0.91 on these ten. The flat line at €415: 21,330, MAE €120, RMSE €146. ŷ = 590 − 35x and ŷ = 690 − 55x: 2,850 each |
 | A bike far off | 10 years old, sold for €760: least squares gives ŷ = 573 − 23x, least absolute error ŷ = 612 − 41x |
 | Model year | 2026 minus the age. Weights of age and model year, and bias: (−45, 0, 640), (0, 45, −90,530) and (55, 100, −201,960) all give the line above |
+| Scam checks, for `learning-from-data` | People can check 500 listings a day (assumed), 2.5% of 20,000: the 500 highest scores wait for a person, 19,500 go live. A hand rule on `wire transfer`; a month later scams say `gift card`. Always saying `not a scam` is right on 19,900 of 20,000, 99.5%, and finds 0 of 100 scams |
+| Descent on the ten bikes, for `gradient-descent` | With b kept at 640 the loss of w is a curve with its bottom at −45, 1,890; at w = 0 it is 71,955 with slope +3,114. Rates 0.001, 0.01 and 0.03 (above about 0.029 it diverges). Two weights: from (0, 0) the loss is 193,555; ages as they are, η = 0.025: 9,101 after 100 steps; ages standardised (mean 5, spread 3.10), η = 0.4: 1,890 after 10 |
+| A day's sample, for `gradient-descent` | 60 sold city bikes (assumed): 30 ages from the ten's, each twice, as far above the line ŷ = 640 − 45x as below it, so the best line is again −45 and 640, with mean squared error 1,431. An epoch: 2 steps at 32 (32 and 28 bikes); a day's 6,000 sales at 32: 188 steps, the last with 16 |
+| For `features` | 50,000 bike models; a seller's earlier sales (6 sellers: 0, 2, 5, 12, 40, 4,000, assumed); eight of the bikes with two listed without an age (3.5 is the mean of the other six); the ten ages have mean 5 and spread 3.10, and an 8-year-old bike becomes 0.97 |
 
 **The example of Classical models is Potlark**, a made-up meal-kit subscription, with no link to
 Cranklet: a yes or no to predict (a subscriber who cancels), columns of numbers and of names (the
@@ -703,6 +707,27 @@ those), and add their rows below:
 | 3 × 3,000 subscribers, for the depth of a tree | training, validation and test (seeds 21, 22, 23): validation lowest at depth 3, 18.7%; training 5.6% at depth 14; test at depth 3 20.4%; always stays about 33% |
 | Forests, for `random-forests` | 8 subscribers (3 cancelled) drawn 8 times for 3 trees; 300 subscribers (seed 31, 108 cancelled), 100 trees: first question over all 5 columns 65, 34, 1, 0, 0, with 2 of 5 at random 46, 30, 13, 11, 0, and the pair agreement 76.0% against 72.4% over 6 sets. 400 subscribers (seed 51): 91 wrong out of bag (22.8%) against 253 of 1,000 new (25.3%); a subscriber is left out by 36.7% of 100 trees. Variance of the chance over 24 sets of 300: 0.137, 0.056, 0.027, 0.020, 0.018 for 1, 3, 11, 31, 99 trees, and 28.0%, 24.4%, 22.1%, 21.4%, 20.7% wrong on 500 new. A sixth column, signup minute (no effect, 731 values among 1,000): 19% of the impurity and +0.8 points shuffled |
 | Boxes in four weeks, for `gradient-boosting` | a regression on the same subscribers: 24 of them by average stars (seed 8), mean 2.5, squared error 1.833, 0.842, 0.530, 0.289 over three rounds at η = 0.5 with trees of 4 leaves. 150 subscribers to train, 300 to validate (seed 2) and 300 to test (seed 3), trees of depth 3: lowest validation 0.840 at 3 trees (η = 0.5), 0.805 at 20 (0.1), 0.808 at 101 (0.02); test 0.809, 0.814, 0.820. A subscriber 6 weeks away, 2.0 stars, 1 late box: forest 1.31, boosting 1.17, the rule's mean 1.05 |
+
+**The example of Deep learning is Pomwick**, a made-up packhouse that washes, sorts and packs
+apples, with no link to Cranklet: photos to grade (and a new variety with few labelled ones), a few
+measures of each apple, and cold rooms whose temperature is a sequence in time. `deep-learning.md`
+introduces it, and its numbers are assumptions. The section's seven lessons go on using it, stay
+away from finding products by their photo (a later case study), and add their rows below:
+
+| What | How much |
+|---|---|
+| Apples | 1 million a day in season, each with one photo of 64 × 64 pixels in 3 colours (12,288 numbers) |
+| Grades | export, shop and juice: 6, 3 and 1 apple in 10, so 600,000 export a day |
+| Labelled photos | 60,000 graded by people; a new variety comes with 300 |
+| Measures | 8 of each apple: weight, width, height, red share, spots, bruised area, sugar and firmness. Buyers' target for long storage: 13 °Brix and 7 kg |
+| Cold rooms | 12, kept near 1 °C, each reading its temperature every 10 minutes: 144 readings a day |
+| One neuron, for `neural-networks` | weights 0.5 and −1, bias −1, ReLU. Apple 118 (15 °Brix, 6 kg: x = 2, −1) gives z = 1, h = 1; apple 205 (12 °Brix, 8 kg: −1, 1) gives z = −2.5, h = 0 |
+| 40 apples in store | seed 3: 20 kept well within 0.95 units of the target (1.5 °Brix and 1 kg a unit), 20 went bad 1.45 to 2.3 units away. Logistic regression: 13 wrong. Three ReLU neurons, 4,000 steps, η = 0.5, start 0: 0 wrong; starts 0 to 9: 0, 0, 3, 2, 2, 0, 0, 13, 3, 0 wrong |
+| No activation | h₁ = 2x − 2, h₂ = −x − 1, ŷ = h₁ + h₂ + 2 = x − 1; with ReLU, 2 from x = −1 to 1, 4 at −3 and 6 at 3 |
+| The grading network | 8 → 16 → 16 → 3: 144 + 272 + 51 = 467 parameters (432 weights, 35 biases) |
+| The network of `backpropagation` | apple 118, y = 0 (went soft). Into h₁: 0.5, −1, b −1; into h₂: 1, 1, b 1; into ŷ: 1, −1, b 1. Forward: h = 1, 2; z = 0, ŷ = 0.5, log loss 0.693. Gradients: z 0.5; output weights 0.5, 1, bias 0.5; h₁ 0.5, h₂ −0.5; into h₁ 1, −0.5, 0.5; into h₂ −1, 0.5, −0.5; x₁ −0.25. One step, η = 0.1: h = 0.7, 2.3, ŷ = 0.286, loss 0.337 |
+| A weight used twice | cold room 3 read 2 °C and 4 °C, then 4 °C; ŷ = 0.5 × 2 + 0.5 × 4 = 3, squared error 1; gradients −4 and −8, sum −12 |
+| Memory, a batch of 1,000 apples | the grading network: 467 weights and 467 gradients; activations 43,000 in training, 32,000 when predicting; with 20 hidden layers of 16, 331,000 against 32,000 |
 
 **The example of ML in production is Borrowbench**, a made-up platform where people rent tools from
 their neighbours, with no link to Cranklet. It has late labels, labels people disagree on, outcomes

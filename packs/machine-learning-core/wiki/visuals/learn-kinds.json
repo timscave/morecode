@@ -1,0 +1,7 @@
+{
+  "caption": "Supervised learning has an answer for each example, unsupervised none, reinforcement only a reward.",
+  "columns": [
+    {"title": "What it is given", "pictures": [{"kind": "records", "cols": ["kind", "is given"], "rows": [["Supervised", "bikes + prices"], ["Unsupervised", "listings alone"], ["Reinforcement", "only a reward"]], "marks": {"0": "now"}}]},
+    {"title": "What it gives back", "pictures": [{"kind": "records", "cols": ["kind", "gives back"], "rows": [["Supervised", "a price"], ["Unsupervised", "groups of alike"], ["Reinforcement", "what to try"]], "marks": {"0": "now"}}]}
+  ]
+}
