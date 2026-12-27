@@ -1,0 +1,57 @@
+title = "Retraining and rollout"
+topic = "ML in production"
+
+[[questions]]
+question = "A canary decides for 10% of the rental check's 10,400 requests a day. With a 5% risk and 80% power, which difference can it have shown after 3 days: falling back on 5 in 100 against 1 in 100 (0.23 days), declining 4.6 against 3.8 in 100 (5.7 days), or bad rentals 0.8 against 1.0 in 1,000 (179 days)?"
+choices = [
+  { text = "The two first, as 3 days is more than the first" },
+  { text = "Only the falling back", right = true },
+  { text = "All three, as 10% is a large share" },
+  { text = "None: a canary shows nothing before 28 days of claims" },
+]
+why = "A canary shows a difference once its days are over. 3 days are more than 0.23 and less than 5.7 and 179. Fallbacks need no claims, so the 28 days are not needed for them."
+part = "retraining-and-rollout#what-a-small-share-can-see"
+
+[[questions]]
+question = "In shadow v7 differs from v6 on 134 of 4,000 requests: 59 that only v7 would decline and 75 that only v6 declined. What do the logs say about what would have happened to the 75?"
+choices = [
+  { text = "That v7 would have been right on most, as it approves them" },
+  { text = "Nothing: they were declined, so there was no rental and no label", right = true },
+  { text = "That 5 in 100 of them would have gone bad, as in all requests" },
+  { text = "That they are as good as the 59, as both are differences" },
+]
+why = "A declined request has no rental and no outcome. Shadow shows what v7 answers, not what users would have done. The 59 were approved by v6, so the rentals happened and have claims."
+part = "retraining-and-rollout#shadow-then-1-then-all"
+
+[[questions]]
+question = "After a canary, `production` moves back to v6. With its own limit, −1.4, v6 declines 4.3 in 100 requests. With v7's limit, −1.7, it declines 6.1. Why?"
+choices = [
+  { text = "v6 got worse while it was off" },
+  { text = "A limit comes from the scores of one model, and means nothing for another's: it goes with its version", right = true },
+  { text = "Requests changed since v6 was last live" },
+  { text = "A lower limit means v6 is better, so it declines more" },
+]
+why = "Each limit was set to decline 1 request in 26 of that model's scores. v7's scores are on another scale, so v6 with v7's limit declines a different share. To go back, keep the model file, the features, its limit and its data weeks."
+part = "retraining-and-rollout#going-back"
+
+[[questions]]
+question = "Over 30 samples the middle share of bad rentals caught in weeks 31 to 40 is 10.7 with no retraining, 14.8 every 8 weeks, 15.8 on a signal and 16.5 every week. The ranges are 9.2 to 12.9, 13.5 to 16.9, 14.4 to 17.2 and 14.9 to 17.9. What can be said?"
+choices = [
+  { text = "Every week is best, as its middle is the highest" },
+  { text = "Retraining every 8 weeks is worst of the three that retrain" },
+  { text = "No retraining loses clearly to all three, which cannot be told apart", right = true },
+  { text = "No retraining is as good, as the ranges all overlap" },
+]
+why = "The highest of no retraining, 12.9, is under the lowest of the other three, 13.5. Those three overlap, so these samples cannot rank them, and the middles are not enough."
+part = "retraining-and-rollout#when-to-train-again"
+
+[[questions]]
+question = "A search ranking trains each day on its logs and shows the 3 drills with the best booking rate in them. The old ranking showed 6 of 12 drills. Drill 8, booked 12 in 100 when shown, was not among them. What happens to drill 8, and what helps?"
+choices = [
+  { text = "It is shown once the ranking has trained long enough" },
+  { text = "It is shown on day 1, as 12 in 100 is the best rate" },
+  { text = "It is never shown, having no rate; answering 5 searches in 100 at random, logged as random, shows it", right = true },
+  { text = "It is never shown; a larger model would show it" },
+]
+why = "A drill not shown has no booking rate in the logs, and so is never among the best 3: the ranking stays at 220 bookings of 1,000 searches against 290. With 5 in 100 random answers drill 8 was shown by day 10 in every one of 100 samples."
+part = "retraining-and-rollout#a-model-that-learns-from-what-it-showed"

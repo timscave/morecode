@@ -1,0 +1,7 @@
+{
+  "caption": "40 weeks, 30 samples. Caught of 100 bad: the middle one, in weeks 15 to 40 and 31 to 40.",
+  "columns": [
+    {"title": "What it caught", "pictures": [{"kind": "records", "cols": ["retrain", "runs", "15–40", "31–40"], "rows": [["never", "0", "16.5", "10.7"], ["8 weeks", "3", "18.6", "14.8"], ["claims fall", "5", "19.0", "15.8"], ["every week", "29", "19.3", "16.5"], ["best", "", "", "18.1"]], "marks": {"3": "now"}, "focus": 3}]},
+    {"title": "Fits", "pictures": [{"kind": "records", "cols": ["retrain", "fits when"], "rows": [["on a date", "change is slow"], ["on a signal", "change is sudden"], ["every week", "labels come fast"]]}]}
+  ]
+}
