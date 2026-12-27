@@ -28,10 +28,10 @@ question = "An LSTM's memory is 4.0. Its forget gate is 0.5, its write gate 0.25
 choices = [
   { text = "2.2", right = true },
   { text = "2.0" },
-  { text = "2.4" },
+  { text = "2.8" },
   { text = "4.2" },
 ]
-why = "The forget gate keeps 0.5 × 4.0 = 2.0, the write gate lets in 0.25 × 0.8 = 0.2, and the memory is 2.0 + 0.2 = 2.2. 2.0 forgets to add the new content, 2.4 adds the content without its gate, and 4.2 adds it to a memory that was not scaled."
+why = "The forget gate keeps 0.5 × 4.0 = 2.0, the write gate lets in 0.25 × 0.8 = 0.2, and the memory is 2.0 + 0.2 = 2.2. 2.0 leaves out the new content, 2.8 adds the content without its gate, and 4.2 ignores the forget gate."
 part = "recurrent-networks#the-gates-of-an-lstm"
 
 [[questions]]

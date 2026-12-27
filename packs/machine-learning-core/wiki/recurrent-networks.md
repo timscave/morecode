@@ -28,7 +28,7 @@ Here x is the reading at step t, h the state after it, and w_x and w_h two weigh
 
 ![After 1 reading a change of 1 in the first reading changes the state by 0.54; after 5, 0.062; after 10, 0.0013; after 30, 0.00000000013](visuals/rnn-fade.json)
 
-Each step multiplies the first reading's effect by the weight w_h and by tanh's slope, 1 − h², which is at most 1. A product of many numbers below 1 shrinks, so the state forgets, and the gradient that should teach the early steps shrinks the same way: the **vanishing gradient**.
+Each step multiplies the first reading's effect by the weight w_h and by tanh's slope, 1 − h², which is at most 1. With w_h = 0.9 every factor is below 1, and a product of many shrinks, so the state forgets, and the gradient that should teach the early steps shrinks the same way: the **vanishing gradient**.
 
 - **After 1 reading**: a change of 1 in x₁ changes the state by 0.54. After 5: 0.062. After 10: 0.0013.
 - **After 30 readings**, 5 hours: 0.00000000013. The state hardly knows the door opened.

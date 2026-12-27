@@ -147,7 +147,7 @@ Here x is the input at step t, h the state after it, and w_x and w_h two weights
 id = "ml-rnn-vanishing"
 part = "recurrent-networks"
 question = "What is the vanishing gradient in a recurrent network, and why does it happen?"
-answer = "The effect of an early input on a late state, and the gradient that goes back to it, is a product with one factor w_h × (1 − h²) for each step in between, and each factor is below 1 in size when tanh is not at its steepest. So it shrinks with the number of steps: in one example 0.54 after 1 reading, 0.0013 after 10, and 0.00000000013 after 30. The network can hardly learn from what is far back. If the factors are above 1, the gradient explodes instead."
+answer = "The effect of an early input on a late state, and the gradient that goes back to it, is a product with one factor w_h × (1 − h²) for each step in between, and with w_h below 1, as here, each factor is below 1 (tanh's slope is at most 1). So it shrinks with the number of steps: in one example 0.54 after 1 reading, 0.0013 after 10, and 0.00000000013 after 30. The network can hardly learn from what is far back. With factors above 1 (a large w_h and tanh near 0) it explodes instead."
 
 [[cards]]
 id = "ml-rnn-lstm"
