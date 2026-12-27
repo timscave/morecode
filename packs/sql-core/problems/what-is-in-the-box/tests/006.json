@@ -1,0 +1,28 @@
+{
+  "args": [
+    [
+      [2, "Bowls 2"],
+      [3, "Clock 3"],
+      [6, "Bridge 6"],
+      [8, "Clock 8"],
+      [9, "Harbour 9"]
+    ],
+    [
+      [3, 2, 2],
+      [6, 3, 2],
+      [8, 3, 1],
+      [8, 6, 2],
+      [9, 6, 3],
+      [9, 8, 1]
+    ]
+  ],
+  "expected": {
+    "columns": ["product", "ingredient", "quantity"],
+    "rows": [
+      ["Bridge 6", "Bowls 2", 4],
+      ["Clock 3", "Bowls 2", 2],
+      ["Clock 8", "Bowls 2", 10],
+      ["Harbour 9", "Bowls 2", 22]
+    ]
+  }
+}

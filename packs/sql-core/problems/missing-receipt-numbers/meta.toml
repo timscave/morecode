@@ -1,0 +1,14 @@
+title = "Missing Receipt Numbers"
+difficulty = "Medium"
+topics = ["Interview patterns"]
+examples = [1, 2]
+
+[sql]
+ordered = true
+
+[[sql.tables]]
+name = "orders"
+key = ["id"]
+columns = [
+  { name = "id", type = "integer" },
+]

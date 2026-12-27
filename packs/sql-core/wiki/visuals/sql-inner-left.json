@@ -1,0 +1,8 @@
+{
+  "caption": "Order 3 has no customer. The two joins differ in that row only.",
+  "columns": [
+    {"title": "orders", "pictures": [{"kind": "records", "cols": ["id", "customer_id"], "rows": [["1", "1"], ["2", "2"], ["3", "NULL"], ["9", "1"]], "marks": {"2": "now"}}]},
+    {"title": "JOIN", "pictures": [{"kind": "records", "cols": ["id", "name"], "rows": [["1", "Rosa"], ["2", "Bram"], ["9", "Rosa"]]}], "note": "Three rows: order 3 is gone."},
+    {"title": "LEFT JOIN", "pictures": [{"kind": "records", "cols": ["id", "name"], "rows": [["1", "Rosa"], ["2", "Bram"], ["3", "NULL"], ["9", "Rosa"]], "marks": {"2": "now"}}], "note": "Four rows: every order stays."}
+  ]
+}

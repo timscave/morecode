@@ -1,0 +1,16 @@
+title = "Big Orders"
+difficulty = "Easy"
+topics = ["Basics"]
+examples = [1, 2]
+
+[sql]
+
+[[sql.tables]]
+name = "orders"
+key = ["id"]
+columns = [
+  { name = "id", type = "integer" },
+  { name = "customer_id", type = "integer" },
+  { name = "status", type = "text" },
+  { name = "total", type = "numeric(10,2)" },
+]

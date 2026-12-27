@@ -1,0 +1,23 @@
+{
+  "args": [
+    [
+      [1, "Uma"],
+      [2, "Uma"],
+      [3, "Zeno"]
+    ],
+    [
+      [1, 3, 5, "accepted"],
+      [2, 2, 5, "accepted"],
+      [3, 1, 6, "accepted"],
+      [4, 1, 7, null]
+    ]
+  ],
+  "expected": {
+    "columns": ["place", "name", "solved"],
+    "rows": [
+      [1, "Uma", 1],
+      [1, "Uma", 1],
+      [1, "Zeno", 1]
+    ]
+  }
+}

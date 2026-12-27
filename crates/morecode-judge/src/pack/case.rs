@@ -131,7 +131,16 @@ pub struct CaseInput {
 impl Meta {
     /// What a case's `args` are, in order: the signature's parameters, followed for a design
     /// problem by `calls` (of type `list[call]`, each call `[method, arg, …]`).
+    ///
+    /// For an SQL problem, its tables, each of type `table`.
     pub fn case_inputs(&self) -> Vec<CaseInput> {
+        if let Some(sql) = &self.sql {
+            let input = |table: &super::SqlTable| CaseInput {
+                name: table.name.clone(),
+                ty: "table".to_owned(),
+            };
+            return sql.tables.iter().map(input).collect();
+        }
         let mut inputs: Vec<CaseInput> = self
             .signature
             .params
@@ -151,8 +160,11 @@ impl Meta {
     }
 
     /// The type of a case's `expected`, as Python writes it: [`Meta::expected_type`], `list` for a
-    /// design problem's results, or `any` for `custom`.
+    /// design problem's results, `rows` for an SQL problem's, or `any` for `custom`.
     pub fn expected_type_name(&self) -> String {
+        if self.sql.is_some() {
+            return "rows".to_owned();
+        }
         match (self.expected_type(), &self.design) {
             (_, Some(_)) => "list".to_owned(),
             (Some(ty), None) => ty.to_string(),
@@ -167,11 +179,16 @@ impl Meta {
     /// index and name) and the `expected` value that does not match its type, each at the first
     /// place in that value where it goes wrong. A round trip's `expected` must also equal its
     /// argument.
+    ///
+    /// An SQL problem's cases have no Python values: only [`Meta::canonical_case`] reads them.
     pub fn decode_case(
         &self,
         args: &[Json],
         expected: Option<&Json>,
     ) -> Result<TypedCase, Vec<String>> {
+        if self.sql.is_some() {
+            return Err(vec!["an SQL case has rows, not Python values".to_owned()]);
+        }
         let Some(design) = &self.design else {
             return self.decode_method_case(args, expected);
         };
@@ -280,6 +297,9 @@ impl Meta {
         args: &[Json],
         expected: Option<&Json>,
     ) -> Result<(Vec<Json>, Option<Json>), Vec<String>> {
+        if let Some(sql) = &self.sql {
+            return sql.canonical_case(args, expected);
+        }
         let typed = self.decode_case(args, expected)?;
         let expected = match (&typed.results, &typed.expected) {
             (Some(results), _) => Some(encode_results(results)),

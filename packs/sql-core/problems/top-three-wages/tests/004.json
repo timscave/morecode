@@ -1,0 +1,12 @@
+{
+  "args": [
+    [
+      [1, "Uma", "clerk", null],
+      [2, "Vera", "baker", null]
+    ]
+  ],
+  "expected": {
+    "columns": ["role", "name", "hourly_wage"],
+    "rows": []
+  }
+}

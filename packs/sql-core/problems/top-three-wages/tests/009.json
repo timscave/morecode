@@ -1,0 +1,61 @@
+{
+  "args": [
+    [
+      [1, "Luca", "barista", "13.00"],
+      [3, "Dario", "baker", "12.00"],
+      [6, "Farah", "baker", null],
+      [8, "Emil", "clerk", "18.50"],
+      [11, "Nour", "baker", "16.50"],
+      [12, "Zeno", "barista", null],
+      [14, "Petra", "baker", null],
+      [16, "Abel", "barista", "12.50"],
+      [17, "Ines", "clerk", "21.00"],
+      [19, "Luca", "barista", "21.00"],
+      [20, "Emil", "clerk", "13.00"],
+      [21, "Anouk", "barista", "18.50"],
+      [22, "Hana", "clerk", "16.50"],
+      [23, "Nadia", "clerk", "17.00"],
+      [24, "Jonas", "clerk", "18.00"],
+      [25, "Yara", "clerk", "16.00"],
+      [28, "Nour", "barista", "20.50"],
+      [30, "Hana", "baker", "19.50"],
+      [33, "Ivo", "baker", "14.50"],
+      [35, "Kaia", "clerk", null],
+      [37, "Lena", "barista", "16.00"],
+      [39, "Tomas", "barista", "13.50"],
+      [41, "Dario", "barista", null],
+      [44, "Suki", "barista", "20.00"],
+      [47, "Wren", "barista", "17.50"],
+      [49, "Lena", "barista", "18.00"],
+      [51, "Lena", "baker", "17.50"],
+      [53, "Anouk", "clerk", "12.00"],
+      [55, "Quinn", "barista", "21.50"],
+      [57, "Rosa", "barista", "21.50"],
+      [60, "Ilse", "clerk", null],
+      [61, "Jonas", "clerk", "19.50"],
+      [62, "Tomas", "baker", "20.50"],
+      [63, "Farah", "baker", "21.00"],
+      [66, "Ines", "clerk", "14.50"],
+      [68, "Bram", "barista", "16.50"],
+      [71, "Abel", "baker", "14.50"],
+      [73, "Suki", "baker", "12.00"],
+      [75, "Rosa", "baker", "14.00"],
+      [77, "Farah", "baker", "21.50"]
+    ]
+  ],
+  "expected": {
+    "columns": ["role", "name", "hourly_wage"],
+    "rows": [
+      ["baker", "Farah", "21.00"],
+      ["baker", "Farah", "21.50"],
+      ["baker", "Tomas", "20.50"],
+      ["barista", "Luca", "21.00"],
+      ["barista", "Nour", "20.50"],
+      ["barista", "Quinn", "21.50"],
+      ["barista", "Rosa", "21.50"],
+      ["clerk", "Emil", "18.50"],
+      ["clerk", "Ines", "21.00"],
+      ["clerk", "Jonas", "19.50"]
+    ]
+  }
+}

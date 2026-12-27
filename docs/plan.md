@@ -189,6 +189,14 @@ lessons, with their slugs and orders, are in [`architecture/content.md`](archite
 | L9 | What System design or Data engineering teaches already (caching, sharding, queues, the feature store, clickstream, data quality) is linked to, not taught again. |
 | L10 | A machine learning case study has six headings of its own: Problem framing, Metrics, Data and features, Model, Serving and monitoring, Deep dives, the last of which ends with "The whole design". |
 
+## SQL (agreed 2026-12-27)
+
+Version 0.12.0 adds SQL as a fifth subject, with problems of its own as Algorithms has: seven topics,
+24 lessons and 50 problems. The decisions, Q1 to Q9, with what was tried first, are in
+[`design/sql.md`](design/sql.md). In short: the engine is PostgreSQL itself, bundled, one fresh server
+for each run inside the judge's sandbox; an answer is one query that returns rows, judged on being
+right and not on speed. It takes the place of E3 for SQL.
+
 ## Repository layout (target)
 
 ```

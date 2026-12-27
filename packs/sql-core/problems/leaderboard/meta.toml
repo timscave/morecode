@@ -1,0 +1,25 @@
+title = "Leaderboard"
+difficulty = "Medium"
+topics = ["Window functions"]
+examples = [1, 2]
+
+[sql]
+ordered = true
+
+[[sql.tables]]
+name = "learners"
+key = ["id"]
+columns = [
+  { name = "id", type = "integer" },
+  { name = "name", type = "text" },
+]
+
+[[sql.tables]]
+name = "submissions"
+key = ["id"]
+columns = [
+  { name = "id", type = "integer" },
+  { name = "learner_id", type = "integer" },
+  { name = "problem_id", type = "integer" },
+  { name = "status", type = "text" },
+]

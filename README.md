@@ -5,7 +5,7 @@
 <h1 align="center">MoreCode</h1>
 
 <p align="center">
-  Practise coding interview problems in Python, offline, on your own Linux machine.
+  Practise coding interview problems in Python and SQL, offline, on your own Linux machine.
 </p>
 
 <p align="center">
@@ -23,15 +23,15 @@
   </picture>
 </p>
 
-MoreCode is a desktop app with the whole loop in one window: pick a problem, write Python, run it
-against real test cases, see exactly what failed, fix it, and watch your progress grow. It comes
-with the NeetCode 150, lessons on System design, Data engineering and Machine learning, a judge
-that runs on your machine, and a wiki that explains each technique step by step. It is free and open
+MoreCode is a desktop app with the whole loop in one window: pick a problem, write Python or SQL, run
+it against real test cases, see exactly what failed, fix it, and watch your progress grow. It comes
+with the NeetCode 150, 50 SQL problems on a real PostgreSQL, lessons on System design, Data
+engineering and Machine learning, a judge that runs on your machine, and a wiki that explains each technique step by step. It is free and open
 source, and there is no account to make.
 
 ## Who it is for
 
-- **You are preparing for interviews in Python** and want a plan to follow, not only a pile of
+- **You are preparing for interviews in Python or SQL** and want a plan to follow, not only a pile of
   problems. The learning path says what to learn first, and Blind 75 and NeetCode 150 are ready as lists.
 - **You want to practise anywhere.** On a train or with the Wi-Fi off, everything still works: the
   problems, the judge, the hints, the solutions and the wiki are on your disk. The app goes online
@@ -42,7 +42,7 @@ source, and there is no account to make.
   tool.
 
 It may not be for you yet if you use another language or another desktop: solutions are in **Python
-only**, and the desktop app is for **Linux only**. On Windows and macOS you can use the
+and SQL only**, and the desktop app is for **Linux only**. On Windows and macOS you can use the
 [Docker image](#docker) in a browser (not yet tried on a Mac). There is no AI inside the app, no
 leaderboard, and no sync between machines.
 
@@ -213,6 +213,25 @@ lesson comes with five cards and a quiz, and needs no GPU, no API key and no acc
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/machine-learning-lesson-dark.png">
     <img src="docs/assets/machine-learning-lesson.png" alt="A part of the Foundations lesson: Linear regression, with a plot of ten city bikes by age and price and the line fitted through them, and the lesson's parts beside the text">
+  </picture>
+</p>
+
+### Practise SQL
+
+SQL is the fifth subject, with problems of its own like Algorithms. Its seven topics go from a first
+query to the patterns interviews ask for: **Basics**, **Aggregation**, **Joins**, **Subqueries and
+CTEs**, **Window functions**, **Dates and text**, and **Interview patterns**, such as streaks, funnels
+and retention. There are 24 lessons and 50 problems, about a coding community and a small café.
+
+Your query runs on PostgreSQL 19 itself, bundled with the app and started fresh for every run. The
+editor completes the problem's tables and columns and shows PostgreSQL's own errors as you type. A
+wrong answer is shown beside the expected one, with the rows that differ marked, and you add test
+cases by editing rows.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/sql-problem-dark.png">
+    <img src="docs/assets/sql-problem.png" alt="An SQL problem: its tables and an example on the left, a query on the right, and under it a wrong answer beside the expected one, with one unexpected row and one missing row marked">
   </picture>
 </p>
 
@@ -429,7 +448,7 @@ do not update themselves.
 ## Build it from source
 
 You need Rust through [rustup](https://rustup.rs), the Node version in `.nvmrc`, and the bundled
-Python and ruff, which `scripts/fetch-runtime.sh` downloads once.
+Python, ruff and PostgreSQL, which `scripts/fetch-runtime.sh` downloads once.
 To build the packages:
 
 ```sh
@@ -453,20 +472,28 @@ One Rust binary, `morecode`, is the server, the command line and the MCP server.
 catalog, the judge and your progress; the app, the commands and the tools all call the same HTTP
 routes, so they can do the same things. The screens are React, and Electron only draws the window.
 Problems, lessons, decks and quizzes are plain files in [packs](packs/), and your
-progress is in SQLite. Python and ruff are bundled, so the app never uses your system's Python.
+progress is in SQLite. Python, ruff and PostgreSQL are bundled, so the app never uses your system's.
 
 [`docs/plan.md`](docs/plan.md) has the design, and [`docs/architecture/`](docs/architecture/README.md)
 one page for each part.
+
+## Inspirations and thanks
+
+MoreCode builds on the work of others. Here is each of them, with what it gave us; every pack's
+`NOTICE` says what came from where.
+
+| Project | Licence | What it gave MoreCode |
+|---|---|---|
+| [NeetCode](https://github.com/neetcode-gh/leetcode) | MIT | The Python problems' hints, solution articles, reference solutions and lists ([starter](packs/starter/NOTICE), [neetcode-150](packs/neetcode-150/NOTICE)) |
+| [openleetcode](https://github.com/mbucko/openleetcode) | MIT | Statements and test cases |
+| [LeetCodeDataset](https://huggingface.co/datasets/newfacade/LeetCodeDataset) | Apache-2.0 | Test inputs |
+| [PostgreSQL Exercises](https://pgexercises.com) by Alisdair Owens | BSD-2-Clause | The skills the SQL problems practise and their order; the tables, stories and data are our own |
+
+The System design, Data engineering and Machine learning packs are original material under
+MoreCode's own licence.
 
 ## Licence
 
 [AGPL-3.0-only](LICENSE). Copyright (c) 2026 Mouhcine Toumi.
 
-The problems build on the work of others, with thanks:
-[NeetCode](https://github.com/neetcode-gh/leetcode) (MIT) for the hints, solution articles, reference
-solutions and lists, [openleetcode](https://github.com/mbucko/openleetcode) (MIT) for statements and
-test cases, and [LeetCodeDataset](https://huggingface.co/datasets/newfacade/LeetCodeDataset)
-(Apache-2.0) for test inputs. Each pack's `NOTICE` says what came from where:
-[starter](packs/starter/NOTICE), [neetcode-150](packs/neetcode-150/NOTICE). The System design,
-Data engineering and Machine learning packs are original material under the same licence. MoreCode is not affiliated with
-NeetCode or LeetCode.
+MoreCode is not affiliated with any of the projects above.

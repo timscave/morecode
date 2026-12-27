@@ -1,0 +1,30 @@
+{
+  "args": [
+    [
+      [2, "Quinn", null],
+      [5, "Uma", null],
+      [6, "Nour", "nour@mail.test"],
+      [9, "Otis", null],
+      [12, "Ilse", "ilse@mail.test"],
+      [15, "Jonas", null],
+      [17, "Milo", " milo@mail.test"],
+      [19, "Mei", "mei@mail.test"],
+      [20, "Quinn", "Quinn@Mail.Test "],
+      [22, "Wren", "wren@mail.test"],
+      [25, "Otis", null],
+      [26, "Ivo", null],
+      [27, "Zeno", "zeno@mail.test"],
+      [28, "Vera", null],
+      [31, "Ines", null],
+      [34, "Rosa", " rosa@mail.test"],
+      [36, "Lena", null],
+      [37, "Edda", "edda@mail.test"],
+      [40, "Lena", "Lena@Mail.Test "],
+      [41, "Tomas", null]
+    ]
+  ],
+  "expected": {
+    "columns": ["id", "keep_id"],
+    "rows": []
+  }
+}

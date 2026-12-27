@@ -1,0 +1,49 @@
+{
+  "args": [
+    [
+      [2, "Jonas"],
+      [5, "Goran"],
+      [7, "Yara"],
+      [9, "Edda"],
+      [10, "Uma"],
+      [13, "Zeno"]
+    ],
+    [
+      [3, 10, 13, null],
+      [6, 5, 13, "wrong answer"],
+      [9, 5, 17, "accepted"],
+      [10, 7, 11, "accepted"],
+      [13, 9, 13, "time limit"],
+      [14, 2, 11, "time limit"],
+      [15, 10, 17, null],
+      [17, 13, 13, "accepted"],
+      [19, 13, 4, "wrong answer"],
+      [20, 10, 10, "accepted"],
+      [23, 7, 17, "accepted"],
+      [25, 5, 11, "wrong answer"],
+      [28, 9, 4, null],
+      [29, 13, 2, "wrong answer"],
+      [31, 10, 13, "accepted"],
+      [32, 7, 7, "time limit"],
+      [33, 13, 7, null],
+      [35, 9, 10, "wrong answer"],
+      [36, 7, 13, null],
+      [37, 10, 11, "accepted"],
+      [38, 9, 2, "accepted"],
+      [41, 9, 11, "accepted"],
+      [43, 9, 10, "wrong answer"],
+      [44, 5, 4, "wrong answer"],
+      [46, 5, 7, "wrong answer"]
+    ]
+  ],
+  "expected": {
+    "columns": ["place", "name", "solved"],
+    "rows": [
+      [1, "Uma", 3],
+      [2, "Yara", 2],
+      [2, "Edda", 2],
+      [4, "Goran", 1],
+      [4, "Zeno", 1]
+    ]
+  }
+}

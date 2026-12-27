@@ -27,6 +27,8 @@ const problem = (slug: string, title: string): Problem => ({
   slug,
   title,
   pack: "starter",
+  subject: "algorithms",
+  language: "python",
   difficulty: "easy",
   topics: ["Arrays & Hashing"],
   status: "todo",

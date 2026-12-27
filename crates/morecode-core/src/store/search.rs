@@ -2,10 +2,11 @@
 
 use std::collections::HashMap;
 
+use morecode_judge::pack::Subject;
 use rusqlite::{Row, named_params};
 
 use super::error::Result;
-use super::index::{Difficulty, fts_query, topics_from_column};
+use super::index::{Difficulty, fts_query, subject_from_column, topics_from_column};
 use super::progress::Status;
 use super::{HiddenTopics, Store};
 
@@ -37,6 +38,8 @@ text_enum! {
 /// A problem is listed when it passes every filter. An empty list or `None` filters nothing.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct SearchQuery {
+    /// Only the problems of this subject's packs.
+    pub subject: Option<Subject>,
     /// Matched against the name: the title contains this text, ignoring case, or the slug does,
     /// or every word of it starts a word of the title (ignoring case and accents). Surrounding
     /// white space is ignored; blank text filters nothing.
@@ -60,6 +63,8 @@ pub struct SearchQuery {
 pub struct ProblemSummary {
     pub slug: String,
     pub pack: String,
+    /// What its pack teaches, which also says what it is solved in ([`Subject::language`]).
+    pub subject: Subject,
     pub title: String,
     pub difficulty: Difficulty,
     /// The main topic first, then the others, in the pack's order.
@@ -93,7 +98,7 @@ pub(super) fn text_parameters(text: Option<&str>) -> (Option<String>, String) {
 /// A `NULL` parameter switches its filter off, so one statement serves every query.
 const SEARCH: &str = "
 SELECT p.slug, p.pack, p.title, p.difficulty, p.topic_list,
-       coalesce(g.status, 'todo'), coalesce(g.starred, 0), s.runtime_ns
+       coalesce(g.status, 'todo'), coalesce(g.starred, 0), s.runtime_ns, p.subject
 FROM problems p
 LEFT JOIN progress g ON g.slug = p.slug
 LEFT JOIN submissions s ON s.id = g.best_submission
@@ -101,6 +106,7 @@ WHERE (:text IS NULL
        OR instr(p.title_folded, :text) > 0
        OR instr(p.slug, :text) > 0
        OR p.rowid IN (SELECT rowid FROM problems_fts WHERE problems_fts MATCH :words))
+  AND (:subject IS NULL OR p.subject = :subject)
   AND (:difficulties IS NULL
        OR p.difficulty IN (SELECT value FROM json_each(:difficulties)))
   AND (:topics IS NULL
@@ -145,6 +151,7 @@ fn summary_from_row(row: &Row<'_>, hidden: &HiddenTopics) -> rusqlite::Result<Pr
         status,
         starred: row.get(6)?,
         best_runtime_ns: row.get(7)?,
+        subject: subject_from_column(row, 8)?,
     })
 }
 
@@ -163,6 +170,7 @@ impl Store {
             .query_map(
                 named_params! {
                     ":text": text,
+                    ":subject": query.subject.map(Subject::as_str),
                     ":words": words,
                     ":difficulties": json_set(query.difficulties.iter().map(|d| d.as_str())),
                     ":topics": json_set(query.topics.iter().map(String::as_str)),

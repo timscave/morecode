@@ -39,7 +39,8 @@ interface Card {
  * The lesson Open lesson leads to beside Continue: the problem's own topic's, or, while its topics
  * are hidden (its topic is not to be given away), the path's current one. None without parts.
  */
-function lessonOf(half: HalfDone, path: Path): PathItem | undefined {
+function lessonOf(half: HalfDone, path: Path | undefined): PathItem | undefined {
+  if (!path) return undefined;
   const { slug, topics_hidden } = half.problem;
   const own = topics_hidden
     ? undefined
@@ -59,7 +60,7 @@ function useClockOf(slug: string): number {
  * The problem left half done (B2): "Continue <title>", with its difficulty, its topic, its kept
  * draft and the time on its clock, and Continue beside Open lesson.
  */
-function continueCard(half: HalfDone, path: Path, clock: number, main: string): Card {
+function continueCard(half: HalfDone, path: Path | undefined, clock: number, main: string): Card {
   const { problem, draftSavedAt } = half;
   const [topic] = problem.topics_hidden ? [] : problem.topics;
   const lesson = lessonOf(half, path);
@@ -78,7 +79,7 @@ function continueCard(half: HalfDone, path: Path, clock: number, main: string): 
     buttons: (
       <>
         {lesson && (
-          <Link className="mc-button" to={lessonPath(lesson.slug)}>
+          <Link className="mc-button" to={lessonPath(lesson.slug, undefined, problem.subject)}>
             Open lesson
           </Link>
         )}
@@ -159,7 +160,7 @@ function pathCard(state: PickUpState, main: string): Card {
   };
 }
 
-/** The path of a subject that has no problems, with the name the server says (S13). */
+/** The path of a subject other than Algorithms, with the name the server says (S13). */
 export interface SubjectPath {
   readonly subject: SubjectId;
   readonly name: string;
@@ -167,21 +168,23 @@ export interface SubjectPath {
 }
 
 /**
- * The card of a subject with no problems (S13: System design and every one after it), when its
- * current topic is half done: "Continue Caching", "System design · 1 of 4 lesson parts read · 6 of
- * 14 cards known", Open lesson and Study (its due cards, or every card when none is due). None when
- * nothing there is started.
+ * The card of a subject other than Algorithms (S13), when its current topic is half done: "Continue
+ * Caching", "System design · 1 of 4 lesson parts read · 6 of 14 cards known", Open lesson and Study
+ * (its due cards, or every card when none is due). SQL's has its problems instead: "SQL · lesson
+ * read · 2 of 7 problems solved" and the next one to solve. None when nothing there is started.
  */
 function subjectCard({ subject, name, path }: SubjectPath, main: string): Card | null {
   const topic = currentTopic(path);
   if (topic?.state !== "in_progress") return null;
   const due = topic.due;
+  const next = nextProblem(topic);
   return {
     heading: "Pick up where you left off",
     name: `Continue ${topic.name}`,
     words: [
       name,
       lessonWords(topic),
+      topic.total > 0 ? `${topic.solved} of ${topic.total} problems solved` : null,
       topic.cards > 0 ? `${topic.known} of ${topic.cards} cards known` : null,
     ]
       .filter(Boolean)
@@ -193,9 +196,14 @@ function subjectCard({ subject, name, path }: SubjectPath, main: string): Card |
             Open lesson
           </Link>
         )}
+        {next && (
+          <Link className={main} to={problemPath(next.slug)}>
+            Solve {next.title}
+          </Link>
+        )}
         {topic.cards > 0 && (
           <Link
-            className={main}
+            className={next ? "mc-button" : main}
             to={studyAddress(subject, topic.slug, due > 0 ? undefined : { all: true })}
           >
             {due > 0 ? `Study ${due} ${due === 1 ? "card" : "cards"}` : "Study cards"}
@@ -249,7 +257,7 @@ export function PickUp({
   primary,
 }: {
   path: Path;
-  /** The paths of the subjects with no problems (S13): a card each under the first. */
+  /** The paths of the other subjects (S13): a card each under the first. */
   others?: readonly SubjectPath[];
   primary: boolean;
 }) {
@@ -268,13 +276,21 @@ export function PickUp({
   if (half.status === "loading") {
     return section("Pick up where you left off", <Loading label="Loading where you left off…" />);
   }
-  const card =
-    half.status === "ready"
-      ? continueCard(half.halfDone, path, clock, main)
-      : state && pathCard(state, main);
   // By subject, as two of them may have a topic of the same name.
-  const cards: [string, Card][] = card ? [[ALGORITHMS, card]] : [];
+  const cards: [string, Card][] = [];
+  // The problem left half done is its own subject's card, and the first.
+  const halfOf = half.status === "ready" ? half.halfDone.problem.subject : undefined;
+  if (half.status === "ready" && halfOf !== undefined) {
+    const own = halfOf === ALGORITHMS ? path : others.find((one) => one.subject === halfOf)?.path;
+    cards.push([halfOf, continueCard(half.halfDone, own, clock, main)]);
+  }
+  // Beside another subject's problem, Algorithms has a card only once it is started.
+  const beside = halfOf !== undefined && halfOf !== ALGORITHMS && state?.kind === "next";
+  if (state && (halfOf === undefined || beside)) {
+    cards.push([ALGORITHMS, pathCard(state, beside ? "mc-button" : main)]);
+  }
   for (const other of others) {
+    if (other.subject === halfOf) continue;
     // The one primary button is the first card's: a later one has it only when it is alone.
     const next = subjectCard(other, cards.length === 0 ? main : "mc-button");
     if (next) cards.push([other.subject, next]);

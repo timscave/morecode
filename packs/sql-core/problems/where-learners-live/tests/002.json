@@ -1,0 +1,16 @@
+{
+  "args": [
+    [
+      [1, "Vera", null],
+      [2, "Milo", "Turin"],
+      [3, "Hana", "Turin"],
+      [4, "Sami", null]
+    ]
+  ],
+  "expected": {
+    "columns": ["city"],
+    "rows": [
+      ["Turin"]
+    ]
+  }
+}

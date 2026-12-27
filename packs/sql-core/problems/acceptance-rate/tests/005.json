@@ -1,0 +1,20 @@
+{
+  "args": [
+    [
+      [1, 1, "accepted"],
+      [2, 1, "wrong answer"],
+      [3, 1, "wrong answer"],
+      [4, 1, "wrong answer"],
+      [5, 1, "wrong answer"],
+      [6, 1, "wrong answer"],
+      [7, 1, "wrong answer"],
+      [8, 1, "wrong answer"]
+    ]
+  ],
+  "expected": {
+    "columns": ["problem_id", "rate"],
+    "rows": [
+      [1, "12.5"]
+    ]
+  }
+}

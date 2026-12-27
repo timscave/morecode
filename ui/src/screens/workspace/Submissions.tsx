@@ -229,7 +229,8 @@ function SubmissionBody({
         <span>
           {MODES[one.mode]} · {one.passed} of {one.total} correct · {formatRuntime(one.runtime_ns)}{" "}
           {one.ref_ratio !== null && `(${formatRatio(one.ref_ratio)} the reference) `}·{" "}
-          {memory(one)} · {formatWhen(one.created_at)}
+          {problem.sql ? "" : `${memory(one)} · `}
+          {formatWhen(one.created_at)}
         </span>
       </p>
       {one.error && <pre className="mc-run-error">{one.error}</pre>}
@@ -376,8 +377,8 @@ export function Submissions({
             <tr>
               <th>Verdict</th>
               <th>Cases</th>
-              <th>CPU time</th>
-              <th>Memory</th>
+              <th>{problem.sql ? "Query time" : "CPU time"}</th>
+              {!problem.sql && <th>Memory</th>}
               <th>When</th>
             </tr>
           </thead>
@@ -406,7 +407,7 @@ export function Submissions({
                     </td>
                     <td />
                     <td />
-                    <td />
+                    {!problem.sql && <td />}
                     {when}
                   </tr>
                 );
@@ -428,7 +429,7 @@ export function Submissions({
                     {submission.passed}/{submission.total}
                   </td>
                   <td>{formatRuntime(submission.runtime_ns)}</td>
-                  <td>{memory(submission)}</td>
+                  {!problem.sql && <td>{memory(submission)}</td>}
                   {when}
                 </tr>
               );

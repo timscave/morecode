@@ -63,10 +63,13 @@ pub enum Command {
     /// Read, save or reset the draft code of a problem.
     #[command(subcommand)]
     Draft(Draft),
-    /// Lint Python code.
+    /// Lint Python code, or an SQL problem's query.
     Lint {
         /// The file, or `-` for standard input.
         file: PathBuf,
+        /// The problem it is for: an SQL problem's query is checked against its tables.
+        #[arg(long, value_name = "SLUG")]
+        problem: Option<String>,
     },
     /// Format Python code.
     Fmt {
@@ -347,6 +350,9 @@ pub enum QuizCommand {
 pub struct Filters {
     /// Words of the title, or part of the slug.
     pub text: Option<String>,
+    /// Only this subject's; every subject's when left out (`morecode subjects`).
+    #[arg(long, ignore_case = true)]
+    pub subject: Option<Subject>,
     #[arg(long, ignore_case = true)]
     pub difficulty: Vec<Difficulty>,
     /// A topic's name, in any case. Finds the problems that have it as their main topic or as
@@ -383,6 +389,7 @@ pub enum Subject {
     SystemDesign,
     DataEngineering,
     MachineLearning,
+    Sql,
 }
 
 impl Subject {
@@ -392,6 +399,7 @@ impl Subject {
             Self::SystemDesign => "system-design",
             Self::DataEngineering => "data-engineering",
             Self::MachineLearning => "machine-learning",
+            Self::Sql => "sql",
         }
     }
 }

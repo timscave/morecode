@@ -1,0 +1,10 @@
+{
+  "args": [
+    [],
+    []
+  ],
+  "expected": {
+    "columns": ["name", "revenue", "share", "running_share"],
+    "rows": []
+  }
+}

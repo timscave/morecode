@@ -1,7 +1,7 @@
 /*
- * The addresses of the problem list (docs/architecture/ui.md, "Addresses" and "Problems"):
- * `#/problems?set=…&text=…&difficulty=…&topic=…&status=…&starred=true`. A problem is
- * `#/problems/<slug>`, with its own `?set=` or origin (`problems/origin.ts`).
+ * The addresses of the problem lists (docs/architecture/ui.md, "Addresses" and "Problems"):
+ * `#/problems?set=…&text=…&difficulty=…&topic=…&status=…&starred=true`, and the same query on another
+ * subject's list (`problemsPath`). A problem is `#/problems/<slug>`, with its own `?set=` or origin (`problems/origin.ts`).
  *
  * This file is the one place that writes and reads the list's, and 0.4.0's `#/workspace/<slug>` is
  * turned into a problem's by `redirects.tsx`.
@@ -22,13 +22,16 @@ export function problemsParams(filters: Filters): URLSearchParams {
   return params;
 }
 
-/** The address for a `Link` or `navigate`: `search` is `?…`, or empty. */
-export function problemsAddress(search: string | URLSearchParams): {
+/** The address for a `Link` or `navigate`: `search` is `?…`, or empty; `pathname` is the list's. */
+export function problemsAddress(
+  search: string | URLSearchParams,
+  pathname: string = PROBLEMS,
+): {
   pathname: string;
   search: string;
 } {
   const text = search.toString().replace(/^\?/, "");
-  return { pathname: PROBLEMS, search: text ? `?${text}` : "" };
+  return { pathname, search: text ? `?${text}` : "" };
 }
 
 /** What identifies a list to scroll back to: its query, as it is written. */

@@ -36,7 +36,7 @@ fn the_queue_over_10_000_submissions_takes_under_20_ms() {
         let solved = at >= 10_000 - PROBLEMS;
         let new = NewSubmission {
             slug: specs[at % PROBLEMS].slug.clone(),
-            language: progress::LANGUAGE.into(),
+            language: "python".into(),
             mode: if solved || at % 3 > 0 {
                 Mode::Submit
             } else {

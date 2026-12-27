@@ -1,0 +1,12 @@
+{
+  "args": [
+    [
+      [1, "Hana", null],
+      [2, "Hana", null]
+    ]
+  ],
+  "expected": {
+    "columns": ["id", "keep_id"],
+    "rows": []
+  }
+}

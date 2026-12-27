@@ -1,0 +1,13 @@
+{
+  "args": [
+    [
+      [1, "Mug", "shop"],
+      [2, "Scone", "bakery"]
+    ],
+    []
+  ],
+  "expected": {
+    "columns": ["category", "name", "revenue", "share"],
+    "rows": []
+  }
+}

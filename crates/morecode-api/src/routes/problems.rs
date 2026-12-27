@@ -20,6 +20,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use utoipa::{IntoParams, ToSchema};
 
+use super::subjects::Subject;
 use super::wiki::{Reads, WikiPageSummary};
 use crate::error::{ApiError, ApiJson, ApiPath, ApiQuery, Failures};
 use crate::state::AppState;
@@ -100,6 +101,9 @@ pub(crate) enum Sort {
 #[into_params(parameter_in = Query)]
 #[serde(default, deny_unknown_fields)]
 pub(crate) struct Search {
+    /// Only this subject's problems; every subject's when left out.
+    #[param(inline)]
+    subject: Option<Subject>,
     /// Words of the title, or part of the slug.
     text: Option<String>,
     difficulty: Vec<Difficulty>,
@@ -149,6 +153,7 @@ impl Search {
             None => default_sort(blind, search.set.is_some()),
         };
         Ok(SearchQuery {
+            subject: search.subject.map(Into::into),
             text: search.text,
             difficulties: search.difficulty.into_iter().map(Into::into).collect(),
             topics: search.topic,
@@ -166,6 +171,9 @@ impl Search {
 #[into_params(parameter_in = Query)]
 #[serde(default, deny_unknown_fields)]
 pub(crate) struct PickFrom {
+    /// Only this subject's problems; any subject's when left out.
+    #[param(inline)]
+    subject: Option<Subject>,
     /// Words of the title, or part of the slug.
     text: Option<String>,
     difficulty: Vec<Difficulty>,
@@ -181,6 +189,7 @@ pub(crate) struct PickFrom {
 impl From<PickFrom> for Search {
     fn from(of: PickFrom) -> Self {
         Self {
+            subject: of.subject,
             text: of.text,
             difficulty: of.difficulty,
             topic: of.topic,
@@ -192,10 +201,31 @@ impl From<PickFrom> for Search {
     }
 }
 
+/// What a problem is solved in.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, ToSchema)]
+#[serde(rename_all = "lowercase")]
+pub(crate) enum Language {
+    Python,
+    /// PostgreSQL's SQL.
+    Sql,
+}
+
+impl From<pack::Language> for Language {
+    fn from(of: pack::Language) -> Self {
+        match of {
+            pack::Language::Python => Self::Python,
+            pack::Language::Sql => Self::Sql,
+        }
+    }
+}
+
 #[derive(Serialize, ToSchema)]
 pub(crate) struct ProblemSummary {
     slug: String,
     pack: String,
+    /// What its pack teaches.
+    subject: Subject,
+    language: Language,
     title: String,
     difficulty: Difficulty,
     /// The main topic first, then the others, in the pack's order.
@@ -215,6 +245,8 @@ impl From<Summary> for ProblemSummary {
         Self {
             slug: of.slug,
             pack: of.pack,
+            subject: of.subject.into(),
+            language: of.subject.language().into(),
             title: of.title,
             difficulty: of.difficulty.into(),
             topics: of.topics,
@@ -233,7 +265,8 @@ pub(crate) struct Param {
     r#type: String,
 }
 
-/// The method the user writes, and what a case's input holds.
+/// The method the user writes, and what a case's input holds. An SQL problem has no method: its
+/// `method` is empty and its `params` are its tables, each of type `table`.
 #[derive(Serialize, ToSchema)]
 pub(crate) struct Signature {
     class: String,
@@ -244,6 +277,49 @@ pub(crate) struct Signature {
     params: Vec<Param>,
     /// A type, or `None` for a method that changes an argument in place (and a constructor).
     returns: String,
+}
+
+/// A column of a table, with its type as Postgres writes it: `integer`, `numeric(10,2)`.
+#[derive(Serialize, ToSchema)]
+pub(crate) struct SqlColumn {
+    name: String,
+    r#type: String,
+}
+
+/// A table an SQL problem's query reads.
+#[derive(Serialize, ToSchema)]
+pub(crate) struct SqlTable {
+    name: String,
+    columns: Vec<SqlColumn>,
+    /// The columns of its primary key; empty when it has none.
+    key: Vec<String>,
+}
+
+/// An SQL problem: the answer is one query. A case's input has the rows of each table, in the order
+/// of `tables`, and its expected value is `{"columns": […], "rows": [[…], …]}`, as is an output.
+#[derive(Serialize, ToSchema)]
+pub(crate) struct Sql {
+    tables: Vec<SqlTable>,
+    /// Whether the order of the answer's rows counts.
+    ordered: bool,
+}
+
+impl From<pack::Sql> for Sql {
+    fn from(of: pack::Sql) -> Self {
+        let column = |column: pack::SqlColumn| SqlColumn {
+            name: column.name,
+            r#type: column.ty.to_string(),
+        };
+        let table = |table: pack::SqlTable| SqlTable {
+            name: table.name,
+            columns: table.columns.into_iter().map(column).collect(),
+            key: table.key,
+        };
+        Self {
+            tables: of.tables.into_iter().map(table).collect(),
+            ordered: of.ordered,
+        }
+    }
 }
 
 /// One method of a design problem.
@@ -340,6 +416,9 @@ pub(crate) struct ProblemDetail {
     design: Option<Vec<Method>>,
     #[schema(required = true)]
     round_trip: Option<RoundTrip>,
+    /// An SQL problem's tables; `null` for any other.
+    #[schema(required = true)]
+    sql: Option<Sql>,
     checker: Checker,
     limits: ProblemLimits,
     /// A link, to show with the title.
@@ -378,6 +457,14 @@ pub(super) fn data_urls(images: BTreeMap<String, pack::Image>) -> BTreeMap<Strin
 
 impl ProblemDetail {
     fn new(of: Detail, reads: &Reads) -> Self {
+        let tables = of
+            .sql
+            .iter()
+            .flat_map(|sql| &sql.tables)
+            .map(|table| Param {
+                name: table.name.clone(),
+                r#type: "table".to_owned(),
+            });
         Self {
             summary: of.summary.into(),
             signature: Signature {
@@ -389,8 +476,12 @@ impl ProblemDetail {
                         name: pack::CALLS.to_owned(),
                         r#type: pack::CALLS_TYPE.to_owned(),
                     }))
+                    .chain(tables)
                     .collect(),
-                returns: of.signature.returns.to_string(),
+                returns: match of.sql {
+                    Some(_) => "rows".to_owned(),
+                    None => of.signature.returns.to_string(),
+                },
             },
             design: of.design.map(|design| {
                 design
@@ -404,6 +495,7 @@ impl ProblemDetail {
                     .collect()
             }),
             round_trip: of.round_trip.map(|r| RoundTrip { decode: r.decode }),
+            sql: of.sql.map(Into::into),
             checker: of.checker.into(),
             limits: ProblemLimits {
                 time_factor: of.limits.time_factor,

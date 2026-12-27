@@ -1,0 +1,16 @@
+title = "Days with No Sales"
+difficulty = "Medium"
+topics = ["Dates and text"]
+examples = [1, 2]
+
+[sql]
+ordered = true
+
+[[sql.tables]]
+name = "orders"
+key = ["id"]
+columns = [
+  { name = "id", type = "integer" },
+  { name = "status", type = "text" },
+  { name = "ordered_at", type = "timestamp" },
+]

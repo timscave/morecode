@@ -331,26 +331,27 @@ problems with 10,000 submissions.
 Module `morecode_core::today`: `today(store, catalog)` is what `GET /api/today` answers, a list of
 areas, **one per subject** an installed pack teaches (S11), in `Subject::ALL`'s order:
 **Algorithms** (`algorithms`) always, first, then **System design** (`system-design`), **Data
-engineering** (`data-engineering`) and **Machine learning** (`machine-learning`), each when a pack teaches it. Every problem is Algorithms', the section with Problems; another subject's area has its
-decks and no problems (its `solved`, `total` and `solved_this_week` are 0). An area has its `solved`
+engineering** (`data-engineering`), **Machine learning** (`machine-learning`) and **SQL** (`sql`), each
+when a pack teaches it. An area has its own subject's problems and decks: a subject whose packs have no
+problems has 0 for `solved`, `total` and `solved_this_week`. An area has its `solved`
 and `total`, the problems `solved_this_week` (first solves since Monday, as the [stats](#stats)'
 last week counts `new`; a review is not one), `cards` and `cards_known` (its decks' cards, and how
 many are [known](#when-a-card-comes-back): "32 of 160 cards known", S13), and its `steps`, in this
 order, each **left out when there is none**:
 
 1. **Review**: the problems of `reviews::queue`'s `today` list, in its order, so exactly those
-   `GET /api/reviews` says are due (Algorithms' area only), and `decks`, the area's decks with cards
+   `GET /api/reviews` says are due in the area's subject, and `decks`, the area's decks with cards
    due in the queue's order (`Queue::decks` of its subject); there is a step when either has one.
    `estimate_seconds` adds, for each problem, the usual time of its difficulty, and is left out
    unless every difficulty among them has one.
-2. **Continue** (Algorithms' area): of the problems not solved, the one with the latest draft (`drafts.updated_at`) or
+2. **Continue** (an area with problems): of its problems not solved, the one with the latest draft (`drafts.updated_at`) or
    Run or Submit (`Store::worked_on`; a tie goes to the first slug). It gives the problem, when
    its draft was saved (left out when it has none), `last_worked_at` and `usual_seconds`. Solved, it
    goes, and the one before it comes back.
-3. **Next topic** (Algorithms' area): the first topic of the Algorithms [learning path](catalog.md#the-learning-path)
-   (`Catalog::path(store, Subject::Algorithms)`), in its order, that has problems left (`solved` fewer than its problems, so a
+3. **Next topic** (an area with problems): the first topic of the subject's [learning path](catalog.md#the-learning-path)
+   (`Catalog::path(store, subject)`), in its order, that has problems left (`solved` fewer than its problems, so a
    topic with no problem is passed over), with its counts and its **first lesson**: the first page
-   of the topic in the Algorithms wiki's order, its overview and then its pages by `order`. Finishing a topic
+   of the topic in the subject's wiki order, its overview and then its pages by `order`. Finishing a topic
    moves on to the next one. With no path there is no step. This is not the path's
    [current topic](#the-current-topic): the UI's Pick up reads that from `GET /api/path`.
 

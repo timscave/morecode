@@ -1,0 +1,8 @@
+{
+  "caption": "Wren's `manager_id` is 4. In the second copy of the same table, 4 is Tomas.",
+  "columns": [
+    {"title": "staff person", "pictures": [{"kind": "records", "cols": ["id", "name", "manager_id"], "rows": [["1", "Greta", "NULL"], ["2", "Pavel", "1"], ["4", "Tomas", "1"], ["5", "Wren", "4"]], "marks": {"3": "now"}}]},
+    {"title": "staff boss", "pictures": [{"kind": "records", "cols": ["id", "name"], "rows": [["1", "Greta"], ["2", "Pavel"], ["4", "Tomas"], ["5", "Wren"]], "marks": {"2": "now"}}]},
+    {"title": "Joined", "pictures": [{"kind": "records", "cols": ["name", "manager"], "rows": [["Pavel", "Greta"], ["Tomas", "Greta"], ["Wren", "Tomas"]], "marks": {"2": "done"}}], "note": "Greta has no manager, so no row."}
+  ]
+}

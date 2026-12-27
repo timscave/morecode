@@ -1,0 +1,47 @@
+{
+  "args": [
+    [
+      [1, "Wren", "clerk", "19.00"],
+      [2, "Wren", "barista", "14.00"],
+      [5, "Emil", "barista", "12.50"],
+      [7, "Kaia", "baker", "15.00"],
+      [10, "Milo", "clerk", "16.00"],
+      [11, "Abel", "barista", "21.00"],
+      [14, "Jonas", "baker", "21.50"],
+      [16, "Tomas", "barista", "18.00"],
+      [18, "Ivo", "barista", "21.00"],
+      [20, "Milo", "baker", null],
+      [21, "Suki", "barista", "20.00"],
+      [22, "Ines", "baker", "20.00"],
+      [24, "Dario", "baker", "13.50"],
+      [25, "Otis", "baker", "18.50"],
+      [27, "Yara", "clerk", "22.00"],
+      [29, "Edda", "barista", "15.50"],
+      [30, "Anouk", "baker", "17.00"],
+      [32, "Lena", "barista", "18.50"],
+      [34, "Uma", "barista", "18.00"],
+      [36, "Nadia", "clerk", "13.00"],
+      [39, "Suki", "clerk", "19.50"],
+      [41, "Vera", "clerk", "15.50"],
+      [43, "Edda", "clerk", "22.00"],
+      [46, "Quinn", "barista", "13.00"],
+      [47, "Dario", "clerk", "16.50"]
+    ]
+  ],
+  "expected": {
+    "columns": ["role", "name", "hourly_wage"],
+    "rows": [
+      ["baker", "Ines", "20.00"],
+      ["baker", "Jonas", "21.50"],
+      ["baker", "Otis", "18.50"],
+      ["barista", "Abel", "21.00"],
+      ["barista", "Ivo", "21.00"],
+      ["barista", "Lena", "18.50"],
+      ["barista", "Suki", "20.00"],
+      ["clerk", "Edda", "22.00"],
+      ["clerk", "Suki", "19.50"],
+      ["clerk", "Wren", "19.00"],
+      ["clerk", "Yara", "22.00"]
+    ]
+  }
+}

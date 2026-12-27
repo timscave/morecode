@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { REVIEW } from "../../addresses";
+import { ALGORITHMS, problemsPath, REVIEW, type SubjectId } from "../../addresses";
 import { type Api, type Schemas, unwrap } from "../../api/client";
 import { blindSettled, onBlindChange, orderHidden } from "../../blind";
 import { lessonOf, readPath } from "../learn/path";
-import { PROBLEMS, problemsAddress } from "../practice/address";
+import { problemsAddress } from "../practice/address";
 import { practicePlace } from "../practice/place";
 import { index, inListOrder } from "../problems/filters";
 import { type Origin, originQuery } from "../problems/origin";
@@ -77,12 +77,17 @@ interface Read {
 const NO_SET = "\0none";
 const ALL = "\0all";
 
-/** The list of a set: as it was left, when that was this set, else the set with no filters. */
-function listPath(api: Api, setId: string): { pathname: string; search: string } {
-  const params = new URLSearchParams(practicePlace(api).search);
-  if ((params.get("set") ?? "") === setId) return problemsAddress(params);
+/** `subject`'s list of a set: as it was left, when that was this set, else the set with no filters. */
+function listPath(
+  api: Api,
+  setId: string,
+  subject: SubjectId | undefined,
+): { pathname: string; search: string } {
+  const pathname = problemsPath(subject);
+  const params = new URLSearchParams(practicePlace(api, pathname).search);
+  if ((params.get("set") ?? "") === setId) return problemsAddress(params, pathname);
   return {
-    pathname: PROBLEMS,
+    pathname,
     search: setId === "" ? "" : `?set=${encodeURIComponent(setId)}`,
   };
 }
@@ -175,13 +180,16 @@ function fromReview(due: readonly SetNeighbor[] | undefined, slug: string): Prob
  * Accepted progress. A lesson part has no order and gives the way back only; a review's order is
  * the due list. A set that does not exist or does not hold this problem gives no arrows and no
  * error, and the way back is the list. `setParam` is null when the address has no `set` at all, and
- * empty for All problems; a set takes the place of an origin.
+ * empty for All problems, which are those of the problem's own subject; a set takes the place of an
+ * origin. `subject` is the problem's, once it is read: the list the way back leads to is that
+ * subject's.
  */
 export function useProblemSetNav(
   api: Api,
   slug: string,
   setParam: string | null,
   origin: Origin | null = null,
+  subject?: SubjectId,
 ) {
   const from = setParam === null ? origin : null;
   const key =
@@ -218,15 +226,23 @@ export function useProblemSetNav(
       if (setParam === null) {
         if (from?.from === "wiki") {
           // Under the lesson's own address: `/learn/<topic>/<part>`.
-          const path = await readPath(api);
-          const at = lessonOf(path.topics, from.page);
-          const part = path.topics
-            .flatMap((topic) => topic.lesson.parts)
-            .find((one) => one.slug === from.page);
-          if (at && part) return { lesson: { title: part.title, address: at.address } };
-          // A page that is no part of a lesson: the wiki route sends it where it belongs.
+          const inLesson = async (of?: SubjectId) => {
+            const { topics } = await readPath(api, undefined, of);
+            const at = lessonOf(topics, from.page, of);
+            const part = topics
+              .flatMap((topic) => topic.lesson.parts)
+              .find((one) => one.slug === from.page);
+            return at && part ? { title: part.title, address: at.address } : undefined;
+          };
+          const lesson = await inLesson();
+          if (lesson) return { lesson };
           const params = { path: { slug: from.page } };
           const page = await api.client.GET("/api/wiki/{slug}", { params }).then(unwrap);
+          // A lesson of another subject that has problems, such as SQL.
+          const other =
+            page.subject === ALGORITHMS ? undefined : await inLesson(page.subject).catch(() => {});
+          if (other) return { lesson: other };
+          // A page that is no part of a lesson: the wiki route sends it where it belongs.
           return { lesson: { title: page.title, address: wikiPath(from.page) } };
         }
         if (from?.from === "review") {
@@ -242,7 +258,9 @@ export function useProblemSetNav(
         .GET("/api/problems", { params: { query: { sort: "path" } } })
         .then(unwrap);
       if (setParam === "") {
-        const all = await inPath;
+        const every = await inPath;
+        const own = every.find((problem) => problem.slug === slug)?.subject;
+        const all = every.filter((problem) => problem.subject === own);
         return { all, hidden: await orderHidden(api, all) };
       }
       const [set, all] = await Promise.all([fetchSet(api, setParam), inPath]);
@@ -282,7 +300,7 @@ export function useProblemSetNav(
       total: ordered.length,
     };
     return {
-      back: toList(listPath(api, setParam), title),
+      back: toList(listPath(api, setParam, ordered[at]?.subject), title),
       steps: stepsAt(ordered, at),
       progress: {
         title,
@@ -298,8 +316,9 @@ export function useProblemSetNav(
   const back = useMemo((): ProblemBack | null => {
     if (nav) return nav.back;
     if (key !== NO_SET && !ready) return null;
-    return toList(problemsAddress(practicePlace(api).search), "Problems");
-  }, [api, nav, key, ready]);
+    const list = problemsPath(subject);
+    return toList(problemsAddress(practicePlace(api, list).search, list), "Problems");
+  }, [api, nav, key, ready, subject]);
 
   return { nav, back, refresh };
 }

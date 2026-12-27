@@ -320,7 +320,7 @@ impl Work {
         }
         let new = NewSubmission {
             slug: self.problem.slug.clone(),
-            language: progress::LANGUAGE.to_owned(),
+            language: self.problem.meta.language().as_str().to_owned(),
             mode: match self.mode {
                 Mode::Run => Recorded::Run,
                 Mode::Submit => Recorded::Submit,

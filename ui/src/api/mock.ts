@@ -18,6 +18,7 @@ import {
 } from "./mockPacks";
 import { mockQuizzes, sampleQuizzes } from "./mockQuizzes";
 import { type MockReview, mockMastered, mockReview, mockReviews, TODAY } from "./mockReviews";
+import { lintSql, runSql, SQL_DETAIL, SQL_HIDDEN_CASE, SQL_PACK, SQL_PROBLEM } from "./mockSql";
 import { visuals } from "./mockVisuals";
 
 export type MockHandler = (
@@ -43,8 +44,15 @@ export function eventStream(events: readonly { event?: string; data: unknown }[]
   return new Response(text, { headers: { "content-type": "text/event-stream" } });
 }
 
-/** A problem as the mock keeps it: whether its topics are hidden is said as it is answered. */
-export type MockProblem = Omit<Schemas["ProblemSummary"], "topics_hidden">;
+/**
+ * A problem as the mock keeps it: whether its topics are hidden is said as it is answered, and so is
+ * its subject when it has none of its own, which is Algorithms.
+ */
+export type MockProblem = Omit<
+  Schemas["ProblemSummary"],
+  "topics_hidden" | "subject" | "language"
+> &
+  Partial<Pick<Schemas["ProblemSummary"], "subject" | "language">>;
 
 function problems(): MockProblem[] {
   return [
@@ -91,6 +99,7 @@ function details(summary: Schemas["ProblemSummary"], method: string): Schemas["P
       returns: "int",
     },
     design: null,
+    sql: null,
     round_trip: null,
     checker: { kind: "exact" },
     limits: { time_factor: 50, memory_mb: 256, extra_memory_mb: 100 },
@@ -107,6 +116,7 @@ function details(summary: Schemas["ProblemSummary"], method: string): Schemas["P
     case_count: 3,
     images: {},
     wiki: [],
+    ...(summary.language === "sql" && SQL_DETAIL),
   };
 }
 
@@ -586,8 +596,9 @@ function learningPath(
   const groups = pack ? groupsFor(spec, pack.groups) : groupOf;
   const numberOf = new Map(spec.map(([name], at) => [name, at + 1]));
   const topics = spec.map(([name, ...before], at): Schemas["PathItem"] => {
-    // Only Algorithms has problems: another subject's topics are lessons and decks of cards.
-    const of = pack ? [] : problems.filter((problem) => problem.topics[0] === name);
+    const of = problems.filter(
+      (problem) => problem.subject === subject && problem.topics[0] === name,
+    );
     const pages = wiki
       .filter((page) => page.subject === subject && page.topics[0] === name)
       .sort((a, b) => Number(Boolean(b.overview)) - Number(Boolean(a.overview)));
@@ -893,6 +904,24 @@ type Judged = Omit<Schemas["SubmissionCase"], "index" | "input" | "stderr" | "ti
   input: unknown[];
   stdout: string;
 };
+
+/** The same for a query (`runSql`). */
+function judgeSql(
+  code: string,
+  cases: readonly { name: string; input: unknown[]; expected: unknown }[],
+  mode: Schemas["Mode"],
+): { cases: Judged[]; syntax: Schemas["SyntaxError"] | null } {
+  const { syntax, answer } = runSql(code);
+  if (syntax) return { cases: [], syntax };
+  const judged: Judged[] = [];
+  for (const one of cases) {
+    const { output, message } = answer(one.expected);
+    const verdict = message === null ? "accepted" : "wrong_answer";
+    judged.push({ ...one, output, message, verdict, stdout: "" });
+    if (mode === "submit" && verdict !== "accepted") break;
+  }
+  return { cases: judged, syntax: null };
+}
 
 /**
  * The judge, as far as the screens can tell: `return 3` answers 3 to every case, `raise` raises,
@@ -1295,7 +1324,7 @@ export function createMockApi(
   const decks = options.cards ?? (SEED_HISTORY ? SEED_DECKS : new Map());
   const subjects =
     options.subjects ??
-    (SEED_HISTORY ? ["algorithms", "system-design", "data-engineering"] : ["algorithms"]);
+    (SEED_HISTORY ? ["algorithms", "system-design", "data-engineering", "sql"] : ["algorithms"]);
   const design: MockPack = options.sameTopics
     ? SYSTEM_DESIGN_SMALL
     : {
@@ -1309,8 +1338,9 @@ export function createMockApi(
   const others: MockPacks = {
     "system-design": design,
     "data-engineering": DATA_ENGINEERING_SMALL,
+    sql: SQL_PACK,
   };
-  /** The packs of the installed subjects with no problems, in the subjects' order. */
+  /** The packs of the installed subjects but Algorithms, in the subjects' order. */
   const packs: MockPacks = Object.fromEntries(
     subjects.flatMap((subject) => {
       const pack = others[subject];
@@ -1321,7 +1351,10 @@ export function createMockApi(
   const preset = options.progress ?? (SEED_HISTORY ? "full" : undefined);
   const demo = preset ? demoData(preset, Date.now()) : null;
   const data = {
-    problems: demo ? demo.problems : problems(),
+    problems: [
+      ...(demo ? demo.problems : problems()),
+      ...(subjects.includes("sql") ? [{ ...SQL_PROBLEM, topics: [...SQL_PROBLEM.topics] }] : []),
+    ] as MockProblem[],
     wiki: wikiPages(packs),
     /** The packs' sets, in the packs' load order. */
     sets: sets(),
@@ -1403,6 +1436,8 @@ export function createMockApi(
    * day it comes back until it is solved again.
    */
   const answered = (problem: MockProblem): Schemas["ProblemSummary"] => ({
+    subject: "algorithms",
+    language: "python",
     ...problem,
     topics_hidden:
       data.settings.blind &&
@@ -1508,6 +1543,7 @@ export function createMockApi(
       const problem = data.problems.find((p) => p.slug === slug);
       if (!problem) return refuse(404, "unknown_problem", `No pack has a problem "${slug}"`);
       const { examples } = detail(problem);
+      const isSql = problem.language === "sql";
       const packCase = ({ number, args, expected }: Schemas["Example"]) => ({
         name: `pack:${number}`,
         input: args,
@@ -1515,7 +1551,7 @@ export function createMockApi(
       });
       const wanted =
         mode === "submit"
-          ? [...examples, HIDDEN_CASE].map(packCase)
+          ? [...examples, isSql ? SQL_HIDDEN_CASE : HIDDEN_CASE].map(packCase)
           : [
               ...examples.map(packCase),
               ...casesOf(slug).map(({ id, input, expected }) => ({
@@ -1524,9 +1560,10 @@ export function createMockApi(
                 expected,
               })),
             ];
-      const { cases, syntax } = judge(code, wanted, mode);
+      const { cases, syntax } = isSql ? judgeSql(code, wanted, mode) : judge(code, wanted, mode);
       const right = !syntax && cases.every(({ verdict }) => verdict === "accepted");
-      const cost = mode === "submit" && right ? compare(code) : null;
+      // A query is judged on being right: it is not compared with the reference.
+      const cost = mode === "submit" && right && !isSql ? compare(code) : null;
       const last = cases.at(-1);
       if (cost?.comparison.stopped && last) {
         Object.assign(last, { verdict: "time_limit", output: null });
@@ -1544,13 +1581,13 @@ export function createMockApi(
       const submission = nextSubmission;
       nextSubmission += 1;
       const runtime_ns = syntax ? null : (cost?.runtime_ns ?? 38_000_000);
-      const memory_bytes = syntax ? null : (cost?.memory_bytes ?? 12.5 * MB);
+      const memory_bytes = syntax || isSql ? null : (cost?.memory_bytes ?? 12.5 * MB);
       const comparison = cost?.comparison ?? null;
       const ref_ratio = comparison && !comparison.stopped ? comparison.ratio : null;
       data.submissions.unshift({
         id: submission,
         slug,
-        language: "python",
+        language: problem.language ?? "python",
         mode,
         code,
         verdict,
@@ -1559,7 +1596,7 @@ export function createMockApi(
         runtime_ns,
         memory_kb: memory_bytes === null ? null : memory_bytes / 1024,
         ref_ratio,
-        error: syntax ? `SyntaxError on line ${syntax.line}: ${syntax.message}` : null,
+        error: syntax ? `${syntax.type} on line ${syntax.line}: ${syntax.message}` : null,
         solve_time_seconds:
           mode === "submit" && verdict === "accepted" ? (elapsed_seconds ?? null) : null,
         created_at: now(),
@@ -1620,10 +1657,12 @@ export function createMockApi(
     [
       "GET /api/problems",
       (request) => {
-        // Of the route's filters only `set`: the app does the others in the page.
+        // Of the route's filters only `set` and `subject`: the app does the others in the page.
         const params = new URL(request.url).searchParams;
-        const within = problemsOf(params.get("set"));
-        if (within instanceof Response) return within;
+        const every = problemsOf(params.get("set"));
+        if (every instanceof Response) return every;
+        const subject = params.get("subject");
+        const within = every.filter((one) => subject === null || one.subject === subject);
         if (params.get("sort") === "path") {
           // The learning path's order, given even while topics are hidden: topic by topic as the
           // path has them, a topic's problems in pack order, the rest last.
@@ -1679,7 +1718,7 @@ export function createMockApi(
           subjects.map((id): Schemas["SubjectSummary"] => {
             const path = pathOf(id);
             const pages = data.wiki.filter((page) => page.subject === id);
-            const own = id === "algorithms" ? listed() : [];
+            const own = listed().filter((problem) => problem.subject === id);
             return {
               id,
               name: SUBJECT_NAMES[id],
@@ -1752,7 +1791,11 @@ export function createMockApi(
     ],
     [
       "POST /api/lint",
-      async (request) => json(lint(((await request.json()) as Schemas["Code"]).code)),
+      async (request) => {
+        const { code, slug } = (await request.json()) as Schemas["LintedCode"];
+        const problem = data.problems.find((one) => one.slug === slug);
+        return json(problem?.language === "sql" ? lintSql(code) : lint(code));
+      },
     ],
     [
       "POST /api/format",
@@ -1768,7 +1811,8 @@ export function createMockApi(
     ["GET /api/problems/{slug}/cases", forProblem(({ slug }) => json(casesOf(slug)))],
     [
       "POST /api/problems/{slug}/cases",
-      forProblem(async ({ slug }, request) => {
+      forProblem(async (problem, request) => {
+        const { slug } = problem;
         const body = (await request.json()) as Schemas["NewCase"];
         let { input, expected = null } = body;
         if (body.submission != null) {
@@ -1778,7 +1822,8 @@ export function createMockApi(
           input = kept.input as unknown[];
           expected = kept.expected ?? null;
         }
-        if (!input || input.some((value) => typeof value !== "string")) {
+        if (problem.language === "sql") expected ??= SQL_DETAIL.examples[0]?.expected ?? null;
+        else if (!input || input.some((value) => typeof value !== "string")) {
           return refuse(422, "invalid_case", "invalid test case: s (str): not a string");
         }
         lastCase += 1;

@@ -1,0 +1,33 @@
+{
+  "args": [
+    [
+      [2, "Winter Harbour", "trees", 55],
+      [5, "Glass Harbour", "strings", 60],
+      [8, "River Bowls", "hashing", 15],
+      [11, "Paper Letters", "hashing", 30],
+      [13, "Tiny Bridge", "trees", null],
+      [15, "Copper Yard", "strings", 60],
+      [18, "Paper Keys", "hashing", 30],
+      [21, "Winter Keys", "graphs", 15],
+      [22, "Paper Ladder", "arrays", 5],
+      [23, "Glass Yard", "strings", null],
+      [24, "River Keys", "graphs", 5],
+      [26, "Winter Bowls", "graphs", null],
+      [27, "Glass Harbour", "hashing", 40],
+      [28, "Copper Maze", "strings", 5],
+      [29, "Lost Yard", "strings", 45]
+    ]
+  ],
+  "expected": {
+    "columns": ["id", "title", "topic", "minutes"],
+    "rows": [
+      [5, "Glass Harbour", "strings", 60],
+      [11, "Paper Letters", "hashing", 30],
+      [15, "Copper Yard", "strings", 60],
+      [18, "Paper Keys", "hashing", 30],
+      [21, "Winter Keys", "graphs", 15],
+      [27, "Glass Harbour", "hashing", 40],
+      [29, "Lost Yard", "strings", 45]
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "caption": "The last three days up to 6 March. On the 3rd and the 4th nothing was sold.",
+  "columns": [
+    {"title": "ROWS 2 PRECEDING", "pictures": [{"kind": "records", "cols": ["day", "revenue"], "rows": [["2 March", "21"], ["5 March", "14"], ["6 March", "7"]], "marks": {"0": "bad", "1": "now", "2": "now"}}], "note": "Three rows, but five days: 42."},
+    {"title": "RANGE '2 days'", "pictures": [{"kind": "records", "cols": ["day", "revenue"], "rows": [["2 March", "21"], ["5 March", "14"], ["6 March", "7"]], "marks": {"1": "done", "2": "done"}}], "note": "From the 4th to the 6th: 21."}
+  ]
+}

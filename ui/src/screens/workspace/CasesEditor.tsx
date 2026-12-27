@@ -3,6 +3,9 @@ import { type FormEvent, useRef, useState, useSyncExternalStore } from "react";
 import type { Schemas } from "../../api/client";
 import { useApi } from "../../api/context";
 import { customCases, type TestCase } from "./customCases";
+import { RowsEditor } from "./RowsEditor";
+import { InputTable, RowsTable } from "./RowsTable";
+import { type Cells, fromCells, readAnswer, readRows, toCells } from "./rows";
 
 type Problem = Schemas["ProblemDetail"];
 
@@ -32,6 +35,8 @@ export function parseValue(name: string, type: string, text: string): unknown {
 interface Editing {
   readonly of: TestCase | null;
   readonly input: readonly string[];
+  /** The rows of each table of an SQL problem, in the place of `input`. */
+  readonly tables: readonly Cells[];
   readonly expected: string;
 }
 
@@ -52,8 +57,16 @@ export function CasesEditor({ problem }: { problem: Problem }) {
   const store = customCases(api, problem.slug);
   const { cases, error: loadError } = useSyncExternalStore(store.subscribe, store.snapshot);
   const { params, returns } = problem.signature;
-  const { examples } = problem;
-  const blank: Editing = { of: null, input: params.map(() => ""), expected: "" };
+  const { examples, sql } = problem;
+  const cellsOf = (input: readonly unknown[]): Cells[] =>
+    sql ? sql.tables.map((_, i) => toCells(readRows(input[i]))) : [];
+  const blank: Editing = {
+    of: null,
+    input: params.map(() => ""),
+    // A first example is easier to change than empty tables are to fill.
+    tables: cellsOf(examples[0]?.args ?? []),
+    expected: "",
+  };
   const [form, setForm] = useState<Editing>(blank);
   const [picked, setPicked] = useState<Picked>(
     examples.length > 0 ? { kind: "example", at: 0 } : { kind: "new" },
@@ -71,6 +84,7 @@ export function CasesEditor({ problem }: { problem: Problem }) {
     return {
       of: one,
       input: params.map((_, i) => json(input[i] ?? null)),
+      tables: cellsOf(input),
       expected: one.expected == null ? "" : json(one.expected),
     };
   };
@@ -98,12 +112,14 @@ export function CasesEditor({ problem }: { problem: Problem }) {
     try {
       // A design problem's calls and results hold the ints of whichever methods they name.
       const typed = (type: string) => (problem.design ? "int" : type);
-      const input = params.map(({ name, type }, i) =>
-        parseValue(name, typed(type), form.input[i] ?? ""),
-      );
-      const expected = form.expected.trim()
-        ? { expected: parseValue("Expected", typed(returns), form.expected) }
-        : {};
+      const input: unknown[] = sql
+        ? sql.tables.map((table, i) => fromCells(table, form.tables[i] ?? []))
+        : params.map(({ name, type }, i) => parseValue(name, typed(type), form.input[i] ?? ""));
+      // A query's expected rows are always the reference's.
+      const expected =
+        !sql && form.expected.trim()
+          ? { expected: parseValue("Expected", typed(returns), form.expected) }
+          : {};
       // The case being changed, if it is still there: one deleted elsewhere is not deleted again.
       const replaced = open.kind === "mine" ? form.of : null;
       await store.add({ input, ...expected });
@@ -178,6 +194,7 @@ export function CasesEditor({ problem }: { problem: Problem }) {
 
   const example = open.kind === "example" ? examples[open.at] : undefined;
   const one = open.kind === "mine" ? mine.find(({ id }) => id === open.id) : undefined;
+  const answer = readAnswer(example?.expected);
 
   return (
     <div className="mc-cases">
@@ -229,7 +246,21 @@ export function CasesEditor({ problem }: { problem: Problem }) {
         </button>
       </div>
       <div id="mc-try-panel" role="tabpanel" aria-labelledby={`mc-try-tab-${shownKey}`}>
-        {example ? (
+        {example && sql ? (
+          <>
+            <div className="mc-rows-row">
+              {sql.tables.map((table, i) => (
+                <InputTable key={table.name} table={table} rows={readRows(example.args[i])} />
+              ))}
+            </div>
+            {answer && (
+              <figure className="mc-rows-figure mc-rows-answer">
+                <figcaption>Expected</figcaption>
+                <RowsTable label="Expected" columns={answer.columns} rows={answer.rows} />
+              </figure>
+            )}
+          </>
+        ) : example ? (
           <div className="mc-try-values">
             {params.map(({ name, type }, i) => (
               <label key={name}>
@@ -252,7 +283,20 @@ export function CasesEditor({ problem }: { problem: Problem }) {
             aria-label={one ? `Edit test case ${number(one)}` : "Add a test case"}
             onSubmit={(event) => void save(event)}
           >
-            {params.map(({ name, type }, i) => (
+            {sql?.tables.map((table, i) => (
+              <RowsEditor
+                key={table.name}
+                table={table}
+                cells={form.tables[i] ?? []}
+                onChange={(cells) =>
+                  setForm({
+                    ...form,
+                    tables: sql.tables.map((_, at) => (at === i ? cells : (form.tables[at] ?? []))),
+                  })
+                }
+              />
+            ))}
+            {(sql ? [] : params).map(({ name, type }, i) => (
               <label key={name}>
                 <span>
                   {name} <small>{type}</small>
@@ -270,21 +314,24 @@ export function CasesEditor({ problem }: { problem: Problem }) {
                 />
               </label>
             ))}
-            <label>
-              <span>
-                Expected <small>may be left empty</small>
-              </span>
-              <textarea
-                name="expected"
-                rows={1}
-                spellCheck={false}
-                value={form.expected}
-                onChange={(event) => setForm({ ...form, expected: event.target.value })}
-              />
-            </label>
+            {!sql && (
+              <label>
+                <span>
+                  Expected <small>may be left empty</small>
+                </span>
+                <textarea
+                  name="expected"
+                  rows={1}
+                  spellCheck={false}
+                  value={form.expected}
+                  onChange={(event) => setForm({ ...form, expected: event.target.value })}
+                />
+              </label>
+            )}
             <p className="mc-ws-empty">
-              Values are written as JSON. Without an expected value, the reference solution gives
-              it.
+              {sql
+                ? "An empty cell is NULL; '' is an empty text. The reference query gives the expected rows."
+                : "Values are written as JSON. Without an expected value, the reference solution gives it."}
             </p>
             {error && (
               <p className="mc-ws-error" role="alert">

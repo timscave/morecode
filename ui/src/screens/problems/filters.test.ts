@@ -21,6 +21,8 @@ type Problem = Schemas["ProblemSummary"];
 const problem = (slug: string, title: string, more: Partial<Problem> = {}): Problem => ({
   slug,
   pack: "starter",
+  subject: "algorithms",
+  language: "python",
   title,
   difficulty: "easy",
   topics: [],

@@ -1,0 +1,28 @@
+{
+  "args": [
+    [
+      [1, "Edda", null],
+      [2, "Vera", null],
+      [4, "Luca", null],
+      [5, "Anouk", 1],
+      [7, "Suki", null],
+      [10, "Ivo", null],
+      [13, "Suki", 1],
+      [16, "Sami", 1],
+      [17, "Bram", 16],
+      [20, "Ivo", null]
+    ]
+  ],
+  "expected": {
+    "columns": ["id", "name"],
+    "rows": [
+      [1, "Edda"],
+      [2, "Vera"],
+      [4, "Luca"],
+      [7, "Suki"],
+      [10, "Ivo"],
+      [17, "Bram"],
+      [20, "Ivo"]
+    ]
+  }
+}

@@ -1,10 +1,11 @@
 /*
- * The learning path, read once for the problem: its Lesson tab shows a topic's lesson from it, and
+ * The learning path of the problem's subject, read once for the problem: its Lesson tab shows a topic's lesson from it, and
  * every link from the problem to a wiki page, in the statement or the reading panel, writes the
  * lesson's address (`/learn/<topic>/<part>`) from it, not the wiki's (docs/architecture/ui.md, "A
  * problem").
  */
 import { createContext, type ReactNode, useCallback, useContext } from "react";
+import type { SubjectId } from "../../addresses";
 import { lessonOf, usePath } from "../learn/path";
 import { WikiAddressProvider } from "../wiki/WikiLink";
 
@@ -20,12 +21,18 @@ export function useProblemPath(): Loaded {
 }
 
 /** Reads the path and gives it, and the addresses of the lessons, to the problem's side. */
-export function ProblemPathProvider({ children }: { children: ReactNode }) {
-  const path = usePath();
+export function ProblemPathProvider({
+  subject,
+  children,
+}: {
+  subject: SubjectId;
+  children: ReactNode;
+}) {
+  const path = usePath(subject);
   const topics = path.status === "ready" ? path.data.topics : null;
   const address = useCallback(
-    (slug: string) => (topics ? (lessonOf(topics, slug)?.address ?? null) : null),
-    [topics],
+    (slug: string) => (topics ? (lessonOf(topics, slug, subject)?.address ?? null) : null),
+    [topics, subject],
   );
   return (
     <ProblemPath.Provider value={path}>

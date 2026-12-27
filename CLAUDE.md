@@ -1,6 +1,6 @@
 # MoreCode
 
-An offline Linux desktop app for practising coding interview problems in Python: a problem list, a
+An offline Linux desktop app for practising coding interview problems in Python and SQL: a problem list, a
 workspace with an editor, a sandboxed judge, history and progress, plus a CLI and an MCP server with
 the same features. The design is in [`docs/plan.md`](docs/plan.md); the workflow every agent follows
 is in [`AGENTS.md`](AGENTS.md). **Read both before your first change.**
@@ -33,11 +33,13 @@ is in [`AGENTS.md`](AGENTS.md). **Read both before your first change.**
 | Command | What it does |
 |---|---|
 | `scripts/checks.sh` | The fast tier, the pre-push check and CI's `CI passed`: rustfmt, clippy, Rust tests, the fetch script's tests, the starter pack's references against their cases, the wiki's visuals against their sources, Biome, the colour check, `tsc`, Vitest |
-| `scripts/fetch-runtime.sh` | Downloads the pinned Python 3.12 and ruff (`runtime.lock`) into `runtime/` and precompiles the stdlib; run it once in a new clone or worktree |
+| `scripts/fetch-runtime.sh` | Downloads the pinned Python 3.12, ruff and PostgreSQL (`runtime.lock`) into `runtime/` and precompiles the stdlib; run it once in a new clone or worktree |
+| `scripts/build-postgres.sh` | Builds the pinned PostgreSQL of SQL problems in Docker and leaves its archive in `.cache/archives/`, where `fetch-runtime.sh` looks first (needs the network once; only to change its version) |
 | `runtime/python/bin/python3 scripts/import-openleetcode.py --all` | Re-imports the starter pack's cases from the pinned openleetcode commit (needs the network; development only) |
 | `runtime/python/bin/python3 -I -B scripts/content/scaffold.py <pack> <slug>…` | Writes a new problem's mechanical files and stages its upstream material in `.cache/content/` (needs the network once; development only) |
 | `runtime/python/bin/python3 -I -B scripts/content/build_cases.py <pack> [slug…]` | Builds a problem's cases from its recipe in `content/<pack>/`, cross-checked against upstream solutions (see `docs/architecture/content.md`, "Building packs") |
 | `runtime/python/bin/python3 -I -B scripts/content/build_visuals.py <pack> [name…]` | Records the animations and drawings of a pack's wiki from `content/<pack>/wiki/` (see `docs/architecture/content.md`, "Visuals"); `--check` says which are stale |
+| `runtime/python/bin/python3 -I -B scripts/content/build_sql.py [slug…]` | Builds the cases of `packs/sql-core`'s problems and the results in its lessons by running each query in the judge's harness, and checks its wrong queries (see `docs/architecture/content.md`, "The SQL pack"); `--check` writes nothing and says what is stale |
 | `scripts/install-hooks.sh` | Installs the git pre-push hook that runs `scripts/checks.sh` |
 | `scripts/secrets.sh` | gitleaks over the history of the checked-out commit (needs `gitleaks` on `PATH`) |
 | `scripts/cut-release.sh X.Y.Z prepare\|branch\|tag` | The maintainer's release steps; read [`docs/RELEASING.md`](docs/RELEASING.md) first |

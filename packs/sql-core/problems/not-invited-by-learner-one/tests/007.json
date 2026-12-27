@@ -1,0 +1,37 @@
+{
+  "args": [
+    [
+      [1, "Edda", null],
+      [4, "Nadia", null],
+      [7, "Petra", 4],
+      [8, "Jonas", 1],
+      [9, "Ivo", 1],
+      [11, "Bram", null],
+      [13, "Yara", null],
+      [14, "Hana", 7],
+      [16, "Wren", 11],
+      [17, "Uma", 1],
+      [19, "Farah", 11],
+      [22, "Nadia", 9],
+      [24, "Nour", 1],
+      [26, "Nour", null],
+      [27, "Vera", 8]
+    ]
+  ],
+  "expected": {
+    "columns": ["id", "name"],
+    "rows": [
+      [1, "Edda"],
+      [4, "Nadia"],
+      [7, "Petra"],
+      [11, "Bram"],
+      [13, "Yara"],
+      [14, "Hana"],
+      [16, "Wren"],
+      [19, "Farah"],
+      [22, "Nadia"],
+      [26, "Nour"],
+      [27, "Vera"]
+    ]
+  }
+}

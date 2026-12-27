@@ -9,7 +9,7 @@
 mod cases;
 mod stats;
 
-use crate::catalog::{Catalog, CatalogError};
+use crate::catalog::{Catalog, CatalogError, Language};
 use crate::store::{
     CaseResult, Mode, NewSubmission, Progress, Result, SolveTime, Store, Submission,
 };
@@ -28,9 +28,6 @@ pub const ACCEPTED: &str = "accepted";
 
 /// The verdict of a submission that MoreCode itself failed to judge: it says nothing of the code.
 pub const INTERNAL_ERROR: &str = "internal_error";
-
-/// The language of drafts. The only one in wave 1.
-pub const LANGUAGE: &str = "python";
 
 /// Whether this submission solves its problem: a Submit that was accepted. A Run never does, as
 /// it tries only some of the cases.
@@ -128,9 +125,9 @@ pub struct EditorCode {
     pub saved_at: Option<i64>,
 }
 
-/// Keep `code` as the draft of `slug`. It changes no status.
-pub fn save_draft(store: &Store, slug: &str, code: &str) -> Result<()> {
-    store.save_draft(slug, LANGUAGE, code)
+/// Keep `code`, in `language` ([`Catalog::language`]), as the draft of `slug`. It changes no status.
+pub fn save_draft(store: &Store, slug: &str, language: Language, code: &str) -> Result<()> {
+    store.save_draft(slug, language.as_str(), code)
 }
 
 /// The saved draft of `slug`, else its starter code; `None` when there is neither.
@@ -139,7 +136,7 @@ pub fn load_draft(
     catalog: &Catalog,
     slug: &str,
 ) -> std::result::Result<Option<EditorCode>, CatalogError> {
-    if let Some(draft) = store.draft(slug, LANGUAGE)? {
+    if let Some(draft) = store.draft(slug, catalog.language(slug).as_str())? {
         return Ok(Some(EditorCode {
             code: draft.code,
             saved_at: Some(draft.updated_at),
@@ -161,6 +158,6 @@ pub fn reset_draft(
     let Some(problem) = catalog.problem(slug)? else {
         return Ok(None);
     };
-    store.delete_draft(slug, LANGUAGE)?;
+    store.delete_draft(slug, catalog.language(slug).as_str())?;
     Ok(Some(problem.starter))
 }

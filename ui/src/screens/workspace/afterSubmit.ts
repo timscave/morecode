@@ -4,7 +4,9 @@
  * streak with the number it was before. Both are read from the server (`GET /api/path` and
  * `GET /api/activity`); nothing here counts anything itself.
  */
+import type { SubjectId } from "../../addresses";
 import { type Api, type Schemas, unwrap } from "../../api/client";
+import { readPath } from "../learn/path";
 
 type PathTopic = Schemas["PathItem"];
 export type Streak = Schemas["Streak"];
@@ -36,9 +38,10 @@ export function topicProgress(topics: readonly PathTopic[], slug: string): Topic
 export async function readTopicProgress(
   api: Api,
   slug: string,
+  subject: SubjectId,
   signal?: AbortSignal,
 ): Promise<TopicProgress | null> {
-  const path = unwrap(await api.client.GET("/api/path", { signal: signal ?? null }));
+  const path = await readPath(api, signal, subject);
   return topicProgress(path.topics, slug);
 }
 

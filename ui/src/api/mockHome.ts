@@ -143,7 +143,7 @@ export function mockHome(data: HomeData, sources: HomeSources): [string, MockHan
       const { problem, draftAt, last } = worked;
       steps.push({
         kind: "continue",
-        problem: { ...problem, topics_hidden: false },
+        problem: { subject: "algorithms", language: "python", ...problem, topics_hidden: false },
         last_worked_at: last,
         ...(draftAt !== null && { draft_saved_at: draftAt }),
         ...(DEV && { usual_seconds: 2400 }),

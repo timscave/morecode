@@ -10,7 +10,7 @@ use std::path::Path;
 use catalog_common::{Spec, TOPICS, WORDS, World, spec, write, write_pack, write_problem};
 use morecode_core::catalog::{
     Catalog, CatalogError, Diagnostic, Difficulty, PackDirs, ProblemSummary, SearchQuery, Sort,
-    Status,
+    Status, Subject,
 };
 use morecode_core::store::BLIND_SETTING;
 use morecode_judge::pack;
@@ -64,6 +64,7 @@ fn get_returns_the_whole_problem_with_its_examples_and_progress() {
     assert_eq!(
         detail.summary,
         ProblemSummary {
+            subject: Subject::Algorithms,
             slug: "double".into(),
             pack: "local".into(),
             title: "Double It".into(),
@@ -650,6 +651,7 @@ fn query() -> impl Strategy<Value = SearchQuery> {
     )
         .prop_map(
             |(text, difficulties, topics, statuses, starred, set, sort)| SearchQuery {
+                subject: None,
                 text: text.map(str::to_owned),
                 difficulties,
                 topics,

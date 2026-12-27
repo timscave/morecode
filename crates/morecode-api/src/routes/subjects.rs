@@ -11,7 +11,7 @@ use crate::error::{ApiError, Failures};
 use crate::state::AppState;
 
 /// What a pack teaches (`pack.toml`'s `subject`): `algorithms`, the problems and their lessons,
-/// `system-design`, `data-engineering` or `machine-learning`. A route that takes it answers for `algorithms` when it is
+/// `system-design`, `data-engineering`, `machine-learning` or `sql`. A route that takes it answers for `algorithms` when it is
 /// left out.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "kebab-case")]
@@ -21,6 +21,7 @@ pub(crate) enum Subject {
     SystemDesign,
     DataEngineering,
     MachineLearning,
+    Sql,
 }
 
 impl From<CoreSubject> for Subject {
@@ -30,6 +31,7 @@ impl From<CoreSubject> for Subject {
             CoreSubject::SystemDesign => Self::SystemDesign,
             CoreSubject::DataEngineering => Self::DataEngineering,
             CoreSubject::MachineLearning => Self::MachineLearning,
+            CoreSubject::Sql => Self::Sql,
         }
     }
 }
@@ -41,6 +43,7 @@ impl From<Subject> for CoreSubject {
             Subject::SystemDesign => Self::SystemDesign,
             Subject::DataEngineering => Self::DataEngineering,
             Subject::MachineLearning => Self::MachineLearning,
+            Subject::Sql => Self::Sql,
         }
     }
 }
@@ -69,7 +72,8 @@ pub(crate) fn chosen(catalog: &Catalog, subject: Option<Subject>) -> Result<Core
 pub(crate) struct SubjectSummary {
     /// What the `subject` filter of the other routes takes.
     id: Subject,
-    /// Its name as the app shows it: "Algorithms", "System design", "Data engineering", "Machine learning".
+    /// Its name as the app shows it: "Algorithms", "System design", "Data engineering", "Machine
+    /// learning", "SQL".
     name: String,
     /// The packs that teach it, in the order they loaded.
     packs: Vec<String>,

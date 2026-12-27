@@ -1,0 +1,24 @@
+title = "Orders with Names"
+difficulty = "Easy"
+topics = ["Joins"]
+examples = [1, 2]
+
+[sql]
+ordered = true
+
+[[sql.tables]]
+name = "customers"
+key = ["id"]
+columns = [
+  { name = "id", type = "integer" },
+  { name = "name", type = "text" },
+]
+
+[[sql.tables]]
+name = "orders"
+key = ["id"]
+columns = [
+  { name = "id", type = "integer" },
+  { name = "customer_id", type = "integer" },
+  { name = "total", type = "numeric(10,2)" },
+]

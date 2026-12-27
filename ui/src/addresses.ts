@@ -8,7 +8,7 @@ import type { Schemas } from "./api/client";
 export const TODAY = "/today";
 /** The review queue. */
 export const REVIEW = "/review";
-/** The problem list; a problem is `/problems/<slug>`. */
+/** Algorithms' problem list (`problemsPath`); a problem of any subject is `/problems/<slug>`. */
 export const PROBLEMS = "/problems";
 /** The learning path. */
 export const LEARN = "/learn";
@@ -23,9 +23,11 @@ export const CARDS = "/cards";
 export type SubjectId = Schemas["Subject"];
 export const ALGORITHMS: SubjectId = "algorithms";
 export const SYSTEM_DESIGN: SubjectId = "system-design";
+export const SQL: SubjectId = "sql";
 
-/** Only Algorithms has problems: every other subject is practised with its Cards & quizzes. */
-export const hasProblems = (subject: SubjectId): boolean => subject === ALGORITHMS;
+/** Whether a subject is practised with problems, as code is; the others have Cards & quizzes. */
+export const hasProblems = (subject: SubjectId): boolean =>
+  subject === ALGORITHMS || subject === SQL;
 
 /**
  * The addresses of the subjects that came before a subject had a page. They keep them; every other
@@ -46,6 +48,10 @@ export const learnPath = (subject: SubjectId = ALGORITHMS): string =>
 export const cardsPath = (subject: SubjectId = SYSTEM_DESIGN): string =>
   OWN[subject]?.cards ?? underSubject(subject, "cards");
 
+/** A subject's problem list: Algorithms' is `/problems`, SQL's `/subjects/sql/problems`. */
+export const problemsPath = (subject: SubjectId = ALGORITHMS): string =>
+  subject === ALGORITHMS ? PROBLEMS : underSubject(subject, "problems");
+
 /** Cards & quizzes opened at a topic (C4): its row is open, and in view. */
 export const cardsAt = (topic: string, subject: SubjectId = SYSTEM_DESIGN): string =>
   `${cardsPath(subject)}?topic=${encodeURIComponent(topic)}`;
@@ -58,10 +64,13 @@ export const cardsAt = (topic: string, subject: SubjectId = SYSTEM_DESIGN): stri
 export const lessonPath = (topic: string, part?: string, subject: SubjectId = ALGORITHMS): string =>
   `${learnPath(subject)}/${encodeURIComponent(topic)}${part ? `/${encodeURIComponent(part)}` : ""}`;
 
-/** What an address of a subject names: its Cards & quizzes, or its learning path or a lesson of it. */
+/**
+ * What an address of a subject names: its Cards & quizzes, its problem list (Algorithms' own address
+ * for it is not read here), or its learning path or a lesson of it.
+ */
 export interface SubjectAddress {
   readonly subject: SubjectId;
-  readonly place: "learn" | "cards";
+  readonly place: "learn" | "cards" | "problems";
   /** The lesson's topic and part, on an address of one. */
   readonly topic?: string;
   readonly part?: string;
@@ -81,6 +90,9 @@ export function readSubjectAddress(pathname: string): SubjectAddress | null {
   if (named !== undefined) subjects.push(decodeURIComponent(named) as SubjectId);
   for (const subject of subjects) {
     if (path === cardsPath(subject)) return { subject, place: "cards" };
+    if (subject === named && hasProblems(subject) && path === problemsPath(subject)) {
+      return { subject, place: "problems" };
+    }
     const learn = learnPath(subject);
     if (path === learn) return { subject, place: "learn" };
     if (!path.startsWith(`${learn}/`)) continue;

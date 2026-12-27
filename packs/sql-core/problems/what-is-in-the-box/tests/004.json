@@ -1,0 +1,13 @@
+{
+  "args": [
+    [
+      [1, "Mug"],
+      [2, "Pencil"]
+    ],
+    []
+  ],
+  "expected": {
+    "columns": ["product", "ingredient", "quantity"],
+    "rows": []
+  }
+}

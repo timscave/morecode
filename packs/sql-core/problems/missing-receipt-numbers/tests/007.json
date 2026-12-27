@@ -1,0 +1,14 @@
+{
+  "args": [
+    [
+      [1],
+      [100000]
+    ]
+  ],
+  "expected": {
+    "columns": ["first_missing", "last_missing"],
+    "rows": [
+      [2, 99999]
+    ]
+  }
+}

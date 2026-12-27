@@ -1,0 +1,15 @@
+title = "Price Bands"
+difficulty = "Easy"
+topics = ["Basics"]
+examples = [1, 2]
+
+[sql]
+
+[[sql.tables]]
+name = "products"
+key = ["id"]
+columns = [
+  { name = "id", type = "integer" },
+  { name = "name", type = "text" },
+  { name = "price", type = "numeric(8,2)" },
+]

@@ -1,4 +1,4 @@
-/* ruff's findings, as CodeMirror shows them. Spans are UTF-16 code units, which is what it counts. */
+/* ruff's findings, and Postgres's for a query, as CodeMirror shows them. Spans are UTF-16 code units, which is what it counts. */
 import type { Diagnostic } from "@codemirror/lint";
 import type { Text } from "@codemirror/state";
 import type { EditorView } from "@codemirror/view";
@@ -10,7 +10,7 @@ export function toDiagnostics(found: readonly Schemas["Diagnostic"][], doc: Text
   return found.map(({ code, message, span, fix }) => ({
     from: within(span.from),
     to: within(span.to),
-    severity: code === "invalid-syntax" ? "error" : "warning",
+    severity: code === "invalid-syntax" || code === "sql" ? "error" : "warning",
     source: code,
     message,
     // Only a fix that cannot change what the code does is offered.

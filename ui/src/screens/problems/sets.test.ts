@@ -8,6 +8,8 @@ const slug = fc.stringMatching(/^[a-z]{2,6}$/);
 const summary = (name: string): Schemas["ProblemSummary"] => ({
   slug: name,
   pack: "starter",
+  subject: "algorithms",
+  language: "python",
   title: name.toUpperCase(),
   difficulty: "easy",
   topics: [],

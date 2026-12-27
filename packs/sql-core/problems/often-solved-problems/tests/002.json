@@ -1,0 +1,17 @@
+{
+  "args": [
+    [
+      [1, 4, 7, "accepted"],
+      [2, 4, 7, "accepted"],
+      [3, 4, 7, "accepted"],
+      [5, 6, 7, "accepted"],
+      [6, 6, 8, "accepted"]
+    ]
+  ],
+  "expected": {
+    "columns": ["problem_id", "solves"],
+    "rows": [
+      [7, 4]
+    ]
+  }
+}

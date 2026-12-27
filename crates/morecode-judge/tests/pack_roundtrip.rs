@@ -191,6 +191,7 @@ fn meta() -> impl Strategy<Value = Meta> {
                 video,
                 examples,
                 signature,
+                sql: None,
                 checker,
                 limits: Limits {
                     time_factor: limits.0,

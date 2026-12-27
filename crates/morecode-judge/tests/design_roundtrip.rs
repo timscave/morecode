@@ -111,6 +111,7 @@ fn class_meta() -> impl Strategy<Value = Meta> {
             video: None,
             examples: Vec::new(),
             signature,
+            sql: None,
             checker,
             limits: Limits::default(),
             design,

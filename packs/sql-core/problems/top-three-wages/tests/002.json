@@ -1,0 +1,19 @@
+{
+  "args": [
+    [
+      [1, "Uma", "clerk", "16.00"],
+      [2, "Milo", "clerk", "16.00"],
+      [3, "Vera", "clerk", "16.00"],
+      [4, "Abel", "clerk", "16.00"]
+    ]
+  ],
+  "expected": {
+    "columns": ["role", "name", "hourly_wage"],
+    "rows": [
+      ["clerk", "Abel", "16.00"],
+      ["clerk", "Milo", "16.00"],
+      ["clerk", "Uma", "16.00"],
+      ["clerk", "Vera", "16.00"]
+    ]
+  }
+}

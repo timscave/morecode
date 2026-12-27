@@ -1,0 +1,26 @@
+{
+  "args": [
+    [
+      [1, "Yara", "Ghent"],
+      [2, "Lena", "Lisbon"],
+      [4, "Bram", "Lisbon"],
+      [6, "Abel", "Ghent"],
+      [7, "Goran", "Ghent"],
+      [8, "Rosa", "Ghent"],
+      [9, "Zeno", null],
+      [11, "Farah", "Turin"]
+    ]
+  ],
+  "expected": {
+    "columns": ["first", "second", "city"],
+    "rows": [
+      ["Yara", "Abel", "Ghent"],
+      ["Yara", "Goran", "Ghent"],
+      ["Yara", "Rosa", "Ghent"],
+      ["Abel", "Goran", "Ghent"],
+      ["Abel", "Rosa", "Ghent"],
+      ["Goran", "Rosa", "Ghent"],
+      ["Lena", "Bram", "Lisbon"]
+    ]
+  }
+}

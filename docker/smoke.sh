@@ -44,16 +44,16 @@ connect() {
   die 'the server did not answer'
 }
 
-# Submits CODE for two-sum and prints the finished event.
+# Submits CODE for two-sum, or for SLUG, and prints the finished event.
 submit() {
   local run
-  run="$(api POST /api/submissions "$(jq -n --arg code "$1" '{slug: "two-sum", code: $code}')" | jq -r .id)"
+  run="$(api POST /api/submissions "$(jq -n --arg code "$1" --arg slug "${2:-two-sum}" '{$slug, code: $code}')" | jq -r .id)"
   api GET "/api/runs/$run/events" | sed -n 's/^data: //p' | tail -n 1
 }
 
-accept() { # WHAT CODE
+accept() { # WHAT CODE [SLUG]
   local finished
-  finished="$(submit "$2")"
+  finished="$(submit "$2" "${3:-}")"
   [ "$(jq -r .verdict <<<"$finished")" = accepted ] || die "$1: $finished"
   echo "ok: $1"
 }
@@ -130,6 +130,9 @@ echo 'ok: the UI and the problems are served'
 accept 'Two Sum is accepted' "$solution"
 accept 'a run cannot reach the data, /tmp or a capability' "$probe"
 accept 'nothing an earlier run wrote is there' "$probe"
+# PostgreSQL starts under the run's own uid. More than once: a killed one could leave shared memory.
+query="SELECT id, customer_id, total FROM orders WHERE status = 'paid' AND total >= 50"
+for _ in 1 2 3; do accept 'an SQL problem is accepted' "$query" big-orders; done
 left="$("$engine" exec "$name" sh -c 'ls -A /dev/shm; ls -d /tmp/morecode-run-* 2>/dev/null || true')"
 [ -z "$left" ] || die "runs left behind: $left"
 echo 'ok: no file or run folder is left'

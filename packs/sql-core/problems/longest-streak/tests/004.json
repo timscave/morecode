@@ -1,0 +1,12 @@
+{
+  "args": [
+    [
+      [1, 5, "wrong answer", "2026-03-01 12:00:00"],
+      [2, 6, null, "2026-03-01 12:00:00"]
+    ]
+  ],
+  "expected": {
+    "columns": ["learner_id", "longest_streak"],
+    "rows": []
+  }
+}

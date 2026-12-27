@@ -1,0 +1,15 @@
+title = "Not Invited by Learner 1"
+difficulty = "Easy"
+topics = ["Basics"]
+examples = [1, 2]
+
+[sql]
+
+[[sql.tables]]
+name = "learners"
+key = ["id"]
+columns = [
+  { name = "id", type = "integer" },
+  { name = "name", type = "text" },
+  { name = "invited_by", type = "integer" },
+]

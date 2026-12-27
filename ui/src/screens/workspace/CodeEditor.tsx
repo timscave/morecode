@@ -7,6 +7,7 @@ import {
   isolateHistory,
 } from "@codemirror/commands";
 import { python } from "@codemirror/lang-python";
+import { sql } from "@codemirror/lang-sql";
 import { bracketMatching, indentOnInput, indentUnit } from "@codemirror/language";
 import { type Diagnostic, forceLinting, linter, lintGutter, lintKeymap } from "@codemirror/lint";
 import {
@@ -37,12 +38,14 @@ import {
 } from "react";
 import { useTextSize } from "../../shell/TextSize";
 import { ZoomControl } from "../../shell/ZoomControl";
-import { completions } from "./autocomplete";
+import { completions, pythonSources } from "./autocomplete";
 import { clickAddsCursor, editorKeymap } from "./editorKeys";
 import { editorTheme } from "./editorTheme";
 import { EditorPanel } from "./FindPanel";
 import { find, findKeymap, type PanelModel } from "./find";
 import type { EditorPlace } from "./place";
+import type { SqlTable } from "./rows";
+import { dialectOf, sqlSources } from "./sqlCompletion";
 
 /** The spaces of one level of indentation. */
 const INDENT = 4;
@@ -121,6 +124,7 @@ export function CodeEditor({
   onChange,
   lint,
   globals = [],
+  tables,
   place,
   onPlace,
   status,
@@ -132,6 +136,8 @@ export function CodeEditor({
   lint: (code: string, doc: Text) => Promise<Diagnostic[]>;
   /** The node classes the problem gives a solution, for completion. */
   globals?: readonly string[];
+  /** The tables of an SQL problem: the code is then a query, and not Python. */
+  tables?: readonly SqlTable[] | undefined;
   /** Where the cursor and the view were, to start there again. */
   place?: EditorPlace | undefined;
   /** Told each time the cursor moves or the code is scrolled. */
@@ -148,8 +154,12 @@ export function CodeEditor({
   // What the next editor starts from, and what this one tells.
   const left = useRef<EditorPlace>(place ?? {});
   const code = useRef(initialCode);
-  // The problem's node classes; another problem remounts the editor.
-  const initialGlobals = useRef(globals);
+  // The problem's language; another problem remounts the editor.
+  const language = useRef(
+    tables
+      ? [sql({ dialect: dialectOf(tables) }), completions(sqlSources(tables))]
+      : [python(), completions(pythonSources(globals))],
+  );
   const { code: size } = useTextSize();
   const [cursor, setCursor] = useState<Cursor>({ line: 1, column: 1 });
   const [panel, setPanel] = useState<PanelModel | null>(null);
@@ -193,8 +203,7 @@ export function CodeEditor({
           closeBrackets(),
           indentUnit.of(" ".repeat(INDENT)),
           EditorState.tabSize.of(INDENT),
-          python(),
-          completions(initialGlobals.current),
+          language.current,
           keymap.of([
             ...closeBracketsKeymap,
             // Before the defaults, which they replace.
@@ -266,7 +275,7 @@ export function CodeEditor({
       <div className="mc-ws-editor" ref={host} />
       {panel && view.current && <EditorPanel view={view.current} model={panel} />}
       <div className="mc-ws-status">
-        <span>Python 3</span>
+        <span>{tables ? "PostgreSQL" : "Python 3"}</span>
         <span>
           Line {cursor.line}, column {cursor.column}
         </span>

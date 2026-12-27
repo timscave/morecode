@@ -1,0 +1,15 @@
+title = "Second Highest Wage"
+difficulty = "Medium"
+topics = ["Basics"]
+examples = [1, 2, 3]
+
+[sql]
+
+[[sql.tables]]
+name = "staff"
+key = ["id"]
+columns = [
+  { name = "id", type = "integer" },
+  { name = "name", type = "text" },
+  { name = "hourly_wage", type = "numeric(6,2)" },
+]

@@ -1,0 +1,5 @@
+WITH daily AS (
+  SELECT ordered_at::date AS day, sum(total) AS revenue FROM orders WHERE status = 'paid' GROUP BY 1
+)
+SELECT day, revenue, round(sum(revenue) OVER (ORDER BY day ROWS 6 PRECEDING) / 7, 2) AS week_average
+FROM daily ORDER BY day;

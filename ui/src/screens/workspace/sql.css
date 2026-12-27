@@ -1,0 +1,204 @@
+/* Tables of rows: an SQL problem's tables, its answers and its test cases. */
+.mc-rows {
+  max-width: 100%;
+  overflow: hidden;
+  border: var(--mc-metric-line-hair) solid var(--mc-color-outlineSoft);
+  border-radius: var(--mc-ui-radius-control);
+  background: var(--mc-color-card);
+}
+
+.mc-rows-scroll {
+  overflow: auto;
+  max-height: 22em;
+}
+
+.mc-md .mc-rows table,
+.mc-rows table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: var(--mc-ui-text-sm);
+}
+
+.mc-md .mc-rows th,
+.mc-md .mc-rows td,
+.mc-rows th,
+.mc-rows td {
+  padding: 4px 10px;
+  border: 0;
+  border-bottom: var(--mc-metric-line-hair) solid var(--mc-color-outlineSoft);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.mc-rows tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.mc-md .mc-rows th,
+.mc-rows th {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  background: var(--mc-color-paper100);
+  color: var(--mc-color-slate);
+  font-weight: 500;
+}
+
+.mc-rows td {
+  font-family: var(--mc-font-mono);
+  white-space: pre;
+}
+
+.mc-md .mc-rows .mc-rows-number,
+.mc-rows .mc-rows-number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.mc-rows-null,
+.mc-rows .mc-rows-type {
+  color: var(--mc-color-slate);
+}
+
+.mc-rows-null {
+  font-style: italic;
+}
+
+.mc-rows-key {
+  margin-left: 8px;
+  padding: 1px 6px;
+  border-radius: var(--mc-metric-radius-small);
+  background: var(--mc-color-accentSoft);
+  color: var(--mc-color-ink);
+  font-family: var(--mc-font-sans);
+}
+
+.mc-rows .mc-rows-mark {
+  width: 1.5em;
+  padding-right: 0;
+  font-weight: 600;
+}
+
+.mc-rows tr[data-mark="missing"] td {
+  background: var(--mc-color-successSoft);
+}
+
+.mc-rows tr[data-mark="unexpected"] td {
+  background: var(--mc-color-dangerSoft);
+}
+
+.mc-rows tr[data-mark="misplaced"] td {
+  background: var(--mc-color-warningSoft);
+}
+
+.mc-rows-note {
+  margin: 0;
+  padding: 4px 10px;
+  color: var(--mc-color-slate);
+  font-size: var(--mc-ui-text-sm);
+}
+
+.mc-sql > .mc-rows-note {
+  margin-top: var(--mc-ui-space-3);
+  padding: 0;
+}
+
+/* Tables side by side while there is room, each as wide as its rows. */
+.mc-rows-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mc-ui-space-3);
+  align-items: flex-start;
+}
+
+.mc-rows-figure {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.mc-rows-answer {
+  width: fit-content;
+  margin-top: var(--mc-ui-space-3);
+}
+
+.mc-rows-figure > figcaption,
+.mc-rows-figure > legend {
+  margin-bottom: 4px;
+  padding: 0;
+  font-family: var(--mc-font-mono);
+  font-size: var(--mc-ui-text-sm);
+  font-weight: 600;
+}
+
+.mc-rows-answer > figcaption,
+.mc-rows-judged > figcaption {
+  font-family: var(--mc-font-sans);
+}
+
+/* Why a case failed, over its tables and in line with them. */
+.mc-case.mc-case-sql > pre {
+  margin: 0 0 var(--mc-ui-space-3);
+  padding: 0;
+  background: none;
+}
+
+.mc-case-sql > .mc-case-tables {
+  margin: var(--mc-ui-space-3) 0 var(--mc-ui-space-2);
+  font-size: var(--mc-ui-text-md);
+}
+
+.mc-case-sql > .mc-ws-empty {
+  margin: var(--mc-ui-space-3) 0 0;
+}
+
+.mc-rows-edit {
+  margin-bottom: var(--mc-ui-space-3);
+}
+
+.mc-rows-edit .mc-rows td {
+  padding: 0;
+}
+
+.mc-cases .mc-rows input {
+  width: 100%;
+  min-width: 7em;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--mc-color-ink);
+  font-family: var(--mc-font-mono);
+  font-size: var(--mc-ui-text-sm);
+}
+
+.mc-cases .mc-rows input::placeholder {
+  color: var(--mc-color-slate);
+  font-style: italic;
+}
+
+.mc-cases .mc-rows input:focus-visible {
+  outline: 2px solid var(--mc-color-accent);
+  outline-offset: -2px;
+}
+
+.mc-rows-remove,
+.mc-rows-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border: 0;
+  background: none;
+  color: var(--mc-color-slate);
+  font-size: var(--mc-ui-text-sm);
+  cursor: pointer;
+}
+
+.mc-rows-remove:hover,
+.mc-rows-add:hover {
+  color: var(--mc-color-ink);
+}

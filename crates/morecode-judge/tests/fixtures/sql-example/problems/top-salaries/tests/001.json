@@ -1,0 +1,10 @@
+{
+  "args": [
+    [[1, "Ana", 1, "5200.00"], [2, "Bo", 1, "4100.00"], [3, "Cy", 2, "3000.00"], [4, "Di", 2, "3000.00"]],
+    [[1, "Sales"], [2, "Design"]]
+  ],
+  "expected": {
+    "columns": ["department", "employee", "salary"],
+    "rows": [["Design", "Cy", "3000.00"], ["Design", "Di", "3000.00"], ["Sales", "Ana", "5200.00"]]
+  }
+}
