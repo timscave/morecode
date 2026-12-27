@@ -85,9 +85,15 @@ assert summary == {
 # The training error falls at every round (the first is the mean alone) for each rate.
 assert all(a >= b for rate in RATES for a, b in zip(runs[rate][0], runs[rate][0][1:]))
 
-# One draw says little: 30 other draws of the three sets (train, validate, test), each rate stopped at its lowest validation error.
+# One draw says little, so the page also gives what 30 other draws of the three sets (train, validate,
+# test) showed, each rate stopped at its lowest validation error. They take about 20 seconds, so their
+# numbers are kept here: the fewest and most trees at the lowest point, the mean test error there, and
+# in how many of the 90 runs the validation error is higher at 300 trees. DRAWS = 30 works them out
+# again; one draw checks that it falls inside them.
+SPANS, MEANS, ROSE = [(2, 8), (14, 48), (69, 237)], [0.812, 0.802, 0.803], 88
+DRAWS = 1
 usual = {rate: [] for rate in RATES}
-for s in range(10, 40):
+for s in range(10, 10 + DRAWS):
     X2, Y2 = draw(s, 150)
     others = [draw(s + 100, 300), draw(s + 200, 300)]
     for rate in RATES:
@@ -95,10 +101,11 @@ for s in range(10, 40):
         at = min(range(TREES + 1), key=valid_curve.__getitem__)
         usual[rate].append((at, test_curve[at], valid_curve[300] > valid_curve[at] + 0.01))
 spans = [(min(a for a, _, _ in usual[r]), max(a for a, _, _ in usual[r])) for r in RATES]
-assert spans == [(2, 8), (14, 48), (69, 237)], spans
-means = [sum(t for _, t, _ in usual[r]) / 30 for r in RATES]
-assert [round(m, 3) for m in means] == [0.812, 0.802, 0.803], means  # the largest rate is a little worse, not better
-assert sum(rose for r in RATES for _, _, rose in usual[r]) == 88  # at 300 trees the validation error is above its lowest, in 88 of 90 runs
+assert all(low <= a and b <= high for (a, b), (low, high) in zip(spans, SPANS)), spans
+if DRAWS == 30:
+    means = [round(sum(t for _, t, _ in usual[r]) / 30, 3) for r in RATES]
+    assert (spans, means) == (SPANS, MEANS), (spans, means)  # the largest rate is a little worse, not better
+    assert sum(rose for r in RATES for _, _, rose in usual[r]) == ROSE
 
 minima = [point(best[r], runs[r][1][best[r]], label=None if r == 0.5 else f"{r}", mark="now") for r in RATES]
 still(

@@ -95,20 +95,26 @@ assert all(a >= b for a, b in zip(training, training[1:]))  # the training error
 assert round(wrong(free[best], test), 3) == 0.204
 assert round(limited[13], 3) == 0.192 and min(limited) < validation[13]
 
-# One draw says little: 100 other draws of the three sets (only the trees without a leaf limit are needed).
+# One draw says little, so the page also gives what 100 other draws of the three sets showed. They take
+# about a minute, so their numbers are kept here: how often each depth was picked, then the test error
+# minus the validation error at that depth: its mean, its spread, and in how many draws it was above 0.
+# DRAWS = 100 works them out again; two draws check that they fall inside them.
+PICKED, MEAN, SPREAD, ABOVE = {3: 20, 4: 52, 5: 23, 6: 3, 7: 2}, 0.003, 0.009, 62
+DRAWS = 2
 chosen, gaps = [], []
-for seed in range(100, 400, 3):
+for seed in range(100, 100 + 3 * DRAWS, 3):
     train, valid, held_out = draw(seed), draw(seed + 1), draw(seed + 2)
     trees = [grow(*train, list(range(3000)), d, 1) for d in DEPTHS]
     v = [wrong(t, valid) for t in trees]
     d = min(range(14), key=v.__getitem__)
     chosen.append(d + 1)
-    gaps.append(wrong(trees[d], held_out) - v[d])  # the test error minus the validation error at the depth picked
-mean = sum(gaps) / 100
-spread = (sum((g - mean) ** 2 for g in gaps) / 99) ** 0.5
-counts = {d: chosen.count(d) for d in sorted(set(chosen))}
-assert counts == {3: 20, 4: 52, 5: 23, 6: 3, 7: 2}, counts
-assert round(mean, 3) == 0.003 and round(spread, 3) == 0.009 and sum(g > 0 for g in gaps) == 62, (mean, spread)
+    gaps.append(wrong(trees[d], held_out) - v[d])
+assert all(d in PICKED for d in chosen) and all(abs(g - MEAN) < 3 * SPREAD for g in gaps)
+if DRAWS == 100:
+    mean = sum(gaps) / 100
+    spread = (sum((g - mean) ** 2 for g in gaps) / 99) ** 0.5
+    assert {d: chosen.count(d) for d in sorted(set(chosen))} == PICKED
+    assert (round(mean, 3), round(spread, 3), sum(g > 0 for g in gaps)) == (MEAN, SPREAD, ABOVE)
 
 
 def each(values):

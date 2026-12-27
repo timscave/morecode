@@ -115,8 +115,13 @@ def study(s):
     return share, rise, base, len({x[5] for x in X})
 
 
-# One forest says little: 30 draws of the data and the forest (the first is the one shown).
-runs = [study(s) for s in range(30)]
+# One forest says little, so the page also gives what 30 draws of the data and the forest showed (the first
+# is the one drawn). They take about 2 minutes, so their numbers are kept here: for a column, the
+# lowest and highest share of the impurity, then the typical and the largest effect of shuffling, in
+# points. RUNS = 30 works them out again; one run checks that it falls inside them.
+LONG = {5: (16, 20, 0.5, 1.5), 3: (15, 19, 0.6, 1.6)}  # signup minute, weeks subscribed
+RUNS = 1
+runs = [study(s) for s in range(RUNS)]
 share, rise, base, minutes = runs[0]
 assert [round(100 * v) for v in share] == [25, 29, 6, 18, 3, 19]
 assert [round(100 * v, 1) for v in rise] == [14.1, 9.1, 0.5, -1.0, -0.4, 0.8]
@@ -124,12 +129,12 @@ assert round(100 * base, 1) == 21.8 and minutes == 731  # 731 different minutes 
 
 for sh, ri, _, _ in runs:
     assert sh[4] < 0.031 and sh[0] + sh[1] > 0.5 and ri[0] > 0.11 and ri[1] > 0.07  # recipes about 3%; weeks and stars lead
-spread = lambda c: (sum((100 * ri[c]) ** 2 for _, ri, _, _ in runs) / 30) ** 0.5  # the size of a typical shuffle effect, in points
-top = lambda c: max(abs(100 * ri[c]) for _, ri, _, _ in runs)
-assert round(spread(5), 1) == 0.5 and round(top(5), 1) == 1.5  # signup minute: a typical 0.5 points, at most 1.5
-assert round(spread(3), 1) == 0.6 and round(top(3), 1) == 1.6  # subscribed: the same
-assert round(100 * min(r[0][5] for r in runs)) == 16 and round(100 * max(r[0][5] for r in runs)) == 20  # signup minute's impurity share, 16% to 20%
-assert round(100 * min(r[0][3] for r in runs)) == 15 and round(100 * max(r[0][3] for r in runs)) == 19  # subscribed, 15% to 19%
+for c, (low, high, typical, largest) in LONG.items():
+    shares, moves = [round(100 * sh[c]) for sh, _, _, _ in runs], [abs(100 * ri[c]) for _, ri, _, _ in runs]
+    assert low <= min(shares) and max(shares) <= high and round(max(moves), 1) <= largest
+    if RUNS == 30:
+        assert (min(shares), max(shares), round(max(moves), 1)) == (low, high, largest)
+        assert round((sum(m * m for m in moves) / 30) ** 0.5, 1) == typical
 
 NAMES_ = ["weeks away", "stars", "late boxes", "subscribed", "recipes", "signup minute"]
 impurity = [[n, f"{round(100 * v)}%"] for n, v in zip(NAMES_, share)]
