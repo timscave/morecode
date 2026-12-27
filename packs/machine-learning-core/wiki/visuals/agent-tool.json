@@ -1,0 +1,7 @@
+{
+  "caption": "Simplified, in the shape MCP gives them: the description the model reads, a call, and a result.",
+  "columns": [
+    {"title": "What the model reads", "pictures": [{"kind": "records", "cols": ["field", "value"], "rows": [["name", "check_part"], ["description", "Stock and price."], ["", "Does not order."], ["inputSchema", "part, like TW-30418"]], "focus": 1}, {"kind": "records", "cols": ["says", "content"], "rows": [["bad", "Error 500"], ["better", "No such part."], ["", "Try a number like"], ["", "TW-30418."]], "marks": {"1": "now", "2": "now", "3": "now"}, "focus": 1}], "note": "a description, and the error of a failed call"},
+    {"title": "What it writes, and what comes back", "pictures": [{"kind": "records", "cols": ["field", "value"], "rows": [["method", "tools/call"], ["name", "check_part"], ["arguments", "part: TW-30418"]], "marks": {"1": "now", "2": "now"}, "focus": 1}, {"kind": "records", "cols": ["field", "value"], "rows": [["content", "in stock, €38"], ["isError", "false"]], "focus": 1}], "note": "the call is written by the model"}
+  ]
+}

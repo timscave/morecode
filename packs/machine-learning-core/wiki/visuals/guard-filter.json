@@ -1,0 +1,7 @@
+{
+  "caption": "Assumed: the filter catches 99 attacks in 100 and stops 1 real question in 100. Few of those stopped are attacks.",
+  "columns": [
+    {"title": "One day, 6,000 questions", "pictures": [{"kind": "records", "cols": ["a day", "attacks", "real"], "rows": [["asked", "10", "5,990"], ["stopped", "9.9", "59.9"], ["through", "0.1", "5,930.1"]], "focus": 1}, {"kind": "records", "cols": ["of 69.8 stopped", "share"], "rows": [["attacks", "14%"], ["real questions", "86%"]], "marks": {"1": "now"}, "focus": 1}]},
+    {"title": "One attacker, many tries", "pictures": [{"kind": "records", "cols": ["tries", "one gets through"], "rows": [["1", "1%"], ["10", "9.6%"], ["69", "50%"], ["100", "63%"], ["459", "99%"]], "focus": 1}], "note": "independent tries, assumed"}
+  ]
+}

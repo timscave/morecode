@@ -60,3 +60,63 @@ id = "ml-rag-wrong"
 part = "retrieval-augmented-generation"
 question = "An answer of a RAG assistant is wrong. In what order do you look for the cause, and what fixes each?"
 answer = "Is the answer in any document? If not, add the text, or have the assistant say it doesn't know. Is it among the chunks found for the question? If not, fix the search: word search, chunk size, a reranker. Was it in the prompt and the answer still wrong, perhaps misled by another chunk? Then fix the prompt or give fewer chunks. Retrieval makes made-up answers rarer and does not end them: a model can still mix up or add to what it read."
+
+[[cards]]
+id = "ml-agent-who"
+part = "ai-agents"
+question = "When an agent \"calls\" a tool, what does the model do and what does the program do?"
+answer = "The model only writes text: a request that names a tool and its inputs, such as check_part with TW-30418. It runs nothing. The program reads that text and checks it (a tool that exists, inputs that fit, allowed for this user), runs the tool, puts the result into the text, and sends the model the longer text. The loop ends when the model writes an answer instead of a request, or when a limit is reached."
+
+[[cards]]
+id = "ml-agent-workflow"
+part = "ai-agents"
+question = "What decides the next step in a workflow and in an agent, and when is a workflow the better choice?"
+answer = "In a workflow the code decides: the steps and where the model is used are fixed, such as list the new bulletins, summarise each, post the digest. In an agent the model decides the next step from what it has read so far. A workflow is the better choice when the steps are known beforehand: it usually costs less, takes the same path each time, and each step can be tested alone. An agent fits when the next step depends on the last result, such as a bulletin that names the part to check."
+
+[[cards]]
+id = "ml-agent-steps"
+part = "ai-agents"
+question = "Ten steps are each right 95% of the time. What is the chance that all ten are right, what does that assume, and what does a check with one retry change?"
+answer = "0.95 multiplied ten times is 60%. It assumes the steps are independent and that no wrong step is ever put right. If a check catches 8 wrong results in 10, flags no right one, and the retry is right 95% of the time, a step ends right 98.8% of the time and ten steps 89%, for about twice the calls. Those rates are assumed: a real check errs too."
+
+[[cards]]
+id = "ml-agent-cost"
+part = "ai-agents"
+question = "An agent's text starts at 2,000 tokens and each turn adds 500. Why do the tokens read grow faster than the turns, and what does a cached start change?"
+answer = "The model reads the whole text again each turn: turn t reads 2,000 + 500 × (t − 1) tokens, so 15,000 in 5 turns, 42,500 in 10 and 135,000 in 20. A provider can keep its work on text it has read before and charge less to read it again. At a tenth of the price, 10 turns cost as much as 10,100 fresh tokens. A cache lasts a limited time, so a run that waits for a person may pay full price again."
+
+[[cards]]
+id = "ml-agent-undo"
+part = "ai-agents"
+question = "An agent's order times out and is sent again. What stops two orders, and when should a person say yes?"
+answer = "The program makes a key for each order it means to place and sends the same key on each retry; the tool does nothing for a key it has already seen, which is an idempotency key. A person says yes before what can't be undone: Tidewell asks a manager for orders over €250 and for leave, and shows the exact action from the tool's own data. Asking for every call teaches people to approve without reading. Caps on turns, tokens and time end a loop that runs on."
+
+[[cards]]
+id = "ml-guard-indirect"
+part = "prompt-injection-and-guardrails"
+question = "What is indirect prompt injection, and why can't a model tell such a text from its instructions?"
+answer = "It is a text that gives the model orders and reaches it through something it reads for the user, such as a web page, a document or a customer's message in a job note. The user never wrote or saw it. A model reads the instructions, the question and a tool's result as one text, and predicts the next token from all of it. Marks of who wrote each part are text too and nothing enforces them, so there is no equivalent of a parameterised query."
+
+[[cards]]
+id = "ml-guard-trifecta"
+part = "prompt-injection-and-guardrails"
+question = "Which three things make an agent dangerous together, and what do you do about them?"
+answer = "Private data, untrusted text and a way out. With all three, an injected text can make the agent read the data and send it out. The idea is Simon Willison's, the lethal trifecta (2025). Cut one in each task. Ways out are easy to forget: a link or picture in the answer that is loaded, a search query, a tool that writes where others read. For the answer, keep pictures and links only if they point to the company's own hosts."
+
+[[cards]]
+id = "ml-guard-rights"
+part = "prompt-injection-and-guardrails"
+question = "Why does a tool check the user's rights itself, and where does it get the user from?"
+answer = "The model's words are no proof of who is asking, and an injected text can make it write any call. The program keeps the user from the sign-in and sends it with every call. The tool takes the user from there, and compares any name in the call with what that user may do. A refusal says what is allowed, such as “You can book leave for yourself only”. The tool's own access reaches only what this user may read."
+
+[[cards]]
+id = "ml-guard-filter"
+part = "prompt-injection-and-guardrails"
+question = "A filter catches 99 attacks in 100 and stops 1 real question in 100. Why is it not enough?"
+answer = "With 10 attacks among 6,000 questions a day it lets 0.1 attack through, about 36 a year, and stops 59.9 real questions with 9.9 attacks: 14% of what it stops is an attack. An attacker who tries n times, independently, gets through with chance 1 minus 0.99 multiplied n times: 50% in 69 tries, 99% in 459. Tries aren't independent, as an attacker learns from what is blocked: adaptive attacks got past 12 published defences. OWASP says no reliable prevention exists, so a filter is one layer."
+
+[[cards]]
+id = "ml-guard-personal"
+part = "prompt-injection-and-guardrails"
+question = "What should an assistant leave out of prompts, logs and a tuning set, and what must it decide for the rest?"
+answer = "Prompts: send only the fields a question needs, such as the model, the fault code and the job id, not the customer's phone or key code. Logs: keep the tool, the ids and the outcome, not the text of notes or answers. A tuning set: leave personal data out before training, as a model can repeat what it was trained on and a person's text is hard to take out again. For what is kept, decide how long (30 days for logs, assumed) and who may read it (few people). A log of an answer is as private as the notes it came from."
