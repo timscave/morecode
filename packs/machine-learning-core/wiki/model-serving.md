@@ -20,15 +20,15 @@ A model can answer before it is asked, when it is asked, or on the device that h
 
 ## A request's 50 ms
 
-![A typical request takes 4 + 8 + 14 + 3 = 29 ms of the 50; a late one waits 40 ms for the model, then a rule and the rules end it at 44; with a model twice as slow, a typical request ends at 43 and 54 in 100 go to the rule](visuals/serve-time.json)
+![A typical request takes 4 + 8 + 14 + 3 = 29 ms of the 50; a late one waits for the model until 40 ms, and with the fallback and the usual rules ends at 44; with a model twice as slow, a typical request ends at 43 and 54 in 100 go to the fallback](visuals/serve-time.json)
 
-The rental check has 50 ms from the tap to the answer, shared by the rest, the features, the model and the rules. A typical request fits; the slowest may not. It waits for the model until 40 ms after the request arrived; a rule answers if it is later.
+The rental check has 50 ms from the tap to the answer, shared by reading features, the model, the usual rules and the rest. A typical request fits; the slowest may not. The check waits for the model until 40 ms after the request arrived, and then a fallback answers.
 
 - **Parts add up**: 4 + 8 + 14 + 3 = 29 ms of the 50.
 - **The slow requests decide**: of 100,000 simulated requests the mean is 30.1 ms, and 1 in 100 takes 43.2 ms or more (the **p99**). 0.97% reach the 40 ms before the model has answered.
 - **Percentiles of parts don't add up**: the parts' p99 are 16.1, 24.5, 4.8 and 10.2 ms, 55.6 in all, and the total's is 43.2.
 - **The deadline holds the end**: the check waits for the model until 40 ms after the request arrived. With no deadline, 56 of the 100,000 would end after 50 ms. With it, none does.
-- **A bigger model**: twice as slow, a typical request has its answer just at 40 ms, and 54 in 100 go to the rule. With no deadline, 22 in 100 would be over 50.
+- **A bigger model**: twice as slow, a typical request has its answer just at 40 ms, and 54 in 100 go to the fallback. With no deadline, 22 in 100 would be over 50.
 
 > **More detail.**
 >
@@ -87,11 +87,11 @@ The photo model has 25 million weights, and the owner's phone allows 30 MB for i
 
 ## When the model is late
 
-![A renter taps Book and the check waits for the model until 40 ms; when it has not answered, a simple rule answers in 1 ms and the rules follow, so the request is approved at about 44 ms](visuals/serve-late.json)
+![A renter taps Book and the check waits for the model until 40 ms; when it has not answered, a simple fallback rule answers in 1 ms and the usual rules follow, so the request is approved at about 44 ms](visuals/serve-late.json)
 
-The check cannot wait for a slow model: the renter has 50 ms. It waits until 40 ms after the request arrived, which covers the rest and the features too. If nothing has come, a simple rule answers in 1 ms, and the rules take 3 more: 44 ms.
+The check cannot wait for a slow model: the renter has 50 ms. It waits until 40 ms after the request arrived, which covers the rest and the features too. If nothing has come, a simple rule, the **fallback**, answers in 1 ms, and the usual rules take 3 more: 44 ms.
 
-- **Deadline**: 40 ms from the request arriving, for all that comes before the rules. The rule takes 1 ms, and the rules after it their usual 3: 44 within 50. See [timeouts](wiki:networking#timeouts-retries-and-backoff).
+- **Deadline**: 40 ms from the request arriving, for all that comes before the usual rules. 40 + 1 + 3 = 44, within 50. See [timeouts](wiki:networking#timeouts-retries-and-backoff).
 - **A fallback is a choice**: approve everyone, decline everyone, or a rule. Each has its cost, below.
 - **Count them**: a rise in fallbacks says the model or its features got slower, before a renter notices.
 

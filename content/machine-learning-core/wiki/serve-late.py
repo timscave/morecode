@@ -33,6 +33,6 @@ step(
     s.draw(now=["fall", "rule"], moves=[go("fall", tag="rule")], badges={"check": f"clock: {DEADLINE + RULE_MS} ms", "rule": "1 ms"}),
 )
 step(
-    "Approved, with the rules after it, at about 44 ms and within the 50. Each fallback is counted: about 1 request in 100.",
+    "Approved after the usual rules, at 44 ms, within the 50. Each fallback is counted: about 1 request in 100.",
     s.draw(done=["check"], badges={"check": (f"approved, {DEADLINE + RULE_MS + RULES_MS} ms", "done"), "rule": "fallback +1"}),
 )

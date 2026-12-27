@@ -79,7 +79,7 @@ step(
     picture(MEDIANS, 29, "now"),
 )
 step(
-    f"A late one: {SLOW['other']} ms of the rest, {SLOW['features']} of features, {WAITED} with no answer from the model. At **{DEADLINE} ms** a rule answers in {FALLBACK} ms, then the rules: **{END} ms**.",
+    f"A late one: {SLOW['other']} ms of the rest, {SLOW['features']} of features, {WAITED} with no answer from the model. At **{DEADLINE} ms** the fallback answers in {FALLBACK} ms, then the usual rules: **{END} ms**.",
     picture(
         [SLOW["features"], WAITED, FALLBACK + SLOW["rules"], SLOW["other"]],
         END,
@@ -88,6 +88,6 @@ step(
     ),
 )
 step(
-    "A model twice as slow, 28 ms: a typical request has its answer just at 40 ms, and **54 in 100** go to the rule.",
+    "A model twice as slow, 28 ms: a typical request has its answer just at 40 ms, and **54 in 100** go to the fallback.",
     picture([8, 28, 3, 4], 43, "now"),
 )
