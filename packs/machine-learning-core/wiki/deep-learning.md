@@ -36,6 +36,8 @@ Deep learning trains networks of many layers. They learn their own features from
 
 - [Neural networks](wiki:neural-networks): what a neuron and a layer compute, why a network needs activations, and its last layer for each kind of answer.
 - [Backpropagation](wiki:backpropagation): how one pass back gives the gradient of every weight, and what training keeps in memory.
+- [Optimizers and learning rates](wiki:optimizers): momentum, Adam and AdamW, a schedule, reading a loss curve, and what a bigger batch changes.
+- [Training deep networks](wiki:training-deep-networks): vanishing and exploding gradients, starting weights, normalisation, residual connections, dropout, clipping, and what to check when a loss won't go down.
 - [Convolutional networks](wiki:convolutional-networks): what a filter and a pooling layer compute, the size of a map, and which ends a body can have.
 - [Transfer learning and little data](wiki:transfer-learning): starting from a network trained elsewhere, freezing and thawing it, and augmenting few photos.
 - [Sequences and recurrent networks](wiki:recurrent-networks): a state carried over steps, why its memory fades, the gates of an LSTM, and forecasting against a baseline.
