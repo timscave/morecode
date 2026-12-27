@@ -1,7 +1,7 @@
 {
-  "caption": "A rule does the same whatever the model wrote. A guess can be evaded by a text it wasn't built for.",
+  "caption": "A rule acts the same whatever the model wrote. A guess can miss a text it wasn't built for.",
   "columns": [
     {"title": "Before and after the model", "pictures": [{"kind": "records", "cols": ["check before the model", "kind"], "rows": [["flag texts that give orders", "guess"], ["strip hidden characters", "rule"], ["cap the text's size", "rule"]], "focus": 1}, {"kind": "records", "cols": ["check after it", "kind"], "rows": [["links to own hosts only", "rule"], ["the answer fits its format", "rule"], ["a second model reads it", "guess"]], "focus": 1}]},
-    {"title": "Around the tools", "pictures": [{"kind": "records", "cols": ["check around a tool", "kind"], "rows": [["rights of the signed-in user", "rule"], ["caps: turns, tokens, time", "rule"], ["a yes: over €250, leave", "rule"], ["a log of each call", "rule"]], "focus": 1}], "note": "they don't read the text at all"}
+    {"title": "Around the tools", "pictures": [{"kind": "records", "cols": ["check around a tool", "kind"], "rows": [["rights of the signed-in user", "rule"], ["caps: turns, tokens, time", "rule"], ["a yes: over €250, leave", "rule"], ["a log of each call", "rule"]], "focus": 1}], "note": "they judge the call, not the text"}
   ]
 }

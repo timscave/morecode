@@ -1,11 +1,11 @@
 """One text: what the model reads has no wall between who wrote what. Instructions, the question
-and a tool's result are lines of one text, and the marks that say who wrote a line are text
+and a tool's result are lines of one text, and the marks that say where a line came from are text
 too. The job note is made up."""
 
 from visuals import column, records, still
 
 still(
-    "Three people wrote three lines. The model gets one text, and the marks are only more text in it.",
+    "Three writers, four lines: the model gets one text, and the marks are only more text in it.",
     column(
         records(
             ["written by", "orders?"],

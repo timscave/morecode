@@ -5,7 +5,7 @@ could only be written after the first result."""
 from visuals import column, records, still
 
 still(
-    "In a workflow the code fixes each next step. In an agent the model picks it, from the last result.",
+    "A workflow's code fixes each next step. In an agent the model picks it, from the last result.",
     column(
         records(
             ["step", "next"],

@@ -19,14 +19,14 @@ step(
     s.draw(now=["ask", "call"], moves=[go("ask", "call", tag="3 days")]),
 )
 step(
-    "The program sends it with the user from the session. The tool books it for Ana, and it waits for her manager's yes.",
+    "The call goes with the session's user. The tool books it for Ana and waits for her manager.",
     s.draw(now="tool", done="tool", badges={"tool": ("waits for a yes", "done")}),
 )
 step(
-    "Another day, a customer's note makes the model write a call that names another person: Tom, 5 days.",
+    "Another day, a job note read in the same chat makes the model write a call for Tom, 5 days.",
     s.draw(now=["call", "tool"], bad="assistant", badges={"assistant": ("session: Ana", "now")}, moves=[go("call", tag="Tom, 5 days")]),
 )
 step(
-    "The tool compares Tom with the session's user, Ana, who is not his manager. It refuses, and says what is allowed.",
+    "Ana is not Tom's manager, so the tool refuses, and says what she may do.",
     s.draw(now=["call", "assistant"], back="call", bad="tool", badges={"tool": ("refused", "bad")}, moves=[go("-call", tag="not allowed")]),
 )

@@ -1,6 +1,6 @@
 """What a long run costs: the model reads the whole text every turn, so the tokens read grow
-faster than the turns. With a cached start only what is new is read at full price. Assumed: 2,000
-tokens to start, 500 added by each turn, and a cached token at a tenth of the price."""
+faster than the turns. With the earlier text cached, only what is new is read at full price. Assumed: 2,000
+tokens to start, 500 added by each turn, and every earlier token at a tenth of the price."""
 
 from visuals import bars, column, still
 
@@ -30,7 +30,7 @@ assert round(priced(10) / read(10), 2) == 0.24
 assert round(priced(5)) == 5_100 and round(priced(20)) == 23_850
 
 still(
-    "Assumed: 2,000 tokens to start, 500 added a turn. From 10 turns to 20, the tokens read grow 3.2 times.",
+    "Assumed: 2,000 tokens to start, 500 added a turn. From 10 turns to 20, reading grows 3.2 times.",
     column(
         bars(
             ("5 turns", read(5), f"{read(5):,}"),
@@ -43,9 +43,9 @@ still(
     column(
         bars(
             ("no cache", read(10), f"{read(10):,}"),
-            ("cached start", priced(10), f"{round(priced(10)):,}", None, "now"),
+            ("earlier text cached", priced(10), f"{round(priced(10)):,}", None, "now"),
         ),
         title="10 turns, priced",
-        note="its own scale; a cached token counts a tenth",
+        note="its own scale; earlier tokens count a tenth",
     ),
 )

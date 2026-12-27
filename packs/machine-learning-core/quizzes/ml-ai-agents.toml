@@ -48,10 +48,10 @@ part = "ai-agents#what-a-long-run-costs"
 [[questions]]
 question = "An agent orders the part TW-30418, €38. The call times out and the program sends it again. Two sensors arrive. Which change prevents this?"
 choices = [
-  { text = "Ask a manager to say yes to every order, however small, so that nobody orders twice by mistake" },
-  { text = "Have the model write a new key each time it retries, so that the tool can tell the attempts apart" },
-  { text = "Cap the run at 12 turns, so that a second order is not sent after a time-out" },
-  { text = "One key per order, made by the program and sent again on a retry; the tool ignores repeats", right = true },
+  { text = "Ask a manager to say yes to every order, however small, so that nobody can order twice by mistake or by a retry" },
+  { text = "Have the model write a new key each time it retries, so that the tool can tell the attempts apart and answer each" },
+  { text = "Cap the run at 12 turns and 40,000 tokens, so that a second order is not sent after a time-out" },
+  { text = "A key the program makes before the first send and repeats on a retry; the tool returns the first answer", right = true },
 ]
-why = "A retry with the same key is recognised, and the tool does nothing the second time. A new key for each try is a new order. A yes for every order asks a person about both calls, and a cap on turns doesn't stop one retry."
+why = "A retry with the same key is recognised: the tool answers it with the first answer and orders nothing more, and it refuses the same key on a different order. A new key for each try is a new order. A yes for every order asks a person about both calls, and a cap on turns doesn't stop one retry."
 part = "ai-agents#before-what-cant-be-undone"

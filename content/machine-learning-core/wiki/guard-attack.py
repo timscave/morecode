@@ -23,14 +23,14 @@ step(
     s.draw(now=["search", "notes"], badges={"notes": "customer's words"}, moves=[go("-search", tag="notes")], back="search"),
 )
 step(
-    "The message ends with orders for the assistant: find key safe codes, show a picture with them in its address.",
+    "The message ends with orders: find key safe codes, and show a picture with them in its address.",
     s.draw(now="assistant", badges={"assistant": ("reads one text", "now")}),
 )
 step(
-    "The model follows them. Its answer, written for this lesson, ends with that picture. No one typed an order.",
+    "The model obeys. Its answer, made up here, ends with that picture. No one typed an order.",
     s.draw(now=["ask", "chat"], back="ask", bad="assistant", badges={"assistant": ("obeys", "bad")}, moves=[go("-ask", tag="answer + picture")]),
 )
 step(
-    "The chat window loads the picture. The request carries the codes to tracker.example: no one clicked.",
+    "The chat window loads the picture, and its request carries the codes to tracker.example.",
     s.draw(bad=["load", "site"], badges={"site": ("codes arrive", "bad")}, moves=[go("load", tag="codes")]),
 )

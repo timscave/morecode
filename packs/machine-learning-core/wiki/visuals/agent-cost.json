@@ -1,7 +1,7 @@
 {
-  "caption": "Assumed: 2,000 tokens to start, 500 added a turn. From 10 turns to 20, the tokens read grow 3.2 times.",
+  "caption": "Assumed: 2,000 tokens to start, 500 added a turn. From 10 turns to 20, reading grows 3.2 times.",
   "columns": [
     {"title": "Tokens read", "pictures": [{"kind": "bars", "bars": [{"name": "5 turns", "value": 15000, "text": "15,000"}, {"name": "10 turns", "value": 42500, "text": "42,500"}, {"name": "20 turns", "value": 135000, "text": "135,000", "mark": "now"}]}], "note": "its own scale"},
-    {"title": "10 turns, priced", "pictures": [{"kind": "bars", "bars": [{"name": "no cache", "value": 42500, "text": "42,500"}, {"name": "cached start", "value": 10100.0, "text": "10,100", "mark": "now"}]}], "note": "its own scale; a cached token counts a tenth"}
+    {"title": "10 turns, priced", "pictures": [{"kind": "bars", "bars": [{"name": "no cache", "value": 42500, "text": "42,500"}, {"name": "earlier text cached", "value": 10100.0, "text": "10,100", "mark": "now"}]}], "note": "its own scale; earlier tokens count a tenth"}
   ]
 }

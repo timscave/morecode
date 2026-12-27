@@ -48,24 +48,24 @@ Each turn, the program sends the model the whole text so far. The model asks for
 > **More detail.**
 >
 > - The sizes are assumptions: 2,000 tokens to start (instructions, tools, question), and 500 added by each call and its result.
-> - With several agents, a lead gives each helper part of the task. A helper has a text of its own and hands back a short result, so the lead's text stays shorter. Together they read more than one agent would, so try one first.
+> - With several agents, a lead gives each helper part of the task. A helper has a text of its own and hands back a short result, so the lead's text stays shorter. Together they usually read more than one agent would, so try one first.
 
 ## What a long run costs
 
-![Tokens read in 5, 10 and 20 turns, 15,000, 42,500 and 135,000, and the cost of 10 turns with a cached start, 10,100 against 42,500](visuals/agent-cost.json)
+![Tokens read in 5, 10 and 20 turns, 15,000, 42,500 and 135,000, and the cost of 10 turns with the earlier text cached, 10,100 against 42,500](visuals/agent-cost.json)
 
-The model reads the whole text again each turn, so the tokens read grow faster than the turns do. Turn t reads 2,000 + 500 × (t − 1) tokens.
+The model reads the whole text again each turn, so the tokens read grow faster than the turns do. Turn t, the t-th turn, reads 2,000 + 500 × (t − 1) tokens: 2,000 to start and 500 added by each earlier turn (both assumed).
 
 - **Read in total**: 10 turns read 42,500 tokens, though the text at the last turn is 6,500.
 - **Where it grows**: from 10 turns to 20, 3.2 times as many tokens are read.
-- **A cached start**: a provider can keep its work on text it has read before, as in [a prefix cache](wiki:llm-inference#where-the-time-goes), and charge less to read it again. At a tenth of the price, those 10 turns cost as much as 10,100 fresh tokens, not 42,500.
-- **Not free**: a cache lasts a limited time, which differs by provider. A run that waits for a person's yes may read its start again at full price.
+- **A cache**: a provider can keep its work on text it has read before, as in [a prefix cache](wiki:llm-inference#where-the-time-goes), and charge less to read it again. With every earlier token at a tenth of the price, those 10 turns cost as much as 10,100 fresh tokens, not 42,500.
+- **Not free**: a cache lasts a limited time, which differs by provider. A run that waits for a person's yes may have to read the text again at full price.
 
 > **More detail.**
 >
 > - In turn 10 the model reads 6,500 tokens, of which 500 are new. Changing something early in the text, such as a tool's description, makes all the text after it new.
 > - If every one of Tidewell's 6,000 questions a day ran 5 turns, that is 90 million tokens read a day, or 30.6 million at the cached price. Only some questions would run as agents.
-> - The tokens the model writes are priced apart and are few in each turn, so they are left out.
+> - Some providers charge more than the normal price to write a cache entry, such as 1.25 times it. The sum leaves that out, and the tokens the model writes, which are priced apart.
 
 ## Ten steps
 
@@ -74,7 +74,7 @@ The model reads the whole text again each turn, so the tokens read grow faster t
 A task of ten steps in a row is right only when all ten are. If each step is right 95% of the time, the chance that all ten are right is 0.95 × 0.95 × … ten times: 60%.
 
 - **What that needs**: steps that are independent, one being right saying nothing about another, and no wrong step ever put right. Real steps are neither, so 60% is a first estimate.
-- **A check and one retry**: assume the check catches 8 wrong results in 10 and flags no right one, and the retry is right as often as a step.
+- **A check and one retry**: assume the check catches 8 wrong results in 10 and flags no right one, and the retry is right 95% of the time, whatever went wrong the first time.
 - **What that gives**: a step ends right 98.8% of the time, and ten steps 89%.
 - **What it costs**: a check is another call, so about 20 calls instead of 10.
 - **The other way round**: for ten steps to be right 95% of the time, each must be right 99.5% of the time.
@@ -93,12 +93,13 @@ The model knows a tool only by its **description**: a name, what it does, and th
 - **One job**: `check_part` only reads and `order_part` only orders. A read can run freely, and an order can wait for a yes.
 - **Clear names and inputs**: `part`, with an example such as TW-30418, tells the model what to write.
 - **Errors that say what to do**: “No such part. Try a number like TW-30418.” lets the model try again. “Error 500” gives it nothing.
-- **MCP**, the Model Context Protocol, is a protocol between an app and servers that offer tools and data. The app asks a server for its tools and calls them in one fixed format, so a server written once works with many apps. It makes no tool safe.
+- **MCP**, the Model Context Protocol, is a protocol between an app and servers that offer tools and data. The app asks a server for its tools and calls them in one fixed format, so a server written once works with many apps.
+- **Not a safety check**: its specification treats tool descriptions as untrusted unless the server is trusted, and says MCP can't enforce security itself.
 
 > **More detail.**
 >
 > - The fields are those of the MCP specification, version 2026-07-28, the latest when this was written. `tools/list` returns each tool's `name`, `description` and `inputSchema`; `tools/call` takes a `name` and `arguments` and returns `content` and `isError`.
-> - The specification says what MCP does not do. Servers must validate inputs and check access, descriptions of what a tool does are untrusted unless the server is trusted, and a person should be able to deny a tool call. It says the protocol can't enforce this itself.
+> - The specification also says that servers must validate inputs and check access, and that a person should be able to deny a tool call.
 
 ## Limits
 
@@ -107,7 +108,7 @@ The model knows a tool only by its **description**: a name, what it does, and th
 A loop can run until the bill arrives. The program, not the model, counts the turns, the tokens and the time, and ends the run.
 
 - **Turns**: at most 12 for one question (assumed).
-- **Money**: a provider charges for tokens, so a cap on tokens, 40,000 here, is a cap on money at its prices.
+- **Money**: a provider charges for tokens, so a cap on tokens read, 40,000 here, bounds the cost roughly: the tokens the model writes are priced apart.
 - **Time**: at most 60 seconds. The program checks the clock before each turn, and each call has a time-out.
 - **Which comes first**: a run that repeats one failing search, adding as many tokens a turn as before, has read 36,000 tokens after 9 turns. A 10th would pass the cap, so the cap on tokens stops it before the cap on turns.
 - **What the user gets**: what was done, what was not, and what to do next. Not silence, and not a half-done action.
@@ -122,7 +123,7 @@ A loop can run until the bill arrives. The program, not the model, counts the tu
 
 Two things go wrong with an action that can't be taken back: a call can run twice, and a call can be wrong.
 
-- **Twice**: an order times out and is sent again. The program makes a **key** for each order it means to place, and sends the same key on each retry. The tool does nothing for a key it has seen: an [idempotency key](wiki:api-design#methods-and-idempotency).
+- **Twice**: an order times out and is sent again. The program makes a **key** for each order, before the first send, and sends it again on each retry. The tool answers a repeated key with the first answer and orders nothing more; the same key on a different order is refused. This is an [idempotency key](wiki:api-design#methods-and-idempotency).
 - **A person's yes**: orders over €250, and every booking of leave, wait for a manager. The manager is shown what will happen: what, how much, for which job. The tool takes it from its own data, not from the model's words.
 - **Few yeses**: if every call asks, people approve without reading. A run of 5 turns makes 4 tool calls. Ask for what can't be undone.
 

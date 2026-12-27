@@ -5,7 +5,7 @@ was not built for can get past it."""
 from visuals import column, records, still
 
 still(
-    "A rule does the same whatever the model wrote. A guess can be evaded by a text it wasn't built for.",
+    "A rule acts the same whatever the model wrote. A guess can miss a text it wasn't built for.",
     column(
         records(
             ["check before the model", "kind"],
@@ -26,6 +26,6 @@ still(
             focus="kind",
         ),
         title="Around the tools",
-        note="they don't read the text at all",
+        note="they judge the call, not the text",
     ),
 )

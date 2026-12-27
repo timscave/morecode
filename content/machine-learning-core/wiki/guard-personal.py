@@ -4,7 +4,7 @@ kept and who reads it. The 30 days and the 3 on call are assumptions of the less
 from visuals import column, records, still
 
 still(
-    "Three places hold personal data. Leave out what the work doesn't need, then limit how long and who.",
+    "Three places hold personal data. Leave out what work doesn't need, then limit time and readers.",
     column(
         records(
             ["place", "leave out"],
@@ -16,7 +16,7 @@ still(
     column(
         records(
             ["place", "kept", "read by"],
-            [["prompt", "one call", "the model"], ["log", "30 days", "3 on call"], ["tuning", "hard to undo", "trainers"]],
+            [["prompt", "terms apply", "provider"], ["log", "30 days", "3 on call"], ["tuning", "hard to undo", "trainers"]],
             focus="kept",
         ),
         title="Kept for, and read by",

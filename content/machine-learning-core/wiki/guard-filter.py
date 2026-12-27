@@ -28,7 +28,7 @@ shown = [f"{through(n):.1%}" if n == 10 else f"{through(n):.0%}" for n in TRIES]
 assert shown == ["1%", "9.6%", "50%", "63%", "99%"]
 
 still(
-    "Assumed: the filter catches 99 attacks in 100 and stops 1 real question in 100. Few of those stopped are attacks.",
+    "Assumed: it catches 99 attacks in 100 and stops 1 real question in 100. Few stopped are attacks.",
     column(
         records(
             ["a day", "attacks", "real"],

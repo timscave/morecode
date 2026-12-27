@@ -24,7 +24,7 @@ calls = STEPS * 2 + STEPS * (1 - P) * CAUGHT
 assert round(calls, 1) == 20.4  # against 10 calls without a check
 
 still(
-    "Assumed: steps are independent, each right 95% of the time, and a wrong one is never put right: 60%.",
+    "Assumed: steps are independent, each right 95% of the time, and no wrong one is put right: 60%.",
     column(
         bars(
             ("1 step", P, f"{P:.0%}"),

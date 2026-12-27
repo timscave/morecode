@@ -1,5 +1,5 @@
 {
-  "caption": "Assumed: steps are independent, each right 95% of the time, and a wrong one is never put right: 60%.",
+  "caption": "Assumed: steps are independent, each right 95% of the time, and no wrong one is put right: 60%.",
   "columns": [
     {"title": "Chance that every step is right", "pictures": [{"kind": "bars", "bars": [{"name": "1 step", "value": 0.95, "text": "95%"}, {"name": "10 steps", "value": 0.5987369392383787, "text": "60%", "mark": "now"}, {"name": "10, check + retry", "value": 0.886276932477112, "text": "89%"}, {"name": "10 at 99.5% each", "value": 0.9511101304657719, "text": "95%"}]}]},
     {"title": "For the check and retry", "pictures": [{"kind": "records", "cols": ["assumed", "value"], "rows": [["a step is right", "95%"], ["a wrong one caught", "80%"], ["a right one flagged", "0%"], ["the retry is right", "95%"]], "focus": 1}], "note": "about 20 calls instead of 10"}

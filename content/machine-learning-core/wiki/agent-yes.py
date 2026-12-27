@@ -15,7 +15,7 @@ s.wire("order", "program", "orders")
 s.wire("ask", "program", "manager", leave="bottom", enter="left")
 
 step(
-    "The program sends the order for TW-30418, €38, with a key it made for this one order: `K1`.",
+    "The program makes a key, `K1`, for this order, before sending it: TW-30418, €38.",
     s.draw(now=["order", "orders"], values={"orders": "0 orders"}, moves=[go("order", tag="TW-30418, K1")]),
 )
 step(
@@ -27,15 +27,15 @@ step(
     s.draw(now=["order", "orders"], bad="orders", values={"orders": ("2 orders", "bad")}, moves=[go("order", tag="TW-30418")]),
 )
 step(
-    "With the key, the retry is recognised: the system does nothing and answers “already ordered”. Still 1 order.",
+    "With the key, the retry is recognised: nothing more is ordered, the first answer returns.",
     s.draw(now=["order", "orders"], done="orders", values={"orders": ("1 order", "done")}, moves=[go("order", tag="TW-30418, K1")]),
 )
 step(
-    "The Aurora 7's fan motor TW-41007 costs €310, over €250. Before it is ordered, a manager is asked.",
+    "The Aurora 7's fan motor TW-41007 costs €310, over €250, so a manager is asked first.",
     s.draw(now=["ask", "manager"], badges={"manager": "reads the action"}, values={"orders": "1 order"}, moves=[go("ask", tag="TW-41007, €310")]),
 )
 step(
-    "The manager sees what will happen, from the tool: 1 × TW-41007, €310, job J-5210. They say yes.",
+    "The manager sees what will happen, from the tool: 1 × TW-41007, €310, job J-5233. They say yes.",
     s.draw(now="manager", badges={"manager": ("yes", "done")}, values={"orders": "1 order"}),
 )
 step(

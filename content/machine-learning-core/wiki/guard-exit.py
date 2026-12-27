@@ -14,15 +14,15 @@ s.wire("show", "check", "chat")
 s.wire("load", "chat", "site")
 
 step(
-    "The same note, the same model: it follows the order, and its answer ends with the picture's address.",
+    "The same note, the same model: it obeys, and its answer ends with the picture's address.",
     s.draw(now=["write", "check"], bad="assistant", badges={"assistant": ("obeys", "bad")}, moves=[go("write", tag="answer + picture")]),
 )
 step(
-    "The program checks the answer before it is shown: pictures and links may point to Tidewell's own addresses only.",
+    "The program checks the answer first: pictures and links may point to Tidewell's own hosts only.",
     s.draw(now="check", badges={"check": ("picture removed", "now")}),
 )
 step(
-    "The chat window gets text only, so it makes no request to tracker.example. Nothing leaves.",
+    "The chat window gets text only and asks tracker.example for nothing: no codes leave this way.",
     s.draw(now=["show", "chat"], hidden="load", done="chat", badges={"chat": ("text only", "done")}, moves=[go("show", tag="text")]),
 )
 step(

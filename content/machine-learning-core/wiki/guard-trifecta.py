@@ -12,7 +12,7 @@ for kept in TASKS.values():
     assert kept[:3].count("cut") == 1 and kept[:3].count("yes") == 2  # exactly one is removed
 
 still(
-    "Each task keeps two of the three. With one cut, a planted text can't both read private data and send it out.",
+    "Each task keeps two of the three. With one cut, a planted text can't read and send out the data.",
     column(
         records(["task", "data", "text", "exit"], [[task, *kept[:3]] for task, kept in TASKS.items()]),
         title="The three, for each task",

@@ -82,14 +82,14 @@ answer = "0.95 multiplied ten times is 60%. It assumes the steps are independent
 [[cards]]
 id = "ml-agent-cost"
 part = "ai-agents"
-question = "An agent's text starts at 2,000 tokens and each turn adds 500. Why do the tokens read grow faster than the turns, and what does a cached start change?"
-answer = "The model reads the whole text again each turn: turn t reads 2,000 + 500 × (t − 1) tokens, so 15,000 in 5 turns, 42,500 in 10 and 135,000 in 20. A provider can keep its work on text it has read before and charge less to read it again. At a tenth of the price, 10 turns cost as much as 10,100 fresh tokens. A cache lasts a limited time, so a run that waits for a person may pay full price again."
+question = "An agent's text starts at 2,000 tokens and each turn adds 500. Why do the tokens read grow faster than the turns, and what does a cache change?"
+answer = "The model reads the whole text again each turn: turn t reads 2,000 + 500 × (t − 1) tokens, so 15,000 in 5 turns, 42,500 in 10 and 135,000 in 20. A provider can keep its work on text it has read before and charge less to read it again. With every earlier token at a tenth of the price, 10 turns cost as much as 10,100 fresh tokens (some providers charge more to write a cache entry, which this leaves out). A cache lasts a limited time, so a run that waits for a person may pay full price again."
 
 [[cards]]
 id = "ml-agent-undo"
 part = "ai-agents"
 question = "An agent's order times out and is sent again. What stops two orders, and when should a person say yes?"
-answer = "The program makes a key for each order it means to place and sends the same key on each retry; the tool does nothing for a key it has already seen, which is an idempotency key. A person says yes before what can't be undone: Tidewell asks a manager for orders over €250 and for leave, and shows the exact action from the tool's own data. Asking for every call teaches people to approve without reading. Caps on turns, tokens and time end a loop that runs on."
+answer = "The program makes a key for each order, before the first send, and sends it again on each retry; the tool answers a repeated key with the first answer and orders nothing more, and refuses the same key on a different order. This is an idempotency key. A person says yes before what can't be undone: Tidewell asks a manager for orders over €250 and for leave, and shows the exact action from the tool's own data. Asking for every call teaches people to approve without reading. Caps on turns, tokens and time end a loop that runs on."
 
 [[cards]]
 id = "ml-guard-indirect"
@@ -101,7 +101,7 @@ answer = "It is a text that gives the model orders and reaches it through someth
 id = "ml-guard-trifecta"
 part = "prompt-injection-and-guardrails"
 question = "Which three things make an agent dangerous together, and what do you do about them?"
-answer = "Private data, untrusted text and a way out. With all three, an injected text can make the agent read the data and send it out. The idea is Simon Willison's, the lethal trifecta (2025). Cut one in each task. Ways out are easy to forget: a link or picture in the answer that is loaded, a search query, a tool that writes where others read. For the answer, keep pictures and links only if they point to the company's own hosts."
+answer = "Private data, untrusted text and a way out. With all three, an injected text can make the agent read the data and send it out. With fewer, an order can still order a part or mislead the reader, but the three together are what leaks private data. The idea is Simon Willison's, the lethal trifecta (2025). Cut one in each task. Ways out are easy to forget: a link or picture in the answer that is loaded, a search query, a tool that writes where others read. For the answer, keep pictures and links only if they point to the company's own hosts."
 
 [[cards]]
 id = "ml-guard-rights"
@@ -113,7 +113,7 @@ answer = "The model's words are no proof of who is asking, and an injected text 
 id = "ml-guard-filter"
 part = "prompt-injection-and-guardrails"
 question = "A filter catches 99 attacks in 100 and stops 1 real question in 100. Why is it not enough?"
-answer = "With 10 attacks among 6,000 questions a day it lets 0.1 attack through, about 36 a year, and stops 59.9 real questions with 9.9 attacks: 14% of what it stops is an attack. An attacker who tries n times, independently, gets through with chance 1 minus 0.99 multiplied n times: 50% in 69 tries, 99% in 459. Tries aren't independent, as an attacker learns from what is blocked: adaptive attacks got past 12 published defences. OWASP says no reliable prevention exists, so a filter is one layer."
+answer = "With 10 attacks among 6,000 questions a day it lets 0.1 attack through, 36.5 a year, and stops 59.9 real questions with 9.9 attacks: 14% of what it stops is an attack. An attacker who tries n times, independently, gets through with chance 1 minus 0.99 multiplied n times: 50% in 69 tries, 99% in 459. Tries aren't independent, as an attacker learns from what is blocked: adaptive attacks got past 12 published defences. OWASP says no reliable prevention exists, so a filter is one layer."
 
 [[cards]]
 id = "ml-guard-personal"

@@ -16,8 +16,8 @@ step(
     s.draw(now=["text", "model"], badges={"program": "2,000 tokens"}, moves=[go("text", tag="the text")]),
 )
 step(
-    "The model writes text, and nothing else: a request, `check_part` with `TW-30418`. It runs nothing.",
-    s.draw(now=["text", "program"], back="text", badges={"model": "writes a request"}, moves=[go("-text", tag="check_part")]),
+    "The model writes text only: a request, `check_part` with `TW-30418`. It runs nothing.",
+    s.draw(now=["text", "program"], back="text", badges={"model": "a request"}, moves=[go("-text", tag="check_part")]),
 )
 step(
     "The program checks the request: a tool that exists, inputs that fit, and allowed for this user.",
@@ -32,6 +32,6 @@ step(
     s.draw(now=["run", "program"], back="run", badges={"parts": "in stock, €38"}, moves=[go("-run", tag="in stock")]),
 )
 step(
-    "The program adds the result to the text and sends it all again. The model reads it, and writes the answer.",
+    "The program adds the result to the text and sends it all again. The model reads it and answers.",
     s.draw(now=["text", "model"], badges={"program": "2,500 tokens", "model": ("reads it", "done")}, moves=[go("text", tag="text + result")]),
 )

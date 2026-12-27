@@ -1,5 +1,5 @@
 {
-  "caption": "Assumed caps. A run that repeats one failing search is stopped by the tokens after 9 turns, not the 12.",
+  "caption": "Assumed caps. A run repeating one failing search is stopped by the tokens after 9 turns, not 12.",
   "columns": [
     {"title": "Caps, and what the user gets", "pictures": [{"kind": "records", "cols": ["cap", "set at"], "rows": [["turns", "12"], ["tokens read", "40,000"], ["time", "60 seconds"]], "focus": 1}, {"kind": "records", "cols": ["says", "what"], "rows": [["done", "job, bulletin 31"], ["not done", "part not ordered"], ["next", "ask again, or order it"]], "focus": 1}], "note": "counted by the program"},
     {"title": "A stuck run", "pictures": [{"kind": "records", "cols": ["turn", "tokens read in all"], "rows": [["9", "36,000"], ["10", "42,500"], ["12", "57,000"]], "marks": {"0": "now", "1": "bad", "2": "bad"}, "focus": 1}], "note": "turns 10 and 12 never start"}

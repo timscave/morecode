@@ -25,8 +25,8 @@ def table(upto, now=None, total=False):
 
 
 step("**Look**: turn 1, the model reads the 2,000 tokens to start and asks for `get_job`.", table(1, now=0))
-step("**Act** and **look again**: the call and its result add 500 tokens. It reads 2,500 and asks for `search`.", table(2, now=1))
-step("Turn 3 reads 3,000 tokens: everything before, and the bulletin that came back. It asks for `check_part`.", table(3, now=2))
+step("**Act**, then **look again**: the call and result add 500 tokens. It reads 2,500 and asks for `search`.", table(2, now=1))
+step("Turn 3 reads 3,000 tokens: all before it and the bulletin. It asks for `check_part`.", table(3, now=2))
 step("Turn 4 reads 3,500 and asks for `order_part`: TW-30418 costs €38, under €250.", table(4, now=3))
 step("**Stop**: turn 5 reads 4,000 tokens and writes the answer, not a request.", table(5, now=4))
-step("The last text is 4,000 tokens, but 15,000 were read in all: 4,000 for the first time, 11,000 again.", table(5, now=5, total=True))
+step("The last text is 4,000 tokens, but 15,000 were read in all: 4,000 new, 11,000 again.", table(5, now=5, total=True))

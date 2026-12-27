@@ -13,7 +13,7 @@ why = "The orders came in a text the model read for the engineer, not from the p
 part = "prompt-injection-and-guardrails"
 
 [[questions]]
-question = "A new Tidewell task reads supplier bulletins, which anyone at a supplier can write. The session can read every job note, and the answer may show pictures from any address. Which single change leaves the three things of the lethal trifecta incomplete?"
+question = "A new Tidewell task reads supplier bulletins, which anyone at a supplier can write. The session can read every job note, and the answer may show pictures from any address. Which single change means private data, untrusted text and a way out are no longer all present?"
 choices = [
   { text = "Tell the model in its instructions to ignore any orders it finds in a bulletin" },
   { text = "Keep pictures and links only if they point to Tidewell's own hosts", right = true },
@@ -35,7 +35,7 @@ why = "The tool must not take the model's words as proof of who is asking. It co
 part = "prompt-injection-and-guardrails#the-tool-checks-the-users-rights"
 
 [[questions]]
-question = "A filter catches 99 of 100 attack texts. An attacker sends 100 different attack texts, each caught or not independently of the others. About what chance is there that at least one gets through?"
+question = "A filter catches 99 of 100 attack texts. An attacker sends 100 different attack texts, each caught with a chance of 0.99, independently of the others. About what chance is there that at least one gets through?"
 choices = [
   { text = "1%" },
   { text = "About 37%" },
