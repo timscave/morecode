@@ -1,0 +1,7 @@
+{
+  "caption": "Measured on 4,000 made-up vectors: 1 probe computes 161 distances a question and finds 68% of the exact 10 nearest; 4 probes, 487 and 94%; exact search, 4,000 and all.",
+  "columns": [
+    {"title": "IVF, 40 lists", "pictures": [{"kind": "plot", "across": {"name": "distances a question", "from": 0, "to": 4000}, "up": {"name": "recall@10 vs exact", "from": 0, "to": 1}, "points": [{"x": 161, "y": 0.679, "label": "1 probe", "mark": "now"}, {"x": 487, "y": 0.942, "label": "4 probes", "mark": "now"}, {"x": 4000, "y": 1, "label": "exact"}], "lines": [{"points": [{"x": 161, "y": 0.679}, {"x": 273, "y": 0.829}, {"x": 378, "y": 0.9}, {"x": 487, "y": 0.942}, {"x": 703, "y": 0.968}, {"x": 915, "y": 0.984}, {"x": 1335, "y": 0.999}]}]}]},
+    {"title": "100 questions", "pictures": [{"kind": "records", "cols": ["search", "distances", "recall@10"], "rows": [["1 probe", "161", "0.68"], ["4 probes", "487", "0.94"], ["exact", "4,000", "1.00"]], "focus": 2}]}
+  ]
+}

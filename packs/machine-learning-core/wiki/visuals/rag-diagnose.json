@@ -1,0 +1,7 @@
+{
+  "caption": "Assumed: 18 of Tidewell's 120 test questions got a wrong answer. Is the answer in a document? Among the 5 chunks found? In what the model wrote? The first no names the cause.",
+  "columns": [
+    {"title": "Three checks", "pictures": [{"kind": "records", "cols": ["cause", "in docs", "found", "wrong"], "rows": [["not there", "no", "–", "4"], ["not found", "yes", "no", "9"], ["not used", "yes", "yes", "5"]], "focus": 3}]},
+    {"title": "Where the fix is", "pictures": [{"kind": "records", "cols": ["cause", "what to change"], "rows": [["not there", "add it, or “not known”"], ["not found", "words, chunks, reranker"], ["not used", "prompt, fewer chunks"]], "focus": 1}]}
+  ]
+}
