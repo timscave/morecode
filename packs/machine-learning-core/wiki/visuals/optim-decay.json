@@ -1,0 +1,6 @@
+{
+  "caption": "Both weights start at 1. The loss gives a no gradient, and b a gradient of −5 and +5 in turn (made up). With L2 inside Adam, a ends at 0.224 whatever λ is, and b is hardly pulled from 1.018. AdamW takes the same share of both.",
+  "columns": [
+    {"title": "The weight after 100 steps, η = 0.01", "pictures": [{"kind": "records", "cols": ["after 100 steps", "Adam + L2", "AdamW"], "rows": [["a, λ = 0.1", "0.224", "0.905"], ["a, λ = 0.01", "0.224", "0.990"], ["b, λ = 0.1", "0.998", "0.921"], ["b, no decay", "1.018", "1.018"]], "focus": 1}]}
+  ]
+}
