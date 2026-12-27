@@ -1,0 +1,7 @@
+{
+  "caption": "Assumed: 50,000 questions a day. Each is about 40 tokens, 1,000 with the gardener's notes, and its answer about 200.",
+  "columns": [
+    {"title": "Its texts", "pictures": [{"kind": "records", "cols": ["what", "how much"], "rows": [["questions", "50,000 a day"], ["a question", "about 40 tokens"], ["with its notes", "about 1,000 tokens"], ["an answer", "about 200 tokens"]], "focus": 1}]},
+    {"title": "Its model", "pictures": [{"kind": "records", "cols": ["what", "how much"], "rows": [["vocabulary", "32,000 tokens"], ["a token's vector", "2,048 numbers"], ["by its gardeners", "600 answers"]], "focus": 1}]}
+  ]
+}
