@@ -1,0 +1,7 @@
+{
+  "caption": "Leafline's weights: 2.55 GB at 16 bits, 1.27 at 8, 0.64 at 4. OPT-1.3B at 4 bits: 15.47 with GPTQ, 48.17 rounded plainly, 14.63 at 16.",
+  "columns": [
+    {"title": "Memory of the weights", "pictures": [{"kind": "bars", "bars": [{"name": "16 bits", "value": 2.55, "text": "2.55 GB"}, {"name": "8 bits", "value": 1.27, "text": "1.27 GB"}, {"name": "4 bits", "value": 0.64, "text": "0.64 GB", "mark": "now"}]}], "note": "Leafline's model"},
+    {"title": "Perplexity, lower is better", "pictures": [{"kind": "bars", "bars": [{"name": "16 bits", "value": 14.63, "text": "14.63"}, {"name": "4 bits, rounded", "value": 48.17, "text": "48.17", "mark": "bad"}, {"name": "4 bits, GPTQ", "value": 15.47, "text": "15.47", "mark": "now"}, {"name": "3 bits, GPTQ", "value": 20.97, "text": "20.97"}]}], "note": "OPT-1.3B, from the GPTQ paper"}
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "caption": "One right answer (a name, JSON, a test): take the likeliest token. Many good ones (an answer, names): draw one.",
+  "columns": [
+    {"title": "Leafline's tasks", "pictures": [{"kind": "records", "cols": ["task", "pick"], "rows": [["the pest's name", "likeliest"], ["JSON for the app", "likeliest"], ["a test run twice", "likeliest"], ["an answer", "drawn, T 0.7"], ["5 names for a bed", "drawn, T 1"]], "marks": {"0": "now", "1": "now", "2": "now"}, "focus": 1}]}
+  ]
+}

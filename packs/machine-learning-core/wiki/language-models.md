@@ -37,3 +37,6 @@ A language model reads text as tokens and writes text one token at a time. These
 
 - [Tokens and embeddings](wiki:tokens-and-embeddings): how text becomes tokens, ids and vectors, and how the vectors come to mean something.
 - [Attention](wiki:attention): how each token takes what it needs from the others, and what that costs on long texts.
+- [The transformer](wiki:transformer-block): how attention and a feed-forward layer make a block, how blocks make encoders and decoders, and where the parameters are.
+- [Generating text](wiki:generating-text): how a model picks each next token, with temperature, top-k and top-p, and why likely is not true.
+- [Making LLMs fast](wiki:llm-inference): the cache of keys and values, the two speeds of writing, batching, fewer bits and guessed tokens.
