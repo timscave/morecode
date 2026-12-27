@@ -16,7 +16,8 @@ K1, B = 1.2, 0.75
 
 
 def words(text):
-    return [w.strip(",:.?'s").lower() for w in text.split()]
+    """Lower case, punctuation off; no stemming, so "day" and "days" are two words."""
+    return [w.strip(",:.?").lower() for w in text.split()]
 
 
 def bm25(question, chunks):
@@ -44,8 +45,8 @@ whole = bm25(QUESTION, [" ".join(sections)])
 assert len(sentences) == 10 and len(sections) == 4
 assert by_sentence[0][1] == "Up to 3 days carry over to next year."  # from Time off in lieu
 assert by_sentence[1][1] == "Unused days carry over to next year: 8 at most."
-assert [round(x, 2) for x, _ in by_sentence[:2]] == [3.21, 3.05]
-assert by_section[0][1].startswith("Annual leave.") and [round(x, 2) for x, _ in by_section[:2]] == [2.92, 1.36]
+assert [round(x, 2) for x, _ in by_sentence[:2]] == [3.54, 3.37]
+assert by_section[0][1].startswith("Annual leave.") and [round(x, 2) for x, _ in by_section[:2]] == [3.26, 1.59]
 WORDS = sum(len(words(c)) for c in sentences)
 assert WORDS == 74
 

@@ -117,8 +117,10 @@ def other_graph(seed):
     return found
 
 
-others = [other_graph(seed) for seed in range(10, 20)]
-assert sum(r >= 0.95 for r in others) == 8 and min(others) == 0.735  # usually 95% or more, once 74%
+# 200 other graphs (seeds 10 to 209): about 2 in 3 reach 95%, and a few fall far below. The paper's
+# rule for choosing links, left out here, is there to keep such graphs from forming.
+others = sorted(other_graph(seed) for seed in range(10, 210))
+assert sum(r >= 0.95 for r in others) == 126 and (others[99] + others[100]) / 2 == 0.965 and others[0] == 0.435
 
 
 def links(graph):

@@ -22,14 +22,14 @@ step(
     s.draw(now="prompt", bad="model", badges={"model": ("10 days", "bad")}, moves=[go("prompt", tag="question")]),
 )
 step(
-    "With retrieval, the assistant searches Tidewell's texts first: the leave policy, §3, comes back.",
-    s.draw(now=["search", "index"], badges={"index": "leave policy §3"}, moves=[go("search", "-search", tag="carry over leave")]),
+    "With retrieval, the assistant searches Tidewell's texts first: the leave policy, §2, comes back.",
+    s.draw(now=["search", "index"], badges={"index": "leave policy §2"}, moves=[go("search", "-search", tag="carry over leave")]),
 )
 step(
-    "The model gets the question and §3, and answers from it: 8 days, used by 31 March, citing §3.",
-    s.draw(now=["prompt", "model"], badges={"model": ("8 days [§3]", "done")}, moves=[go("prompt", tag="question + §3")]),
+    "The model gets the question and §2, and answers from it: 8 days, used by 31 March, citing §2.",
+    s.draw(now=["prompt", "model"], badges={"model": ("8 days [§2]", "done")}, moves=[go("prompt", tag="question + §2")]),
 )
 step(
-    "The answer comes back with its source, so the engineer can open §3 and read it.",
-    s.draw(now=["ask", "engineer"], back="ask", badges={"engineer": ("8 days, §3", "done")}, moves=[go("-ask", tag="8 days [§3]")]),
+    "The answer comes back with its source, so the engineer can open §2 and read it.",
+    s.draw(now=["ask", "engineer"], back="ask", badges={"engineer": ("8 days, §2", "done")}, moves=[go("-ask", tag="8 days [§2]")]),
 )

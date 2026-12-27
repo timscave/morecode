@@ -23,19 +23,19 @@ answer = "The index's recall is measured against exact search: of the k vectors 
 id = "ml-vector-hybrid"
 part = "vector-search"
 question = '''Why combine a word search with a vector search, and how does reciprocal rank fusion merge their lists?'''
-answer = '''A vector search finds texts with the same meaning in other words, but a rare string such as the fault code E-417 or a part number hardly moves an embedding. A word score such as BM25 finds exactly those strings. RRF gives each text $$\frac{1}{c + r}$$ for its rank r in each list, with c usually 60, and adds them up. It uses ranks, so scores on different scales need no tuning: 1st and 3rd give 1/61 + 1/63 = 0.0323.'''
+answer = '''A vector search finds texts with the same meaning in other words, but a rare string such as the fault code E-417 or a part number often moves an embedding little, so it is often missed. A word score such as BM25 finds exactly those strings. RRF gives each text $$\frac{1}{c + r}$$ for its rank r in each list, with c usually 60, and adds them up. It uses ranks, so scores on different scales need no tuning: 1st and 3rd give 1/61 + 1/63 = 0.0323.'''
 
 [[cards]]
 id = "ml-vector-filters"
 part = "vector-search"
 question = "A vector search must return only chunks the asker may read. What happens if the filter is applied after the search, before it, or during it?"
-answer = "After: the index returns its k nearest and the filter removes some, so fewer than k may be left, even none, while allowed chunks a little farther away are never seen. Before: an exact search over only the allowed chunks, right and fast when few are allowed, slow when most are. During: the index walks through every vector but keeps only allowed ones, so it returns k of them. Permissions are checked at search time from the asker's groups."
+answer = "After: the index returns its k nearest and the filter removes some, so fewer than k may be left, even none, while allowed chunks a little farther away are never seen. Before: an exact search over only the allowed chunks, right and fast when few are allowed, slow when most are. During: the walk may step through chunks the asker can't read, but returns only allowed ones, so it returns k of them. Permissions are checked at search time from the asker's groups."
 
 [[cards]]
 id = "ml-rag-what"
 part = "retrieval-augmented-generation"
 question = "What is retrieval-augmented generation, and what does it change compared with asking a model alone?"
-answer = "A search finds the chunks of the company's own texts nearest the question, they go into the prompt beside it, and the model answers from them, naming the chunk each part came from. The model itself is not trained: what it knows about the company comes from the prompt, so a changed text changes the answers once it is indexed again. Asked alone, a model can only write what is likely, such as a number of leave days it never read."
+answer = "A search finds the chunks of the company's own texts nearest the question, they go into the prompt beside it, and the model answers from them, naming the chunk each part came from. In this setup the model itself is not trained: what it knows about the company comes from the prompt, so a changed text changes the answers once it is indexed again. Asked alone, a model can only write what is likely, such as a number of leave days it never read."
 
 [[cards]]
 id = "ml-rag-chunks"
@@ -59,4 +59,4 @@ answer = "The index still holds the old version's chunks: a job that only adds d
 id = "ml-rag-wrong"
 part = "retrieval-augmented-generation"
 question = "An answer of a RAG assistant is wrong. In what order do you look for the cause, and what fixes each?"
-answer = "Is the answer in any document? If not, add the text, or have the assistant say it doesn't know. Is it among the chunks found for the question? If not, fix the search: word search, chunk size, a reranker. Was it in the prompt and the answer still wrong? Then fix the prompt or give fewer chunks. Retrieval makes made-up answers rarer and does not end them: a model can still mix up or add to what it read."
+answer = "Is the answer in any document? If not, add the text, or have the assistant say it doesn't know. Is it among the chunks found for the question? If not, fix the search: word search, chunk size, a reranker. Was it in the prompt and the answer still wrong, perhaps misled by another chunk? Then fix the prompt or give fewer chunks. Retrieval makes made-up answers rarer and does not end them: a model can still mix up or add to what it read."

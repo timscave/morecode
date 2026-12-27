@@ -8,8 +8,8 @@ order = 2
 
 **Vector search** finds the texts whose vectors are nearest to a question's vector. At [Tidewell](wiki:llm-applications#the-heat-pump-company-in-these-lessons), our example company, an engineer types a fault in their own words, and notes of past visits with that fault come back.
 
-- **Embedding model**: turns a text into a vector, 768 numbers at Tidewell. The question and the notes go through the same model.
-- **Nearest**: by distance, or by cosine similarity, the closeness of two directions.
+- **Embedding model**: turns a text into a vector, an [embedding](wiki:tokens-and-embeddings), 768 numbers at Tidewell. The question and the notes go through the same model.
+- **Nearest**: by distance, or by [cosine similarity](wiki:tokens-and-embeddings#comparing-two-vectors), the closeness of two directions.
 - **k nearest**: the search returns the k closest, here 3, in order.
 - **Exact search**: measures the distance to every vector. Right every time, and slow on 10 million.
 
@@ -31,8 +31,9 @@ An **approximate** index finds most of the nearest vectors with far less work. *
 
 > **More detail.**
 >
-> - The picture's graph is built as HNSW builds one, with M = 3 links a note on the upper layers and 6 on the bottom one. A new note links to its nearest few; the paper also prefers links in different directions, which is left out.
-> - The walks of 1 and 8 compute 18 and 26 distances on average, against 59. On 10 other graphs of 59 notes, keeping 8 found the nearest at least 95% of the time on 8 of them, and 74% on the worst.
+> - The picture's graph is built as HNSW builds one, with M = 3 links a note on the upper layers and 6 on the bottom one. A new note links to its nearest few.
+> - The walks of 1 and 8 compute 18 and 26 distances on average, against 59. On 200 other graphs of 59 notes, keeping 8 found the nearest 95% of the time or more on 63% of them; the middle graph 96.5%, the worst 43.5%.
+> - A graph that hard to walk forms when links all point one way. The paper's rule of links in different directions, left out here, is there to prevent it.
 > - HNSW is from the paper "Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs". It is fastest when the whole graph fits in memory.
 
 ## Searching a few lists
@@ -43,13 +44,13 @@ An **approximate** index finds most of the nearest vectors with far less work. *
 
 - **1 probe**: 3 + 13 = 16 distances, and this question's nearest note is missed: it is just over the border.
 - **2 probes**: 3 + 13 + 17 = 33 distances, of 40, and found.
-- **On 1,000 questions**: 1 probe found the nearest note 93% of the time on these 40 notes, 2 probes every time.
+- **On 1,000 questions**: 1 probe found the nearest note 93% of the time on these 40 notes, 2 probes on every one of these questions.
 - **Lists**: a real index has thousands, so a few probes read a small share of the vectors.
 
 > **More detail.**
 >
 > - The centers are learned from the vectors there are. When new texts are about other things, the lists grow uneven and the centers are trained again.
-> - IVF needs less memory than HNSW, and a list can hold its vectors compressed. Its search is fast when the probes are few.
+> - IVF usually needs less memory than HNSW, and a list can hold its vectors compressed. Its search is fast when the probes are few.
 
 ## Recall against speed
 
@@ -71,7 +72,7 @@ An approximate index is tuned on one curve: how much of the exact answer it find
 
 ![The engineer types E-417, frozen solid: a word search finds the two chunks with the code, the vectors find notes about ice, and reciprocal rank fusion puts bulletin 31 first](visuals/vector-hybrid.json)
 
-Vectors find the meaning, and miss exact codes: a fault code or a part number is a rare string that the embedding hardly marks. A word search finds those. **Hybrid search** runs both and merges their lists.
+Vectors find the meaning, and often miss exact codes: a fault code or a part number is a rare string that the embedding hardly marks. A word search finds those. **Hybrid search** runs both and merges their lists.
 
 $$
 \text{RRF}(d) = \sum_{i} \frac{1}{c + r_i(d)}
@@ -86,6 +87,7 @@ Here d is a chunk, rᵢ(d) its rank in list i (1 for the first), and c a constan
 > **More detail.**
 >
 > - The picture computes BM25 with its usual settings (k1 = 1.2, b = 0.75) on the 8 chunks, and the cosine on made-up vectors of 3 numbers. A word search reads an [inverted index](wiki:database-indexing#inverted-indexes).
+> - E-417 is kept as one word here. A search engine needs a tokenizer that keeps codes whole: cut at the hyphen, the manual's three codes each add an "e", and manual A9 §7 scores 2.58 against the bulletin's 2.16.
 > - RRF and its constant 60 are from the paper "Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods".
 > - Another way adds the two scores, each scaled to 0 to 1, with weights. It needs the weights tuned on graded questions.
 
@@ -101,7 +103,7 @@ $$
 
 Here k is how many results count, gᵢ the grade of the result at rank i (its gain), and 1 / log₂(i + 1) the discount: 1 at rank 1, 0.5 at rank 3.
 
-- **recall@k**: the share of the relevant chunks in the first k. 2 of 3 in the first 3, 0.67; all 3 in 5.
+- **recall@k**: the share of the relevant chunks, those graded 1 or 2, in the first k. 2 of 3 in the first 3, 0.67; all 3 in 5.
 - **Reciprocal rank**: 1 over the rank of the first relevant result, here 1. **MRR** is its mean over the questions.
 - **NDCG@k**: DCG divided by the DCG of the best order, 2.39 / 3.13 = 0.76. It rewards the best chunks placed first.
 - **Grades**: 2 has the answer, 1 helps, 0 doesn't. Here the chunk with the answer came 3rd.
@@ -110,21 +112,23 @@ Here k is how many results count, gᵢ the grade of the result at rank i (its ga
 >
 > - MRR of this question and two others whose first relevant result came 2nd and 4th: (1 + 1/2 + 1/4) / 3 = 0.58.
 > - Another common gain is 2^g − 1 instead of g: 3, 1 and 0, so the best chunks weigh more.
-> - recall@k doesn't care about the order inside the k, and the reciprocal rank looks at one result only. NDCG looks at all k.
+> - recall@k is the [recall](wiki:classification-metrics#precision-and-recall) of the first k results. It doesn't care about the order inside the k, and the reciprocal rank looks at one result only. NDCG looks at all k.
+> - A search tuned again and again on the same 120 questions fits them, as [a test set used again and again](wiki:data-splits-and-leakage#the-test-set-used-again-and-again) does. Keep some questions apart for the last check.
 
 ## Filters, updates and deletes
 
-![An engineer's question about overtime pay among chunks only managers may read: filtered after the search, 2 of 5 are left; before it, 5 for 45 distances; during it, 5 for 33](visuals/vector-filters.json)
+![An engineer's question about overtime pay among chunks only managers may read: filtered after the search, 1 of 5 is left; before it, 5 for 45 distances; during it, 5 for 29](visuals/vector-filters.json)
 
 Many questions come with a condition: one model of heat pump, or only what the asker may read. An index built for nearness handles conditions, updates and deletes less well than a table does.
 
-- **After the search**: the 5 nearest, then the filter. 3 were managers' only, so 2 are left.
+- **After the search**: the 5 nearest, then the filter. 4 were managers' only, so 1 is left. That is usual: with the 59 chunks drawn 1,000 times, 0 or 1 was left in 81% of draws.
 - **Before**: exact search on the 45 allowed chunks, 5 found. Fast when few are allowed.
-- **During**: the walk goes through every chunk but keeps only allowed ones: 5 found for 33 distances.
+- **During**: the walk may step through chunks the asker can't read, but returns only allowed ones: 5 found for 29 distances.
 - **Permissions are checked at search time**, from the asker's groups, so a chunk an engineer may not read never reaches the model.
 
 > **More detail.**
 >
-> - A delete in HNSW usually marks the vector: searches step through it but don't return it, until the graph is repaired or built again. An update is a delete and an insert.
-> - Elasticsearch applies a `filter` given inside its `knn` clause during the search, and one outside it after the search.
+> - In many libraries a delete in HNSW marks the vector: searches step through it but don't return it, until the graph is repaired or built again. FAISS's HNSW index has no delete. An update is a delete and an insert.
+> - In Elasticsearch's `knn` query, only its own `filter` (and an alias's) is applied during the search; every other filter in the query, one beside it in a `bool` too, is applied after, and may leave fewer than k.
+> - A cache of answers or search results has to be keyed by the asker's groups too, or a manager's answer reaches an engineer.
 > - Permissions copied onto chunks have to change when a person's groups or a document's readers do. Row rules are taught in [Privacy and access](wiki:privacy-and-access#row-and-column-rules).

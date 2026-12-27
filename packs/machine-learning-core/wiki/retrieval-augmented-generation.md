@@ -4,20 +4,20 @@ topics = ["LLM applications"]
 order = 3
 +++
 
-![An engineer asks how many days of annual leave carry over: the model alone makes up 10 days, while with the leave policy found first it answers 8 days and cites section 3](visuals/rag-leave.json)
+![An engineer asks how many days of annual leave carry over: the model alone makes up 10 days, while with the leave policy found first it answers 8 days and cites section 2](visuals/rag-leave.json)
 
 **Retrieval-augmented generation** (RAG) searches a company's texts, puts what it finds in the prompt, and has the model answer from it, citing it. Asked alone about [Tidewell](wiki:llm-applications#the-heat-pump-company-in-these-lessons)'s leave, a model guesses.
 
 - **Retrieval**: a [vector search](wiki:vector-search), often with a word search, finds the chunks nearest the question.
 - **Augmented**: the chunks go into the prompt, beside the question.
 - **Generation**: the model writes an answer from them, and names the chunk each part came from.
-- **No training**: the model is not changed. A changed text changes the answers once it is indexed again.
+- **No training**: in this setup the model is not changed. A changed text changes the answers once it is indexed again.
 
 > **More detail.**
 >
 > - The model's answers in these pictures are written for the lesson. A real model asked without the policy may give any number, or say it doesn't know.
 > - A model knows only what was in its training text, up to the date it was collected. Tidewell's policy was never in it.
-> - The name is from the paper "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks" (2020).
+> - The name is from the paper "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks" (2020). It did train its generator and its question encoder on each task; the documents' encoder and index stayed fixed.
 
 ## Two pipelines
 
@@ -27,7 +27,7 @@ RAG is two pipelines that meet at the index. One prepares the texts whenever the
 
 - **Documents in**: cut into chunks, each chunk embedded, and stored with its text, its source, its version and who may read it.
 - **Questions out**: the question embedded by the same model, searched, and 5 chunks put in the prompt.
-- **The same embedding model** on both sides. A new model means embedding all 10 million chunks again.
+- **The same embedding model** on both sides. A new model means embedding all 10 million chunks again, documents and job notes.
 - **Permissions** are checked in the search, with the asker's groups, before any chunk reaches the prompt.
 
 > **More detail.**
@@ -41,14 +41,15 @@ RAG is two pipelines that meet at the index. One prepares the texts whenever the
 
 A chunk is what the search can find and what the model reads. Too small, and it loses what it is about; too large, and the answer is a line among many that the model has to find.
 
-- **Sentences**: “Up to 3 days carry over” comes first. It is about time off in lieu, and the sentence no longer says so.
-- **Sections with their heading**: Annual leave comes first, and its 3 lines hold the answer, 8 days.
+- **Sentences**: “Up to 3 days carry over” comes first, 3.54 against 3.37. It is about time off in lieu, and the sentence no longer says so.
+- **Sections with their heading**: Annual leave comes first, 3.26 against 1.59, and its 3 lines hold the answer, 8 days.
 - **Whole**: every question about leave finds the policy, and gets all of it to read.
 - **A common start**: a few hundred tokens, cut where the document has headings, each chunk with its heading.
 
 > **More detail.**
 >
-> - The picture runs BM25 on the three cuttings of the same 74 words. A vector of a long chunk is also a mix of many topics, near none of them.
+> - The picture runs BM25 on the three cuttings of the same 74 words, a toy beside a real policy, whose sections come nearer a few hundred tokens. Words are only lower-cased, so "day" and "days" differ.
+> - A vector of a long chunk is also a mix of many topics, near none of them.
 > - Chunks may overlap by a sentence or two, so that a line cut in half is whole in one of them.
 > - Models tend to use what is at the start and the end of a long prompt better than what is in the middle: "Lost in the Middle: How Language Models Use Long Contexts" (2023).
 
@@ -75,13 +76,13 @@ The first search is fast because each chunk's vector was made before any questio
 The model answers from what is in the index, not from what is in the documents now. A change has to reach the index, and an answer should say which version it read.
 
 - **A job that adds only new documents** misses changes: the policy kept its id, so its old chunks stayed.
-- **An event for each change**, as [change data capture](wiki:change-data-capture) gives, makes the job replace that document's chunks.
+- **An event for each change**, a document store's notice of a change or [change data capture](wiki:change-data-capture) on a database, makes the job replace that document's chunks.
 - **Deletes** go the same way: a document taken down takes its chunks with it.
 - **Each chunk carries its version and date**, so an answer can say how recent it is.
 
 > **More detail.**
 >
-> - About 30 of Tidewell's documents change a day. Embedding the chunks of 30 documents takes far less than embedding all 400,000 again.
+> - About 30 of Tidewell's documents change a day. Embedding the chunks of 30 documents takes far less than embedding again all 400,000 chunks of documents; the 9.6 million job notes are only added.
 > - A permission that changes, such as a document closed to everyone but managers, has to reach the index just as fast.
 
 ## Why an answer is wrong
@@ -90,14 +91,14 @@ The model answers from what is in the index, not from what is in the documents n
 
 A wrong answer has one of three causes, and each is fixed in another place. Check in order: is the answer in a document, is it in the chunks found, and did the answer use them.
 
-- **Not there**: no document holds it. Add the text, or have the assistant say it doesn't know.
+- **Not there**: no document holds it. Add the text, or have the assistant say it doesn't know, which is then the right reply.
 - **Not found**: the right chunk is not among the 5. Fix the search: words, chunks, a reranker.
-- **Not used**: it was in the prompt, and the answer ignored it or went beyond it. Fix the prompt, or give fewer chunks.
+- **Not used**: it was in the prompt, and the answer ignored it, went beyond it, or followed another chunk that misled it. Fix the prompt, or give fewer chunks.
 - **Fewer, not none**: retrieval makes made-up answers rarer. A model can still mix up or add to what it read.
 
 > **More detail.**
 >
-> - The 120 questions come with the chunks that hold their answers, so "found" is checked without a model. How to grade the answers themselves is the lesson Evaluating LLM systems.
+> - Most of the 120 questions come with the chunks that hold their answers, so "found" is checked without a model. For those that no document answers, the right reply is that it is not known. How to grade the answers themselves is the lesson Evaluating LLM systems.
 > - "Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools" (2024) found that legal research tools built on retrieval still gave wrong or unsupported answers to about 1 question in 6 or more.
 
 ## Search as a tool
@@ -107,11 +108,11 @@ A wrong answer has one of three causes, and each is fixed in another place. Chec
 The pipeline searches once, with the question's words. When the model may call the search itself, it can search again with what it learned, or not search at all.
 
 - **Two searches**: the second asks about TW-30418, which only the first result named.
-- **Its own words**: the model writes the search, so it can drop “frozen solid” and keep the code.
+- **Its own words**: the model writes the search, here the code and the model, “E-417 Aurora 9”, without the rest of the question.
 - **The cost**: each call is another round through the model, so the answer takes longer and costs more.
 - **When**: questions that need two facts from two places. A plain question gains little.
 
 > **More detail.**
 >
 > - This is the simplest **agent**: a model that calls tools in a loop until it can answer. Tools and agents is a lesson of its own.
-> - The search tool still checks the asker's permissions. The model chooses the words, never whose documents it may read.
+> - In a well-built assistant, the search tool still checks the asker's permissions: the model chooses the words, not whose documents it may read.

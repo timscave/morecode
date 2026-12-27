@@ -5,11 +5,11 @@ topic = "LLM applications"
 question = "Tidewell's assistant gets its answers from a model that was never trained on Tidewell's texts. Why can it still answer how many days of leave carry over?"
 choices = [
   { text = "The model learned the policy from earlier questions about it" },
-  { text = "The search puts section 3 of the policy in the prompt, and the model answers from it", right = true },
+  { text = "The search puts section 2 of the policy in the prompt, and the model answers from it", right = true },
   { text = "Most companies carry over 8 days, so the model guesses right" },
   { text = "The embedding model stores the answer in the vector of the question" },
 ]
-why = "Nothing about the model changes. The search finds the policy's section 3 and the prompt carries it, so the answer comes from that text, and cites it."
+why = "Nothing about the model changes here. The search finds the policy's section 2 and the prompt carries it, so the answer comes from that text, and cites it."
 part = "retrieval-augmented-generation"
 
 [[questions]]
@@ -46,12 +46,12 @@ why = "The change came at 16:00, long before 02:00. The policy kept its id, so a
 part = "retrieval-augmented-generation#keeping-the-index-fresh"
 
 [[questions]]
-question = "On a test question, the chunk with the right answer was among the 5 in the prompt, and the answer was still wrong. Where is the fix?"
+question = "On a test question, the chunk with the right answer was first of the 5 in the prompt, the other 4 were about other things and said nothing against it, and the answer was still wrong. Where is the fix?"
 choices = [
   { text = "In the documents: add the missing text" },
   { text = "In the answering: the prompt, or fewer chunks to read", right = true },
   { text = "In the search: better chunks, a word search, a reranker" },
   { text = "In the embedding model: train it on Tidewell's own chunks" },
 ]
-why = "The text existed and was found, so it was not used: the cause is in how the model was asked to answer from it. Retrieval makes made-up answers rarer, not impossible."
+why = "The text existed, was found first, and nothing beside it misled the model, so it was not used: the cause is in how the model was asked to answer from it. Retrieval makes made-up answers rarer, not impossible."
 part = "retrieval-augmented-generation#why-an-answer-is-wrong"

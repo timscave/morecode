@@ -7,8 +7,8 @@ from visuals import column, records, still
 
 # The vector search's 5 chunks, in order, as in `vector-hybrid`, with the grade a lead gave each:
 # 2 has the answer, 1 helps, 0 doesn't.
-RESULTS = [("note 58213", 1), ("note 61007", 0), ("bulletin 31", 2), ("manual §4", 0), ("manual §7", 1)]
-RELEVANT = {"bulletin 31": 2, "manual §7": 1, "note 58213": 1}  # every graded chunk above 0, found or not
+RESULTS = [("note 58213", 1), ("note 61007", 0), ("bulletin 31", 2), ("manual A9 §4", 0), ("manual A9 §7", 1)]
+RELEVANT = {"bulletin 31": 2, "manual A9 §7": 1, "note 58213": 1}  # every graded chunk above 0, found or not
 
 
 def recall_at(k):

@@ -10,7 +10,7 @@ import random
 
 from visuals import column, line, plot, point, still
 
-rng = random.Random(2)
+rng = random.Random(928)  # a usual draw, its ringed chunks apart from the others
 ALLOWED = [(round(rng.uniform(0.3, 9.7), 1), round(rng.uniform(0.3, 9.7), 1)) for _ in range(45)]
 MANAGERS = [(round(rng.gauss(6.6, 0.8), 1), round(rng.gauss(6.4, 0.8), 1)) for _ in range(14)]  # pay bands, cases
 CHUNKS = ALLOWED + MANAGERS
@@ -94,20 +94,56 @@ before = sorted((i for i in range(len(CHUNKS)) if may(i)), key=lambda i: dist(QU
 before_cost = counted[0]
 during, during_cost = hnsw(QUESTION, keep=may)
 exact = sorted((i for i in range(len(CHUNKS)) if may(i)), key=lambda i: math.dist(QUESTION, CHUNKS[i]))[:K]
-assert (len(first), len(after), after_cost) == (5, 2, 23)  # 3 of the 5 nearest are managers' only
-assert (len(before), before_cost) == (5, 45) and (during, during_cost) == (exact, 33)
+assert (len(first), len(after), after_cost) == (5, 1, 21)  # 4 of the 5 nearest are managers' only
+assert (len(before), before_cost) == (5, 45) and (during, during_cost) == (exact, 29)
+ringed = set(first) | set(before)
+assert all(math.dist(CHUNKS[i], CHUNKS[j]) >= 0.3 for i in ringed for j in range(len(CHUNKS)) if j != i)
+assert min(math.dist(QUESTION, c) for c in CHUNKS) >= 0.4
+
+
+def left_after(seed):
+    """The 59 chunks drawn again from another seed: how many of the 5 nearest the filter leaves."""
+    global rng, CHUNKS, LAYERS, ENTRY
+    kept = rng, CHUNKS, LAYERS, ENTRY
+    rng = random.Random(seed)
+    CHUNKS = [(round(rng.uniform(0.3, 9.7), 1), round(rng.uniform(0.3, 9.7), 1)) for _ in range(45)]
+    CHUNKS += [(round(rng.gauss(6.6, 0.8), 1), round(rng.gauss(6.4, 0.8), 1)) for _ in range(14)]
+    LAYERS, ENTRY = build(CHUNKS)
+    left = sum(may(i) for i in hnsw(QUESTION)[0])
+    rng, CHUNKS, LAYERS, ENTRY = kept
+    return left
+
+
+# Over 1,000 draws (seeds 0 to 999), the filter leaves 0 or 1 of the 5 in 4 draws out of 5.
+lefts = [left_after(seed) for seed in range(1000)]
+assert [lefts.count(n) for n in range(6)] == [404, 403, 161, 28, 2, 2]
+
+
+ACROSS, UP = (4, 9), (3.5, 8.5)  # the part of the plane around the question, so the rings stand apart
+
+
+def shown(spot):
+    """Inside the window and off its edges, so no point sits on an axis."""
+    return ACROSS[0] + 0.2 <= spot[0] <= ACROSS[1] - 0.2 and UP[0] + 0.2 <= spot[1] <= UP[1] - 0.2
+
+
+assert all(shown(CHUNKS[i]) for i in ringed)
 
 
 def picture(found, dropped=()):
-    dots = [point(*spot, "may read" if may(i) else "managers only", mark="done" if i in found else ("bad" if i in dropped else None)) for i, spot in enumerate(CHUNKS)]
-    dots.append(point(*QUESTION, label="question", mark="now"))
+    dots = [
+        point(*spot, "may read" if may(i) else "managers only", mark="done" if i in found else ("bad" if i in dropped else None))
+        for i, spot in enumerate(CHUNKS)
+        if shown(spot)
+    ]
+    dots.append(point(*QUESTION, "question", mark="now"))
     gaps = [line([QUESTION, CHUNKS[i]], dashed=True) for i in found]
-    return plot(("1st number", 0, 10), ("2nd number", 0, 10), points=dots, lines=gaps, groups=("may read", "managers only"), equal=True)
+    return plot(("1st number", *ACROSS), ("2nd number", *UP), points=dots, lines=gaps, groups=("may read", "managers only", "question"), equal=True)
 
 
 still(
-    "An engineer asks about overtime pay; squares are chunks only managers may read. After: 2 of 5 are left. Before: 5, for 45 distances. During: 5, for 33.",
-    column(picture(after, dropped=[i for i in first if not may(i)]), title="After the search", note="the 5 nearest, then the filter: 2 left"),
+    "Around the question; squares are managers' only. After the search: 1 of 5 left; before: 5 for 45; during: 5 for 29.",
+    column(picture(after, dropped=[i for i in first if not may(i)]), title="After the search", note="the 5 nearest, then the filter: 1 left"),
     column(picture(before), title="Before the search", note="exact search on the 45 allowed"),
-    column(picture(during), title="During the search", note="the walk keeps only allowed chunks"),
+    column(picture(during), title="During the search", note="it walks through all, returns allowed"),
 )

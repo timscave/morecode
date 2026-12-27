@@ -4,8 +4,8 @@ embedding model and the same index."""
 from visuals import at, column, scene, still
 
 ingest = scene(wide=(340, 260))
-ingest.part("docs", "file", at(80, 60), name="Documents", note="20,000")
-ingest.part("chunks", "file", at(250, 60), name="Chunks", note="400,000")
+ingest.part("docs", "file", at(80, 60), name="Documents", note="20,000 + job notes")
+ingest.part("chunks", "file", at(250, 60), name="Chunks", note="10 million")
 ingest.part("embed", "server", at(250, 190), name="Embedding model")
 ingest.part("index", "database", at(80, 190), name="Search index", note="text, source, readers")
 ingest.wire("split", "docs", "chunks")

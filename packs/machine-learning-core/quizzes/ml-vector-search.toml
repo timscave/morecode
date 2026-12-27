@@ -31,11 +31,11 @@ choices = [
   { text = "Rerank the 5 chunks by their cosine with the question" },
   { text = "Merge it with a word search such as BM25, which finds the exact string", right = true },
 ]
-why = "A part number is a rare string that changes an embedding little, so the page is not near the question's vector at any setting of the index. A word search finds it exactly, and RRF merges the two lists by rank."
+why = "A part number is a rare string that often changes an embedding little, so here the page is not near the question's vector at any setting of the index. A word search finds it exactly, and RRF merges the two lists by rank."
 part = "vector-search#words-and-vectors-together"
 
 [[questions]]
-question = "For one question, the results graded 2, 0, 1 are in places 1, 2 and 3 (grade 2 has the answer, 1 helps). With the gain equal to the grade and the discount 1 / log₂(rank + 1), what is DCG@3?"
+question = "For one question, the results graded 2, 0, 1 are in places 1, 2 and 3 (grade 2 has the answer, 1 helps, 0 doesn't). With the gain equal to the grade and the discount 1 / log₂(rank + 1), what is DCG@3?"
 choices = [
   { text = "3" },
   { text = "2.63" },
@@ -46,7 +46,7 @@ why = '''2 × 1 at rank 1, 0 at rank 2, and 1 × 1/log₂(4) = 0.5 at rank 3: 2 
 part = "vector-search#measuring-a-search"
 
 [[questions]]
-question = "A search asks the index for its 5 nearest chunks, then removes those the asker may not read. Of Tidewell's chunks, 1 in 10 is for managers only, but for pay questions most of the nearest are. What happens to an engineer's pay question?"
+question = "A search asks the index for its 5 nearest chunks, then removes those the asker may not read. Few of Tidewell's chunks are for managers only, but for pay questions most of the nearest are. What happens to an engineer's pay question?"
 choices = [
   { text = "Fewer than 5 are left, maybe none, though allowed chunks about pay exist", right = true },
   { text = "The index returns 5 allowed chunks, as it skips the ones the engineer may not read" },
