@@ -1,0 +1,57 @@
+title = "Convolutional networks"
+topic = "Deep learning"
+
+[[questions]]
+question = "A 3 × 3 filter has 1, 0 and −1 in each of its three rows. The window under it holds 9, 4, 1 in the first row, 7, 4, 2 in the second and 8, 3, 0 in the third. What number does it write?"
+choices = [
+  { text = "−21" },
+  { text = "8" },
+  { text = "21", right = true },
+  { text = "38" },
+]
+why = "Each row gives its first number minus its third: 9 − 1 = 8, 7 − 2 = 5 and 8 − 0 = 8, which add up to 21; the middle column is multiplied by 0. −21 has left and right swapped, 8 is the first row only, and 38 adds the nine numbers without the filter."
+part = "convolutional-networks"
+
+[[questions]]
+question = "A convolutional layer has 8 filters of 3 × 3, on an input of 4 channels, and one bias for each filter. How many parameters does it have?"
+choices = [
+  { text = "288" },
+  { text = "296", right = true },
+  { text = "37" },
+  { text = "2,368" },
+]
+why = "Each filter has 3 × 3 × 4 = 36 weights and a bias, 37, and there are 8: 296. 288 leaves out the biases, 37 is one filter, and 2,368 counts the layer's 296 once for each filter."
+part = "convolutional-networks#the-same-weights-everywhere"
+
+[[questions]]
+question = "A map is 16 pixels wide. A filter of 3 × 3 slides over it with no padding and a stride of 2. How wide is its output?"
+choices = [
+  { text = "6" },
+  { text = "7", right = true },
+  { text = "8" },
+  { text = "14" },
+]
+why = "(16 + 0 − 3) / 2 = 6.5, rounded down to 6, plus 1: 7. 6 leaves out the + 1, 8 is half the width, and 14 is the width with a stride of 1."
+part = "convolutional-networks#padding-stride-and-the-size-that-comes-out"
+
+[[questions]]
+question = "On a 6 × 6 map, max pooling takes the strongest number of each 2 × 2 block. The strongest number of the map moves one cell, still inside its own block. What happens to the pooled 3 × 3 map?"
+choices = [
+  { text = "Nothing: it is the same", right = true },
+  { text = "It moves one cell too" },
+  { text = "That number is lost, since the block is shared" },
+  { text = "Every number of it changes" },
+]
+why = "A block's strongest number is the same wherever it is inside the block, so the pooled map is the same: some invariance to small shifts. Had it moved into the next block, the pooled map would have changed. The map before pooling is what moves, as a convolution's output does with its photo."
+part = "convolutional-networks#pooling"
+
+[[questions]]
+question = "Pomwick has 60,000 labelled photos of apples and no other data. Why is a convolutional network a better first try than a vision transformer trained from scratch?"
+choices = [
+  { text = "A convolution already assumes that nearby pixels go together and that one filter serves everywhere, so it needs less data to learn this", right = true },
+  { text = "A vision transformer cannot read colour photos" },
+  { text = "A convolutional network has more parameters, so it learns more from few photos" },
+  { text = "A vision transformer cannot give a grade for the whole photo" },
+]
+why = "The vision transformer's paper found that, trained on ImageNet's 1.3 million photos, its models fell a few points below ResNets of comparable size, because they lack that built-in sense of locality and sharing; it passed them with 14 to 303 million pre-training images. It reads colour patches fine, and it can classify."
+part = "convolutional-networks#a-convolutional-network-or-a-vision-transformer"

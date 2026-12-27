@@ -66,3 +66,37 @@ id = "ml-backprop-step"
 part = "backpropagation"
 question = "What does one training step of a network do, in order?"
 answer = "The forward pass of a batch, giving ŷ; the loss of ŷ against the labels; the backward pass, giving a gradient for every weight; a step of the optimizer, which for plain gradient descent is w ← w − η × gradient; and, in PyTorch, clearing the gradients, which would otherwise add up from batch to batch."
+
+[[cards]]
+id = "ml-conv-filter"
+part = "convolutional-networks"
+question = "What does a convolutional layer compute, and which numbers does it learn?"
+answer = "It slides a small grid of weights, a filter, over the image. At each place it multiplies the numbers under the filter by the filter's and adds them up, and the sums make a map. The filter's numbers are weights, learned in training. A filter of 1, 0, −1 in every row over a window of 8, 8, 3 in every row gives 3 × (8 − 3) = 15. Libraries do not flip the filter, so strictly this is a cross-correlation."
+
+[[cards]]
+id = "ml-conv-parameters"
+part = "convolutional-networks"
+question = "How many parameters do 16 filters of 3 × 3 have on a photo of 3 colours, and why so few?"
+answer = '''Each filter has 3 × 3 × 3 = 27 weights and a bias: (27 + 1) × 16 = 448. A dense layer of 16 neurons on a 64 × 64 × 3 photo has 12,288 × 16 + 16 = 196,624. A convolution is a dense layer in which one filter's weights are repeated at every place and all other weights are 0, so it learns little, and what it learns works anywhere on the photo. It does not save arithmetic: 1,769,472 multiplications on this photo with padding 1, against 196,608.'''
+
+[[cards]]
+id = "ml-conv-size"
+part = "convolutional-networks"
+question = "How wide is the map when a filter of width k slides over a photo n pixels wide, with padding p on each side and stride s?"
+answer = '''$$
+\left\lfloor \frac{n + 2p - k}{s} \right\rfloor + 1
+$$
+
+Here ⌊ ⌋ rounds down. On a 64-pixel photo a 3 × 3 filter gives 62 with no padding, 64 with padding 1 and stride 1, and 32 with padding 1 and stride 2. With stride 1 and an odd k, padding (k − 1) / 2 keeps the size.'''
+
+[[cards]]
+id = "ml-conv-pooling"
+part = "convolutional-networks"
+question = "What does max pooling do, and how does it differ from the equivariance of a convolution?"
+answer = "Max pooling keeps the strongest number of each block, such as 2 × 2 with a step of 2, so a map is half as wide and has a quarter of the numbers; it has no weights. A convolution is translation equivariant: shift the photo and its map shifts the same way (stride 1, away from the edges). Pooling adds some invariance: the pooled map stays when the strongest number moves inside its block, but changes when it crosses into the next block."
+
+[[cards]]
+id = "ml-conv-tasks"
+part = "convolutional-networks"
+question = "What do classification, detection and segmentation each give for a photo?"
+answer = "Classification gives one answer for the whole photo, such as one of 3 grades. Detection gives a box and a class for each thing found, however many there are. Segmentation gives a class for each pixel, 4,096 labels for a 64 × 64 photo. They can share a body of convolutional layers that was trained to classify, with a different end for each."
