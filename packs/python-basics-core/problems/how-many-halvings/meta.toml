@@ -1,0 +1,10 @@
+title = "How Many Halvings"
+difficulty = "Easy"
+topics = ["Loops"]
+
+[signature]
+method = "how_many_halvings"
+returns = "int"
+params = [
+  { name = "n", type = "int" },
+]

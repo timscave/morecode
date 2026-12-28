@@ -564,3 +564,61 @@ fn problems_of_two_subjects_are_counted_and_ordered_apart() {
     let other = catalog.get(&world.store, "d-tables").unwrap().unwrap();
     assert_eq!(slugs(&other.wiki), [""; 0]);
 }
+
+/// The shipped packs: Python basics comes after Algorithms, with a path and problems of its own, and
+/// none of them is counted, listed or offered as Algorithms'.
+#[test]
+fn python_basics_has_its_own_path_and_problems_beside_algorithms() {
+    let world = World::new();
+    let dirs = PackDirs {
+        bundled: Some(Path::new(env!("CARGO_MANIFEST_DIR")).join("../../packs")),
+        dev: None,
+        user: world.user(),
+    };
+    let catalog = Catalog::load(dirs, &world.store).unwrap();
+    assert_eq!(catalog.diagnostics(), []);
+    let subjects = catalog.subjects(&world.store).unwrap();
+    assert_eq!(subjects[0].subject, Subject::Algorithms);
+    assert_eq!(subjects[1].subject, Subject::PythonBasics);
+    assert_eq!((subjects[1].topics, subjects[1].problems), (9, 22));
+
+    let path = catalog.path(&world.store, Subject::PythonBasics).unwrap();
+    let on_path: usize = path.topics.iter().map(|topic| topic.problems.len()).sum();
+    assert_eq!(on_path, 22);
+    let of = |subject| {
+        let query = SearchQuery {
+            subject: Some(subject),
+            ..SearchQuery::default()
+        };
+        world.search(&catalog, &query)
+    };
+    assert_eq!(of(Subject::PythonBasics).len(), 22);
+    assert!(
+        of(Subject::Algorithms)
+            .iter()
+            .all(|problem| problem.pack != "python-basics-core")
+    );
+
+    let areas = today::today(&world.store, &catalog).unwrap().areas;
+    assert_eq!(areas[0].total, of(Subject::Algorithms).len());
+    assert_eq!(
+        (areas[1].id.as_str(), areas[1].total),
+        ("python-basics", 22)
+    );
+
+    // Work on one does not start the other.
+    world.store.mark_lesson_read("python-first-steps").unwrap();
+    let current = |subject| {
+        let path = catalog.path(&world.store, subject).unwrap();
+        let at = path.current.unwrap();
+        (path.topics[at].name.clone(), path.topics[at].state)
+    };
+    assert_eq!(
+        current(Subject::PythonBasics),
+        ("First steps".to_owned(), TopicState::InProgress)
+    );
+    assert_eq!(
+        current(Subject::Algorithms),
+        ("Big-O".to_owned(), TopicState::NotStarted)
+    );
+}

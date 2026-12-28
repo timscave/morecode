@@ -1,0 +1,10 @@
+title = "Even or Odd"
+difficulty = "Easy"
+topics = ["Conditions"]
+
+[signature]
+method = "even_or_odd"
+returns = "str"
+params = [
+  { name = "n", type = "int" },
+]

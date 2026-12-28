@@ -184,6 +184,7 @@ enum Sort {
 #[serde(rename_all = "kebab-case")]
 enum Subject {
     Algorithms,
+    PythonBasics,
     SystemDesign,
     DataEngineering,
     MachineLearning,
@@ -201,7 +202,7 @@ fn word(value: impl Serialize) -> String {
 #[derive(Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 struct Filters {
-    /// Only this subject's problems (`algorithms` is Python, `sql` is SQL); every subject's when
+    /// Only this subject's problems (`algorithms` and `python-basics` are Python, `sql` is SQL); every subject's when
     /// left out.
     subject: Option<Subject>,
     /// Words of the title, or part of the slug.
@@ -233,7 +234,7 @@ struct Filters {
 #[derive(Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 struct PickFrom {
-    /// Only this subject's problems (`algorithms` is Python, `sql` is SQL); any when left out.
+    /// Only this subject's problems (`algorithms` and `python-basics` are Python, `sql` is SQL); any when left out.
     subject: Option<Subject>,
     /// Words of the title, or part of the slug.
     text: Option<String>,
@@ -1123,7 +1124,8 @@ impl Server {
 
     #[tool(
         description = "See what to work on today, for each area (one per subject: Algorithms, then \
-                       System design, Data engineering and Machine learning when a pack teaches them), with \
+                       Python basics, System design, Data engineering, Machine learning and SQL when a pack \
+                       teaches them), with \
                        `cards` and `cards_known` (its \
                        flashcards, and how many are known), as a list of steps in the order to do \
                        them, each left out when there is none: `review`, the problems due today \
@@ -1198,7 +1200,8 @@ impl Server {
 
     #[tool(
         description = "List the subjects the installed packs teach: `algorithms` (problems and \
-                       their lessons), and `system-design`, `data-engineering` and `machine-learning` when a pack \
+                       their lessons), `python-basics` (the language itself, for a beginner) and `sql` with \
+                       problems too, and `system-design`, `data-engineering` and `machine-learning`, when a pack \
                        teaches them. Two subjects may have a topic of the same name: each is a \
                        topic of its own. Each has its \
                        `id` (the `subject` of `get_path` and `list_wiki_pages`), `name`, `packs`, \

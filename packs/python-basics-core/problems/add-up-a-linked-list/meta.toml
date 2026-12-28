@@ -1,0 +1,10 @@
+title = "Add Up a Linked List"
+difficulty = "Easy"
+topics = ["Classes"]
+
+[signature]
+method = "add_up_a_linked_list"
+returns = "int"
+params = [
+  { name = "head", type = "ListNode" },
+]

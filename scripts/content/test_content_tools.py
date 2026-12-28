@@ -116,6 +116,7 @@ def fixture(root: Path, meta: str, reference: str, recipe_source: str, check: st
     """A pack "fixture" with the one problem "demo" and its recipe, under `root`."""
     problem = root / "fixture/problems/demo"
     problem.mkdir(parents=True)
+    (root / "fixture/pack.toml").write_text('[[sources]]\nname = "Upstream"\n')
     (problem / "meta.toml").write_text(meta)
     (problem / "reference.py").write_text(reference)
     if check:
@@ -308,6 +309,40 @@ class Sources(unittest.TestCase):
         for slug in ("absent", "other"):
             found = build_cases.locate(slug, recipe())
             self.assertEqual((found.record, found.openleetcode, found.neetcode), (None, None, None))
+
+
+class OurOwn(unittest.TestCase):
+    """A pack that names no source in its pack.toml."""
+
+    def build(self, alternative: str) -> str:
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        source = "class Solution:\n    def twice(self, n):\n        return n * 2\n"
+        pack = fixture(
+            Path(folder.name),
+            '[signature]\nmethod = "twice"\nreturns = "int"\n'
+            'params = [{ name = "n", type = "int" }]\n',
+            source,
+            "EXAMPLES = [[1], [2], [3]]\nvalid = lambda n: True\nlarge = lambda rng: [[9]]\n"
+            + alternative,
+        )
+        (pack / "pack.toml").write_text('name = "fixture"\n')
+        unread = mock.Mock(side_effect=AssertionError("a source was read"))
+        with (
+            mock.patch.object(common, "RECIPES", pack.parent / "content"),
+            mock.patch.object(common, "lcd", unread),
+            mock.patch.object(common, "neetcode_site", unread),
+            mock.patch.object(common, "openleetcode_dirs", unread),
+        ):
+            return build_cases.build(pack, "demo", sandbox=False)
+
+    def test_no_source_is_read(self):
+        same = "ALTERNATIVE = 'class Solution:\\n    def twice(self, n):\\n        return n + n'\n"
+        self.assertIn("4 cases", self.build(same))
+
+    def test_it_still_needs_a_second_solution(self):
+        with self.assertRaisesRegex(build_cases.BuildError, "ALTERNATIVE"):
+            self.build("")
 
 
 class Downloads(unittest.TestCase):

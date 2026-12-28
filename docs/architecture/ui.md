@@ -39,7 +39,8 @@ The routes are in the URL hash, so one build works from `morecode serve` and fro
 (a subject's Learn: `/learn` for Algorithms, `/sd/learn` for System design, `/subjects/<id>/learn` for another), `cardsPath(subject)` and `problemsPath(subject)` in the same way, `studyAddress(subject, topic, { all? })`
 and `quizAddress(slug)` (the two screens that other screens open), and `routes.tsx` maps
 them to screens. A link to a place uses the constant, never the string. `readSubjectAddress` reads
-a subject's addresses back, and `hasProblems` says which subjects have problems: Algorithms and SQL. A
+a subject's addresses back, and `hasProblems` says which subjects have problems: Algorithms, Python basics
+and SQL. A
 screen asks that, never whether the subject is System design.
 
 | Address | Screen | Lit in the sidebar |
@@ -54,7 +55,7 @@ screen asks that, never whether the subject is System design.
 | `#/sd/learn/<topic>`, `#/sd/learn/<topic>/<part>` | [a lesson](#a-lesson) of System design | System design |
 | `#/cards` | [Cards & quizzes](#cards--quizzes) of System design: its decks and quizzes, on [its page](#a-subjects-page); with `?topic=<slug>`, opened at that topic (`cardsAt`) | System design |
 | `#/subjects/<subject>/learn`, `#/subjects/<subject>/learn/<topic>/<part>`, `#/subjects/<subject>/cards` | the same three of any other subject a pack teaches, by its id | that subject |
-| `#/subjects/sql/problems?…` | [Problems](#problems) of SQL, the same list and query, on [its page](#a-subjects-page) | SQL |
+| `#/subjects/sql/problems?…`, `#/subjects/python-basics/problems?…` | [Problems](#problems) of SQL and of Python basics, the same list and query, on [its page](#a-subjects-page) | that subject |
 | `#/study/<subject>/<topic>`, with `?all=1` for every card and `?part=<slug>` (P5) for one lesson part's; `#/study/<subject>`, every due card of the subject; `#/quiz/<slug>` | a card session and a quiz, full screen (`studyAddress`, `studyDueAddress`, `quizAddress` in `addresses.ts`); opened from Cards & quizzes with `?from=cards`, from a lesson with `?from=wiki&page=<part>`, from a deck row of Today or Review with `?from=review` | none |
 | `#/wiki/<slug>#section` | the lesson or part that shows the page ([`learn/redirects.tsx`](#a-lesson)), or the page alone when no lesson does | the page's subject |
 | `#/settings`, `#/settings?section=agents\|machine\|practice\|text\|timer\|blind` | the [Settings page](#settings), with Advanced open at that part (`blind`: the Hide topics switch, in Appearance) | Settings, at the foot |
@@ -207,7 +208,7 @@ the whole data; `useSubjects`, `useSubjectRows`). Until the server has said, or 
 there is Algorithms' row alone, so there is always a way to the problems.
 
 - **The row** is the subject's icon and its name, the server's. The icon is the one thing the UI knows
-  by the subject's id (`LOOKS` in `shell/subjects.tsx`): Lucide `code` for Algorithms, `network` for
+  by the subject's id (`LOOKS` in `shell/subjects.tsx`): Lucide `code` for Algorithms, `sprout` for `python-basics`, `network` for
   System design, `database` for `data-engineering`, `chart-line` for `machine-learning`, `table-2` for `sql`, and
   `book-open` for any other. It says no count: what is due is on Review's badge and on the tab.
 - **It is lit** (`aria-current="page"`) on the subject's page and on every lesson of it (`subjectAt` in
@@ -259,8 +260,8 @@ the sidebar does not scroll and has Settings in view at 1280 × 460.
 `screens/SubjectPage.tsx` (C9 of [the plan](../plan.md); `docs/design/mvp.md`, "A subject's page"): the
 subject's name as the page's one `h1`, its places as tabs, and the screen of the one that is open.
 
-- **The places** are in `shell/places.ts`: `placesOf(subject)` is Learn, then Problems for Algorithms
-  and SQL and Cards & quizzes for every other subject. Each keeps the address it had: `#/learn`,
+- **The places** are in `shell/places.ts`: `placesOf(subject)` is Learn, then Problems for Algorithms,
+  Python basics and SQL and Cards & quizzes for every other subject. Each keeps the address it had: `#/learn`,
   `#/problems`, `#/sd/learn`, `#/cards`; `placeAt` says which one an address is.
 - **It is a layout route** (`routes.tsx`): the places are its children, drawn in its `<Outlet />`, so
   from one tab to the other the title, the tabs and the focus stay, and only the screen changes. The
@@ -619,7 +620,9 @@ From the top:
   - **Start here** is `start`, a first start: every topic of the path is not started
     (`firstStart`), nothing read or solved. The card is headed "Start here", says "Foundations · 2 min read" (the topic's `group` and the lesson's `minutes`, each left out when it
     has none) and has one button, a primary **Read <topic>** to its lesson. A topic with no lesson
-    gets **Solve <first problem>** in its place.
+    gets **Solve <first problem>** in its place. Under the card is **New to Python? Start with Python
+    basics** (`.mc-today-new`), a link to that subject's Learn, while a pack teaches it and nothing of it is
+    started, and no other card is drawn.
   - **The other subjects' cards** (S13, `subjectCard`): for each installed subject but Algorithms
     whose path's current topic is in progress, a card under the
     first, 8 px apart (`.mc-today-pick-list`), in the sidebar's order: no tile (their topics have no
@@ -651,7 +654,7 @@ List | Roadmap switch, and its own-lists menu, set sections, Pick one, "To revie
 and runtime column went with #398. It is the second tab of [Algorithms' page](#a-subjects-page), with
 no title of its own (C9): its count; **one row of filters** (a search, then **Set**, **Topic**, **Difficulty** and **Status**, selects that name
 themselves, and **Starred only**, a star that toggles), a rule under it; and the
-table. SQL has the same list at `#/subjects/sql/problems`, without the Set select, as every set is
+table. Python basics and SQL have the same list at `#/subjects/<id>/problems`, without the Set select, as every set is
 Algorithms'. Each list has a place of its own (`practice/place.ts`), and only Algorithms' is
 [kept after a restart](#where-you-left-off). `GET /api/problems?sort=path&subject=…` is asked once, with no other filter (and
 `GET /api/sets` for the Set select), and the list filters in the page, so a keystroke needs no

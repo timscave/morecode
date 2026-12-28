@@ -1,0 +1,10 @@
+title = "Last Digit"
+difficulty = "Easy"
+topics = ["First steps"]
+
+[signature]
+method = "last_digit"
+returns = "int"
+params = [
+  { name = "n", type = "int" },
+]

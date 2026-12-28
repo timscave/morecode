@@ -340,6 +340,13 @@ async function pictures(context, origin) {
     await page.close();
   }
 
+  if (wanted("python-lesson")) {
+    const page = await open("/subjects/python-basics/learn/loops");
+    await page.locator(".mc-lesson-body .mc-md").waitFor();
+    await shoot(page, "python-basics-lesson");
+    await page.close();
+  }
+
   if (wanted("sd-lesson")) {
     const page = await open("/sd/learn/foundations/caching-basics");
     await page.getByRole("navigation", { name: "Parts" }).waitFor();

@@ -1,0 +1,49 @@
+title = "Python basics"
+description = "Enough Python to start on the interview problems, from a first line to a class."
+
+# The order of the topics here is the learning path's order, and none comes before a topic it is
+# `after`. A topic's `group` is the heading it has on the path.
+
+[[topics]]
+name = "First steps"
+group = "First programs"
+
+[[topics]]
+name = "Strings"
+after = ["First steps"]
+group = "First programs"
+
+[[topics]]
+name = "Conditions"
+after = ["First steps"]
+group = "First programs"
+
+[[topics]]
+name = "Lists"
+after = ["Strings"]
+group = "Everyday Python"
+
+[[topics]]
+name = "Loops"
+after = ["Conditions", "Lists"]
+group = "Everyday Python"
+
+[[topics]]
+name = "Functions"
+after = ["Loops"]
+group = "Everyday Python"
+
+[[topics]]
+name = "Dictionaries and sets"
+after = ["Loops"]
+group = "Everyday Python"
+
+[[topics]]
+name = "Useful functions"
+after = ["Dictionaries and sets"]
+group = "Ready for interview problems"
+
+[[topics]]
+name = "Classes"
+after = ["Functions"]
+group = "Ready for interview problems"

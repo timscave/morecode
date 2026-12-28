@@ -789,9 +789,10 @@
             "required": false,
             "schema": {
               "type": "string",
-              "description": "What a pack teaches (`pack.toml`'s `subject`): `algorithms`, the problems and their lessons,\n`system-design`, `data-engineering`, `machine-learning` or `sql`. A route that takes it answers for `algorithms` when it is\nleft out.",
+              "description": "What a pack teaches (`pack.toml`'s `subject`): `algorithms`, the problems and their lessons,\n`python-basics`, `system-design`, `data-engineering`, `machine-learning` or `sql`. A route that takes it answers for `algorithms` when it is\nleft out.",
               "enum": [
                 "algorithms",
+                "python-basics",
                 "system-design",
                 "data-engineering",
                 "machine-learning",
@@ -893,9 +894,10 @@
             "required": false,
             "schema": {
               "type": "string",
-              "description": "What a pack teaches (`pack.toml`'s `subject`): `algorithms`, the problems and their lessons,\n`system-design`, `data-engineering`, `machine-learning` or `sql`. A route that takes it answers for `algorithms` when it is\nleft out.",
+              "description": "What a pack teaches (`pack.toml`'s `subject`): `algorithms`, the problems and their lessons,\n`python-basics`, `system-design`, `data-engineering`, `machine-learning` or `sql`. A route that takes it answers for `algorithms` when it is\nleft out.",
               "enum": [
                 "algorithms",
+                "python-basics",
                 "system-design",
                 "data-engineering",
                 "machine-learning",
@@ -7921,9 +7923,10 @@
       },
       "Subject": {
         "type": "string",
-        "description": "What a pack teaches (`pack.toml`'s `subject`): `algorithms`, the problems and their lessons,\n`system-design`, `data-engineering`, `machine-learning` or `sql`. A route that takes it answers for `algorithms` when it is\nleft out.",
+        "description": "What a pack teaches (`pack.toml`'s `subject`): `algorithms`, the problems and their lessons,\n`python-basics`, `system-design`, `data-engineering`, `machine-learning` or `sql`. A route that takes it answers for `algorithms` when it is\nleft out.",
         "enum": [
           "algorithms",
+          "python-basics",
           "system-design",
           "data-engineering",
           "machine-learning",
@@ -7951,7 +7954,7 @@
           },
           "name": {
             "type": "string",
-            "description": "Its name as the app shows it: \"Algorithms\", \"System design\", \"Data engineering\", \"Machine\nlearning\", \"SQL\"."
+            "description": "Its name as the app shows it: \"Algorithms\", \"Python basics\", \"System design\", \"Data\nengineering\", \"Machine learning\", \"SQL\"."
           },
           "packs": {
             "type": "array",

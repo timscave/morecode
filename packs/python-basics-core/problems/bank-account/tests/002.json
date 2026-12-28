@@ -1,0 +1,1 @@
+{"args": [20, [["withdraw", 50], ["withdraw", 20]]], "expected": [20, 0]}

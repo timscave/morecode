@@ -22,12 +22,13 @@ export const CARDS = "/cards";
 /** What a pack teaches (`GET /api/subjects`): the sidebar has a row for each (C9). */
 export type SubjectId = Schemas["Subject"];
 export const ALGORITHMS: SubjectId = "algorithms";
+export const PYTHON_BASICS: SubjectId = "python-basics";
 export const SYSTEM_DESIGN: SubjectId = "system-design";
 export const SQL: SubjectId = "sql";
 
 /** Whether a subject is practised with problems, as code is; the others have Cards & quizzes. */
 export const hasProblems = (subject: SubjectId): boolean =>
-  subject === ALGORITHMS || subject === SQL;
+  subject === ALGORITHMS || subject === PYTHON_BASICS || subject === SQL;
 
 /**
  * The addresses of the subjects that came before a subject had a page. They keep them; every other

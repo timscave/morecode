@@ -1,6 +1,14 @@
 import { type ReactNode, useSyncExternalStore } from "react";
 import { Link } from "react-router";
-import { ALGORITHMS, lessonPath, PROBLEMS, type SubjectId, studyAddress } from "../../addresses";
+import {
+  ALGORITHMS,
+  learnPath,
+  lessonPath,
+  PROBLEMS,
+  PYTHON_BASICS,
+  type SubjectId,
+  studyAddress,
+} from "../../addresses";
 import { useApi } from "../../api/context";
 import { useSolveTimer } from "../../shell/SolveTimer";
 import { Loading } from "../../shell/states";
@@ -11,6 +19,7 @@ import { problemPath } from "../problems/ProblemTable";
 import { type HalfDone, useHalfDone } from "./halfDone";
 import {
   currentTopic,
+  firstStart,
   lessonWords,
   nextProblem,
   type Path,
@@ -248,7 +257,8 @@ function CardView({ card }: { card: Card }) {
  * Where to pick up. The problem left half done, when there is one (B2), as Continue. Otherwise the
  * topic the path is on: where it stands, a bar of its share solved, a way into its lesson and its
  * next problem that is not solved; on a first start it is "Start here" with the first lesson; once
- * every topic is done it says so. `primary` is whether its main button is the screen's one primary:
+ * every topic is done it says so. Under Start here is the way to Python basics, for somebody new to
+ * the language. `primary` is whether its main button is the screen's one primary:
  * not while something is due, as Start review is then.
  */
 export function PickUp({
@@ -297,7 +307,22 @@ export function PickUp({
   }
   const [first] = cards;
   if (!first) return null;
-  if (cards.length === 1) return section(first[1].heading, <CardView card={first[1]} />);
+  // Somebody new to Python has a way in beside Start here, until either subject is started.
+  const basics = others.find((one) => one.subject === PYTHON_BASICS && firstStart(one.path));
+  const fresh = state?.kind === "start" && halfOf === undefined;
+  if (cards.length === 1) {
+    return section(
+      first[1].heading,
+      <>
+        <CardView card={first[1]} />
+        {fresh && basics && (
+          <p className="mc-today-new">
+            New to Python? <Link to={learnPath(PYTHON_BASICS)}>Start with {basics.name}</Link>
+          </p>
+        )}
+      </>,
+    );
+  }
   return section(
     first[1].heading,
     <div className="mc-today-pick-list">

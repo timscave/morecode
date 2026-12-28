@@ -1,0 +1,10 @@
+title = "Sum of Squares"
+difficulty = "Easy"
+topics = ["Functions"]
+
+[signature]
+method = "sum_of_squares"
+returns = "int"
+params = [
+  { name = "nums", type = "list[int]" },
+]

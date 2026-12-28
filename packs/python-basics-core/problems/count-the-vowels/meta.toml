@@ -1,0 +1,10 @@
+title = "Count the Vowels"
+difficulty = "Easy"
+topics = ["Loops"]
+
+[signature]
+method = "count_the_vowels"
+returns = "int"
+params = [
+  { name = "word", type = "str" },
+]

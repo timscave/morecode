@@ -1,0 +1,10 @@
+title = "First and Last Letter"
+difficulty = "Easy"
+topics = ["Strings"]
+
+[signature]
+method = "first_and_last_letter"
+returns = "str"
+params = [
+  { name = "word", type = "str" },
+]

@@ -1,0 +1,10 @@
+title = "Reverse the Words"
+difficulty = "Easy"
+topics = ["Useful functions"]
+
+[signature]
+method = "reverse_the_words"
+returns = "str"
+params = [
+  { name = "sentence", type = "str" },
+]

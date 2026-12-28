@@ -1,0 +1,10 @@
+title = "FizzBuzz"
+difficulty = "Easy"
+topics = ["Loops"]
+
+[signature]
+method = "fizzbuzz"
+returns = "list[str]"
+params = [
+  { name = "n", type = "int" },
+]
