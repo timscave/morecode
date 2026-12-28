@@ -72,12 +72,12 @@ const args = argsFor(profile);
 const SLUG = "longest-substring";
 const TITLE = "Longest Substring Without Repeating Characters";
 // Every pack ships, and no two share a slug (morecode-core's catalog tests): the folder of each of
-// Algorithms' problems. SQL's are on a list of their own.
+// Algorithms' problems. Python basics' and SQL's are on lists of their own.
 const taughtIn = (pack, subject) =>
   readFileSync(join(repo, "packs", pack, "pack.toml"), "utf8").includes(`subject = "${subject}"`);
 const PROBLEMS = new Map(
   readdirSync(join(repo, "packs"), { withFileTypes: true })
-    .filter((pack) => pack.isDirectory() && !taughtIn(pack.name, "sql"))
+    .filter((pack) => pack.isDirectory() && taughtIn(pack.name, "algorithms"))
     .flatMap((pack) => {
       const dir = join(repo, "packs", pack.name, "problems");
       if (!existsSync(dir)) return [];
@@ -813,8 +813,8 @@ try {
     assert.equal(done.status, 0, `morecode subjects: ${done.stderr}`);
     const subjects = JSON.parse(done.stdout);
     // The subjects of the shipped packs of lessons, `packs/<subject>-core/`, in the order of the
-    // subjects: System design, then those that came after it.
-    const order = ["system-design", "data-engineering", "machine-learning", "sql"];
+    // subjects: Python basics, System design, then those that came after it.
+    const order = ["python-basics", "system-design", "data-engineering", "machine-learning", "sql"];
     const lessons = readdirSync(join(repo, "packs"))
       .map((name) => readFileSync(join(repo, "packs", name, "pack.toml"), "utf8"))
       .map((manifest) => manifest.match(/^subject = "(.+)"$/m)[1])
@@ -846,7 +846,7 @@ try {
         .find(
           ([, page]) => page.includes(`topics = ["${topic}"]`) && /^overview = /m.test(page),
         )[0];
-      // A subject with problems may have no quizzes, as SQL.
+      // A subject with problems may have no quizzes, as Python basics and SQL.
       const written = (folder, end) => {
         const dir = join(repo, `packs/${id}-core`, folder);
         return existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(end)) : [];
