@@ -330,7 +330,7 @@ problems with 10,000 submissions.
 
 Module `morecode_core::today`: `today(store, catalog)` is what `GET /api/today` answers, a list of
 areas, **one per subject** an installed pack teaches (S11), in `Subject::ALL`'s order:
-**Algorithms** (`algorithms`) always, first, then **System design** (`system-design`), **Data
+**Algorithms** (`algorithms`) always, first, then **Python basics** (`python-basics`), **System design** (`system-design`), **Data
 engineering** (`data-engineering`), **Machine learning** (`machine-learning`) and **SQL** (`sql`), each
 when a pack teaches it. An area has its own subject's problems and decks: a subject whose packs have no
 problems has 0 for `solved`, `total` and `solved_this_week`. An area has its `solved`
