@@ -2,6 +2,12 @@
 
 Generated from the commit subjects by `scripts/release.py` (see `docs/RELEASING.md`).
 
+## 0.13.0
+
+### Features
+
+- Python basics as a subject, with 9 short lessons and 22 easy exercises (#750)
+
 ## 0.12.0
 
 ### Features
