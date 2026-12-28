@@ -34,7 +34,7 @@ export interface SubjectPlace {
 
 /**
  * The places of `subject`, in the order of its tabs: Learn, then what it is practised with. That is
- * Problems for Algorithms and SQL, each with a list of its own, and Cards & quizzes for the others.
+ * Problems for Algorithms, Python basics and SQL, each with a list of its own, and Cards & quizzes for the others.
  */
 export const placesOf = (subject: SubjectId): readonly [SubjectPlace, SubjectPlace] => [
   { id: "learn", name: "Learn", to: learnPath(subject) },

@@ -1,0 +1,10 @@
+title = "Top Three Scores"
+difficulty = "Easy"
+topics = ["Useful functions"]
+
+[signature]
+method = "top_three_scores"
+returns = "list[int]"
+params = [
+  { name = "scores", type = "list[int]" },
+]

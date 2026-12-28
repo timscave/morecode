@@ -1,0 +1,14 @@
+title = "Hypotenuse"
+difficulty = "Easy"
+topics = ["Useful functions"]
+
+[signature]
+method = "hypotenuse"
+returns = "float"
+params = [
+  { name = "a", type = "int" },
+  { name = "b", type = "int" },
+]
+
+[checker]
+kind = "float"

@@ -333,6 +333,13 @@
   height: calc(10px * var(--mc-text-scale));
 }
 
+/* Under Start here: the way to Python basics. */
+.mc-today-new {
+  margin: var(--mc-ui-space-2) 0 0;
+  color: var(--mc-color-slate);
+  font-size: calc(13px * var(--mc-text-scale));
+}
+
 /* Pick up with a card per section (S13): the second under the first, 8px apart. */
 .mc-today-pick-list {
   display: grid;

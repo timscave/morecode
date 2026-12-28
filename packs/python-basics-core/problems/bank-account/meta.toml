@@ -1,0 +1,17 @@
+title = "Bank Account"
+difficulty = "Easy"
+topics = ["Classes"]
+
+[signature]
+class = "BankAccount"
+method = "__init__"
+returns = "None"
+params = [
+  { name = "balance", type = "int" },
+]
+
+[design]
+methods = [
+  { name = "deposit", params = [{ name = "amount", type = "int" }], returns = "int" },
+  { name = "withdraw", params = [{ name = "amount", type = "int" }], returns = "int" },
+]

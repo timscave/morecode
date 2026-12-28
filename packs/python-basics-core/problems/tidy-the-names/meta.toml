@@ -1,0 +1,10 @@
+title = "Tidy the Names"
+difficulty = "Easy"
+topics = ["Functions"]
+
+[signature]
+method = "tidy_the_names"
+returns = "list[str]"
+params = [
+  { name = "names", type = "list[str]" },
+]

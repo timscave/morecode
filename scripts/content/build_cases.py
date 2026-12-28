@@ -16,7 +16,8 @@ For each problem with a recipe, content/<pack>/<slug>.py:
    NeetCode's, openleetcode's and the recipe's ALTERNATIVE, under the problem's checker. One that
    disagrees fails the build unless the recipe's SKIP names it with a reason; at least one other
    than LeetCodeDataset's, which reference.py is drafted from, must agree on every case. Upstream
-   code runs inside bubblewrap with no network.
+   code runs inside bubblewrap with no network. For a pack whose pack.toml names no [[sources]],
+   all of it our own, no source is read or downloaded: ALTERNATIVE is the one cross-check.
 4. The statement must not share a run of STATEMENT_RUN words with LeetCode's.
 
 Re-running writes the same files: the builder and the solutions run with PYTHONHASHSEED=0.
@@ -33,6 +34,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -347,7 +349,9 @@ def build(pack: Path, slug: str, sandbox: bool) -> str:
     meta = common.meta(problem)
     params = meta["signature"]["params"]
     types = common.arg_types(meta)
-    found_in = locate(slug, recipe)
+    # A pack that names no source is all our own: nothing is looked up, and nothing downloaded.
+    ours = not tomllib.loads((pack / "pack.toml").read_text()).get("sources")
+    found_in = Upstream(None, None, None) if ours else locate(slug, recipe)
     record = found_in.record
     upstream = {"lcd": common.lcd_inputs(record["test"]) if record else []}
     if found_in.openleetcode:

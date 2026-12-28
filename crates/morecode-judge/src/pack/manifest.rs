@@ -18,6 +18,8 @@ pub enum Subject {
     /// Coding problems, and the lessons on their patterns.
     #[default]
     Algorithms,
+    /// Python itself, for somebody new to it: short lessons and easy problems.
+    PythonBasics,
     /// Designing systems: lessons, cards and quizzes.
     SystemDesign,
     /// Moving, modelling and storing data: lessons, cards and quizzes.
@@ -30,19 +32,21 @@ pub enum Subject {
 
 impl Subject {
     /// Every subject, in the order the app lists them.
-    pub const ALL: [Subject; 5] = [
+    pub const ALL: [Subject; 6] = [
         Subject::Algorithms,
+        Subject::PythonBasics,
         Subject::SystemDesign,
         Subject::DataEngineering,
         Subject::MachineLearning,
         Subject::Sql,
     ];
 
-    /// The slug `pack.toml` writes: `algorithms`, `system-design`, `data-engineering`, `machine-learning`,
-    /// `sql`.
+    /// The slug `pack.toml` writes: `algorithms`, `python-basics`, `system-design`, `data-engineering`,
+    /// `machine-learning`, `sql`.
     pub fn as_str(self) -> &'static str {
         match self {
             Self::Algorithms => "algorithms",
+            Self::PythonBasics => "python-basics",
             Self::SystemDesign => "system-design",
             Self::DataEngineering => "data-engineering",
             Self::MachineLearning => "machine-learning",
@@ -50,11 +54,12 @@ impl Subject {
         }
     }
 
-    /// Its name as the app shows it: "Algorithms", "System design", "Data engineering", "Machine
-    /// learning", "SQL".
+    /// Its name as the app shows it: "Algorithms", "Python basics", "System design", "Data
+    /// engineering", "Machine learning", "SQL".
     pub fn name(self) -> &'static str {
         match self {
             Self::Algorithms => "Algorithms",
+            Self::PythonBasics => "Python basics",
             Self::SystemDesign => "System design",
             Self::DataEngineering => "Data engineering",
             Self::MachineLearning => "Machine learning",

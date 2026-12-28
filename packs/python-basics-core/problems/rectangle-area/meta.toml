@@ -1,0 +1,11 @@
+title = "Rectangle Area"
+difficulty = "Easy"
+topics = ["First steps"]
+
+[signature]
+method = "rectangle_area"
+returns = "int"
+params = [
+  { name = "width", type = "int" },
+  { name = "height", type = "int" },
+]

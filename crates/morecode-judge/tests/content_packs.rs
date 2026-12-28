@@ -222,13 +222,14 @@ fn wiki_pages() -> Vec<WikiPage> {
     pages
 }
 
-/// The wiki pages of the packs that teach code, Algorithms'. The wiki of any other subject is prose
-/// lessons, with no Python examples, visuals or templates, so the tests of those read only this list.
-fn algorithm_wiki_pages() -> Vec<WikiPage> {
+/// The wiki pages of the packs that teach Python code, Algorithms' and Python basics'. The wiki of any
+/// other subject has no Python examples or templates, so the tests of those read only this list.
+fn python_wiki_pages() -> Vec<WikiPage> {
     let mut pages = Vec::new();
     for dir in all_packs() {
         let manifest = std::fs::read_to_string(dir.join(pack::PACK_FILE)).unwrap();
-        if pack::Manifest::parse(&manifest).unwrap().subject != Subject::Algorithms {
+        let subject = pack::Manifest::parse(&manifest).unwrap().subject;
+        if !matches!(subject, Subject::Algorithms | Subject::PythonBasics) {
             continue;
         }
         let (found, diagnostics) = pack::load_wiki(&dir);
@@ -246,8 +247,8 @@ fn algorithm_wiki_pages() -> Vec<WikiPage> {
 const PARAGRAPH: usize = 280;
 
 #[test]
-fn every_paragraph_of_an_algorithm_page_is_short() {
-    for page in algorithm_wiki_pages() {
+fn every_paragraph_of_a_python_page_is_short() {
+    for page in python_wiki_pages() {
         let mut code = false;
         let mut paragraph = String::new();
         for line in page.body.lines().chain([""]) {
@@ -376,10 +377,10 @@ fn a_python_block_that_does_not_compile_is_caught() {
 /// The blocks of a page run one after the other, as a reader would paste them. In an example, an
 /// expression at the top level shows what it gives in a comment after it, or in the lines below it
 /// when it is long: a Python value, and then a remark if `: ` stands between them. Only what gives
-/// `None`, as a call that changes a list does, may stay without one.
+/// `None`, as a call that changes a list does, may stay without one. A `print` shows what it prints.
 fn wrong_examples(runtime: &Runtime, pages: &[(String, Vec<Block>)]) -> Vec<String> {
     const RUN: &str = r#"
-import ast, json, sys
+import ast, contextlib, io, json, sys
 
 class ListNode:
     def __init__(self, val=0, next=None):
@@ -422,8 +423,16 @@ def problems(blocks):
                 exec(compile(ast.Module([node], []), 'page', 'exec'), names)
                 continue
             code = ast.get_source_segment(source, node)
-            value = eval(compile(ast.Expression(node.value), 'page', 'eval'), names)
+            printed = io.StringIO()
+            with contextlib.redirect_stdout(printed):
+                value = eval(compile(ast.Expression(node.value), 'page', 'eval'), names)
             comment = comment_after(lines, node)
+            if value is None and printed.getvalue():
+                if printed.getvalue().strip() != comment:
+                    yield f'`{code}` prints {printed.getvalue().strip()!r}, not {comment!r}'
+                else:
+                    results += 1
+                continue
             if not comment and value is None:
                 continue
             claim = shown(comment)
@@ -453,7 +462,7 @@ for name, blocks in json.load(sys.stdin):
 #[test]
 fn every_wiki_page_has_an_example_that_gives_what_it_shows() {
     let runtime = Runtime::resolve().expect("the bundled runtime: run scripts/fetch-runtime.sh");
-    let pages: Vec<(String, Vec<Block>)> = algorithm_wiki_pages()
+    let pages: Vec<(String, Vec<Block>)> = python_wiki_pages()
         .into_iter()
         .map(|page| (format!("{}.md", page.slug), blocks(&page.body)))
         .collect();
@@ -480,6 +489,7 @@ fn an_example_that_shows_the_wrong_result_is_caught() {
         "f(TreeNode(3).val)  # 3\n[].append(1)",
         "f(None)  # None: nothing there",
         "f('é')  # 'é'",
+        "print('a', 1)  # a 1",
     ]
     .iter()
     .map(|code| page(code, &example(code)))
@@ -496,6 +506,7 @@ fn an_example_that_shows_the_wrong_result_is_caught() {
         page("not shown", &example("f(0)")),
         page("only words", &example("f(0)  # nothing")),
         page("fails", &example("f(1)  # 1\nf()  # 1")),
+        page("prints", &example("print(f(1))  # 2")),
     ];
     let no_result = "no `python example` block shows a result";
     assert_eq!(
@@ -513,6 +524,8 @@ fn an_example_that_shows_the_wrong_result_is_caught() {
             "only words: `f(0)` gives 0, and shows no value".into(),
             format!("only words: {no_result}"),
             "fails: TypeError: f() missing 1 required positional argument: 'x'".into(),
+            "prints: `print(f(1))` prints '1', not '2'".into(),
+            format!("prints: {no_result}"),
         ]
     );
 }
@@ -692,7 +705,7 @@ fn written_topics(pages: &[WikiPage]) -> BTreeMap<&str, Vec<&WikiPage>> {
 
 #[test]
 fn the_pages_of_a_written_topic_have_a_visual_and_a_place() {
-    let pages = algorithm_wiki_pages();
+    let pages = python_wiki_pages();
     let topics = written_topics(&pages);
     assert!(topics.contains_key("Sliding Window"), "{:?}", topics.keys());
     let mut wrong = Vec::new();
@@ -779,7 +792,7 @@ print('\\n'.join(name for name in parts if name not in reached))
 #[test]
 fn every_template_of_a_written_topic_solves_a_problem_it_is_for() {
     let runtime = Runtime::resolve().expect("the bundled runtime: run scripts/fetch-runtime.sh");
-    let pages = algorithm_wiki_pages();
+    let pages = python_wiki_pages();
     let problems: BTreeMap<String, Problem> = all_packs()
         .iter()
         .flat_map(|dir| {
