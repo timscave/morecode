@@ -25,14 +25,15 @@
 
 MoreCode is a desktop app with the whole loop in one window: pick a problem, write Python or SQL, run
 it against real test cases, see exactly what failed, fix it, and watch your progress grow. It comes
-with the NeetCode 150, 50 SQL problems on a real PostgreSQL, lessons on System design, Data
-engineering and Machine learning, a judge that runs on your machine, and a wiki that explains each technique step by step. It is free and open
-source, and there is no account to make.
+with the NeetCode 150, a short Python course for beginners, 50 SQL problems on a real PostgreSQL, lessons
+on System design, Data engineering and Machine learning, a judge that runs on your machine, and a wiki
+that explains each technique step by step. It is free and open source, and there is no account to make.
 
 ## Who it is for
 
 - **You are preparing for interviews in Python or SQL** and want a plan to follow, not only a pile of
   problems. The learning path says what to learn first, and Blind 75 and NeetCode 150 are ready as lists.
+- **You are new to Python**, or to code. A short course takes you to your first interview problem.
 - **You want to practise anywhere.** On a train or with the Wi-Fi off, everything still works: the
   problems, the judge, the hints, the solutions and the wiki are on your disk. The app goes online
   only to look for a newer version of itself, and you can turn that off.
@@ -129,7 +130,7 @@ wherever you like.
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/learn-dark.png">
-    <img src="docs/assets/learn.png" alt="Learn: the learning path's topics in their groups, each with its reading time, its problems solved and a dot for its state. Arrays and Hashing, Two Pointers and Stack are done, and Sliding Window, the current topic, is in progress">
+    <img src="docs/assets/learn.png" alt="Learn: the learning path's topics in their groups, each with its reading time, its problems solved and a dot for its state. Arrays and Hashing, Two Pointers and Stack are done, and Binary Search is marked as the one to continue">
   </picture>
 </p>
 
@@ -152,6 +153,20 @@ The same pages open beside a problem, so you can read without leaving your code.
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/wiki-beside-dark.png">
     <img src="docs/assets/wiki-beside.png" alt="A problem with the wiki page Variable window open under its statement, beside the code, with the solve timer running">
+  </picture>
+</p>
+
+### Start from zero with Python
+
+New to Python, or to code? **Python basics** has nine short lessons, from a first line to a class: numbers,
+strings, conditions, lists, loops, functions, dictionaries and sets, the most useful functions, and
+the nodes that linked lists, trees and graphs are made of. Each comes with two or three easy exercises,
+22 in all. Then you know enough to start on Algorithms.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/python-basics-lesson-dark.png">
+    <img src="docs/assets/python-basics-lesson.png" alt="The Loops lesson of Python basics: a for loop that adds up three prices, with its result in a comment, and under it what the loop does in plain words">
   </picture>
 </p>
 
@@ -187,7 +202,7 @@ web crawler.
 
 ### Study data engineering
 
-Data engineering is the third subject, on a page of its own like System design's. It has seven
+Data engineering has a page of its own, like System design's. It has seven
 topics: **Foundations**, **Data modeling**, **Pipelines**, **Batch processing**, **Streaming**,
 **Quality and operations**, and **Case studies**, which design whole systems from the questions
 people ask to the checks at night. Its 43 lessons are told in pictures, nearly all about one made-up
@@ -202,7 +217,7 @@ shop, and each comes with five cards and a quiz. You need no product or cloud ac
 
 ### Study machine learning
 
-Machine learning is the fourth subject, on a page of its own too. It has seven topics:
+Machine learning has a page of its own too. It has seven topics:
 **Foundations**, **Classical models**, **Deep learning**, **Language models**, **LLM applications**,
 **ML in production**, and **Case studies**, which design whole systems, from fraud detection to a
 support assistant. Its 49 lessons are told in pictures, the first six topics each about one made-up
@@ -218,7 +233,7 @@ lesson comes with five cards and a quiz, and needs no GPU, no API key and no acc
 
 ### Practise SQL
 
-SQL is the fifth subject, with problems of its own like Algorithms. Its seven topics go from a first
+SQL is a subject with problems of its own, like Algorithms. Its seven topics go from a first
 query to the patterns interviews ask for: **Basics**, **Aggregation**, **Joins**, **Subqueries and
 CTEs**, **Window functions**, **Dates and text**, and **Interview patterns**, such as streaks, funnels
 and retention. There are 24 lessons and 50 problems, about a coding community and a small café.
@@ -489,7 +504,7 @@ MoreCode builds on the work of others. Here is each of them, with what it gave u
 | [LeetCodeDataset](https://huggingface.co/datasets/newfacade/LeetCodeDataset) | Apache-2.0 | Test inputs |
 | [PostgreSQL Exercises](https://pgexercises.com) by Alisdair Owens | BSD-2-Clause | The skills the SQL problems practise and their order; the tables, stories and data are our own |
 
-The System design, Data engineering and Machine learning packs are original material under
+The Python basics, System design, Data engineering and Machine learning packs are original material under
 MoreCode's own licence.
 
 ## Licence

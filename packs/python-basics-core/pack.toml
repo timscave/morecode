@@ -1,0 +1,31 @@
+format = 1
+name = "python-basics-core"
+version = "0.1.0"
+licence = "AGPL-3.0-only"
+subject = "python-basics"
+# Python for somebody new to it: easy exercises, in the order of the learning path
+# (roadmaps/python-basics.toml).
+problems = [
+  "rectangle-area",
+  "last-digit",
+  "greeting",
+  "first-and-last-letter",
+  "even-or-odd",
+  "letter-grade",
+  "leap-year",
+  "first-and-last-item",
+  "add-to-the-end",
+  "count-the-vowels",
+  "fizzbuzz",
+  "how-many-halvings",
+  "sum-of-squares",
+  "tidy-the-names",
+  "look-up-a-price",
+  "most-common-letter",
+  "how-many-different",
+  "top-three-scores",
+  "reverse-the-words",
+  "hypotenuse",
+  "bank-account",
+  "add-up-a-linked-list",
+]

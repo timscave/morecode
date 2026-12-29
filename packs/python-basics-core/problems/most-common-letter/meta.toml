@@ -1,0 +1,10 @@
+title = "Most Common Letter"
+difficulty = "Easy"
+topics = ["Dictionaries and sets"]
+
+[signature]
+method = "most_common_letter"
+returns = "str"
+params = [
+  { name = "word", type = "str" },
+]

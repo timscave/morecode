@@ -386,6 +386,7 @@ pub struct Listing {
 #[derive(Clone, Copy, ValueEnum)]
 pub enum Subject {
     Algorithms,
+    PythonBasics,
     SystemDesign,
     DataEngineering,
     MachineLearning,
@@ -396,6 +397,7 @@ impl Subject {
     pub fn as_str(self) -> &'static str {
         match self {
             Self::Algorithms => "algorithms",
+            Self::PythonBasics => "python-basics",
             Self::SystemDesign => "system-design",
             Self::DataEngineering => "data-engineering",
             Self::MachineLearning => "machine-learning",

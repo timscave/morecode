@@ -1,0 +1,10 @@
+title = "Leap Year"
+difficulty = "Easy"
+topics = ["Conditions"]
+
+[signature]
+method = "leap_year"
+returns = "bool"
+params = [
+  { name = "year", type = "int" },
+]

@@ -106,6 +106,7 @@ test("each subject with problems has a list of its own, and its address is read 
 test("Algorithms and SQL have problems, and the others do not", () => {
   expect(hasProblems("algorithms")).toBe(true);
   expect(hasProblems("sql")).toBe(true);
+  expect(hasProblems("python-basics")).toBe(true);
   expect(hasProblems("system-design")).toBe(false);
   expect(hasProblems("data-engineering")).toBe(false);
 });

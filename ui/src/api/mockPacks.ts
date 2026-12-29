@@ -13,6 +13,7 @@ type Subject = Schemas["Subject"];
 /** Each subject's name, as the server says it. */
 export const SUBJECT_NAMES: Readonly<Record<Subject, string>> = {
   algorithms: "Algorithms",
+  "python-basics": "Python basics",
   "system-design": "System design",
   "data-engineering": "Data engineering",
   "machine-learning": "Machine learning",
@@ -40,6 +41,37 @@ export interface MockPack {
   readonly decks: ReadonlyMap<string, readonly CardText[]>;
   readonly quizzes: readonly MockQuiz[];
 }
+
+/** Python basics: one topic, its lesson and one problem, as every problem of it is an easy one. */
+export const PYTHON_BASICS_PACK: MockPack = {
+  pack: "python-basics-core",
+  topics: [["First steps"]],
+  groups: [],
+  pages: [
+    {
+      slug: "python-first-steps",
+      title: "First steps",
+      topic: "First steps",
+      markdown: "A program is a list of instructions. `return` gives your answer back.",
+      overview: "Names, numbers, and giving an answer back",
+    },
+  ],
+  decks: new Map(),
+  quizzes: [],
+};
+
+export const PYTHON_BASICS_PROBLEM = {
+  slug: "last-digit",
+  pack: "python-basics-core",
+  subject: "python-basics",
+  language: "python",
+  title: "Last Digit",
+  difficulty: "easy",
+  topics: ["First steps"],
+  status: "todo",
+  starred: false,
+  best_runtime_ns: null,
+} as const;
 
 /** The packs of the installed subjects but Algorithms. */
 export type MockPacks = Partial<Record<Subject, MockPack>>;

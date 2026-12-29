@@ -1,0 +1,11 @@
+title = "Greeting"
+difficulty = "Easy"
+topics = ["Strings"]
+examples = [1, 2]
+
+[signature]
+method = "greeting"
+returns = "str"
+params = [
+  { name = "name", type = "str" },
+]

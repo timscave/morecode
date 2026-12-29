@@ -3,7 +3,7 @@
   "info": {
     "title": "MoreCode API",
     "description": "The one door into MoreCode: the UI, the CLI and the MCP server all use it. Every request needs the per-launch token, as `Authorization: Bearer <token>` (it is in `server.json` in the data directory) or as the cookie the browser gets from `/?token=<token>`. Every error is `{ code, message }`.",
-    "version": "0.12.0"
+    "version": "0.13.0"
   },
   "paths": {
     "/api/activity": {
@@ -789,9 +789,10 @@
             "required": false,
             "schema": {
               "type": "string",
-              "description": "What a pack teaches (`pack.toml`'s `subject`): `algorithms`, the problems and their lessons,\n`system-design`, `data-engineering`, `machine-learning` or `sql`. A route that takes it answers for `algorithms` when it is\nleft out.",
+              "description": "What a pack teaches (`pack.toml`'s `subject`): `algorithms`, the problems and their lessons,\n`python-basics`, `system-design`, `data-engineering`, `machine-learning` or `sql`. A route that takes it answers for `algorithms` when it is\nleft out.",
               "enum": [
                 "algorithms",
+                "python-basics",
                 "system-design",
                 "data-engineering",
                 "machine-learning",
@@ -893,9 +894,10 @@
             "required": false,
             "schema": {
               "type": "string",
-              "description": "What a pack teaches (`pack.toml`'s `subject`): `algorithms`, the problems and their lessons,\n`system-design`, `data-engineering`, `machine-learning` or `sql`. A route that takes it answers for `algorithms` when it is\nleft out.",
+              "description": "What a pack teaches (`pack.toml`'s `subject`): `algorithms`, the problems and their lessons,\n`python-basics`, `system-design`, `data-engineering`, `machine-learning` or `sql`. A route that takes it answers for `algorithms` when it is\nleft out.",
               "enum": [
                 "algorithms",
+                "python-basics",
                 "system-design",
                 "data-engineering",
                 "machine-learning",
@@ -7921,9 +7923,10 @@
       },
       "Subject": {
         "type": "string",
-        "description": "What a pack teaches (`pack.toml`'s `subject`): `algorithms`, the problems and their lessons,\n`system-design`, `data-engineering`, `machine-learning` or `sql`. A route that takes it answers for `algorithms` when it is\nleft out.",
+        "description": "What a pack teaches (`pack.toml`'s `subject`): `algorithms`, the problems and their lessons,\n`python-basics`, `system-design`, `data-engineering`, `machine-learning` or `sql`. A route that takes it answers for `algorithms` when it is\nleft out.",
         "enum": [
           "algorithms",
+          "python-basics",
           "system-design",
           "data-engineering",
           "machine-learning",
@@ -7951,7 +7954,7 @@
           },
           "name": {
             "type": "string",
-            "description": "Its name as the app shows it: \"Algorithms\", \"System design\", \"Data engineering\", \"Machine\nlearning\", \"SQL\"."
+            "description": "Its name as the app shows it: \"Algorithms\", \"Python basics\", \"System design\", \"Data\nengineering\", \"Machine learning\", \"SQL\"."
           },
           "packs": {
             "type": "array",

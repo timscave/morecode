@@ -1,0 +1,12 @@
+title = "Look Up a Price"
+difficulty = "Easy"
+topics = ["Dictionaries and sets"]
+
+[signature]
+method = "look_up_a_price"
+returns = "int"
+params = [
+  { name = "names", type = "list[str]" },
+  { name = "prices", type = "list[int]" },
+  { name = "item", type = "str" },
+]

@@ -13,6 +13,8 @@ import {
   deckName,
   type MockPack,
   type MockPacks,
+  PYTHON_BASICS_PACK,
+  PYTHON_BASICS_PROBLEM,
   SUBJECT_NAMES,
   SYSTEM_DESIGN_SMALL,
 } from "./mockPacks";
@@ -1324,7 +1326,9 @@ export function createMockApi(
   const decks = options.cards ?? (SEED_HISTORY ? SEED_DECKS : new Map());
   const subjects =
     options.subjects ??
-    (SEED_HISTORY ? ["algorithms", "system-design", "data-engineering", "sql"] : ["algorithms"]);
+    (SEED_HISTORY
+      ? ["algorithms", "python-basics", "system-design", "data-engineering", "sql"]
+      : ["algorithms"]);
   const design: MockPack = options.sameTopics
     ? SYSTEM_DESIGN_SMALL
     : {
@@ -1336,6 +1340,7 @@ export function createMockApi(
         quizzes: sampleQuizzes(),
       };
   const others: MockPacks = {
+    "python-basics": PYTHON_BASICS_PACK,
     "system-design": design,
     "data-engineering": DATA_ENGINEERING_SMALL,
     sql: SQL_PACK,
@@ -1353,6 +1358,9 @@ export function createMockApi(
   const data = {
     problems: [
       ...(demo ? demo.problems : problems()),
+      ...(subjects.includes("python-basics")
+        ? [{ ...PYTHON_BASICS_PROBLEM, topics: [...PYTHON_BASICS_PROBLEM.topics] }]
+        : []),
       ...(subjects.includes("sql") ? [{ ...SQL_PROBLEM, topics: [...SQL_PROBLEM.topics] }] : []),
     ] as MockProblem[],
     wiki: wikiPages(packs),

@@ -197,6 +197,19 @@ Version 0.12.0 adds SQL as a fifth subject, with problems of its own as Algorith
 for each run inside the judge's sandbox; an answer is one query that returns rows, judged on being
 right and not on speed. It takes the place of E3 for SQL.
 
+## Python basics (agreed 2026-12-28)
+
+A sixth subject, right under Algorithms in the sidebar, for somebody who does not know Python or has never
+written code. It is kept small on purpose: nine topics, each one short lesson with two or three easy
+problems (never more than five), 22 in all.
+
+| # | Decision |
+|---|---|
+| Y1 | A subject of its own with Learn and Problems, as SQL is, and not a part of Algorithms: its path, its list and its counts stay as they were. |
+| Y2 | Only what the interview problems need: numbers, strings, conditions, lists, loops, functions, dictionaries and sets, the most useful functions and libraries, and classes. No files, exceptions, decorators, generators or packages. |
+| Y3 | Classes are kept to the least that nodes need: `__init__`, `self`, attributes and methods, then a node of a linked list, a tree and a graph. No inheritance. |
+| Y4 | Today's Start here still opens Algorithms. Under it is a small link, "New to Python? Start with Python basics", until either is started. |
+
 ## Repository layout (target)
 
 ```

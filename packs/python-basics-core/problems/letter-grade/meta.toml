@@ -1,0 +1,10 @@
+title = "Letter Grade"
+difficulty = "Easy"
+topics = ["Conditions"]
+
+[signature]
+method = "letter_grade"
+returns = "str"
+params = [
+  { name = "score", type = "int" },
+]

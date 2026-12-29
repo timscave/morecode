@@ -1879,9 +1879,12 @@ fn a_debug_build_teaches_the_subjects_of_the_shipped_packs_and_the_sample_pack()
         stdout(&output)
     };
     let subjects: Value = serde_json::from_str(&run(&["subjects", "--json"])).unwrap();
-    assert_eq!(subjects[1]["id"], "system-design", "{subjects}");
+    let (design, others): (Vec<&Value>, Vec<&Value>) = subjects.as_array().unwrap()[1..]
+        .iter()
+        .partition(|subject| subject["id"] == "system-design");
+    assert_eq!(design.len(), 1, "{subjects}");
     assert_eq!(
-        subjects[1]["packs"],
+        design[0]["packs"],
         json!(["system-design-core", "system-design"])
     );
     // Every page of both packs, however many the shipped one has by now.
@@ -1898,15 +1901,11 @@ fn a_debug_build_teaches_the_subjects_of_the_shipped_packs_and_the_sample_pack()
         )],
     );
 
-    // Every other shipped pack teaches a subject of its own, after it in the order of the subjects,
+    // Every other shipped pack teaches a subject of its own, in the order of the subjects,
     // with the topics and pages written so far.
     let lessons = lesson_packs(&checkout.join("packs"));
-    assert_eq!(
-        subjects.as_array().unwrap().len(),
-        2 + lessons.len(),
-        "{subjects}"
-    );
-    for ((subject, pack), listed) in lessons.iter().zip(&subjects.as_array().unwrap()[2..]) {
+    assert_eq!(others.len(), lessons.len(), "{subjects}");
+    for ((subject, pack), listed) in lessons.iter().zip(others) {
         assert_eq!(listed["id"], subject.as_str(), "{subjects}");
         assert_eq!(listed["packs"], json!([pack]));
         let dir = checkout.join("packs").join(pack);

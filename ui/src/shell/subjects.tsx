@@ -11,6 +11,7 @@ import {
   Database,
   type LucideIcon,
   Network,
+  Sprout,
   Table2,
 } from "lucide-react";
 import { createContext, type ReactNode, useContext, useEffect, useState } from "react";
@@ -61,6 +62,7 @@ interface Look {
 
 const LOOKS: Readonly<Record<string, Look>> = {
   algorithms: { name: "Algorithms", icon: Code },
+  "python-basics": { name: "Python basics", icon: Sprout },
   "system-design": { name: "System design", icon: Network },
   "data-engineering": { name: "Data engineering", icon: Database },
   "machine-learning": { name: "Machine learning", icon: ChartLine },

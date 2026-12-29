@@ -1,0 +1,11 @@
+title = "Add to the End"
+difficulty = "Easy"
+topics = ["Lists"]
+
+[signature]
+method = "add_to_the_end"
+returns = "list[str]"
+params = [
+  { name = "items", type = "list[str]" },
+  { name = "item", type = "str" },
+]

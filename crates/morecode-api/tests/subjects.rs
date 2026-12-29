@@ -40,6 +40,7 @@ async fn the_starter_pack_alone_teaches_algorithms_and_the_routes_answer_as_befo
     );
     // No installed pack teaches System design, Data engineering or Machine learning.
     for route in [
+        "/api/path?subject=python-basics",
         "/api/path?subject=system-design",
         "/api/wiki?subject=system-design",
         "/api/path?subject=data-engineering",

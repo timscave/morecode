@@ -59,13 +59,13 @@ In both, hidden entries and plain files are ignored.
 ### Subjects
 
 Each pack teaches a subject, `pack.toml`'s [`subject`](content.md#packtoml): `algorithms` unless it
-says `system-design`, `data-engineering`, `machine-learning` or `sql`. `Catalog::subjects(&store)` (`src/catalog/subjects.rs`) lists those some
+says `python-basics`, `system-design`, `data-engineering`, `machine-learning` or `sql`. `Catalog::subjects(&store)` (`src/catalog/subjects.rs`) lists those some
 loaded pack teaches, in `Subject::ALL`'s order (Algorithms first), each with its packs in load order
 and its counts: the topics on its [learning path](#the-learning-path) and how many are done, its
 wiki pages and how many are read, its problems and how many are solved. A subject no loaded pack
 teaches is not listed, so with the starter pack alone there is Algorithms alone (S2); the shipped
-`system-design-core` pack adds System design, `data-engineering-core` adds Data engineering,
-`machine-learning-core` adds Machine learning (`Subject::ALL` has these and SQL), and a debug build
+`python-basics-core` pack adds Python basics, `system-design-core` System design, `data-engineering-core`
+Data engineering, `machine-learning-core` Machine learning and `sql-core` SQL, and a debug build
 also loads the sample pack.
 `Catalog::has_subject` says whether one is loaded.
 
@@ -83,7 +83,7 @@ also loads the sample pack.
   take `subject`, and `morecode path`, `morecode wiki`, `get_path` and `list_wiki_pages` pass it on.
   One no loaded pack teaches is 404 `unknown_subject`. `GET /api/wiki/{slug}` reads a page of any
   subject, which it names. `GET /api/subjects`, `morecode subjects` and `list_subjects` list them.
-- **Algorithms and SQL have problems.** A problem is in its pack's subject's language
+- **Algorithms, Python basics and SQL have problems.** A problem is in its pack's subject's language
   (`Subject::language`, `Catalog::language(slug)`): a pack of `sql` holds SQL problems only, and no other
   pack may hold one, so a draft, a run and a review know their language by the slug. `SearchQuery.subject`
   (`?subject=`, `--subject`) lists one subject's; without it every subject's are listed. Today's area of

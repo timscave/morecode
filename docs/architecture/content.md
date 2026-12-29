@@ -2,7 +2,8 @@
 
 The pack format (`morecode-judge::pack`), the starter pack (`packs/starter/`), the System design pack
 (`packs/system-design-core/`), the Data engineering pack (`packs/data-engineering-core/`), the Machine
-learning pack (`packs/machine-learning-core/`), the SQL pack (`packs/sql-core/`) and the sample System design pack
+learning pack (`packs/machine-learning-core/`), the SQL pack (`packs/sql-core/`), the Python basics pack
+(`packs/python-basics-core/`) and the sample System design pack
 (`testdata/dev-packs/system-design/`).
 
 ## Decisions
@@ -954,6 +955,37 @@ A lesson is a wiki page like those of Algorithms: plain words, paragraphs of at 
 
 Change `SAMPLE` in `world.py`, and the results in the lessons change: build them all, then read the text around them again.
 
+## The Python basics pack
+
+`packs/python-basics-core/` is the shipped Python basics pack (`subject = "python-basics"`), for somebody who does
+not know Python, or has never written code: nine short lessons and 22 easy problems, enough to start on
+Algorithms and no more. It has no cards, no quizzes and no visuals. Its learning path is
+`roadmaps/python-basics.toml`.
+
+| Topic | Lesson | Problems |
+|---|---|---|
+| First steps | `python-first-steps` | `rectangle-area` · `last-digit` |
+| Strings | `python-strings` | `greeting` · `first-and-last-letter` |
+| Conditions | `python-conditions` | `even-or-odd` · `letter-grade` · `leap-year` |
+| Lists | `python-lists` | `first-and-last-item` · `add-to-the-end` |
+| Loops | `python-loops` | `count-the-vowels` · `fizzbuzz` · `how-many-halvings` |
+| Functions | `python-functions` | `sum-of-squares` · `tidy-the-names` |
+| Dictionaries and sets | `python-dictionaries-and-sets` | `look-up-a-price` · `most-common-letter` · `how-many-different` |
+| Useful functions | `python-useful-functions` | `top-three-scores` · `reverse-the-words` · `hypotenuse` |
+| Classes | `python-classes` | `bank-account` · `add-up-a-linked-list` |
+
+- **A topic is one lesson**, its overview, with two or three problems, never more than five.
+  `crates/morecode-judge/tests/python_basics_pack.rs` holds the pack to this shape. A problem needs only what
+  its lesson and the ones before it have explained.
+- **A lesson is a wiki page** of plain words and small examples: paragraphs of at most 280 characters, and
+  [`python example`](#the-example-as-code) blocks, which are run. It ends with `## Common mistakes`.
+- **A problem** has one hint, which names the syntax to use, and limits so low that any right answer passes.
+  Its method is in `snake_case`, as Python writes it, and `starter.py` says where to type. The judge sees
+  only what a method returns, so a problem cannot insist on a `while`, and a dictionary is never an
+  argument or an answer ([types](#types)).
+- **It is all our own**, so `pack.toml` names no `[[sources]]`, and `build_cases.py python-basics-core` reads no
+  source and needs no network: each recipe's `ALTERNATIVE` is the cross-check.
+
 ## The sample pack
 
 `testdata/dev-packs/system-design/` is the sample System design pack (S2, S16). Only a debug build
@@ -1099,8 +1131,8 @@ odd_one_out([6, 3, 6, 5, 3])  # 5
 
 - **The result is a comment after the expression**, or the comment lines right below it when it is
   long. It is a Python value, with a remark behind `: ` where one helps: `# 2: 3 + 3`. An assignment
-  shows nothing, so write the name on a line of its own. Only what gives `None`, such as
-  `heap.append(2)`, needs no comment.
+  shows nothing, so write the name on a line of its own. A `print` shows what it prints. Anything else that
+  gives `None`, such as `heap.append(2)`, needs no comment.
 - **The test runs it**, after the blocks above it on the page, and fails on a result that is missing or
   wrong. `ListNode` and `TreeNode` are there, as in a solution. So an example may use the page's
   template when the template stands above it.
@@ -1320,7 +1352,7 @@ format = 1                     # the pack format; this build reads 1
 name = "example"               # a slug, equal to the directory name
 version = "0.1.0"              # MAJOR.MINOR.PATCH
 licence = "AGPL-3.0-only"      # SPDX, for the pack's own content
-subject = "algorithms"         # optional: `algorithms`, `system-design`, `data-engineering`, `machine-learning` or `sql`
+subject = "algorithms"         # optional: `algorithms`, `python-basics`, `system-design`, `data-engineering`, `machine-learning` or `sql`
 problems = ["two-sum"]         # optional: the display order, by slug
 
 [[sources]]                    # optional, one per upstream source; feeds NOTICE
@@ -1331,7 +1363,8 @@ provides = "tests"             # optional: what the pack took from it
 ```
 
 `subject` is what the pack teaches (`pack::Subject`): `algorithms`, problems and the lessons on
-their patterns, `sql`, [SQL problems](#sql-problems) and their lessons, `system-design`,
+their patterns, `python-basics`, the language itself for somebody new to it, `sql`,
+[SQL problems](#sql-problems) and their lessons, `system-design`,
 `data-engineering` or `machine-learning`. A pack that names none is `algorithms`, as every pack made
 before 0.7.0 is; any other value is an error. Packs of a subject are listed together, each subject
 with its own learning path ([catalog](catalog.md#subjects)), whose topics may be named as another

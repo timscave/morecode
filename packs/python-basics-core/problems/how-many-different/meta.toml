@@ -1,0 +1,10 @@
+title = "How Many Different"
+difficulty = "Easy"
+topics = ["Dictionaries and sets"]
+
+[signature]
+method = "how_many_different"
+returns = "int"
+params = [
+  { name = "nums", type = "list[int]" },
+]

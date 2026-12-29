@@ -155,6 +155,7 @@ const subjectRow = (page, name) =>
 /** The tab of a subject's page that is open. */
 const openTab = (page, name) => page.getByRole("tab", { name, selected: true });
 
+const PYTHON_BASICS = "/subjects/python-basics";
 const DATA_ENGINEERING = "/subjects/data-engineering";
 const MACHINE_LEARNING = "/subjects/machine-learning";
 const STUDY = "/study/system-design/foundations?all=1";
@@ -226,6 +227,18 @@ const LESSON_SUBJECTS = [
         .nth(9)
         .waitFor();
     },
+  ],
+  // Python basics has nine short lessons, and problems of its own.
+  [
+    "Python basics' Learn",
+    `${PYTHON_BASICS}/learn`,
+    (page) => page.locator(".mc-learn-row").nth(8).waitFor(),
+  ],
+  ["a Python basics lesson", `${PYTHON_BASICS}/learn/first-steps`, lesson],
+  [
+    "Python basics' problems",
+    `${PYTHON_BASICS}/problems`,
+    (page) => page.locator(".mc-row").first().waitFor(),
   ],
   // Data engineering has seven topics, each a group of its own.
   [
@@ -1291,8 +1304,8 @@ await step(
   },
 );
 
-/** The subjects the sidebar has to have room for (C9), after the ones the packs teach. */
-const MORE_SUBJECTS = [["operating-systems", "Operating systems and computer networks"]];
+/** A long name for the last of the six subjects the packs teach, which the sidebar has to have room for (C9). */
+const LONG_NAME = "Operating systems and computer networks";
 
 await step("The sidebar has room for six subjects, in the smallest window", async () => {
   const packs = withSystemDesign();
@@ -1335,15 +1348,15 @@ await step("The sidebar has room for six subjects, in the smallest window", asyn
         async (route) => {
           const response = await route.fetch();
           const subjects = await response.json();
-          const more = MORE_SUBJECTS.map(([id, name]) => ({ ...subjects[1], id, name }));
-          await route.fulfill({ response, json: [...subjects, ...more] });
+          const last = { ...subjects.at(-1), name: LONG_NAME };
+          await route.fulfill({ response, json: [...subjects.slice(0, -1), last] });
         },
       );
       await page.goto(address);
-      await subjectRow(page, MORE_SUBJECTS[0][1]).waitFor();
+      await subjectRow(page, LONG_NAME).waitFor();
       assert.equal(await page.locator(".mc-side-subjects a").count(), 6);
       const settled = (path) => async () => {
-        await subjectRow(page, MORE_SUBJECTS[0][1]).waitFor();
+        await subjectRow(page, LONG_NAME).waitFor();
         assert.equal(await page.locator(".mc-sidebar [aria-current]").count(), 1, path);
       };
       await walk(
