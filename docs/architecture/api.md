@@ -134,7 +134,8 @@ at `/api/openapi.json`. What is worth saying beyond it:
   `in_progress` when any has started and it is not done, else `not_started`. `current` is the `slug`
   of the topic in progress worked on last (a lesson part read, a Run, a Submit or a draft saved of
   one of its problems, or a card answered; [core.md](core.md#the-current-topic)), else the first not
-  started; `null` when all are done. With no path in
+  started; a topic with every problem solved and every card known, only its lesson not read, comes
+  after both; `null` when all are done. With no path in
   any pack it is `{topics: [], current: null, done: 0, total: 0}`. (Until 0.5.0 it also had
   `roadmap`, the file's id, for the roadmap routes, which are gone.) Everything is
   sent whatever the setting `blind` says, as `GET /api/problems` does: a problem's

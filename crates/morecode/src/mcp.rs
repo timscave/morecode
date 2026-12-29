@@ -1183,7 +1183,8 @@ impl Server {
                        solved and every card known), `in_progress` (any of them started) or \
                        `not_started`. \
                        `current` is the slug of the topic in progress worked on last, else the \
-                       first not started; null when all are done. A page is marked read with \
+                       first not started, else one with only its lesson left to read; null \
+                       when all are done. A page is marked read with \
                        `mark_read`. `list_problems` with `sort` `path` lists the problems in this \
                        order.",
         annotations(read_only_hint = true, open_world_hint = false)

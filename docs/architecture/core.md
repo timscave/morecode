@@ -454,7 +454,8 @@ their topics and parts are resolved ([catalog](catalog.md#quizzes)); `quiz_attem
 
 The [learning path](catalog.md#the-learning-path)'s current topic (`LearningPath::current`, what
 `GET /api/path` gives as `current`; B14) is the topic in progress that was worked on last, else the
-first not started, else none. **Each subject has its own**, over its own path: reading a part of a
+first not started, else none; one with every problem solved and only its lesson not marked read
+waits until no other topic is left ([catalog.md](catalog.md#the-learning-path)). **Each subject has its own**, over its own path: reading a part of a
 System design lesson moves System design's current topic and never Algorithms' or Data
 engineering's, and a topic's state
 counts only its subject's pages, problems and cards. `TopicState::of(TopicCounts)` is the rule (S6):

@@ -10,7 +10,7 @@ import { routes } from "../routes";
  * Learn's Continue (B14): the current topic, the one in progress worked on last, has a Continue pill
  * after its name, on exactly one row, and none when there is no current topic. The mock's path
  * follows the server's rule (`learningPath` in `api/mock.ts`): Two Sum (Arrays & Hashing) is solved
- * and Longest Substring (Sliding Window) attempted, neither with a time, so the first is current.
+ * and Longest Substring (Sliding Window) attempted, neither with a time.
  */
 
 type Mock = ReturnType<typeof createMockApi>;
@@ -20,6 +20,15 @@ async function open(mock: Mock = createMockApi()) {
   render(<App api={createApi({ baseUrl: "http://mock", fetch: mock.fetch })} router={router} />);
   // The heading is there while the path loads too: the count is there once it has.
   await screen.findByText(/ topics done$/);
+}
+
+/** The mock with Two Sum, the one problem of Arrays & Hashing, given `status`. */
+function withTwoSum(status: Schemas["Status"]): Mock {
+  const mock = createMockApi();
+  for (const problem of mock.data.problems) {
+    if (problem.slug === "two-sum") problem.status = status;
+  }
+  return mock;
 }
 
 const main = () => within(screen.getByRole("main"));
@@ -37,7 +46,7 @@ const read = (mock: Mock, slug: string) =>
   });
 
 test("the current topic's row has Continue after its name, and only that row", async () => {
-  await open();
+  await open(withTwoSum("attempted"));
   expect(continued()).toEqual(["Arrays & Hashing"]);
   const row = main().getByRole("link", { current: "step" });
   const pill = row.querySelector(".mc-action-pill");
@@ -48,7 +57,7 @@ test("the current topic's row has Continue after its name, and only that row", a
 });
 
 test("the topic worked on last is current, wherever it is on the path", async () => {
-  const mock = createMockApi();
+  const mock = withTwoSum("attempted");
   // A part of Sliding Window read: worked on after Arrays & Hashing, though it comes later.
   const path = (await (
     await mock.fetch(new Request("http://mock/api/path"))
@@ -63,7 +72,7 @@ test("the topic worked on last is current, wherever it is on the path", async ()
   // A draft of an Arrays & Hashing problem saved afterwards moves it back.
   cleanup();
   const arrays = path.topics.find((topic) => topic.slug === "arrays-and-hashing");
-  const problem = arrays?.problems.find((one) => one.status !== "solved") ?? arrays?.problems[0];
+  const problem = arrays?.problems[0];
   if (!problem) throw new Error("Arrays & Hashing has no problem");
   await act(async () => {
     await mock.fetch(
@@ -76,6 +85,23 @@ test("the topic worked on last is current, wherever it is on the path", async ()
   });
   await open(mock);
   expect(continued()).toEqual(["Arrays & Hashing"]);
+});
+
+test("a topic with every problem solved does not keep Continue, though its lesson is not read", async () => {
+  const mock = withTwoSum("solved");
+  await open(mock);
+  // Arrays & Hashing is in progress still, and Sliding Window has a problem left.
+  const arrays = main().getByRole("link", { name: /Arrays & Hashing/ });
+  expect(within(arrays).getByRole("img", { name: "In progress" })).toBeTruthy();
+  expect(continued()).toEqual(["Sliding Window"]);
+
+  // With no problem half done, the next topic is the first not started.
+  cleanup();
+  for (const problem of mock.data.problems) {
+    if (problem.status === "attempted") problem.status = "todo";
+  }
+  await open(mock);
+  expect(continued()).toEqual(["Big-O"]);
 });
 
 test("with no current topic no row has Continue", async () => {

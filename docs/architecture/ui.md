@@ -1445,6 +1445,8 @@ tests); the server decides every state, and nothing here counts one.
   ([core.md](core.md#the-current-topic)), has a **Continue** [action pill](#shared-parts) right
   after its name (`.mc-learn-title` holds the two), so exactly one row has it, and none when every
   topic is done (`current` is null). The server decides which; Learn only draws it.
+  Once every problem of a topic is solved it moves on to the next one, even with the lesson not
+  marked read, though the topic's dot stays in progress until it is.
 - **A topic folds open into its parts** (C6) when two or more of its lesson's parts have cards or a
   quiz of their own (`foldsInto`, the test of a [deck](#cards--quizzes)). None of Algorithms' has, so
   its Learn has none of this. The topic's row (`FoldingRow`, `.mc-learn-folding`) is then not one
