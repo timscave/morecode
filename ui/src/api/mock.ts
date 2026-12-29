@@ -582,7 +582,8 @@ const topicSlug = (name: string): string =>
  * (`catalog/path.rs`): a topic's lesson is the wiki pages whose first topic it is, its overview
  * first, and its state and the current topic follow the server's rules: the current topic is the one
  * in progress worked on last (a part read, or a Run, a Submit or a draft of one of its problems, by
- * `workedAt`), else the first not started.
+ * `workedAt`), else the first not started. One with every problem solved and every card known, only
+ * its lesson not read, waits until neither is left.
  */
 function learningPath(
   problems: readonly Schemas["ProblemSummary"][],
@@ -668,13 +669,19 @@ function learningPath(
   });
   // The latest, and the first on the path of those worked on at the same moment.
   const time = (topic: Schemas["PathItem"]) => worked.get(topic.slug) ?? -1;
-  const current =
+  const practised = (topic: Schemas["PathItem"]) =>
+    topic.total > 0 && topic.solved === topic.total && topic.known === topic.cards;
+  const lastWorkedOn = (only: boolean) =>
     topics
-      .filter((topic) => topic.state === "in_progress")
+      .filter((topic) => topic.state === "in_progress" && practised(topic) === only)
       .reduce<Schemas["PathItem"] | undefined>(
         (last, topic) => (last && time(last) >= time(topic) ? last : topic),
         undefined,
-      ) ?? topics.find((topic) => topic.state === "not_started");
+      );
+  const current =
+    lastWorkedOn(false) ??
+    topics.find((topic) => topic.state === "not_started") ??
+    lastWorkedOn(true);
   return {
     subject,
     topics,

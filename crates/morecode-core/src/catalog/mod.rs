@@ -38,8 +38,8 @@ pub use decks::{Deck, DeckCard};
 pub use locations::{BUNDLED_PACK, DEV_PACKS, ENV_VAR, Locations, NotFound, PackDirs};
 pub use morecode_judge::pack::{Language, SetSection, Subject};
 pub use path::{
-    LearningPath, Lesson, Part, PathTopic, TopicCounts, TopicRef, TopicState, WORDS_PER_MINUTE,
-    current_topic, topic_slug,
+    LearningPath, Lesson, Part, PathTopic, TopicCounts, TopicPlace, TopicRef, TopicState,
+    WORDS_PER_MINUTE, current_topic, topic_slug,
 };
 pub use quizzes::{AnswerError, Checked, PackQuiz, QuizSummary, TakeError, Taken};
 pub use scaffold::{CreateError, LOCAL_PACK, NewProblem, create_problem};

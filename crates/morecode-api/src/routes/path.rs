@@ -201,7 +201,9 @@ pub(crate) struct Path {
     /// subject has a path.
     topics: Vec<PathItem>,
     /// The `slug` of the current topic: the topic in progress that was worked on last, else the
-    /// first not started in the path's order; null when every topic is done, or there is none.
+    /// first not started in the path's order; null when every topic is done, or there is none. A
+    /// topic whose problems are all solved and cards all known, with only its lesson not read, is
+    /// passed over until no other topic is left.
     /// A topic is worked on when a part of its lesson is marked read, one of its `problems` is
     /// run or submitted or has its draft saved, or a card of its deck is answered; the first on
     /// the path wins a tie.

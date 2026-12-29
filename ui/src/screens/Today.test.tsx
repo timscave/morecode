@@ -753,6 +753,10 @@ test("once the half-done problem is solved, Pick up is the path's topic again", 
 
 test("with topics hidden, Continue does not give the problem's topic away", async () => {
   const mock = createMockApi();
+  // Another topic is the path's current one.
+  for (const problem of mock.data.problems) {
+    if (problem.slug === "two-sum") problem.status = "attempted";
+  }
   mock.data.settings.blind = true;
   const { router } = show(mock, "/problems/longest-substring");
   await screen.findByRole("heading", { level: 1, name: LONGEST, hidden: true });

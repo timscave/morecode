@@ -138,25 +138,53 @@ impl TopicState {
     }
 }
 
-/// The index of the current topic, from each topic's state and when it was last worked on
-/// ([`PathTopic::worked_at`]), in the path's order: the topic in progress worked on last, else the
-/// first not started; `None` when every topic is done (or there is none) (B14).
+impl TopicCounts {
+    /// There are problems, every one is solved and every card is known: at most the lesson is left.
+    pub fn practised(&self) -> bool {
+        self.problems > 0 && self.solved == self.problems && self.known == self.cards
+    }
+}
+
+/// What says whether a topic is the current one ([`current_topic`]).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct TopicPlace {
+    pub state: TopicState,
+    /// [`TopicCounts::practised`].
+    pub practised: bool,
+    /// [`PathTopic::worked_at`].
+    pub worked_at: Option<i64>,
+}
+
+/// The index of the current topic, in the path's order (B14): the topic in progress that was worked
+/// on last and is not practised, else the first not started, else the practised one worked on last;
+/// `None` when every topic is done (or there is none).
 ///
-/// Of topics in progress worked on at the same moment, the first on the path is current; one in
-/// progress that was never worked on (its work since deleted) comes after every one that was.
-pub fn current_topic(topics: &[(TopicState, Option<i64>)]) -> Option<usize> {
-    topics
-        .iter()
-        .enumerate()
-        .filter(|(_, (state, _))| *state == TopicState::InProgress)
-        // The latest, and the first on the path of those worked on at the same moment.
-        .max_by(|(a, (_, a_at)), (b, (_, b_at))| a_at.cmp(b_at).then_with(|| b.cmp(a)))
-        .map(|(at, _)| at)
+/// A practised topic is in progress only because its lesson is not marked read. Whoever solved all
+/// of its problems is ready for the next topic, so it waits until no other is left.
+///
+/// Of topics worked on at the same moment, the first on the path is current; one that was never
+/// worked on (its work since deleted) comes after every one that was.
+pub fn current_topic(topics: &[TopicPlace]) -> Option<usize> {
+    let last_worked_on = |practised: bool| {
+        topics
+            .iter()
+            .enumerate()
+            .filter(|(_, topic)| {
+                topic.state == TopicState::InProgress && topic.practised == practised
+            })
+            // The latest, and the first on the path of those worked on at the same moment.
+            .max_by(|(a, one), (b, other)| {
+                one.worked_at.cmp(&other.worked_at).then_with(|| b.cmp(a))
+            })
+            .map(|(at, _)| at)
+    };
+    last_worked_on(false)
         .or_else(|| {
             topics
                 .iter()
-                .position(|(state, _)| *state == TopicState::NotStarted)
+                .position(|topic| topic.state == TopicState::NotStarted)
         })
+        .or_else(|| last_worked_on(true))
 }
 
 /// A topic another comes after.
@@ -231,7 +259,8 @@ pub struct LearningPath {
     pub subject: Subject,
     pub topics: Vec<PathTopic>,
     /// Where the user is, as an index of `topics` ([`current_topic`]): the topic in progress worked
-    /// on last, else the first not started; `None` when every topic is done.
+    /// on last, else the first not started, else one with only its lesson left; `None` when every
+    /// topic is done.
     pub current: Option<usize>,
 }
 
@@ -316,6 +345,7 @@ impl Catalog {
             Some(store.local_today()?)
         };
         let mut topics = Vec::with_capacity(path.topics.len());
+        let mut places = Vec::with_capacity(path.topics.len());
         for (at, topic) in path.topics.iter().enumerate() {
             let parts: Vec<Part> = self
                 .wiki
@@ -355,7 +385,7 @@ impl Catalog {
                     _ => cards::rule::review(&[], Date::from_unix_ms(0)),
                 })
                 .collect();
-            let state = TopicState::of(TopicCounts {
+            let counts = TopicCounts {
                 parts: lesson.parts.len(),
                 read,
                 problems: problems.len(),
@@ -364,7 +394,8 @@ impl Catalog {
                 cards: reviews.len(),
                 known: reviews.iter().filter(|card| card.known).count(),
                 answered: reviews.iter().filter(|card| card.last.is_some()).count(),
-            });
+            };
+            let state = TopicState::of(counts);
             let worked_at = lesson
                 .parts
                 .iter()
@@ -388,6 +419,11 @@ impl Catalog {
                     })
                 })
                 .collect();
+            places.push(TopicPlace {
+                state,
+                practised: counts.practised(),
+                worked_at,
+            });
             topics.push(PathTopic {
                 number: at as u32 + 1,
                 slug: slugs[at].clone(),
@@ -407,11 +443,9 @@ impl Catalog {
                 worked_at,
             });
         }
-        let states: Vec<(TopicState, Option<i64>)> =
-            topics.iter().map(|t| (t.state, t.worked_at)).collect();
         Ok(LearningPath {
             subject,
-            current: current_topic(&states),
+            current: current_topic(&places),
             topics,
         })
     }
@@ -487,9 +521,24 @@ mod tests {
         assert_eq!(of(2, 2, 0, 0, 0), Done);
     }
 
+    fn place(state: TopicState, practised: bool, worked_at: Option<i64>) -> TopicPlace {
+        TopicPlace {
+            state,
+            practised,
+            worked_at,
+        }
+    }
+
     #[test]
     fn the_current_topic_is_the_one_in_progress_worked_on_last_else_the_first_not_started() {
         use TopicState::*;
+        let current_topic = |topics: &[(TopicState, Option<i64>)]| {
+            let places: Vec<_> = topics
+                .iter()
+                .map(|(state, at)| place(*state, false, *at))
+                .collect();
+            super::current_topic(&places)
+        };
         assert_eq!(current_topic(&[]), None);
         assert_eq!(current_topic(&[(Done, Some(5)), (Done, None)]), None);
         assert_eq!(
@@ -531,6 +580,43 @@ mod tests {
             current_topic(&[(InProgress, None), (InProgress, None)]),
             Some(0)
         );
+    }
+
+    #[test]
+    fn a_topic_with_every_problem_solved_waits_until_no_other_is_left() {
+        use TopicState::*;
+        let solved = |at| place(InProgress, true, Some(at));
+        let new = place(NotStarted, false, None);
+        let done = place(Done, true, Some(9));
+        // The next topic, not the one just finished.
+        assert_eq!(current_topic(&[solved(1), solved(2), new, new]), Some(2));
+        // One with problems left, though it was worked on before.
+        let half = place(InProgress, false, Some(1));
+        assert_eq!(current_topic(&[solved(2), new, half]), Some(2));
+        // Only lessons are left: the one worked on last.
+        assert_eq!(current_topic(&[solved(1), done, solved(2)]), Some(2));
+    }
+
+    #[test]
+    fn a_topic_is_practised_when_only_its_lesson_can_be_left() {
+        let of = |problems, solved, cards, known| {
+            TopicCounts {
+                parts: 1,
+                problems,
+                solved,
+                cards,
+                known,
+                ..TopicCounts::default()
+            }
+            .practised()
+        };
+        assert!(of(2, 2, 0, 0));
+        assert!(of(2, 2, 3, 3));
+        assert!(!of(2, 1, 0, 0));
+        assert!(!of(2, 2, 3, 2));
+        // With no problem the lesson is the work.
+        assert!(!of(0, 0, 0, 0));
+        assert!(!of(0, 0, 3, 3));
     }
 
     #[test]
@@ -600,32 +686,35 @@ mod tests {
             }
         }
 
-        /// Whenever a topic is in progress, the current topic is in progress and none in progress
-        /// was worked on later (nor at the same moment and earlier on the path); else it is the
-        /// first not started, and none exactly when every topic is done.
+        /// Whenever a topic in progress is not practised, the current topic is one of those and
+        /// none of them was worked on later (nor at the same moment and earlier on the path); else
+        /// it is the first not started, else a practised one by the same rule, and none exactly
+        /// when every topic is done.
         #[test]
         fn the_current_topic_is_the_one_in_progress_worked_on_last(
-            topics in proptest::collection::vec((state(), proptest::option::of(0_i64..6)), 0..20)
+            topics in proptest::collection::vec(
+                (state(), any::<bool>(), proptest::option::of(0_i64..6))
+                    .prop_map(|(state, practised, at)| place(state, practised, at)),
+                0..20,
+            )
         ) {
-            let states: Vec<TopicState> = topics.iter().map(|(state, _)| *state).collect();
-            match current_topic(&topics) {
-                None => prop_assert!(states.iter().all(|s| *s == TopicState::Done)),
-                Some(at) if states.contains(&TopicState::InProgress) => {
-                    let (state, worked_at) = topics[at];
-                    prop_assert_eq!(state, TopicState::InProgress);
-                    for (other, (state, other_at)) in topics.iter().enumerate() {
-                        if *state == TopicState::InProgress {
-                            prop_assert!(*other_at <= worked_at);
-                            if other < at {
-                                prop_assert!(*other_at < worked_at);
-                            }
-                        }
-                    }
-                }
-                Some(at) => {
-                    prop_assert_eq!(states[at], TopicState::NotStarted);
-                    prop_assert!(states[..at].iter().all(|s| *s == TopicState::Done));
-                }
+            let going = |practised| {
+                move |t: &TopicPlace| t.state == TopicState::InProgress && t.practised == practised
+            };
+            let new = |t: &TopicPlace| t.state == TopicState::NotStarted;
+            let Some(at) = current_topic(&topics) else {
+                prop_assert!(topics.iter().all(|t| t.state == TopicState::Done));
+                return Ok(());
+            };
+            if !topics.iter().any(going(false)) && topics.iter().any(new) {
+                prop_assert_eq!(Some(at), topics.iter().position(new));
+                return Ok(());
+            }
+            let of = going(!topics.iter().any(going(false)));
+            prop_assert!(of(&topics[at]));
+            for (other, topic) in topics.iter().enumerate().filter(|(_, t)| of(t)) {
+                prop_assert!(topic.worked_at <= topics[at].worked_at);
+                prop_assert!(other >= at || topic.worked_at < topics[at].worked_at);
             }
         }
 
