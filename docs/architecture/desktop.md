@@ -360,6 +360,10 @@ Two Sum, and it goes through the rest of the smoke test; the AppImage opens and 
 .deb's. The container has no bubblewrap and no FUSE, so neither the full sandbox nor the AppImage's
 own mount is tried there.
 
+The Ubuntu image comes from the first of three registries that gives it
+([`pull-ubuntu.sh`](../../desktop/scripts/pull-ubuntu.sh)): each of them refuses GitHub's shared runners
+for a while now and then, and a release waits for these tests.
+
 A container has no AppArmor policy of its own either, so the .deb's profiles are tried on a machine:
 `desktop/scripts/apparmor-smoke.sh <deb>`, as a user with sudo, leaves AppArmor's restriction as it
 is. Where it is on, bubblewrap must be refused before the install, and the install must load the
