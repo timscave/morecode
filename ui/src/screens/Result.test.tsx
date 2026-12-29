@@ -120,7 +120,7 @@ test("Accepted says the topic's count, the streak and what comes next, with Back
   await waitFor(() => expect(consoleBox().textContent).toMatch(/Sliding Window 1 of 1 solved/));
   await waitFor(() => expect(consoleBox().textContent).toMatch(/Streak \d+ days?/));
   expect(box.getByRole("combobox", { name: "When it comes back" })).toBeTruthy();
-  // The second button is the bar's back, named after where the problem was opened from.
+  // The way back is the bar's back, named after where the problem was opened from.
   const back = box.getByRole("link", { name: "Back to Problems" });
   expect(back.getAttribute("href")).toBe("/problems");
   // Nothing of the topic is left to solve.
@@ -133,7 +133,7 @@ test.each([
   ["all problems", "/problems/longest-substring?set=", "Problems"],
   ["nowhere", "/problems/longest-substring", "Problems"],
 ])(
-  "opened from %s, the second button after Accepted is the bar's back, with the same address",
+  "opened from %s, the way back after Accepted is the bar's back, with the same address",
   async (_, path, name) => {
     await open(path);
     const bar = document.querySelector<HTMLAnchorElement>(".mc-app-bar-up");
@@ -146,7 +146,7 @@ test.each([
   },
 );
 
-test("opened as a review, the second button after Accepted goes back to Review", async () => {
+test("opened as a review, the way back after Accepted goes back to Review", async () => {
   const mock = createMockApi();
   mock.data.reviews.clear();
   const problem = mock.data.problems.find((one) => one.slug === "longest-substring");
@@ -178,6 +178,9 @@ test("Next is the next unsolved problem of the topic", async () => {
   const next = await within(consoleBox()).findByRole("button", {
     name: "Next: Minimum Window",
   });
+  // Back is on the left and Next on the right, for the keyboard too.
+  const back = within(consoleBox()).getByRole("link", { name: "Back to Problems" });
+  expect(back.nextElementSibling).toBe(next);
   await click(next);
   await waitFor(() => expect(router.state.location.pathname).toBe("/problems/minimum-window"));
 });

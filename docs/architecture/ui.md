@@ -1205,9 +1205,10 @@ running, so no time was saved."), the comparison card, the review row and the af
 (`AfterSubmit.tsx`). Any other run keeps "Run · 2 of 5 cases correct · …" and has no review row.
 
 The after-submit line says where the problem leaves you: "**Arrays & Hashing** 3 of 5 solved" and
-"**Streak** 7 days, up from 6" ("up from" only when the streak grew), then **Next: <title>**, the
-primary button, and the problem's [one back](#a-problem), "‹ Back to Fixed window", "‹ Back to
-Review" or "‹ Back to Problems", named after where it was opened from. The scope is the set or the
+"**Streak** 7 days, up from 6" ("up from" only when the streak grew), then the
+problem's [one back](#a-problem), "‹ Back to Fixed window", "‹ Back to Review" or "‹ Back to
+Problems", named after where it was opened from, and to its right **Next: <title> ›**, the primary
+button. The scope is the set or the
 topic the problem was opened from (`setProgress`), and otherwise the topic of `GET /api/path` that
 holds it (`afterSubmit.ts`, `topicProgress`); Next is the first unsolved problem after this one,
 round to the start, with no button when all are solved. The streak is `GET /api/activity` read when
