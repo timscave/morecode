@@ -77,8 +77,9 @@ a {
   height: calc(20px * var(--mc-text-scale));
 }
 
+/* The dot is the primary colour picked in Settings. */
 .mc-mark-dot {
-  fill: var(--mc-color-accent);
+  fill: var(--mc-color-action-fill);
 }
 
 /*

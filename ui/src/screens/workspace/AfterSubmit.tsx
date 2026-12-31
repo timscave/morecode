@@ -1,4 +1,4 @@
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { problemsPath, type SubjectId } from "../../addresses";
@@ -29,8 +29,10 @@ async function nextToday(api: Api, slug: string): Promise<NextReview> {
 }
 
 /**
- * Under the review row of an accepted Submit: how far the topic is and the streak, then Next and
- * the problem's one back, "Back to <where it was opened from>", as the bar has it. In a review, the next review of today takes the place of the topic's next problem.
+ * Under the review row of an accepted Submit: how far the topic is and the streak, then the
+ * problem's one back, "Back to <where it was opened from>", as the bar has it, and Next after it,
+ * each on the side its chevron points to. In a review, the next review of today takes the place of
+ * the topic's next problem.
  * `solve` is the accepted submission, which reads it all again.
  */
 export function AfterSubmit({
@@ -112,15 +114,6 @@ export function AfterSubmit({
         )}
       </p>
       <div className="mc-after-actions">
-        {next && (
-          <button
-            type="button"
-            className="mc-button mc-button-primary"
-            onClick={() => onNavigate?.(next.slug)}
-          >
-            Next: {next.title}
-          </button>
-        )}
         <Link
           to={back?.to ?? { pathname: problemsPath(subject), search: "" }}
           className="mc-button mc-after-back"
@@ -128,6 +121,16 @@ export function AfterSubmit({
           <ChevronLeft aria-hidden="true" />
           Back to {back?.name ?? "Problems"}
         </Link>
+        {next && (
+          <button
+            type="button"
+            className="mc-button mc-button-primary mc-after-next"
+            onClick={() => onNavigate?.(next.slug)}
+          >
+            Next: {next.title}
+            <ChevronRight aria-hidden="true" />
+          </button>
+        )}
       </div>
     </div>
   );

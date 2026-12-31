@@ -1,0 +1,155 @@
+/* The Docker update guide: a modal dialog that scrolls inside itself. Colours from the theme only. */
+
+.mc-guide {
+  box-sizing: border-box;
+  width: min(calc(600px * var(--mc-text-scale)), 100% - 2 * var(--mc-ui-space-5));
+  max-height: calc(100% - 2 * var(--mc-ui-space-5));
+  padding: var(--mc-ui-space-5);
+  overflow-y: auto;
+  border: var(--mc-metric-line-hair) solid var(--mc-color-outline);
+  border-radius: var(--mc-ui-radius-dialog);
+  background: var(--mc-color-card);
+  color: var(--mc-color-ink);
+  box-shadow: var(--mc-ui-elevation-modal);
+}
+
+.mc-guide::backdrop {
+  background: var(--mc-color-scrim);
+}
+
+.mc-guide h2 {
+  margin: 0 0 var(--mc-ui-space-2);
+  outline: none;
+  font-size: calc(18px * var(--mc-text-scale));
+  font-weight: 600;
+}
+
+.mc-guide p {
+  margin: 0 0 var(--mc-ui-space-3);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.mc-guide a {
+  color: var(--mc-color-accent);
+}
+
+.mc-guide-more {
+  margin-bottom: var(--mc-ui-space-3);
+  padding: var(--mc-ui-space-2) var(--mc-ui-space-3);
+  border: var(--mc-metric-line-hair) solid var(--mc-color-outline);
+  border-radius: var(--mc-ui-radius-control);
+}
+
+.mc-guide-more > summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.mc-guide-more[open] > summary {
+  margin-bottom: var(--mc-ui-space-2);
+}
+
+/* The agent's instructions are long: they scroll in their box, so the steps stay near. */
+.mc-guide-more .mc-agents-text {
+  max-height: calc(200px * var(--mc-text-scale));
+  overflow-y: auto;
+}
+
+/* The number is in the margin, beside its step's title. */
+.mc-guide-steps {
+  margin: 0 0 var(--mc-ui-space-4);
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.mc-guide-steps > li {
+  position: relative;
+  margin-bottom: var(--mc-ui-space-5);
+  padding-left: calc(38px * var(--mc-text-scale));
+  counter-increment: step;
+}
+
+.mc-guide-steps > li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: calc(26px * var(--mc-text-scale));
+  height: calc(26px * var(--mc-text-scale));
+  border-radius: 50%;
+  background: var(--mc-color-action-fill);
+  color: var(--mc-color-action-text);
+  font-size: calc(13px * var(--mc-text-scale));
+  font-weight: 600;
+}
+
+.mc-guide-steps h3 {
+  margin: 0 0 var(--mc-ui-space-1);
+  font-size: calc(15px * var(--mc-text-scale));
+  font-weight: 600;
+  line-height: calc(26px * var(--mc-text-scale));
+}
+
+.mc-guide-steps > li > :last-child {
+  margin-bottom: 0;
+}
+
+.mc-guide-steps .mc-agents-copy {
+  margin-bottom: var(--mc-ui-space-3);
+}
+
+.mc-guide-steps button + p {
+  margin-top: var(--mc-ui-space-2);
+}
+
+.mc-guide-failed {
+  color: var(--mc-color-dangerText);
+}
+
+.mc-guide-done {
+  color: var(--mc-color-successText);
+}
+
+.mc-guide kbd,
+.mc-guide-address code {
+  padding: 1px var(--mc-ui-space-1);
+  border: var(--mc-metric-line-hair) solid var(--mc-color-outline);
+  border-radius: var(--mc-ui-radius-control);
+  background: var(--mc-color-paper100);
+  font-family: var(--mc-font-mono);
+  font-size: var(--mc-ui-text-sm);
+}
+
+.mc-guide-systems {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mc-ui-space-1) var(--mc-ui-space-4);
+  margin: 0 0 var(--mc-ui-space-2);
+  padding: 0;
+  border: 0;
+}
+
+.mc-guide-systems label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mc-ui-space-1);
+  cursor: pointer;
+}
+
+.mc-guide-systems input {
+  accent-color: var(--mc-color-action-fill);
+}
+
+.mc-guide-other {
+  color: var(--mc-color-slate);
+  font-size: var(--mc-ui-text-sm);
+}
+
+.mc-guide-actions {
+  display: flex;
+  justify-content: flex-end;
+}

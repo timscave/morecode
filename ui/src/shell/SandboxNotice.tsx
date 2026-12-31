@@ -15,6 +15,10 @@ interface Notice {
 
 /** Without a provider (a part rendered alone) there is nothing to say. */
 const NoticeContext = createContext<Notice>({ show: false, dismiss: () => {} });
+const LevelContext = createContext<Level | null>(null);
+
+/** The sandbox's level, or null while it is not known. */
+export const useSandboxLevel = () => useContext(LevelContext);
 
 /**
  * Reads the sandbox level once, from `GET /api/machine`, and remembers a dismissal for as long as the
@@ -41,7 +45,11 @@ export function SandboxNoticeProvider({ children }: { children: ReactNode }) {
     () => ({ show: level === "degraded" && !dismissed, dismiss: () => setDismissed(true) }),
     [level, dismissed],
   );
-  return <NoticeContext value={notice}>{children}</NoticeContext>;
+  return (
+    <LevelContext value={level}>
+      <NoticeContext value={notice}>{children}</NoticeContext>
+    </LevelContext>
+  );
 }
 
 /**

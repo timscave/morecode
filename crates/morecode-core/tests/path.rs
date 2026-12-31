@@ -10,7 +10,8 @@ use std::sync::Arc;
 
 use catalog_common::{Spec, World, spec, write, write_pack};
 use morecode_core::catalog::{
-    Catalog, Difficulty, PackDirs, SearchQuery, Sort, Status, Subject, TopicCounts, TopicState,
+    Catalog, Difficulty, PackDirs, PathTopic, SearchQuery, Sort, Status, Subject, TopicCounts,
+    TopicPlace, TopicState,
 };
 use morecode_core::store::ManualClock;
 use morecode_judge::pack;
@@ -371,6 +372,33 @@ fn the_current_topic_is_the_one_in_progress_worked_on_last() {
     assert_eq!(current(&catalog, &world), None);
 }
 
+/// Its problems are all solved: only its lesson can be left (no topic here has cards).
+fn practised(topic: &PathTopic) -> bool {
+    !topic.problems.is_empty() && topic.solved == topic.problems.len()
+}
+
+#[test]
+fn solving_the_last_problem_of_a_topic_moves_on_though_its_lesson_is_not_marked_read() {
+    let (world, catalog, clock) = clocked();
+    world.store.mark_lesson_read("alpha").unwrap();
+    for slug in ["a1", "a2", "a3"] {
+        assert_ne!(current(&catalog, &world).as_deref(), Some("Gamma"));
+        clock.advance(10);
+        world.submit(slug, true);
+    }
+    // Beta is not done, as its lesson is not read, and the next topic is current all the same.
+    let path = catalog.path(&world.store, Subject::Algorithms).unwrap();
+    assert_eq!(path.topics[1].state, TopicState::InProgress);
+    assert_eq!(current(&catalog, &world).as_deref(), Some("Gamma"));
+
+    // With every other topic done, Beta's lesson is what is left.
+    clock.advance(10);
+    world.submit("b1", true);
+    let path = catalog.path(&world.store, Subject::Algorithms).unwrap();
+    assert_eq!(path.topics[2].state, TopicState::Done);
+    assert_eq!(current(&catalog, &world).as_deref(), Some("Beta"));
+}
+
 #[test]
 fn of_topics_worked_on_at_the_same_moment_the_first_on_the_path_is_current() {
     let (world, catalog, _) = clocked();
@@ -556,8 +584,16 @@ proptest! {
             prop_assert_eq!(topic.lesson.read, parts > 0 && read == parts);
         }
         let states: Vec<_> = path.topics.iter().map(|t| t.state).collect();
-        let worked: Vec<_> = path.topics.iter().map(|t| (t.state, t.worked_at)).collect();
-        prop_assert_eq!(path.current, morecode_core::catalog::current_topic(&worked));
+        let places: Vec<_> = path
+            .topics
+            .iter()
+            .map(|t| TopicPlace {
+                state: t.state,
+                practised: practised(t),
+                worked_at: t.worked_at,
+            })
+            .collect();
+        prop_assert_eq!(path.current, morecode_core::catalog::current_topic(&places));
         if let Some(at) = path.current {
             prop_assert_ne!(states[at], TopicState::Done);
         } else {
@@ -773,8 +809,9 @@ fn the_shipped_path_has_20_topics_in_seven_groups_in_order() {
 proptest! {
     #![proptest_config(ProptestConfig::with_cases(32))]
 
-    /// Whatever is read, run, submitted and saved, and in whatever order: whenever a topic is in
-    /// progress, the current topic is in progress and no topic in progress was worked on later.
+    /// Whatever is read, run, submitted and saved, and in whatever order: whenever a topic in
+    /// progress has problems left, the current topic is one of those and none was worked on later;
+    /// else it is the first not started, else one with only its lesson left.
     /// Each topic's `worked_at` is the latest of what was done on it.
     #[test]
     fn the_current_topic_was_worked_on_last(
@@ -824,20 +861,26 @@ proptest! {
         for topic in &path.topics {
             prop_assert_eq!(topic.worked_at, expected.get(topic.name.as_str()).copied());
         }
-        let in_progress: Vec<_> = path
+        let (only_lesson_left, in_progress): (Vec<_>, Vec<_>) = path
             .topics
             .iter()
             .filter(|t| t.state == TopicState::InProgress)
-            .collect();
+            .partition(|t| practised(t));
         match path.current {
             Some(at) if !in_progress.is_empty() => {
                 let current = &path.topics[at];
-                prop_assert_eq!(current.state, TopicState::InProgress);
+                prop_assert!(in_progress.contains(&current));
                 prop_assert!(in_progress.iter().all(|t| t.worked_at <= current.worked_at));
             }
+            Some(at) if path.topics[at].state == TopicState::NotStarted => {
+                let before = &path.topics[..at];
+                prop_assert!(before.iter().all(|t| t.state != TopicState::NotStarted));
+            }
             Some(at) => {
-                prop_assert_eq!(path.topics[at].state, TopicState::NotStarted);
-                prop_assert!(path.topics[..at].iter().all(|t| t.state == TopicState::Done));
+                let current = &path.topics[at];
+                prop_assert!(only_lesson_left.contains(&current));
+                prop_assert!(only_lesson_left.iter().all(|t| t.worked_at <= current.worked_at));
+                prop_assert!(path.topics.iter().all(|t| t.state != TopicState::NotStarted));
             }
             None => prop_assert!(path.topics.iter().all(|t| t.state == TopicState::Done)),
         }

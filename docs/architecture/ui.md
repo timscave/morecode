@@ -183,7 +183,7 @@ Both work **only with the [desktop bridge](desktop.md#the-bridge)** (`useDesktop
 (`--mc-color-mutedBorder`) at its right. From the top:
 
 - **The brand**, the mark alone (`Mark`, 20 px, `.mc-mark`: the frame in the ink of its surroundings,
-  the dot in `--mc-color-accent`, no tile, B10) and "MoreCode", a link to Today (`Brand`; the
+  the dot in the primary colour, `--mc-color-action-fill`, no tile, B10) and "MoreCode", a link to Today (`Brand`; the
   workspace bar has it without the word, `markAlone`). The mark is the app icon's drawing (`desktop/build/icon.svg`) without
   the icon's tile; no theme has a `brandTile` key any more.
 - **Search**, a button with `Ctrl K` in mono at its right (`aria-keyshortcuts="Control+K"`);
@@ -1205,9 +1205,10 @@ running, so no time was saved."), the comparison card, the review row and the af
 (`AfterSubmit.tsx`). Any other run keeps "Run · 2 of 5 cases correct · …" and has no review row.
 
 The after-submit line says where the problem leaves you: "**Arrays & Hashing** 3 of 5 solved" and
-"**Streak** 7 days, up from 6" ("up from" only when the streak grew), then **Next: <title>**, the
-primary button, and the problem's [one back](#a-problem), "‹ Back to Fixed window", "‹ Back to
-Review" or "‹ Back to Problems", named after where it was opened from. The scope is the set or the
+"**Streak** 7 days, up from 6" ("up from" only when the streak grew), then the
+problem's [one back](#a-problem), "‹ Back to Fixed window", "‹ Back to Review" or "‹ Back to
+Problems", named after where it was opened from, and to its right **Next: <title> ›**, the primary
+button. The scope is the set or the
 topic the problem was opened from (`setProgress`), and otherwise the topic of `GET /api/path` that
 holds it (`afterSubmit.ts`, `topicProgress`); Next is the first unsolved problem after this one,
 round to the start, with no button when all are solved. The streak is `GET /api/activity` read when
@@ -1445,6 +1446,8 @@ tests); the server decides every state, and nothing here counts one.
   ([core.md](core.md#the-current-topic)), has a **Continue** [action pill](#shared-parts) right
   after its name (`.mc-learn-title` holds the two), so exactly one row has it, and none when every
   topic is done (`current` is null). The server decides which; Learn only draws it.
+  Once every problem of a topic is solved it moves on to the next one, even with the lesson not
+  marked read, though the topic's dot stays in progress until it is.
 - **A topic folds open into its parts** (C6) when two or more of its lesson's parts have cards or a
   quiz of their own (`foldsInto`, the test of a [deck](#cards--quizzes)). None of Algorithms' has, so
   its Learn has none of this. The topic's row (`FoldingRow`, `.mc-learn-folding`) is then not one
@@ -1859,7 +1862,9 @@ switch in Appearance instead (Problems' "Topics are hidden" leads to it), which 
   machine's `data_dir`, "inside the container" in Docker). What follows a change is
   [below](#changing-all-the-data).
 - **Updates** (`settings/Updates.tsx`), only with the [desktop bridge](desktop.md#the-bridge)
-  (`useDesktop()`); in a browser, Docker or `dev:mock` there is no section. [updates.md](updates.md#the-bridge)
+  (`useDesktop()`); in Docker it is `settings/DockerUpdates.tsx` ([updates.md](updates.md#in-docker)),
+  with the switch, **Check now** and **Show me how**, which opens the update guide; in any other
+  browser there is no section. [updates.md](updates.md#the-bridge)
   describes its rows: the switch, the channel, the version and **Check now**. It subscribes to
   `onState` while it is shown.
 - **Advanced** (`settings/Advanced.tsx`), a fold, closed unless a link names a part. It reads
@@ -1989,11 +1994,12 @@ later may leave them out. `useTheme()` also gives `primary`, `setPrimary` and `a
 `setChoice` and `adopt`, so a slow settings answer cannot undo a pick), and `theme/primary.ts` has
 the five names, their labels and the `localStorage` copy (`morecode.primary`) that spares the first
 paint a flash. What follows the choice is whatever uses `--mc-color-action-*`: the main buttons, the
-progress bars, the open tab's underline, the done dots and the read ticks. What does not: the
+progress bars, the open tab's underline, the done dots, the read ticks and the dot of the brand's
+mark (the desktop's own icon is a file, and keeps the default green). What does not: the
 success colours (`success`, `successSoft`, `successText`, `successBorder`: "solved", "2 of 6
 solved", right answers counted), which stay green because they say *correct*, and the accent (links
 and topic pills). `ui/scripts/themes.test.mjs` holds every primary of every theme to 4.5:1 for its
-text on its fill and on its hover, and 3:1 for its fill on the page.
+text on its fill and on its hover, and 3:1 for its fill on the page and on the chrome, where the mark is.
 
 `scripts/check-colours.mjs`, part of `npm run lint`, rejects hex colours, colour functions and named
 colours in `src/`. A test rejects a `--mc-*` variable that some theme does not define.

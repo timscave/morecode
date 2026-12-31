@@ -84,9 +84,11 @@ test("Learn lists every topic of the path under its group, each row to its lesso
   }
   expect(document.body.textContent).not.toMatch(/\b\d+ of 20\b(?! topics done)/);
 
-  // The server's current topic is the first in progress (M10).
+  // The server's current topic is in progress with a problem left (B14): Arrays & Hashing has only
+  // its lesson left.
   expect(state("Arrays & Hashing")).toBe("In progress");
-  expect(row("Arrays & Hashing").getAttribute("aria-current")).toBe("step");
+  expect(row("Arrays & Hashing").getAttribute("aria-current")).toBeNull();
+  expect(row("Sliding Window").getAttribute("aria-current")).toBe("step");
   expect(state("Big-O")).toBe("Not started");
   // The dot says the state once: no chip repeats it in words.
   expect(document.querySelector(".mc-learn-chip")).toBeNull();

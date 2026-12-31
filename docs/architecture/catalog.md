@@ -216,14 +216,18 @@ subject's packs' problems, and so its state and the current topic are computed p
   it is not done and a page is read, a problem attempted or solved, or a card answered; otherwise
   `not_started`. A property test holds the state to its counts.
 - **The current topic** (`current_topic`, B14) is the topic in progress that was **worked on last**,
-  else the first not started in the path's order; none when every topic is done. Each topic has its
+  else the first not started in the path's order; none when every topic is done. A topic in progress
+  whose problems are all solved and cards all known (`TopicCounts::practised`) has at most its lesson
+  to mark read: it is passed over, so solving a topic's last problem moves on to the next topic, and is
+  current only once no other topic is left. A topic with no problem is never passed over: its lesson
+  is the work. Each topic has its
   `worked_at`: the latest of a part of its lesson marked read, a Run, a Submit or a draft saved
   of one of its problems, and an answer to one of its cards ([core.md](core.md#the-current-topic) says which work counts). Of topics in
   progress worked on at the same moment the first on the path wins, and one in progress whose work
   is all gone (a history cleared) comes after those with a time. Nothing is locked: it is a
   suggestion, so starting Trees while Two Pointers is half done makes Trees current, and reading a
-  part of Two Pointers afterwards makes it current again. A property test holds that whenever a
-  topic is in progress the current one is in progress and no topic in progress was worked on later.
+  part of Two Pointers afterwards makes it current again. Property tests hold that whenever a
+  topic in progress has problems left the current one is such a topic, and none was worked on later.
 - **`sort=path`** (`Sort::Path`) lists problems in the path's order, each on its subject's path:
   subject by subject, topic by topic as the file has them, a topic's problems in pack order, and the
   problems of no topic of the path last in their subject, all by a

@@ -4,7 +4,8 @@
   display: flex;
   flex-direction: column;
   gap: var(--mc-ui-space-2);
-  margin: 0 0 var(--mc-ui-space-2);
+  /* Clear of the cases under it, whose tabs are outlined boxes as the buttons are. */
+  margin: 0 0 var(--mc-ui-space-5);
 }
 
 .mc-after-facts {
@@ -24,16 +25,24 @@
 .mc-after-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--mc-ui-space-2);
 }
 
 .mc-after-actions .mc-button {
   display: inline-flex;
   align-items: center;
+  gap: 6px;
+}
+
+.mc-after-actions .lucide {
+  width: calc(16px * var(--mc-text-scale));
+  height: calc(16px * var(--mc-text-scale));
 }
 
 .mc-after-back .lucide {
-  width: calc(16px * var(--mc-text-scale));
-  height: calc(16px * var(--mc-text-scale));
   margin-left: -4px;
+}
+
+.mc-after-next .lucide {
+  margin-right: -4px;
 }

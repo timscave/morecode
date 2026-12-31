@@ -23,9 +23,10 @@ is in [`AGENTS.md`](AGENTS.md). **Read both before your first change.**
 - **Resources:** the server picks how many runs go at once and their memory, always within what the machine has; a Submit runs alone.
 - **No colour literal in `ui/src`** outside the theme files: use the `--mc-*` variables.
 - **Offline:** nothing at run time may need the network. Videos are links shown with their title.
-  The one exception is the desktop app's updater ([`docs/architecture/updates.md`](docs/architecture/updates.md)):
-  it asks GitHub for a newer version only while its Settings toggle is on, says nothing without a
-  network, and no test, smoke test or e2e run reaches the network.
+  The one exception is looking for updates ([`docs/architecture/updates.md`](docs/architecture/updates.md)):
+  the desktop app's updater and, in Docker, the page ask GitHub for a newer version only while their
+  Settings toggle is on, say nothing without a network, and no test, smoke test or e2e run reaches
+  the network.
 - **The judge's results travel on file descriptor 3**, never stdout, so user `print`s cannot forge them.
 
 ## Commands

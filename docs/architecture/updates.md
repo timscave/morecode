@@ -4,7 +4,8 @@ How the desktop app updates itself (wave 3, from 0.2.0 on). The shell asks GitHu
 version, and downloads it when the user clicks the update button, at the foot of the
 sidebar; then it installs it when the user clicks the button again, to restart. It is the one part of
 MoreCode that goes online at run time, and only when the Settings allow it. The server, the CLI, the
-MCP server and the Docker image do not update themselves.
+MCP server and the Docker image do not update themselves; in Docker the page says when there is a
+newer version and how to update by hand ([In Docker](#in-docker)).
 
 Users of 0.1.x have no updater: they install 0.2.0 by hand once, and its release notes say so.
 
@@ -29,7 +30,7 @@ Users of 0.1.x have no updater: they install 0.2.0 by hand once, and its release
   offers it: a click downloads it, with the progress as a ring, and the next click restarts on it.
   Hovering or focusing the button shows what it is doing and what the release changes. The UI
   reaches the shell through a preload bridge. Where there is no bridge (a browser, Docker, `npm run
-  dev:mock`), nothing of this renders. (Until #622 it was a card, whose popover the page covered
+  dev:mock`), nothing of this renders; Docker has [its own](#in-docker). (Until #622 it was a card, whose popover the page covered
   and a click left open.)
 
 ## Where each piece lives
@@ -569,6 +570,49 @@ The .deb of a nightly or a release candidate has `~` for `-` in its Debian versi
 (`0.2.0~nightly.20261211`), as electron-builder writes it, so `apt` sorts it below the release. The
 file names and the manifests keep the `-`.
 
+## In Docker
+
+(Decided 2026-12-31.) A container cannot replace itself, and Docker is the only way to run MoreCode on
+macOS and Windows, often for people who have never used a terminal. So the page looks for a newer
+release and shows how to update, step by step. It does this only when `GET /api/machine` says the
+sandbox's level is `container` and there is no desktop bridge; a `morecode serve` in any other
+browser has nothing of it.
+
+- **The check** (`ui/src/shell/release.ts`) is one `GET
+  https://api.github.com/repos/timscave/morecode/releases/latest`, made by the browser, with no
+  cookie, no token and no referrer. Not by the server, which stays offline: the container's network is
+  shared with submitted code, and may be cut off on purpose. `latest` is the newest stable release,
+  and `package.yml` pushes the images before it makes the release, so what is offered can be pulled.
+  It is offered only when it is strictly above `GET /api/health`'s version. There is no Nightly, as
+  nightlies have no image.
+- **When** (`ui/src/shell/dockerUpdates.tsx`): on opening, then every 4 hours while the page is
+  visible. The answer is kept in `localStorage` (`morecode.updates`), so reloads and other tabs ask
+  nothing more. A timed check that fails says nothing; **Check now** says why.
+- **Look for updates**, in Settings, is on by default. Off, no request is made, and a check under way
+  is dropped. It is kept in the browser with the answer, not in the server's settings: it is the
+  browser that goes online, and a setting there would seem to rule the desktop app too, which has its
+  own.
+- **The button** is the one of the desktop app, in the same places, and opens the guide. **Show me how**
+  in Settings opens it too, whether or not a newer version is known.
+- **The guide** (`ui/src/shell/UpdateGuide.tsx`): save a backup, open a terminal (in the words of
+  Windows, macOS or Linux, picked from the browser and changeable), paste one line, open the new
+  address. It is mounted in the shell, over every screen, and needs no server once open, so it stays
+  while the container is replaced.
+- **The line** is the README's update in one, joined with `;`, the separator that PowerShell 5, bash
+  and zsh share, with the port the page is open on. A test holds it to the README. If the download
+  fails, the line goes on and starts the version there was. If the container has another name, `docker
+  run` is refused, as the port is taken, and nothing is lost. The page cannot know the name or the
+  volume, so the guide says whom it is for. A page opened from another computer gets no line, only a
+  link to the README.
+- **For an AI agent**, the guide has instructions to copy (`agentPrompt` in `dockerGuide.ts`), folded
+  above the steps. An agent can look at the container, so they hold for any name, volume or Compose
+  file, and for a page opened from another computer. They back up first, and stop and ask wherever
+  going on could lose data: nothing mounted at `/data`, or an anonymous volume.
+
+`npm run dev:mock` with `?sandbox=container` offers `99.0.0` without going online. Without an
+`askRelease` given to `App`, as in the tests, nothing can be asked. `desktop/e2e/browser.mjs`, which
+the release job runs on the image, turns the check off and fails on any request to another server.
+
 ## Security
 
 - **HTTPS, GitHub only.** The release list comes from `https://api.github.com/repos/timscave/morecode`
@@ -666,7 +710,8 @@ in a list of its own, which the parity test accepts:
 The test checks that each entry has an `id`, a `what` and a `why`, and that no `id` is also a feature.
 
 A read-only "version and channel" route was the alternative. It was not chosen. The version is
-already on `GET /api/health` and `morecode --version`. The channel lives in the shell's file, and
+already on `GET /api/health` and `morecode --version`. Docker's check and guide are the page's own,
+and have none either: whoever runs the CLI there can run `docker pull`. The channel lives in the shell's file, and
 the server would have to read it, which the layers forbid. Docker, the CLI and MCP have no shell,
 so the route would usually answer "none". It would add a door with nothing new behind it.
 
@@ -674,7 +719,9 @@ so the route would usually answer "none". It would add a door with nothing new b
 
 - Signed manifests (minisign or GPG) and a key in the app. File it in **Hardening** if it is wanted.
 - Differential downloads (blockmaps).
-- An rpm, a Flatpak, or updating Docker.
+- An rpm or a Flatpak.
+- A Docker container that replaces itself: it would need the Docker socket, which is root on the
+  machine, in a container that runs submitted code.
 - Updating from 0.1.x, which has no updater.
 - Stopping, or warning about, an older server that the CLI or MCP started before the update.
 - Menus or desktop entries made by AppImageLauncher or Gear Lever for a renamed AppImage.

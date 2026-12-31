@@ -4,10 +4,12 @@ import { unwrap } from "../api/client";
 import { useApi } from "../api/context";
 import { useDataVersion } from "../shell/dataChange";
 import { useDesktop } from "../shell/desktop";
+import { useDockerUpdates } from "../shell/dockerUpdates";
 import { useLoad } from "../shell/useLoad";
 import { About } from "./settings/About";
 import { Advanced, type AdvancedPart } from "./settings/Advanced";
 import { Appearance } from "./settings/Appearance";
+import { DockerUpdates } from "./settings/DockerUpdates";
 import { type Outcome, Progress } from "./settings/Progress";
 import { Updates } from "./settings/Updates";
 import "./Settings.css";
@@ -51,6 +53,7 @@ function Loaded({
 }) {
   const api = useApi();
   const desktop = useDesktop();
+  const docker = useDockerUpdates();
   const [params] = useSearchParams();
   const asked = params.get("section");
   const asking = PARTS.find((one) => one === asked);
@@ -79,6 +82,7 @@ function Loaded({
         onOutcome={onOutcome}
       />
       {desktop && <Updates bridge={desktop} />}
+      {docker && <DockerUpdates updates={docker} />}
       <Advanced machine={machine} open={open} onToggle={setOpen} part={part} />
       <About version={readHealth.status === "ready" ? readHealth.data.version : null} />
     </div>

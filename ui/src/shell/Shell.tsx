@@ -12,6 +12,7 @@ import { sizesOf } from "../theme/sizes";
 import { useTheme } from "../theme/ThemeProvider";
 import { setTimerOnTyping } from "../timerOnTyping";
 import { DataVersionProvider, useDataVersion } from "./dataChange";
+import { DockerUpdatesProvider } from "./dockerUpdates";
 import { ErrorBoundary } from "./ErrorBoundary";
 import { useHistoryNavigation } from "./historyNavigation";
 import { JumpBoxProvider } from "./JumpBox";
@@ -107,16 +108,18 @@ export function Shell() {
               <JumpBoxProvider>
                 <BarSlotsProvider>
                   <ReferrerProvider>
-                    <div className={problem ? "mc-app mc-app-problem" : "mc-app"}>
-                      {problem ? <WorkspaceBar /> : <SidebarAgain />}
-                      <main className="mc-main">
-                        <ErrorBoundary resetKey={pathname}>
-                          <Suspense fallback={<Loading />}>
-                            <Outlet />
-                          </Suspense>
-                        </ErrorBoundary>
-                      </main>
-                    </div>
+                    <DockerUpdatesProvider>
+                      <div className={problem ? "mc-app mc-app-problem" : "mc-app"}>
+                        {problem ? <WorkspaceBar /> : <SidebarAgain />}
+                        <main className="mc-main">
+                          <ErrorBoundary resetKey={pathname}>
+                            <Suspense fallback={<Loading />}>
+                              <Outlet />
+                            </Suspense>
+                          </ErrorBoundary>
+                        </main>
+                      </div>
+                    </DockerUpdatesProvider>
                   </ReferrerProvider>
                 </BarSlotsProvider>
               </JumpBoxProvider>

@@ -112,7 +112,8 @@ when the page loads.
 ### The icon
 
 `desktop/build/icon.svg` is the mark of `ui/src/shell/Mark.tsx` on the paper theme's tile, with
-its colours written in the file. `desktop/scripts/icon.sh` draws the PNG sizes from it into
+its colours written in the file; the dot is the default primary colour, the green, whatever is
+picked in Settings. `desktop/scripts/icon.sh` draws the PNG sizes from it into
 `desktop/build/icons/` (16 to 512 px), and those PNGs are committed. electron-builder reads that
 directory (`linux.icon`): the .deb installs them into `usr/share/icons/hicolor`, and the AppImage
 takes the 512 px one as its `.DirIcon`. The window's icon is `icon.png` in the resources directory
@@ -359,6 +360,10 @@ Two Sum, and it goes through the rest of the smoke test; the AppImage opens and 
 ([`cli-smoke.mjs`](../../desktop/scripts/cli-smoke.mjs)), and `apt remove` must leave no file of the
 .deb's. The container has no bubblewrap and no FUSE, so neither the full sandbox nor the AppImage's
 own mount is tried there.
+
+The Ubuntu image comes from the first of three registries that gives it
+([`pull-ubuntu.sh`](../../desktop/scripts/pull-ubuntu.sh)): each of them refuses GitHub's shared runners
+for a while now and then, and a release waits for these tests.
 
 A container has no AppArmor policy of its own either, so the .deb's profiles are tried on a machine:
 `desktop/scripts/apparmor-smoke.sh <deb>`, as a user with sudo, leaves AppArmor's restriction as it

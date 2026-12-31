@@ -30,6 +30,9 @@ try {
     ...(executablePath ? { executablePath } : { channel: "chrome" }),
   });
   const page = await browser.newPage();
+  // In the Docker image the page looks for a newer release: off, as no test reaches the network.
+  // `offsite` then holds it to that.
+  await page.addInitScript(() => localStorage.setItem("morecode.updates", '{"on":false}'));
   const offsite = [];
   const origin = new URL(address).origin;
   page.on("request", (request) => {

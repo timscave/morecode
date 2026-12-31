@@ -2,7 +2,8 @@
  * The update (docs/architecture/updates.md, "The UI"): one round icon button, beside Settings at the
  * foot of the sidebar and at the right end of a problem's bar. It downloads the update, fills a ring
  * while it does, then restarts on it. What it is about, and what the release changes, is in its
- * popover (`UpdateNotes`). Nothing without the desktop shell, or without an update.
+ * popover (`UpdateNotes`). In Docker, where nothing updates itself, it opens the guide
+ * (`UpdateGuide`). Nothing without an update, or in any other browser.
  */
 import {
   Check,
@@ -14,6 +15,7 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { type DesktopBridge, useDesktop } from "./desktop";
+import { useDockerUpdates } from "./dockerUpdates";
 import { type Placement, UpdateNotes, useNotes } from "./UpdateNotes";
 import {
   actionOf,
@@ -147,8 +149,27 @@ function Update({ bridge, placement }: { bridge: DesktopBridge; placement: Place
   return state && <Control bridge={bridge} state={state} placement={placement} />;
 }
 
+function DockerUpdate() {
+  const updates = useDockerUpdates();
+  if (!updates?.found) return null;
+  const name = `Update available: MoreCode ${updates.found.version}. See how to update`;
+  return (
+    <div className="mc-update">
+      <button
+        type="button"
+        className="mc-update-button"
+        aria-label={name}
+        title={name}
+        onClick={updates.openGuide}
+      >
+        <CircleArrowUp aria-hidden="true" />
+      </button>
+    </div>
+  );
+}
+
 /** `placement`: where its popover goes, over it in the sidebar or below it in a problem's bar. */
 export function UpdateButton({ placement }: { placement: Placement }) {
   const bridge = useDesktop();
-  return bridge && <Update bridge={bridge} placement={placement} />;
+  return bridge ? <Update bridge={bridge} placement={placement} /> : <DockerUpdate />;
 }
