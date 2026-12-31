@@ -29,6 +29,12 @@ describe("the application icon", () => {
     expect(svg("../docs/assets/logo.svg")).toBe(svg("build/icon.svg"));
   });
 
+  it("has its dot in the default primary colour", () => {
+    const theme = JSON.parse(readFileSync(join(desktop, "../themes/paper/theme.json"), "utf8"));
+    const svg = readFileSync(join(desktop, "build/icon.svg"), "utf8");
+    expect(/<circle[^>]*fill="([^"]+)"/.exec(svg)?.[1]).toBe(theme.color.action.fill);
+  });
+
   it("is the window's icon: the 512 px PNG in a checkout, icon.png in a package", () => {
     const checkout = windowIcon({ packaged: false, resources: "/r", app: desktop });
     expect(checkout).toBe(join(desktop, "build/icons/512x512.png"));

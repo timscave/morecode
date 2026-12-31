@@ -183,7 +183,7 @@ Both work **only with the [desktop bridge](desktop.md#the-bridge)** (`useDesktop
 (`--mc-color-mutedBorder`) at its right. From the top:
 
 - **The brand**, the mark alone (`Mark`, 20 px, `.mc-mark`: the frame in the ink of its surroundings,
-  the dot in `--mc-color-accent`, no tile, B10) and "MoreCode", a link to Today (`Brand`; the
+  the dot in the primary colour, `--mc-color-action-fill`, no tile, B10) and "MoreCode", a link to Today (`Brand`; the
   workspace bar has it without the word, `markAlone`). The mark is the app icon's drawing (`desktop/build/icon.svg`) without
   the icon's tile; no theme has a `brandTile` key any more.
 - **Search**, a button with `Ctrl K` in mono at its right (`aria-keyshortcuts="Control+K"`);
@@ -1992,11 +1992,12 @@ later may leave them out. `useTheme()` also gives `primary`, `setPrimary` and `a
 `setChoice` and `adopt`, so a slow settings answer cannot undo a pick), and `theme/primary.ts` has
 the five names, their labels and the `localStorage` copy (`morecode.primary`) that spares the first
 paint a flash. What follows the choice is whatever uses `--mc-color-action-*`: the main buttons, the
-progress bars, the open tab's underline, the done dots and the read ticks. What does not: the
+progress bars, the open tab's underline, the done dots, the read ticks and the dot of the brand's
+mark (the desktop's own icon is a file, and keeps the default green). What does not: the
 success colours (`success`, `successSoft`, `successText`, `successBorder`: "solved", "2 of 6
 solved", right answers counted), which stay green because they say *correct*, and the accent (links
 and topic pills). `ui/scripts/themes.test.mjs` holds every primary of every theme to 4.5:1 for its
-text on its fill and on its hover, and 3:1 for its fill on the page.
+text on its fill and on its hover, and 3:1 for its fill on the page and on the chrome, where the mark is.
 
 `scripts/check-colours.mjs`, part of `npm run lint`, rejects hex colours, colour functions and named
 colours in `src/`. A test rejects a `--mc-*` variable that some theme does not define.
