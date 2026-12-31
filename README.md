@@ -435,8 +435,13 @@ other shell.
 | Restore it | `docker cp morecode-backup.db morecode:/data/backup.db`, then `docker exec -u root morecode chown morecode: /data/backup.db`, then `docker exec morecode morecode restore /data/backup.db --yes` |
 | Remove it | `docker rm -f morecode`, then `docker volume rm morecode`, which **deletes your data** |
 
-The image does not update itself. `docker exec morecode morecode doctor` says how submitted code is
-kept apart: in a container, each run gets a user of its own.
+The image does not update itself. When a newer version exists, a round button appears beside Settings:
+click it for the update step by step, with one line to copy and paste, or instructions to copy to an
+AI agent that does it for you. **Settings** has the same guide at any time, and a **Look for updates**
+switch: off, MoreCode never goes online.
+
+`docker exec morecode morecode doctor` says how submitted code is kept apart: in a container, each run
+gets a user of its own.
 
 More on what each package needs, and on how the image keeps submitted code apart, is in
 [`docs/architecture/desktop.md`](docs/architecture/desktop.md).
@@ -458,7 +463,8 @@ Settings say. Without a network the app says nothing. More in
 
 **0.1.x has no updater**, so if you have 0.1.0 or 0.1.1, install the latest version by hand once as above; from
 then on it updates itself. Your data stays where it is. The CLI, the MCP server and the Docker image
-do not update themselves.
+do not update themselves; [in Docker](#docker) the app says when there is a newer version, and how to
+update.
 
 ## Build it from source
 

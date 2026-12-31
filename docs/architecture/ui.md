@@ -1862,7 +1862,9 @@ switch in Appearance instead (Problems' "Topics are hidden" leads to it), which 
   machine's `data_dir`, "inside the container" in Docker). What follows a change is
   [below](#changing-all-the-data).
 - **Updates** (`settings/Updates.tsx`), only with the [desktop bridge](desktop.md#the-bridge)
-  (`useDesktop()`); in a browser, Docker or `dev:mock` there is no section. [updates.md](updates.md#the-bridge)
+  (`useDesktop()`); in Docker it is `settings/DockerUpdates.tsx` ([updates.md](updates.md#in-docker)),
+  with the switch, **Check now** and **Show me how**, which opens the update guide; in any other
+  browser there is no section. [updates.md](updates.md#the-bridge)
   describes its rows: the switch, the channel, the version and **Check now**. It subscribes to
   `onState` while it is shown.
 - **Advanced** (`settings/Advanced.tsx`), a fold, closed unless a link names a part. It reads
