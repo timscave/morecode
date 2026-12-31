@@ -208,6 +208,16 @@ test.each(readdirSync(path("../../themes")))(
       expect(contrast(rgb(fill), rgb(color.paper)), `${name} fill on paper`).toBeGreaterThanOrEqual(
         3,
       );
+      // The mark's dot, on the sidebar's and the workspace bar's fill.
+      expect(
+        contrast(rgb(fill), rgb(color.paper100)),
+        `${name} fill on the chrome`,
+      ).toBeGreaterThanOrEqual(3);
     }
   },
 );
+
+test("the mark's dot takes the primary colour", () => {
+  const rule = /\.mc-mark-dot\s*\{([^}]*)\}/.exec(read(path("../src/styles/shell.css")))?.[1];
+  expect(rule).toMatch(/fill:\s*var\(--mc-color-action-fill\)/);
+});

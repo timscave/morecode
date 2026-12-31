@@ -95,7 +95,7 @@ Replaces the top bar on every screen but the workspace, which keeps its own bar 
 fill, a Chrome line on its right, 232 to 248px wide, padding 10px 8px, items 1px apart.
 
 1. The brand: the mark alone, 20px, with no tile (B10): an Ink frame with the code chevrons and the
-   Accent dot, as the app icon draws it without its tile; then "MoreCode" (14px, 700). The problem's
+   dot in the primary colour (Action), as the app icon draws it without its tile; then "MoreCode" (14px, 700). The problem's
    bar shows the same.
 2. **Search**, a button styled as an item, with `Ctrl K` in mono at its right. It opens the
    jump box (M11).

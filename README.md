@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/logo.svg" width="96" height="96" alt="The MoreCode logo: a code prompt in a rounded frame, with a blue dot">
+  <img src="docs/assets/logo.svg" width="96" height="96" alt="The MoreCode logo: a code prompt in a rounded frame, with a green dot">
 </p>
 
 <h1 align="center">MoreCode</h1>

@@ -112,7 +112,8 @@ when the page loads.
 ### The icon
 
 `desktop/build/icon.svg` is the mark of `ui/src/shell/Mark.tsx` on the paper theme's tile, with
-its colours written in the file. `desktop/scripts/icon.sh` draws the PNG sizes from it into
+its colours written in the file; the dot is the default primary colour, the green, whatever is
+picked in Settings. `desktop/scripts/icon.sh` draws the PNG sizes from it into
 `desktop/build/icons/` (16 to 512 px), and those PNGs are committed. electron-builder reads that
 directory (`linux.icon`): the .deb installs them into `usr/share/icons/hicolor`, and the AppImage
 takes the 512 px one as its `.DirIcon`. The window's icon is `icon.png` in the resources directory

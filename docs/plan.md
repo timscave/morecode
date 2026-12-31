@@ -123,7 +123,7 @@ pictures are also on the branch `assets/polish-0.8`. Issues #477 to #483, milest
 | P4 | The done dot's tick is drawn at the dot's full size on a 16-unit grid, so it is centred and sharp at every text size (#480). |
 | P5 | A deck on Cards & quizzes folds open into its lesson parts, each with its counts and its own Study. Every lesson part ends with "Practice this part": its cards, and its quiz when one belongs to it. Today and Review still show one row per deck. Route, CLI and MCP (#481). A part's own Study is replaced by its row, which has its quiz too, by C4. The last part's "Practice this topic" is replaced in System design by C11. |
 | P6 | Updates live in one round button beside Settings at the foot of the sidebar, as T3 Code has it: click to download, a ring while it does, click to restart. Hovering shows the release's notes (a nightly's: its commits). Downloading waits for the click; the timed checks stay. Settings › Updates has Check now and the rest. (Changed 2026-12-24, #622: #482 had a card over Settings, with "Up to date · Check".) |
-| P7 | Settings › Appearance has a primary colour: green (the default), blue (the logo's), purple, rose or graphite, each with a light and a dark shade in the theme files. The done dots follow it; the success colours stay green. Route, CLI and MCP (#483). |
+| P7 | Settings › Appearance has a primary colour: green (the default, and the logo's), blue, purple, rose or graphite, each with a light and a dark shade in the theme files. The done dots follow it; the success colours stay green. Route, CLI and MCP (#483). |
 
 ## The consistency round (agreed 2026-12-22)
 
