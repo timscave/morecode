@@ -20,6 +20,7 @@ and judge diagrams and the data layout, is the plan artifact linked from `AGENTS
 | D11 | Wave 1 includes hints, the solution article, the timer, stars, and the submissions history as a tab on the problem page. |
 | D12 | The Docker image runs `morecode serve` and serves the app to a browser on port 4400. |
 | D13 | (2026-12-11) The desktop app updates itself from this repository's GitHub releases, through electron-updater with each file's sha512 checked: on by default, at start-up and every few hours, silent without a network, with a Settings toggle that stops it ever going online. It is the one exception to "nothing at run time needs the network". The AppImage replaces itself; the .deb installs through `pkexec`. Two channels: Stable, and Nightly (nightly prereleases of `develop` and release candidates too). Never a downgrade, never during a run. The server, the CLI, MCP and Docker do not update themselves. See [`architecture/updates.md`](architecture/updates.md). |
+| D14 | (2026-12-31) In Docker, where nothing can update itself, the page asks GitHub for the latest release and shows how to update step by step: on by default, silent without a network, with a Settings toggle. It widens D13's exception ([updates.md](architecture/updates.md#in-docker)). |
 
 ## The MVP redesign (agreed 2026-12-17)
 

@@ -64,7 +64,7 @@ export function CopyBlock({ text, label }: { text: string; label: string }) {
         )}
         {said === "copied" ? "Copied" : "Copy"}
       </button>
-      <span className="mc-settings-sr" role="status">
+      <span className="mc-sr-only" role="status">
         {said === "copied" && "Copied"}
       </span>
       {said === "select" && (

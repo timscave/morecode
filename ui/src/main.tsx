@@ -11,6 +11,7 @@ import { createHashRouter } from "react-router";
 import { App } from "./App";
 import { createApi, type Fetch } from "./api/client";
 import { routes } from "./routes";
+import { type AskRelease, askGitHub, releaseOf } from "./shell/release";
 import { cachedSizes, withTextSize } from "./theme/sizes";
 import { cachedChoice, resolveTheme, systemPrefersDark } from "./theme/themes";
 import { applyTheme } from "./theme/vars";
@@ -33,6 +34,13 @@ async function mockFetch(): Promise<Fetch | undefined> {
   return mock.fetch;
 }
 
+/** `npm run dev:mock` never goes online: with `?sandbox=container`, 99.0.0 is the latest release. */
+const askMock: AskRelease = async () => {
+  const release = releaseOf("99.0.0", "### Features\n\n- A release to try the update guide with");
+  if (!release) throw new Error("99.0.0 is a version");
+  return release;
+};
+
 async function start() {
   const element = document.getElementById("root");
   if (!element) throw new Error("index.html has no #root element");
@@ -40,7 +48,11 @@ async function start() {
   const fetch = await mockFetch();
   createRoot(element).render(
     <StrictMode>
-      <App api={createApi(fetch ? { fetch } : {})} router={createHashRouter(routes)} />
+      <App
+        api={createApi(fetch ? { fetch } : {})}
+        router={createHashRouter(routes)}
+        askRelease={fetch ? askMock : askGitHub}
+      />
     </StrictMode>,
   );
 }
