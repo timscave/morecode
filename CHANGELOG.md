@@ -4,6 +4,8 @@ Generated from the commit subjects by `scripts/release.py` (see `docs/RELEASING.
 
 ## 0.14.0
 
+**In Docker, on 0.13.0 or older?** Your version cannot tell you about this one: update by hand this once, with the README's [Docker steps](https://github.com/timscave/morecode#docker). From 0.14.0 on, the app says when there is a new version and shows you how.
+
 ### Features
 
 - **docker:** say when a newer version exists, and show how to update (#761)
