@@ -1259,6 +1259,9 @@ beside its progress. Pressed before the server has answered with an id, it is se
   that it works. Those open on their slowest case, marked with a clock, and have **Show a hint**,
   which opens the first hint on the problem's side. While it runs, the `step` events say "Running
   the reference…", "Running your solution: 12 of 48 cases done" and "Comparing the two…".
+  **Python basics shows no CPU time** (`hidesCpuTime`), as being right is all that counts there: not in
+  a Run's line, a case or the Submissions tab, and an accepted Submit has no comparison card and no
+  tip. A Submit that failed for what it costs keeps the card, as it says why.
 - **Test cases** (`CasesEditor.tsx`): a tab list named "Cases to try": **Case 1** to **Case k**, the
   examples, read-only; **Case k+1 (yours)**, the user's own, each with a form to save, discard or
   delete (**Delete test case N**); and **Add case**, a form with one JSON value for each parameter and

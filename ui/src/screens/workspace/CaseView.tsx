@@ -3,6 +3,7 @@ import { type ReactNode, useState, useSyncExternalStore } from "react";
 import type { Schemas } from "../../api/client";
 import { useApi } from "../../api/context";
 import { formatRuntime } from "../problems/ProblemTable";
+import { hidesCpuTime } from "./Comparison";
 import { customCases } from "./customCases";
 import { DiffView } from "./DiffView";
 import { valueLines } from "./diff";
@@ -221,7 +222,7 @@ export function CaseView({ problem, judged, submission, recorded = true, slowest
         {!diff && judged.expected != null && (
           <Value label="Expected">{compact(judged.expected)}</Value>
         )}
-        {judged.time_ns != null && (
+        {judged.time_ns != null && (slowest || !hidesCpuTime(problem)) && (
           <Value label="CPU time">
             {`${formatRuntime(judged.time_ns)}${slowest ? ", the slowest case" : ""}`}
           </Value>

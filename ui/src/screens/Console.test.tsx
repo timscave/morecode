@@ -10,8 +10,8 @@ import { routes } from "../routes";
 const SOLUTION = (body: string) =>
   `class Solution:\n    def longestSubstring(self, s: str) -> int:\n        ${body}\n`;
 
-async function open(mock = createMockApi()) {
-  const router = createMemoryRouter(routes, { initialEntries: ["/problems/longest-substring"] });
+async function open(mock = createMockApi(), slug = "longest-substring") {
+  const router = createMemoryRouter(routes, { initialEntries: [`/problems/${slug}`] });
   render(<App api={createApi({ baseUrl: "http://mock", fetch: mock.fetch })} router={router} />);
   await opened();
   return { mock, router };
@@ -428,6 +428,37 @@ test("says which of memory and time a Submit used too much of, and tips off a sl
   );
   expect(button("Show a hint")).toBeTruthy();
 });
+
+test("Python basics shows no CPU time, but for a Submit that failed for it", async () => {
+  await open(createMockApi({ subjects: ["algorithms", "python-basics"] }), "last-digit");
+  await write(SOLUTION("return len(s)"));
+  await click(button("Run"));
+  await said("Run · 2 of 2 cases correct");
+  expect(region().textContent).not.toMatch(/CPU time|\d ms/);
+
+  await write(SOLUTION("return len(s)  # tip"));
+  await click(button("Submit"));
+  await said("3 of 3 cases passed");
+  expect(compared()).toEqual([]);
+  expect(explained()).toBeUndefined();
+  expect(region().textContent).not.toMatch(/CPU time|\d ms/);
+  expect(caseTabs()).toEqual(["Case 1: Accepted", "Case 2: Accepted", "Case 3: Accepted"]);
+
+  await click(screen.getByRole("tab", { name: "Submissions" }));
+  const panel = () => screen.getByRole("tabpanel", { name: "Submissions" });
+  await waitFor(() => expect(within(panel()).getAllByRole("row")).toHaveLength(3));
+  const heads = within(panel()).getAllByRole("columnheader");
+  expect(heads.map((head) => head.textContent)).toEqual(["Verdict", "Cases", "Memory", "When"]);
+  expect(within(panel()).queryByRole("figure", { name: /reference solution/ })).toBeNull();
+  await click(within(panel()).getByRole("button", { name: "Open Submit 2: Accepted" }));
+  await within(panel()).findByText(/^Submit · 3 of 3 correct · 12.5 MB/);
+
+  await write(SOLUTION("return len(s)  # slow"));
+  await click(button("Submit"));
+  await said("Works, but too slow");
+  expect(compared()[0]).toContain("852× the reference · limit 50×");
+  expect(shown("CPU time")).toBe("9.0 ms, the slowest case");
+}, 30_000);
 
 test("a Submit the time limit stopped is never said to work", async () => {
   await open();
