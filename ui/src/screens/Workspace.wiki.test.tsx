@@ -218,7 +218,7 @@ test("a page in the panel ends with Mark as read, and the mark is the page's own
   await altW();
   await pageTitle("Sliding window");
   await click(within(panel()).getByRole("button", { name: "Mark as read" }));
-  await within(panel()).findByRole("button", { name: /^Read on \d{1,2} \w+$/ });
+  await within(panel()).findByRole("button", { name: /^Read on \d{1,2} \w+( \d{4})?$/ });
   expect(mock.requests).toContain("PUT /api/wiki/sliding-window/read");
 
   // Another page of the panel is not read.

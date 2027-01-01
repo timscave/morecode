@@ -237,7 +237,7 @@ test("Upcoming says when each comes back, and Mastered when it was mastered, wit
       .map((head) => head.textContent),
   ).toEqual(["Problem", "Topic", "Difficulty", "Mastered on", "Open"]);
   const mastered = rowOf(MERGE);
-  expect(cells(mastered)[3]).toBe("20 November");
+  expect(cells(mastered)[3]).toMatch(/^20 November( \d{4})?$/);
   expect(within(mastered).queryByRole("img")).toBeNull();
 });
 

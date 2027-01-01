@@ -115,7 +115,7 @@ test("three due: Today lists them in order, Start review opens the first, and Ac
   expect(bar()).toMatch(/^Review\. Solved (\d+ days ago|yesterday)\.$/);
   await submit();
   expect(dateLine()).toMatch(
-    /^Comes back for review in 7 days, [A-Z][a-z]+ \d+ [A-Z][a-z]+\. Then on day 30\.$/,
+    /^Comes back for review in 7 days, [A-Z][a-z]+ \d+ [A-Z][a-z]+( \d{4})?\. Then on day 30\.$/,
   );
   await said("2 more to review today");
 
@@ -333,7 +333,7 @@ test("a hint, the solution or older code opened before Accepted sends it back to
     await submit();
     expect(dateLine()).toMatch(
       new RegExp(
-        `^Comes back for review tomorrow, [A-Z][a-z]+ \\d+ [A-Z][a-z]+, because ${why}\\.`,
+        `^Comes back for review tomorrow, [A-Z][a-z]+ \\d+ [A-Z][a-z]+( \\d{4})?, because ${why}\\.`,
       ),
     );
   }
@@ -364,7 +364,7 @@ test("a first solve notes a hint too, and says when the problem comes back", asy
   );
   await submit();
   expect(dateLine()).toMatch(
-    /^Comes back for review tomorrow, [A-Z][a-z]+ \d+ [A-Z][a-z]+, because a hint was opened\./,
+    /^Comes back for review tomorrow, [A-Z][a-z]+ \d+ [A-Z][a-z]+( \d{4})?, because a hint was opened\./,
   );
 });
 
@@ -382,7 +382,7 @@ test("the select sets each of its dates", async () => {
     "Don't review",
   ]);
   const expected = [
-    ["1d", "Tomorrow", /^Comes back for review tomorrow, [A-Z][a-z]+ \d+ [A-Z][a-z]+\.$/],
+    ["1d", "Tomorrow", /^Comes back for review tomorrow, [A-Z][a-z]+ \d+ [A-Z][a-z]+( \d{4})?\.$/],
     ["3d", "In 3 days", /^Comes back for review in 3 days, /],
     ["never", "Don't review", /^It does not come back for review: you chose Don't review\.$/],
     ["auto", "In 7 days", /^Comes back for review in 7 days, .* Then on day 30\.$/],

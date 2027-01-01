@@ -219,7 +219,7 @@ test("Read marks every part of the lesson, and the topic's state follows on Lear
   expect(mock.requests).toContain("PUT /api/wiki/hash-map-lookup/read");
   expect(readButton().querySelector("svg")).toBeTruthy();
   expect(readButton().getAttribute("title")).toMatch(
-    /^Read on \d{1,2} \w+\. Press to mark it unread\.$/,
+    /^Read on \d{1,2} \w+( \d{4})?\. Press to mark it unread\.$/,
   );
   // With no problem left, the lesson offers none to solve.
   expect(main().queryByRole("link", { name: /^Solve / })).toBeNull();

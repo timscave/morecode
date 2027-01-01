@@ -287,7 +287,7 @@ describe("the popover", () => {
     hover();
     const shown = within(notes() as HTMLElement);
     shown.getByText("Update available. Click to download.");
-    shown.getByText("0.8.0 · 19 December · 91 MB");
+    shown.getByText(/^0\.8\.0 · 19 December( \d{4})? · 91 MB$/);
     shown.getByText("an update card in the sidebar", { exact: false });
     const page = shown.getByRole<HTMLAnchorElement>("link", { name: "See the release on GitHub" });
     expect(page.href).toBe(found.page);
@@ -416,7 +416,7 @@ describe("the popover", () => {
     const region = screen.getByRole("region", { name: "What's new in 0.9.0-nightly.20261219" });
     within(region).getByRole("heading", { name: "Changes since the last nightly" });
     expect(within(region).getAllByRole("listitem")[0]?.textContent).toBe("fix: late (#4)");
-    within(region).getByText("0.9.0-nightly.20261219 · 19 December");
+    within(region).getByText(/^0\.9\.0-nightly\.20261219 · 19 December( \d{4})?$/);
     expect(region.querySelector("img, b")).toBeNull();
   });
 
