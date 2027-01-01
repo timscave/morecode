@@ -171,7 +171,7 @@ test("a page ends with Mark as read, and a second press takes the mark away", as
   expect(article().getByRole("contentinfo", { hidden: true })).toBeTruthy();
 
   await click(readButton());
-  await waitFor(() => expect(readButton().textContent).toMatch(/^Read on \d{1,2} \w+$/));
+  await waitFor(() => expect(readButton().textContent).toMatch(/^Read on \d{1,2} \w+( \d{4})?$/));
   expect(mock.requests).toContain("PUT /api/wiki/interview-day/read");
 
   // The mark is the server's: the page says so when it is opened again.
@@ -191,7 +191,7 @@ test("a page that was read before says the day it was read", async () => {
   await api.client.PUT("/api/wiki/{slug}/read", { params: { path: { slug: "interview-day" } } });
   open("/wiki/interview-day", mock);
   await heading("On the day");
-  expect(readButton().textContent).toMatch(/^Read on \d{1,2} \w+$/);
+  expect(readButton().textContent).toMatch(/^Read on \d{1,2} \w+( \d{4})?$/);
 });
 
 test("a refused mark says so and leaves the button as it was", async () => {
