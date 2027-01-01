@@ -1,5 +1,6 @@
 import { Lightbulb } from "lucide-react";
 import type { ReactNode } from "react";
+import type { Schemas } from "../../api/client";
 import { formatRuntime } from "../problems/ProblemTable";
 import { formatMemory, formatRatio, formatSeconds } from "./format";
 import type { Finished } from "./runs";
@@ -11,6 +12,17 @@ type Result = Finished & { comparison: Compared };
 /** Whether `finished` was judged next to the reference, and not stopped before it said anything. */
 export const isCompared = (finished: Finished | undefined): finished is Result =>
   finished?.comparison != null && (!finished.comparison.stopped || finished.comparison.too_slow);
+
+/** Python basics is for somebody new to the language: being right is all that counts there. */
+export const hidesCpuTime = ({ subject }: Pick<Schemas["ProblemDetail"], "subject">) =>
+  subject === "python-basics";
+
+/** Whether the comparison is shown. Where CPU time is hidden, only when it is why a Submit failed. */
+export const showsComparison = (
+  problem: Pick<Schemas["ProblemDetail"], "subject">,
+  finished: Finished | undefined,
+): finished is Result =>
+  isCompared(finished) && !(hidesCpuTime(problem) && finished.verdict === "accepted");
 
 /** Whether the solution works but costs more than it should, or probably does. */
 export const isCostly = ({ comparison }: Result) =>

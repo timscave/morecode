@@ -6,6 +6,7 @@ import { ErrorState, Loading } from "../../shell/states";
 import { useLoad } from "../../shell/useLoad";
 import { formatRuntime } from "../problems/ProblemTable";
 import { CaseView } from "./CaseView";
+import { hidesCpuTime } from "./Comparison";
 import { DiffView } from "./DiffView";
 import { draftSaver } from "./drafts";
 import { formatMemory, formatRatio, formatWhen, VERDICTS, verdictClass } from "./format";
@@ -227,8 +228,9 @@ function SubmissionBody({
       <p className="mc-run-summary">
         <strong className={verdictClass(one.verdict)}>{VERDICTS[one.verdict]}</strong>
         <span>
-          {MODES[one.mode]} · {one.passed} of {one.total} correct · {formatRuntime(one.runtime_ns)}{" "}
-          {one.ref_ratio !== null && `(${formatRatio(one.ref_ratio)} the reference) `}·{" "}
+          {MODES[one.mode]} · {one.passed} of {one.total} correct ·{" "}
+          {!hidesCpuTime(problem) &&
+            `${formatRuntime(one.runtime_ns)} ${one.ref_ratio === null ? "" : `(${formatRatio(one.ref_ratio)} the reference) `}· `}
           {problem.sql ? "" : `${memory(one)} · `}
           {formatWhen(one.created_at)}
         </span>
@@ -346,7 +348,8 @@ export function Submissions({
   }
   if (!list) return <Loading />;
   const submissions = list.flatMap((row) => (row.notRun ? [] : [row.one]));
-  const fastest = best(submissions);
+  const timed = !hidesCpuTime(problem);
+  const fastest = timed ? best(submissions) : undefined;
   const startedAt = review?.started_at ?? null;
   const warn =
     reviewOpen && !openedOlder && startedAt !== null && list.some((row) => older(row, startedAt));
@@ -377,7 +380,7 @@ export function Submissions({
             <tr>
               <th>Verdict</th>
               <th>Cases</th>
-              <th>{problem.sql ? "Query time" : "CPU time"}</th>
+              {timed && <th>{problem.sql ? "Query time" : "CPU time"}</th>}
               {!problem.sql && <th>Memory</th>}
               <th>When</th>
             </tr>
@@ -406,7 +409,7 @@ export function Submissions({
                       </button>
                     </td>
                     <td />
-                    <td />
+                    {timed && <td />}
                     {!problem.sql && <td />}
                     {when}
                   </tr>
@@ -428,7 +431,7 @@ export function Submissions({
                   <td>
                     {submission.passed}/{submission.total}
                   </td>
-                  <td>{formatRuntime(submission.runtime_ns)}</td>
+                  {timed && <td>{formatRuntime(submission.runtime_ns)}</td>}
                   {!problem.sql && <td>{memory(submission)}</td>}
                   {when}
                 </tr>

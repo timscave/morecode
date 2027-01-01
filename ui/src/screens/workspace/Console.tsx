@@ -7,7 +7,15 @@ import { formatRuntime } from "../problems/ProblemTable";
 import { AfterSubmit } from "./AfterSubmit";
 import { CasesEditor } from "./CasesEditor";
 import { CaseView, isCustom } from "./CaseView";
-import { Comparison, Explanation, HintButton, isCompared, isCostly } from "./Comparison";
+import {
+  Comparison,
+  Explanation,
+  HintButton,
+  hidesCpuTime,
+  isCompared,
+  isCostly,
+  showsComparison,
+} from "./Comparison";
 import { customCases } from "./customCases";
 import { formatMemory, VERDICTS, verdictClass } from "./format";
 import { ReviewDate } from "./ReviewDate";
@@ -38,7 +46,7 @@ function progress({ phase, position, step, cases, total }: RunState): string {
   return `Running${step ? " your solution" : ""}: ${cases.length} of ${count(total ?? 0)} done`;
 }
 
-function Summary({ run }: { run: RunState }) {
+function Summary({ problem, run }: { problem: Problem; run: RunState }) {
   const { finished, kind } = run;
   if (finished) {
     // Its card has the measures.
@@ -60,7 +68,10 @@ function Summary({ run }: { run: RunState }) {
             : [
                 KINDS[kind],
                 `${finished.passed} of ${count(finished.total)} correct`,
-                !compared && finished.runtime_ns !== null && formatRuntime(finished.runtime_ns),
+                !compared &&
+                  !hidesCpuTime(problem) &&
+                  finished.runtime_ns !== null &&
+                  formatRuntime(finished.runtime_ns),
                 !compared &&
                   finished.verdict !== "syntax_error" &&
                   finished.memory_bytes !== null &&
@@ -151,7 +162,7 @@ function Cases({ problem, run }: { problem: Problem; run: RunState }) {
   const { cases, finished } = run;
   const failed = cases.find(({ verdict }) => verdict !== "accepted");
   const slowest =
-    !failed && isCompared(finished) && isCostly(finished)
+    !failed && showsComparison(problem, finished) && isCostly(finished)
       ? cases.reduce<CaseReport | undefined>(
           (most, one) => ((one.time_ns ?? 0) > (most?.time_ns ?? -1) ? one : most),
           undefined,
@@ -265,7 +276,7 @@ function Result({
     <>
       <div className="mc-run-summary">
         <div aria-live="polite">
-          <Summary run={run} />
+          <Summary problem={problem} run={run} />
         </div>
         {busy(run) && (
           <button type="button" className="mc-button" onClick={() => void session.cancel()}>
@@ -275,7 +286,7 @@ function Result({
         )}
       </div>
       <SolveTime run={run} />
-      {isCompared(run.finished) && (
+      {showsComparison(problem, run.finished) && (
         <>
           <Explanation of={run.finished} />
           <Comparison of={run.finished} />

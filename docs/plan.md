@@ -210,6 +210,7 @@ problems (never more than five), 22 in all.
 | Y2 | Only what the interview problems need: numbers, strings, conditions, lists, loops, functions, dictionaries and sets, the most useful functions and libraries, and classes. No files, exceptions, decorators, generators or packages. |
 | Y3 | Classes are kept to the least that nodes need: `__init__`, `self`, attributes and methods, then a node of a linked list, a tree and a graph. No inheritance. |
 | Y4 | Today's Start here still opens Algorithms. Under it is a small link, "New to Python? Start with Python basics", until either is started. |
+| Y5 | No CPU time and no comparison with the reference on its problems: being right is all that counts for a beginner. A Submit that fails for its cost still says why. |
 
 ## Repository layout (target)
 
